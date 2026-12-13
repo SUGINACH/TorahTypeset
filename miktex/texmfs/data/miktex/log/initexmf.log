@@ -1,0 +1,24 @@
+2026-11-24 09:55:08,580+0200 INFO  initexmf - this is MiKTeX Configuration Utility 5.5 (MiKTeX 25.12 Portable)
+2026-11-24 09:55:08,580+0200 INFO  initexmf - this process (11764) started by miktex-portable in directory C:\Users\pc\Downloads with command line: initexmf --default-paper-size=A4 --disable-installer --verbose
+2026-11-24 09:55:08,580+0200 INFO  initexmf - Operating on the private (per-user) MiKTeX setup
+2026-11-24 09:55:08,638+0200 INFO  initexmf - this process (11764) finishes with exit code 0
+2026-11-24 09:55:08,942+0200 INFO  initexmf - this is MiKTeX Configuration Utility 5.5 (MiKTeX 25.12 Portable)
+2026-11-24 09:55:08,942+0200 INFO  initexmf - this process (35952) started by miktex-portable in directory C:\Users\pc\Downloads with command line: initexmf --set-config-value=[MPM]AutoInstall=2 --disable-installer --verbose
+2026-11-24 09:55:08,943+0200 INFO  initexmf - Operating on the private (per-user) MiKTeX setup
+2026-11-24 09:55:08,943+0200 INFO  initexmf - Setting config value: [MPM]AutoInstall=2
+2026-11-24 09:55:09,014+0200 INFO  initexmf - this process (35952) finishes with exit code 0
+2026-11-24 09:55:15,023+0200 INFO  initexmf - this is MiKTeX Configuration Utility 5.5 (MiKTeX 25.12 Portable)
+2026-11-24 09:55:15,023+0200 INFO  initexmf - this process (34820) started by miktex-portable in directory C:\Users\pc\Downloads with command line: initexmf --report --disable-installer --verbose
+2026-11-24 09:55:15,024+0200 INFO  initexmf - Operating on the private (per-user) MiKTeX setup
+2026-11-24 09:55:15,033+0200 INFO  initexmf.core - start process: pdftex --miktex-disable-installer --miktex-disable-maintenance --miktex-disable-diagnose --version
+2026-11-24 09:55:16,110+0200 ERROR initexmf.core - Something is wrong with the PATH:
+2026-11-24 09:55:16,110+0200 ERROR initexmf.core - C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\WiFi\bin\;C:\Program Files\Common Files\Intel\WirelessCommon\;C:\Program Files\nodejs\;C:\Program Files\WSL\;C:\Users\pc\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\pc\AppData\Local\Programs\Python\Python312\;C:\Users\pc\AppData\Local\Programs\Python\Launcher\;C:\Users\pc\AppData\Local\Microsoft\WindowsApps;C:\Users\pc\AppData\Roaming\npm;C:\Users\pc\AppData\Local\PowerToys\DSCModules\;C:\Users\pc\AppData\Local\Microsoft\WinGet\Links;C:\Users\pc\AppData\Local\Programs\MiKTeX\miktex\bin\x64\
+2026-11-24 09:55:16,120+0200 INFO  initexmf.core - start process: pdftex --miktex-disable-installer --miktex-disable-maintenance --miktex-disable-diagnose --version
+2026-11-24 09:55:16,521+0200 ERROR initexmf.core - Something is wrong with the PATH:
+2026-11-24 09:55:16,521+0200 ERROR initexmf.core - C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\WiFi\bin\;C:\Program Files\Common Files\Intel\WirelessCommon\;C:\Program Files\nodejs\;C:\Program Files\WSL\;C:\Users\pc\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\pc\AppData\Local\Programs\Python\Python312\;C:\Users\pc\AppData\Local\Programs\Python\Launcher\;C:\Users\pc\AppData\Local\Microsoft\WindowsApps;C:\Users\pc\AppData\Roaming\npm;C:\Users\pc\AppData\Local\PowerToys\DSCModules\;C:\Users\pc\AppData\Local\Microsoft\WinGet\Links;C:\Users\pc\AppData\Local\Programs\MiKTeX\miktex\bin\x64\
+2026-11-24 09:55:16,544+0200 INFO  initexmf - this process (34820) finishes with exit code 0
+2026-11-24 20:39:59,045+0200 INFO  initexmf - this is MiKTeX Configuration Utility 5.5 (MiKTeX 25.12 Portable)
+2026-11-24 20:39:59,055+0200 INFO  initexmf - this process (39560) started by cmd in directory C:\TorahTypeset_Release with command line: miktex\texmfs\install\miktex\bin\x64\initexmf.exe --set-config-value=[MPM]AutoInstall=1
+2026-11-24 20:39:59,056+0200 INFO  initexmf - Operating on the private (per-user) MiKTeX setup
+2026-11-24 20:39:59,057+0200 INFO  initexmf - Setting config value: [MPM]AutoInstall=1
+2026-11-24 20:39:59,621+0200 INFO  initexmf - this process (39560) finishes with exit code 0

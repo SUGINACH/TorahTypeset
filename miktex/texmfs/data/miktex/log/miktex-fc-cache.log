@@ -1,0 +1,66 @@
+2026-11-24 09:55:03,032+0200 INFO  miktex-fc-cache - this process (25320) started by miktex in directory C:\Users\pc\Downloads with command line: miktex-fc-cache --verbose --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 09:55:03,033+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 09:55:07,808+0200 INFO  miktex-fc-cache - this process (25320) finishes with exit code 0
+2026-11-24 20:15:21,104+0200 INFO  miktex-fc-cache - this process (19932) started by miktex in directory C:\Users\pc\AppData\Local\Temp\mik25590 with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:15:21,108+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:15:25,605+0200 INFO  miktex-fc-cache - this process (19932) finishes with exit code 0
+2026-11-24 20:41:07,335+0200 INFO  miktex-fc-cache - this process (32880) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:41:07,336+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:41:07,933+0200 INFO  miktex-fc-cache - this process (32880) finishes with exit code 0
+2026-11-24 20:41:40,885+0200 INFO  miktex-fc-cache - this process (40772) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:41:40,888+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:41:41,458+0200 INFO  miktex-fc-cache - this process (40772) finishes with exit code 0
+2026-11-24 20:42:09,844+0200 INFO  miktex-fc-cache - this process (32076) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:42:09,848+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:42:10,472+0200 INFO  miktex-fc-cache - this process (32076) finishes with exit code 0
+2026-11-24 20:43:06,662+0200 INFO  miktex-fc-cache - this process (4992) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:43:06,664+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:43:07,768+0200 INFO  miktex-fc-cache - this process (4992) finishes with exit code 0
+2026-11-24 20:43:53,330+0200 INFO  miktex-fc-cache - this process (6452) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:43:53,333+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:43:54,047+0200 INFO  miktex-fc-cache - this process (6452) finishes with exit code 0
+2026-11-24 20:44:30,536+0200 INFO  miktex-fc-cache - this process (28364) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:44:30,537+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:44:31,458+0200 INFO  miktex-fc-cache - this process (28364) finishes with exit code 0
+2026-11-24 20:45:17,385+0200 INFO  miktex-fc-cache - this process (22120) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:45:17,386+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:45:18,022+0200 INFO  miktex-fc-cache - this process (22120) finishes with exit code 0
+2026-11-24 20:45:56,372+0200 INFO  miktex-fc-cache - this process (2572) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:45:56,374+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:45:56,923+0200 INFO  miktex-fc-cache - this process (2572) finishes with exit code 0
+2026-11-24 20:46:34,711+0200 INFO  miktex-fc-cache - this process (16572) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:46:34,713+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:46:35,583+0200 INFO  miktex-fc-cache - this process (16572) finishes with exit code 0
+2026-11-24 20:47:22,403+0200 INFO  miktex-fc-cache - this process (7440) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:47:22,406+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:47:23,888+0200 INFO  miktex-fc-cache - this process (7440) finishes with exit code 0
+2026-11-24 20:48:02,964+0200 INFO  miktex-fc-cache - this process (34708) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:48:02,965+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:48:04,576+0200 INFO  miktex-fc-cache - this process (34708) finishes with exit code 0
+2026-11-24 20:48:47,096+0200 INFO  miktex-fc-cache - this process (11412) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:48:47,098+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:48:47,783+0200 INFO  miktex-fc-cache - this process (11412) finishes with exit code 0
+2026-11-24 20:49:48,306+0200 INFO  miktex-fc-cache - this process (33252) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:49:48,309+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:49:49,810+0200 INFO  miktex-fc-cache - this process (33252) finishes with exit code 0
+2026-11-24 20:50:31,755+0200 INFO  miktex-fc-cache - this process (24196) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:50:31,759+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:50:32,569+0200 INFO  miktex-fc-cache - this process (24196) finishes with exit code 0
+2026-11-24 20:51:10,448+0200 INFO  miktex-fc-cache - this process (39832) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:51:10,450+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:51:11,288+0200 INFO  miktex-fc-cache - this process (39832) finishes with exit code 0
+2026-11-24 20:51:49,111+0200 INFO  miktex-fc-cache - this process (30564) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:51:49,112+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:51:49,718+0200 INFO  miktex-fc-cache - this process (30564) finishes with exit code 0
+2026-11-24 20:52:22,697+0200 INFO  miktex-fc-cache - this process (35680) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:52:22,699+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:52:23,415+0200 INFO  miktex-fc-cache - this process (35680) finishes with exit code 0
+2026-11-24 20:53:14,395+0200 INFO  miktex-fc-cache - this process (33424) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:53:14,397+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:53:15,331+0200 INFO  miktex-fc-cache - this process (33424) finishes with exit code 0
+2026-11-24 20:53:57,009+0200 INFO  miktex-fc-cache - this process (17844) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:53:57,010+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:53:57,657+0200 INFO  miktex-fc-cache - this process (17844) finishes with exit code 0
+2026-11-24 20:54:33,385+0200 INFO  miktex-fc-cache - this process (2584) started by miktex in directory C:\TorahTypeset_Release with command line: miktex-fc-cache --miktex-disable-maintenance --miktex-disable-diagnose
+2026-11-24 20:54:33,386+0200 INFO  miktex-fc-cache - running on Windows 10.0.22621
+2026-11-24 20:54:33,987+0200 INFO  miktex-fc-cache - this process (2584) finishes with exit code 0

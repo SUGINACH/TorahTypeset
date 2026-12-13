@@ -1,0 +1,12 @@
+2026-11-24 09:54:54,029+0200 INFO  mpmcli - this is mpmcli 4.5 (MiKTeX 25.12 Portable)
+2026-11-24 09:54:54,029+0200 INFO  mpmcli - this process (22036) started by 'miktex-portable' with command line: mpm --register-components --verbose
+2026-11-24 09:54:54,029+0200 INFO  mpmcli - Operating on the private (per-user) MiKTeX setup
+2026-11-24 09:54:54,088+0200 WARN  mpmcli.core - still open: C:\TorahTypeset_Release\miktex\texmfs\install\fontconfig\config\fonts.conf.in
+2026-11-24 09:54:54,088+0200 WARN  mpmcli.core - still open: C:\TorahTypeset_Release\miktex\texmfs/config\fontconfig\config\fonts.conf
+2026-11-24 09:54:54,088+0200 INFO  mpmcli - this process (22036) finishes with exit code 0
+2026-11-24 20:40:03,271+0200 INFO  mpmcli - this is mpmcli 4.5 (MiKTeX 25.12 Portable)
+2026-11-24 20:40:03,274+0200 INFO  mpmcli - this process (38564) started by 'cmd' with command line: miktex\texmfs\install\miktex\bin\x64\mpm.exe --update-db
+2026-11-24 20:40:03,274+0200 INFO  mpmcli - Operating on the private (per-user) MiKTeX setup
+2026-11-24 20:40:03,278+0200 INFO  mpmcli - running: miktex packages update-package-database
+2026-11-24 20:40:03,278+0200 INFO  mpmcli.core - start process: miktex packages update-package-database
+2026-11-24 20:40:13,675+0200 INFO  mpmcli - this process (38564) finishes with exit code 0

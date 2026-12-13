@@ -1,0 +1,24 @@
+2026-11-24 20:07:20,495+0200 INFO  miktex-luahbtex - this process (35772) started by miktex-makefmt in directory C:\Users\pc\AppData\Local\Temp\mik25590 with command line: miktex-luahbtex.exe --miktex-disable-maintenance --miktex-disable-diagnose --interaction=nonstopmode --initialize --halt-on-error --alias=lualatex --job-name=lualatex lualatex.ini
+2026-11-24 20:07:20,499+0200 INFO  miktex-luahbtex - running on Windows 10.0.22621
+2026-11-24 20:07:36,893+0200 WARN  miktex-luahbtex.packagemanager - dependency problem: ms is required by _miktex-latex-packages
+2026-11-24 20:07:36,895+0200 WARN  miktex-luahbtex.packagemanager - dependency problem: showframe is required by _miktex-latex-packages
+2026-11-24 20:07:36,900+0200 WARN  miktex-luahbtex.packagemanager - dependency problem: sttools is required by _miktex-latex-packages
+2026-11-24 20:07:36,902+0200 WARN  miktex-luahbtex.packagemanager - dependency problem: thailatex is required by _miktex-latex-packages
+2026-11-24 20:07:36,916+0200 WARN  miktex-luahbtex.packagemanager - dependency problem: luxi is required by _miktex-fonts-type1
+2026-11-24 20:14:35,977+0200 INFO  miktex-luahbtex - installing package lua-uni-algos triggered by tex/luatex/lua-uni-algos\lua-uni-data.lua
+2026-11-24 20:14:36,022+0200 INFO  miktex-luahbtex.packagemanager - going to download https://api2.miktex.org/hello
+2026-11-24 20:14:36,939+0200 INFO  miktex-luahbtex.packagemanager - going to download https://api2.miktex.org/repositories?&releaseState=Stable&orderBy=ranking&take=1&onlySecure=true
+2026-11-24 20:14:37,018+0200 INFO  miktex-luahbtex - mpm: starting package maintenance...
+2026-11-24 20:14:37,018+0200 INFO  miktex-luahbtex - mpm: installation directory: C:\TorahTypeset_Release\miktex\texmfs\install
+2026-11-24 20:14:37,019+0200 INFO  miktex-luahbtex - mpm: package repository: https://mirror.alastyr.com/tex-archive/systems/win32/miktex/tm/packages/
+2026-11-24 20:14:39,401+0200 INFO  miktex-luahbtex - mpm: package repository digest: d1379edcf9ac6522033ab2b74d73c1c2
+2026-11-24 20:14:39,401+0200 INFO  miktex-luahbtex - mpm: going to download 12547 bytes
+2026-11-24 20:14:39,401+0200 INFO  miktex-luahbtex - mpm: going to install 11 file(s) (1 package(s))
+2026-11-24 20:14:52,472+0200 INFO  miktex-luahbtex.packagemanager - installing package lua-uni-algos
+2026-11-24 20:14:52,476+0200 INFO  miktex-luahbtex - mpm: downloading https://mirror.alastyr.com/tex-archive/systems/win32/miktex/tm/packages/lua-uni-algos.tar.lzma...
+2026-11-24 20:14:52,495+0200 INFO  miktex-luahbtex.packagemanager - going to download https://mirror.alastyr.com/tex-archive/systems/win32/miktex/tm/packages/lua-uni-algos.tar.lzma
+2026-11-24 20:14:53,801+0200 INFO  miktex-luahbtex - mpm: 0.01 MB, 0.08 Mbit/s
+2026-11-24 20:14:53,834+0200 INFO  miktex-luahbtex - mpm: extracting files from lua-uni-algos.tar.lzma...
+2026-11-24 20:15:09,394+0200 INFO  miktex-luahbtex.core - start process: miktex fontmaps configure
+2026-11-24 20:15:52,698+0200 INFO  miktex-luahbtex - this process (35772) finishes with exit code 0
+2026-11-24 20:15:56,911+0200 WARN  miktex-luahbtex.core - still open: lualatex.fmt
