@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מעט צרי — TorahTypeset 2.0.0RED</title>
+<style>
+  :root { --ink: #1c1917; --paper: #faf9f7; --accent: #8b5a2b; --line: #d6cec3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.7;
+  }
+  .frame { max-width: 1080px; margin: 0 auto; padding: 28px 22px 60px; }
+  header {
+    text-align: center; padding: 42px 16px 26px; border-bottom: 1px solid var(--line);
+    margin-bottom: 28px; position: relative;
+  }
+  header::before, header::after {
+    content: "❖"; color: var(--accent); font-size: 13px; position: absolute; bottom: -8px;
+    background: var(--paper); padding: 0 8px;
+  }
+  header::before { right: 33%; }
+  header::after { left: 33%; }
+  .top-label { font-size: 14px; letter-spacing: 2px; color: #6b6257; margin-bottom: 12px; }
+  h1 { font-size: 42px; font-weight: 800; margin-bottom: 8px; }
+  .subtitle { font-size: 17px; color: #4a443d; }
+  .author { margin-top: 14px; font-size: 16px; color: #6b6257; }
+  .author b { color: var(--ink); font-size: 19px; }
+  .badge {
+    display: inline-block; margin-top: 16px; padding: 4px 14px; border: 1.5px solid var(--accent);
+    border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600;
+  }
+  .panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .panel h2 { font-size: 19px; margin-bottom: 12px; color: var(--accent); }
+  .panel p { margin-bottom: 8px; font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat {
+    background: #fbf7f2; border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px; text-align: center;
+  }
+  .stat .v { font-size: 26px; font-weight: 800; color: var(--ink); }
+  .stat .k { font-size: 12.5px; color: #6b6257; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .actions { text-align: center; margin: 30px 0 10px; }
+  .btn {
+    display: inline-block; margin: 0 8px; padding: 11px 30px; border-radius: 8px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { border: 1.5px solid var(--accent); color: var(--accent); }
+  .viewer {
+    width: 100%; height: 78vh; min-height: 480px; border: 1px solid var(--line);
+    border-radius: 10px; background: #555;
+  }
+  footer { text-align: center; font-size: 12.5px; color: #8a8177; margin-top: 30px; }
+  code { background: #f1ece4; border-radius: 4px; padding: 1px 7px; font-size: 13.5px; direction: ltr; unicode-bidi: embed; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div class="top-label">שאלות ותשובות</div>
+    <h1>מעט צרי</h1>
+    <div class="subtitle">עיונים וביאורים וברורי דין בשו"ע חושן משפט</div>
+    <div class="author">בעזר החונן לאדם דעת<br><b>אליהו הכהן כץ</b></div>
+    <div class="badge">עומד במנוע העימוד RED · גרסה 2.0.0RED</div>
+  </header>
+
+  <div class="panel">
+    <h2>אודות המהדורה</h2>
+    <p>
+      ספר זה סודר במנוע העימוד <b>RED</b> — מנוע עימוד תורני RTL שנכתב מאפס
+      (שבירת שורות Knuth-Plass, איזון טורים, הערות שוליים, פסי סימן, גופנים מוטמעים),
+      במקום מערך MiKTeX/LuaLaTeX ששימש בגרסאות הקודמות של TorahTypeset.
+    </p>
+    <p>
+      כל הגדרות העיצוב — גודל העמוד, השוליים, הטורים, הגופנים (Livorna), הפותחות,
+      תיבת השאלה, הכותרות העליונות, הערות השוליים ומספור העמודים — נלקחו כמו שהם
+      מקובץ התצורה של המשתמש. הספר בנוי מ-<b>353 סימנים</b> ששוחזרו ממטמוני הגהרת
+      הטקסט (מצב בדיקה; המהדורה המלאה תיבנה מקבצי ה-DOCX המקוריים).
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="v">1,076</div><div class="k">עמודים</div></div>
+      <div class="stat"><div class="v">353</div><div class="k">סימנים</div></div>
+      <div class="stat"><div class="v">355</div><div class="k">שאלות ותשובות</div></div>
+      <div class="stat"><div class="v">~22 שניות</div><div class="k">זמן בנייה</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">תווים חסרים</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>צפייה בספר</h2>
+    <div class="actions" style="text-align:right; margin:0 0 12px;">
+      <a class="btn btn-primary" href="book.pdf" download="מעט צרי — 2.0.0RED.pdf">הורדת הספר (PDF)</a>
+      <a class="btn btn-secondary" href="qa-report.json" target="_blank">דוח איכות העימוד</a>
+    </div>
+    <iframe class="viewer" src="book.pdf#page=1" title="מעט צרי — צפייה בספר"></iframe>
+  </div>
+
+  <div class="panel cols">
+    <div>
+      <h2>מבנה הספר במנוע RED</h2>
+      <table>
+        <tr><th>רכיב</th><th>מימוש</th></tr>
+        <tr><td>שער ראשי</td><td>שער מהתצורה + מסגרת עשירה</td></tr>
+        <tr><td>חלקים</td><td>שערי חלק (H1) עם ההלכה הראשונה</td></tr>
+        <tr><td>הלכות</td><td>כותרות חוצות-טורים (H3)</td></tr>
+        <tr><td>סימנים</td><td>עמוד פתיחה + פס "סימן" + תיבת שאלה (H2)</td></tr>
+        <tr><td>פותחות</td><td>מילה ראשונה מוגדלת (drop)</td></tr>
+        <tr><td>ציוני צד</td><td>הערות-צד בשוליים (H7)</td></tr>
+        <tr><td>הערות שוליים</td><td>סמני גימטריה בתחתית העמוד</td></tr>
+        <tr><td>תוכן ומפתח</td><td>מנוע TOC + מפתח דו-שלבי</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>טכנולוגיה</h2>
+      <table>
+        <tr><th>מאפיין</th><th>ערך</th></tr>
+        <tr><td>מנוע</td><td>RED (Tora Book Typesetter)</td></tr>
+        <tr><td>תלויות ריצה</td><td>אפס</td></tr>
+        <tr><td>מדידה</td><td>טבלאות גופן אמת (hmtx/cmap/kern)</td></tr>
+        <tr><td>גופן הגוף</td><td>Livorna Regular 12pt</td></tr>
+        <tr><td>גופן כותרות</td><td>Livorna Bold</td></tr>
+        <tr><td>עמוד</td><td>18.2×25.7 ס"מ (B5), שני טורים</td></tr>
+        <tr><td>ייצוא</td><td>PDF 1.4 — CIDFontType2 מוטמע</td></tr>
+        <tr><td>הרצה</td><td><code>node build.js</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    TorahTypeset 2.0.0RED — הענף ההיסטורי (MiKTeX) נשמר בענף main ·
+    הפריסה נבנתה אוטומטית מתוך בניית המנוע
+  </footer>
+</div>
+</body>
+</html>

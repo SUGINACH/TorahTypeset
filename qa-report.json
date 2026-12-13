@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-13T21:24:23.497Z",
+  "engine": "RED (Tora_Book_Typesetter_Red_Work_2) — 2.0.0RED",
+  "buildSeconds": 22.59,
+  "bookTitle": "מעט צרי",
+  "totalPages": 1076,
+  "totalFiles": 353,
+  "totalSimanim": 353,
+  "totalFrontItems": 0,
+  "status": "clean",
+  "conservation": {
+    "sourceParagraphs": 0,
+    "renderedParagraphs": 5739,
+    "sourceFootnotes": 0,
+    "renderedFootnotes": 0
+  },
+  "strippedPua": 0,
+  "strippedPuaFiles": [],
+  "strippedEditorial": 0,
+  "corruptMetadataCount": 0,
+  "missingGlyphs": [],
+  "unbalancedParens": [],
+  "layoutHash": "0b9982a7dbb33912",
+  "contentPreserved": false
+}
