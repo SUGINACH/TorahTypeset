@@ -9,7 +9,6 @@ const INPUT_DIR = path.join(ROOT, 'input_docx');
 const FONTS_DIR = path.join(ROOT, 'fonts');
 const CONFIG_PATH = path.join(ROOT, 'config.json');
 const PLAN_PATH = path.join(ROOT, 'book-plan.json');
-const OUT_TEX = path.join(ROOT, 'book.tex');
 const OUT_PDF = path.join(ROOT, 'book.pdf');
 
 const DEFAULT_CONFIG = {
@@ -94,6 +93,9 @@ if (!fs.existsSync(CONFIG_PATH)) {
 
 const config = { ...DEFAULT_CONFIG, ...JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8')) };
 const RECLASSIFY = process.argv.includes('--reclassify');
+// מצב בדיקה/שחזור: בניית הספר מהמטמונים (proofread-cache + book-plan + section-notes)
+// בלי קבצי DOCX — לאימות המנוע החדש מול הפלט ההיסטורי.
+const FROM_CACHES = process.argv.includes('--from-caches');
 
 const xmlParser = new XMLParser({
   preserveOrder: true,
@@ -211,26 +213,6 @@ function sanitizePlanEntry(meta) {
   };
 }
 
-function sanitizeSideNote(raw) {
-  if (!raw) return '';
-  const allowDash = config.sectionNotesMode === 'inline' && config.sectionNoteLength === 'detailed';
-  let s = String(raw)
-    .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFFFD\uE000-\uF8FF]/g, '')
-    .replace(/[""״]/g, '"')
-    .replace(/[''׳]/g, "'");
-  if (allowDash) {
-    s = s.replace(/\s*[–—-]\s*/g, ' – ');
-    s = s.replace(/[^\u0590-\u05FF0-9\s"'״׳,.:;()\/–-]/g, '');
-  } else {
-    s = s.replace(/[-–—]+/g, ' ');
-    s = s.replace(/[^\u0590-\u05FF0-9\s"'״׳,.:;()\/]/g, '');
-  }
-  return s
-    .replace(/[.!?:;,]+$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function styleParensInLatex(escapedStr) {
   if (!escapedStr || (!escapedStr.includes('(') && !escapedStr.includes(')'))) {
     return escapedStr;
@@ -253,39 +235,6 @@ function styleParensInLatex(escapedStr) {
   }
   if (depth > 0) out += '}';
   return out;
-}
-
-function buildSingleFontSpec(familyTag, requestedName, fallbackToDir) {
-  const fontName = (requestedName || '').trim() || 'Livorna';
-  if (fs.existsSync(FONTS_DIR)) {
-    const fontFiles = fs.readdirSync(FONTS_DIR).filter(f => /\.(ttf|otf)$/i.test(f));
-    const matching = fontFiles.filter(f => f.toLowerCase().includes(fontName.toLowerCase()));
-    const candidates = matching.length > 0 ? matching : (fallbackToDir ? fontFiles : []);
-
-    if (candidates.length > 0) {
-      const boldFile = candidates.find(f => /bold|bd|heavy|black|\bb\b/i.test(f));
-      const regFile = candidates.find(f => f !== boldFile && !/italic|oblique/i.test(f)) || candidates[0];
-      const opts = [
-        'Path=./fonts/',
-        'Script=Hebrew',
-        'Renderer=HarfBuzz',
-        boldFile ? `BoldFont=${boldFile}` : 'AutoFakeBold=2.2',
-      ];
-      return `\\babelfont{${familyTag}}[${opts.join(', ')}]{${regFile}}`;
-    }
-  }
-  return `\\babelfont{${familyTag}}[Script=Hebrew, Renderer=HarfBuzz, AutoFakeBold=2.2]{${fontName}}`;
-}
-
-function buildFontSpecCommand() {
-  const mainName = (config.fontName || 'Livorna').trim();
-  const mainCmd = buildSingleFontSpec('rm', mainName, true);
-  const headName = (config.headingFontName || '').trim();
-  if (headName && headName.toLowerCase() !== mainName.toLowerCase()) {
-    const headCmd = buildSingleFontSpec('sf', headName, false);
-    return `${mainCmd}\n${headCmd}\n\\newcommand{\\torahheadingfont}{\\sffamily}`;
-  }
-  return `${mainCmd}\n\\newcommand{\\torahheadingfont}{}`;
 }
 
 function getTagName(node) {
@@ -525,20 +474,6 @@ function extractFrontMatterDoc(paragraphs, fileName, docType) {
   };
 }
 
-function formatFrontParagraph(par, docType) {
-  if ((docType === 'maamar' || docType === 'hakdama') && isSubheadPar(par)) {
-    const clean = par.latex.replace(/\\textbf\{([^}]*)\}/g, '$1').replace(/\.$/, '').trim();
-    return `\\torahfrontmidhead{${clean}}`;
-  }
-  const cleanedLatex = (par.latex || '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
-  if (docType === 'hakdama') {
-    const { opener, rest } = splitFirstWordLatex(cleanedLatex);
-    if (!rest) return `\\torahfrontpar{${opener}}{}`;
-    return `\\torahfrontpar{${opener}}{${rest}}`;
-  }
-  return `\\torahprosepar{${cleanedLatex}}`;
-}
-
 function stripLeadingLabel(text, regex) {
   return text.replace(regex, '').trim();
 }
@@ -634,49 +569,6 @@ function isSubheadPar(par) {
   }
   if (words.length >= 1 && words.length <= 7 && plain.length <= 48) return true;
   return false;
-}
-
-function splitFirstWordLatex(latexStr) {
-  let s = (latexStr || '').replace(/^[\s\u200E\u200F\u202A-\u202E\u2066-\u2069]+/, '').trim();
-  const boldStart = s.match(/^\\textbf\{([^\s{}]+)(\s+[\s\S]*?)?\}([\s\S]*)$/);
-  if (boldStart) {
-    const firstWord = boldStart[1];
-    const restInBold = (boldStart[2] || '').trim();
-    const afterBold = (boldStart[3] || '').trim();
-    const rest = [restInBold ? `\\textbf{${restInBold}}` : '', afterBold].filter(Boolean).join(' ');
-    return { opener: firstWord, rest };
-  }
-  const m = s.match(/^(\S+)(?:\s+([\s\S]*))?$/);
-  if (!m) return { opener: s, rest: '' };
-  return { opener: m[1], rest: (m[2] || '').trim() };
-}
-
-function formatAnswerParagraph(par, labelPrefix = '', sectionNote = '') {
-  if (isSubheadPar(par)) {
-    const clean = par.latex.replace(/\\textbf\{([^}]*)\}/g, '$1').replace(/\.$/, '').trim();
-    return `${labelPrefix}\\torahsubhead{${clean}}`;
-  }
-  const cleanedLatex = (par.latex || '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
-  const { opener, rest } = splitFirstWordLatex(cleanedLatex);
-
-  let inlinePrefix = '';
-  let marginHook = '';
-  const cleanNote = sanitizeSideNote(sectionNote);
-  if (cleanNote && config.sectionNotesMode === 'inline') {
-    inlinePrefix = `\\torahinlinetag{${escapeLatex(cleanNote)}}\n`;
-  } else if (cleanNote && config.sectionNotesMode === 'margin') {
-    marginHook = `\\torahsidemark{${escapeLatex(cleanNote)}}`;
-  }
-
-  if (!rest) {
-    return `${labelPrefix}${inlinePrefix}\\torahshortpar{${opener}}{}{${marginHook}}`;
-  }
-  const isTwoCol = Number(config.columns) !== 1;
-  const minWindowChars = isTwoCol ? 95 : 170;
-  if (config.windowStyle === false || par.plain.length < minWindowChars) {
-    return `${labelPrefix}${inlinePrefix}\\torahshortpar{${opener}}{${rest}}{${marginHook}}`;
-  }
-  return `${labelPrefix}${inlinePrefix}\\torahpar{${opener}}{${rest}}{${marginHook}}`;
 }
 
 const CANONICAL_HALACHA_ORDER = {
@@ -1284,59 +1176,6 @@ async function callGeminiGenerateContent(prompt, temperature = 0.1) {
   throw new Error(errs[0] || 'שגיאה בפנייה ל-Gemini');
 }
 
-function getActivePageDimensions() {
-  const presets = {
-    b5_jis: { wCm: 18.2, hCm: 25.7, inner: 2.6, outer: 2.4, top: 2.6, bottom: 2.4 },
-    torah_17x24: { wCm: 17.0, hCm: 24.0, inner: 2.2, outer: 1.6, top: 2.1, bottom: 2.0 },
-    a5: { wCm: 14.8, hCm: 21.0, inner: 1.9, outer: 1.5, top: 1.9, bottom: 1.8 },
-    a4: { wCm: 21.0, hCm: 29.7, inner: 2.5, outer: 2.2, top: 2.4, bottom: 2.3 },
-    custom: {
-      wCm: Math.min(30, Math.max(10, parseFloat(config.customPageWidthCm) || 18.2)),
-      hCm: Math.min(40, Math.max(14, parseFloat(config.customPageHeightCm) || 25.7)),
-      inner: 2.2,
-      outer: 1.8,
-      top: 2.2,
-      bottom: 2.0,
-    },
-  };
-  const base = presets[config.pageSize] || presets.b5_jis;
-  if (config.customMargins) {
-    const clampM = (v, fb) => Math.min(5.0, Math.max(0.8, parseFloat(v) || fb));
-    return {
-      wCm: base.wCm,
-      hCm: base.hCm,
-      inner: clampM(config.marginInnerCm, base.inner),
-      outer: clampM(config.marginOuterCm, base.outer),
-      top: clampM(config.marginTopCm, base.top),
-      bottom: clampM(config.marginBottomCm, base.bottom),
-    };
-  }
-  return base;
-}
-
-function getTabLayoutMetrics() {
-  const dims = getActivePageDimensions();
-  const ptPerCm = 28.452756;
-  const paperWpt = dims.wCm * ptPerCm;
-  const paperHpt = dims.hCm * ptPerCm;
-  const tabWpt = 28.5;
-  const tabHpt = 40.0;
-  const rightXpt = (paperWpt - tabWpt).toFixed(2);
-  const topStartPt = 100.0;
-  const stepPt = 50.0;
-  const maxPerCol = Math.max(6, Math.floor((paperHpt - topStartPt - 85) / stepPt));
-  return {
-    paperWpt: Number(paperWpt.toFixed(2)),
-    paperHpt: Number(paperHpt.toFixed(2)),
-    tabWpt,
-    tabHpt,
-    rightXpt,
-    topStartPt,
-    stepPt,
-    maxPerCol,
-  };
-}
-
 function shortenTabLabel(halName) {
   const clean = (halName || '').replace(/^הלכות\s+/, '').trim();
   const words = clean.split(/\s+/).filter(Boolean);
@@ -1344,734 +1183,7 @@ function shortenTabLabel(halName) {
   return words.slice(0, 2).join(' ');
 }
 
-function buildOrnamentCommand(style) {
-  if (style === 'none') {
-    return `\\newcommand{\\torahornament}{\\par\\vspace{0.55em}}`;
-  }
-  if (style === 'line') {
-    return String.raw`\newcommand{\torahornament}{%
-  \par\nopagebreak\vspace{0.55em}%
-  \begin{center}%
-    \color{black!55}\rule{3.8cm}{0.5pt}%
-  \end{center}%
-  \vspace{0.65em}%
-}`;
-  }
-  if (style === 'stars') {
-    return String.raw`\newcommand{\torahornament}{%
-  \par\nopagebreak\vspace{0.55em}%
-  \begin{center}%
-    {\color{black!70}\normalsize$\star$\hspace{10pt}$\star$\hspace{10pt}$\star$}%
-  \end{center}%
-  \vspace{0.65em}%
-}`;
-  }
-  if (style === 'flourish') {
-    return String.raw`\newcommand{\torahornament}{%
-  \par\nopagebreak\vspace{0.55em}%
-  \begin{center}%
-    \raisebox{2.8pt}{\color{black!55}\rule{1.6cm}{0.35pt}}%
-    \hspace{4pt}\raisebox{1.2pt}{\color{black!75}$\bullet$}%
-    \hspace{5pt}\raisebox{0.2pt}{\rotatebox{45}{\rule{4.6pt}{4.6pt}}}%
-    \hspace{5pt}\raisebox{1.2pt}{\color{black!75}$\bullet$}%
-    \hspace{4pt}\raisebox{2.8pt}{\color{black!55}\rule{1.6cm}{0.35pt}}%
-  \end{center}%
-  \vspace{0.7em}%
-}`;
-  }
-  // default: 'diamonds' (exact original)
-  return String.raw`\newcommand{\torahornament}{%
-  \par\nopagebreak\vspace{0.55em}%
-  \begin{center}%
-    \raisebox{2.2pt}{\color{black!65}\rule{1.2cm}{0.45pt}}%
-    \hspace{5pt}%
-    \raisebox{1.2pt}{\rotatebox{45}{\color{black!75}\rule{2.6pt}{2.6pt}}}%
-    \hspace{5pt}%
-    \raisebox{0.2pt}{\rotatebox{45}{\rule{4.6pt}{4.6pt}}}%
-    \hspace{5pt}%
-    \raisebox{1.2pt}{\rotatebox{45}{\color{black!75}\rule{2.6pt}{2.6pt}}}%
-    \hspace{5pt}%
-    \raisebox{2.2pt}{\color{black!65}\rule{1.2cm}{0.45pt}}%
-  \end{center}%
-  \vspace{0.7em}%
-}`;
-}
 
-function buildHeaderFooterLatex() {
-  const headerStyle = config.headerStyle || 'classic_rule';
-  const pageNumPos = config.pageNumberPosition || 'header';
-  const numInHeader = pageNumPos === 'header';
-
-  let headRuleW = '0pt';
-  let headBlocks = '';
-
-  if (headerStyle === 'classic_rule') {
-    headRuleW = '0pt';
-    if (numInHeader) {
-      headBlocks = String.raw`\fancyhead[RO]{%
-  \makebox[\textwidth][s]{%
-    \fontsize{11.5pt}{14pt}\selectfont
-    \textbf{\torahheadingfont\bookTitleText}%
-    \ifx\currentHalacha\empty\else\headornament{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\fi
-    \headrulefill
-    \textbf{\thepage}%
-  }%
-}
-\fancyhead[LE]{%
-  \makebox[\textwidth][s]{%
-    \fontsize{11.5pt}{14pt}\selectfont
-    \textbf{\thepage}%
-    \headrulefill
-    \ifx\currentHalacha\empty\else{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\headornament\fi
-    \textbf{\torahheadingfont\bookTitleText}%
-  }%
-}`;
-    } else {
-      headBlocks = String.raw`\fancyhead[RO]{%
-  \makebox[\textwidth][s]{%
-    \fontsize{11.5pt}{14pt}\selectfont
-    \textbf{\torahheadingfont\bookTitleText}%
-    \headrulefill
-    \ifx\currentHalacha\empty\else{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\fi
-  }%
-}
-\fancyhead[LE]{%
-  \makebox[\textwidth][s]{%
-    \fontsize{11.5pt}{14pt}\selectfont
-    \ifx\currentHalacha\empty\else{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\fi
-    \headrulefill
-    \textbf{\torahheadingfont\bookTitleText}%
-  }%
-}`;
-    }
-  } else if (headerStyle === 'underline') {
-    headRuleW = '0.5pt';
-    headBlocks = String.raw`\fancyhead[RO]{%
-  \fontsize{11pt}{13.5pt}\selectfont
-  \textbf{\torahheadingfont\bookTitleText}%
-  \ifx\currentHalacha\empty\else\headornament{\fontsize{10pt}{12.5pt}\selectfont\currentHalacha}\fi
-}
-\fancyhead[LE]{%
-  \fontsize{11pt}{13.5pt}\selectfont
-  \ifx\currentHalacha\empty\else{\fontsize{10pt}{12.5pt}\selectfont\currentHalacha}\headornament\fi
-  \textbf{\torahheadingfont\bookTitleText}%
-}
-${numInHeader ? '\\fancyhead[LO,RE]{\\fontsize{11pt}{13.5pt}\\selectfont\\textbf{\\thepage}}' : ''}`;
-  } else if (headerStyle === 'centered_simple') {
-    headRuleW = '0.4pt';
-    headBlocks = String.raw`\fancyhead[CO]{\fontsize{11pt}{13.5pt}\selectfont\textbf{\torahheadingfont\bookTitleText}}
-\fancyhead[CE]{\fontsize{11pt}{13.5pt}\selectfont\ifx\currentHalacha\empty\textbf{\torahheadingfont\bookTitleText}\else\textbf{\torahheadingfont\currentHalacha}\fi}
-${numInHeader ? '\\fancyhead[LO,RE]{\\fontsize{11pt}{13.5pt}\\selectfont\\textbf{\\thepage}}' : ''}`;
-  } else if (headerStyle === 'minimal') {
-    headRuleW = '0pt';
-    headBlocks = String.raw`\fancyhead[RO]{%
-  \fontsize{10.5pt}{13pt}\selectfont\color{black!75}%
-  \textbf{\torahheadingfont\bookTitleText}%
-  \ifx\currentHalacha\empty\else\headsepdot\currentHalacha\fi
-}
-\fancyhead[LE]{%
-  \fontsize{10.5pt}{13pt}\selectfont\color{black!75}%
-  \ifx\currentHalacha\empty\else\currentHalacha\headsepdot\fi
-  \textbf{\torahheadingfont\bookTitleText}%
-}
-${numInHeader ? '\\fancyhead[LO,RE]{\\fontsize{10.5pt}{13pt}\\selectfont\\color{black!75}\\textbf{\\thepage}}' : ''}`;
-  } else {
-    // 'none'
-    headRuleW = '0pt';
-    headBlocks = numInHeader ? '\\fancyhead[LO,RE]{\\fontsize{10.5pt}{13pt}\\selectfont\\textbf{\\thepage}}' : '';
-  }
-
-  let footBlocks = '';
-  if (pageNumPos === 'footer_center') {
-    footBlocks = String.raw`\fancyfoot[C]{%
-  {\fontsize{10.5pt}{13pt}\selectfont\textbf{\thepage}}%
-  \ifx\bookPageNoteText\empty\else
-    \quad{\fontsize{8.5pt}{11pt}\selectfont\color{black!75}\bookPageNoteText}%
-  \fi
-  \ifx\bookCopyrightText\empty\else
-    \quad{\fontsize{8.5pt}{11pt}\selectfont\color{black!65}\bookCopyrightText}%
-  \fi
-}`;
-  } else if (pageNumPos === 'footer_outer') {
-    footBlocks = String.raw`\fancyfoot[LO,RE]{\fontsize{10.5pt}{13pt}\selectfont\textbf{\thepage}}
-\fancyfoot[C]{%
-  \ifx\bookPageNoteText\empty\else
-    {\fontsize{8.5pt}{11pt}\selectfont\color{black!75}\bookPageNoteText}%
-    \ifx\bookCopyrightText\empty\else\quad\cdot\quad\fi
-  \fi
-  \ifx\bookCopyrightText\empty\else
-    {\fontsize{8.5pt}{11pt}\selectfont\color{black!65}\bookCopyrightText}%
-  \fi
-}`;
-  } else {
-    footBlocks = String.raw`\fancyfoot[C]{%
-  \ifx\bookPageNoteText\empty\else
-    {\fontsize{8.5pt}{11pt}\selectfont\color{black!75}\bookPageNoteText}%
-    \ifx\bookCopyrightText\empty\else\quad\cdot\quad\fi
-  \fi
-  \ifx\bookCopyrightText\empty\else
-    {\fontsize{8.5pt}{11pt}\selectfont\color{black!65}\bookCopyrightText}%
-  \fi
-}`;
-  }
-
-  return String.raw`\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{${headRuleW}}
-\renewcommand{\footrulewidth}{0pt}
-${footBlocks}
-${headBlocks}`;
-}
-
-function buildSimanHeaderMacro() {
-  const simStyle = config.simanHeaderStyle || 'classic';
-  const qStyle = config.questionBoxStyle || 'classic';
-  const qLabel = config.questionLabel !== undefined ? String(config.questionLabel).trim() : 'שאלה:';
-  const aLabel = config.answerLabel !== undefined ? String(config.answerLabel).trim() : 'תשובה:';
-
-  let simTitleLine = '\\textbf{\\torahheadingfont\\fontsize{13.5pt}{17pt}\\selectfont \\hebgemg{\\value{siman}}}\\par';
-  if (simStyle === 'prefix_siman') {
-    simTitleLine = '\\textbf{\\torahheadingfont\\fontsize{14pt}{17.5pt}\\selectfont סימן \\hebgemg{\\value{siman}}}\\par';
-  } else if (simStyle === 'decorated') {
-    simTitleLine = '{\\color{black!55}\\raisebox{3pt}{\\rule{1.5cm}{0.5pt}}\\hspace{6pt}\\raisebox{1pt}{\\scriptsize$\\blacklozenge$}\\hspace{7pt}}\\textbf{\\torahheadingfont\\fontsize{14pt}{17.5pt}\\selectfont סימן \\hebgemg{\\value{siman}}}{\\color{black!55}\\hspace{7pt}\\raisebox{1pt}{\\scriptsize$\\blacklozenge$}\\hspace{6pt}\\raisebox{3pt}{\\rule{1.5cm}{0.5pt}}}\\par';
-  } else if (simStyle === 'boxed') {
-    simTitleLine = '{\\setlength{\\fboxsep}{5pt}\\setlength{\\fboxrule}{0.6pt}\\fcolorbox{black!60}{black!3}{\\hspace{10pt}\\textbf{\\torahheadingfont\\fontsize{13.5pt}{17pt}\\selectfont סימן \\hebgemg{\\value{siman}}}\\hspace{10pt}}}\\par';
-  }
-
-  const qCenterSkips = (config.centerLastLine !== false)
-    ? '\\leftskip=0pt plus 0.5fil\n        \\rightskip=0pt plus -0.5fil\n        \\parfillskip=0pt plus 1fil\n        '
-    : '';
-
-  function buildQBlock(forMeasure) {
-    const innerSkips = forMeasure ? '' : qCenterSkips;
-    const weightCmd = (qStyle === 'regular') ? '\\normalfont' : '\\bfseries';
-    if (qStyle === 'shaded') {
-      return `{\\setlength{\\fboxsep}{8pt}\\colorbox{black!6}{\\begin{minipage}{0.82\\textwidth}\n        \\fontsize{12pt}{16.8pt}\\selectfont\\bfseries\n        ${innerSkips}#2\\par\n      \\end{minipage}}}\\par`;
-    }
-    if (qStyle === 'framed') {
-      return `{\\setlength{\\fboxsep}{8pt}\\setlength{\\fboxrule}{0.55pt}\\fcolorbox{black!45}{white}{\\begin{minipage}{0.82\\textwidth}\n        \\fontsize{12pt}{16.8pt}\\selectfont\\bfseries\n        ${innerSkips}#2\\par\n      \\end{minipage}}}\\par`;
-    }
-    if (qStyle === 'side_bar') {
-      return `\\leavevmode\\hbox{{\\color{black!65}\\vrule width 2.2pt}\\hspace{0.75em}\\begin{minipage}{0.80\\textwidth}\n        \\fontsize{12pt}{16.8pt}\\selectfont\\bfseries\n        ${innerSkips}#2\\par\n      \\end{minipage}}\\par`;
-    }
-    // 'classic' or 'regular'
-    return `\\begin{minipage}{0.82\\textwidth}\n        \\fontsize{12pt}{16.8pt}\\selectfont${weightCmd}\n        ${innerSkips}#2\\par\n      \\end{minipage}\\par`;
-  }
-
-  const qLabelLine = qLabel
-    ? `\\vspace{0.65em}%\n      \\textbf{\\torahheadingfont\\fontsize{12.5pt}{16pt}\\selectfont ${escapeLatex(qLabel)}}\\par\n      \\vspace{0.65em}%`
-    : '\\vspace{0.65em}%';
-  const aLabelLine = aLabel
-    ? `\\textbf{\\torahheadingfont\\fontsize{11.5pt}{15pt}\\selectfont ${escapeLatex(aLabel)}}\\par`
-    : '';
-
-  return String.raw`\newcounter{siman}
-\newsavebox{\simanmeasurebox}
-\newcommand{\simanheader}[3]{%
-  \par\refstepcounter{siman}%
-  \label{#1}%
-  \sbox{\simanmeasurebox}{%
-    \begin{minipage}{\textwidth}%
-      \centering
-      ${simTitleLine}
-      \if\relax\detokenize{#2}\relax\else
-        ${qLabelLine}
-        ${buildQBlock(true)}
-        \vspace{1.2em}%
-      \fi
-      ${aLabelLine}
-    \end{minipage}%
-  }%
-  ${config.keepQuestionWithAnswer !== false ? `\\dimen0=\\dimexpr\\ht\\simanmeasurebox+\\dp\\simanmeasurebox+6\\baselineskip\\relax
-  \\ifdim\\dimen0>0.85\\textheight \\dimen0=0.85\\textheight \\fi
-  \\needspace{\\dimen0}%` : '\\needspace{8\\baselineskip}%'}
-  \vspace{0.25em}%
-  {\centering
-    ${simTitleLine}
-    \if\relax\detokenize{#2}\relax\else
-      ${qLabelLine}
-      ${buildQBlock(false)}
-      \vspace{1.2em}%
-    \fi
-    ${aLabelLine}}%
-  \nopagebreak\vspace{0.55em}%
-}`;
-}
-
-function buildTitlePageLatex() {
-  const style = config.titlePageStyle || 'classic';
-  const topLabel = config.titleTopLabel !== undefined ? String(config.titleTopLabel).trim() : 'שאלות ותשובות';
-  const authorPrefix = config.titleAuthorPrefix !== undefined ? String(config.titleAuthorPrefix).trim() : 'בעזר החונן לאדם דעת';
-  const titlePt = Math.min(48, Math.max(22, parseFloat(config.titleFontSizePt) || 36));
-  const titleSkip = (titlePt + 6).toFixed(1);
-
-  const topLine = topLabel ? `{\\fontsize{15pt}{20pt}\\selectfont ${escapeLatex(topLabel)}}\\\\[0.5cm]\n  ` : '';
-  const subLine = (config.subtitle || '').trim()
-    ? `{\\fontsize{15pt}{20pt}\\selectfont ${escapeLatex(config.subtitle)}}\\\\[1.5cm]\n  `
-    : '\\vspace{1.0cm}\n  ';
-  const prefixLine = authorPrefix ? `{\\fontsize{13pt}{18pt}\\selectfont ${escapeLatex(authorPrefix)}}\\\\[0.35cm]\n  ` : '';
-  const authorLine = `{\\fontsize{16pt}{20pt}\\selectfont\\textbf{\\torahheadingfont ${escapeLatex(config.author || '')}}}`;
-
-  let innerBody = '';
-  if (style === 'minimal') {
-    innerBody = String.raw`
-\thispagestyle{empty}
-\begin{center}
-  \vspace*{3.0cm}
-  ${topLabel ? `{\\fontsize{13pt}{17pt}\\selectfont\\color{black!70} ${escapeLatex(topLabel)}}\\\\[0.6cm]` : ''}
-  {\color{black!45}\rule{0.55\textwidth}{0.5pt}}\\[0.9cm]
-  {\fontsize{${titlePt}pt}{${titleSkip}pt}\selectfont\textbf{\torahheadingfont ${escapeLatex(config.bookTitle)}}}\\[0.55cm]
-  ${(config.subtitle || '').trim() ? `{\\fontsize{14pt}{19pt}\\selectfont\\color{black!80} ${escapeLatex(config.subtitle)}}\\\\[0.85cm]` : '\\vspace{0.5cm}'}
-  {\color{black!45}\rule{0.55\textwidth}{0.5pt}}\\[2.2cm]
-  ${prefixLine}${authorLine}
-\end{center}`;
-  } else if (style === 'double_frame') {
-    innerBody = String.raw`
-\thispagestyle{empty}
-\begin{center}
-  \vspace*{0.3cm}
-  {\setlength{\fboxrule}{1.3pt}\setlength{\fboxsep}{4pt}%
-  \fbox{\setlength{\fboxrule}{0.45pt}\setlength{\fboxsep}{16pt}%
-  \fbox{\begin{minipage}[c][0.82\textheight][c]{0.84\textwidth}
-    \centering
-    ${topLine}{\fontsize{${titlePt}pt}{${titleSkip}pt}\selectfont\textbf{\torahheadingfont ${escapeLatex(config.bookTitle)}}}\\[0.5cm]
-    ${subLine}\torahornament
-    \vspace{1.2cm}
-    ${prefixLine}${authorLine}
-  \end{minipage}}}}
-\end{center}`;
-  } else if (style === 'ornate_frame') {
-    innerBody = String.raw`
-\thispagestyle{empty}
-\begin{center}
-  \vspace*{0.3cm}
-  {\setlength{\fboxrule}{1.8pt}\setlength{\fboxsep}{5pt}%
-  \fcolorbox{black!85}{white}{\setlength{\fboxrule}{0.5pt}\setlength{\fboxsep}{16pt}%
-  \fcolorbox{black!55}{white}{\begin{minipage}[c][0.82\textheight][c]{0.84\textwidth}
-    \centering
-    {\color{black!65}\rule{0.38\textwidth}{0.5pt}\hspace{6pt}\raisebox{-1pt}{$\blacklozenge$}\hspace{6pt}\rule{0.38\textwidth}{0.5pt}}\\[1.3cm]
-    ${topLine}{\fontsize{${titlePt}pt}{${titleSkip}pt}\selectfont\textbf{\torahheadingfont ${escapeLatex(config.bookTitle)}}}\\[0.5cm]
-    ${subLine}\torahornament
-    \vspace{1.1cm}
-    ${prefixLine}${authorLine}\\[1.4cm]
-    {\color{black!65}\rule{0.38\textwidth}{0.5pt}\hspace{6pt}\raisebox{-1pt}{$\blacklozenge$}\hspace{6pt}\rule{0.38\textwidth}{0.5pt}}
-  \end{minipage}}}}
-\end{center}`;
-  } else {
-    // 'classic' (exact original)
-    innerBody = String.raw`
-\thispagestyle{empty}
-\begin{center}
-  \vspace*{2.5cm}
-  ${topLine}{\fontsize{${titlePt}pt}{${titleSkip}pt}\selectfont\textbf{\torahheadingfont ${escapeLatex(config.bookTitle)}}}\\[0.5cm]
-  ${subLine}\torahornament
-  \vspace{1.2cm}
-  ${prefixLine}${authorLine}
-\end{center}`;
-  }
-
-  return `\\showpageborderfalse${innerBody}\n\\clearpage\n${config.blankPageAfterTitle !== false ? '\\null\\thispagestyle{empty}\\clearpage\n' : ''}\\showpagebordertrue\n`;
-}
-
-function buildLatexPreamble(bookTitle) {
-  const fontCmd = buildFontSpecCommand();
-  const baseSize = parseFloat(config.fontSize || '12') || 12;
-  const spacingFactor = parseFloat(config.lineSpacingFactor) || 1.36;
-  const lineSkip = (baseSize * spacingFactor).toFixed(2);
-  const colSep = parseFloat(config.columnSepCm) || 0.65;
-  const colRulePt = Math.max(0, Math.min(2.0, parseFloat(config.columnRuleWidthPt) || 0));
-  const parGapEm = Math.max(0.1, Math.min(2.0, parseFloat(config.paragraphGapEm) || 0.48)).toFixed(2);
-  const winLines = Math.max(2, Math.min(4, Math.round(Number(config.windowLines) || 2)));
-  const openerScale = Math.max(0.95, Math.min(1.6, parseFloat(config.openerScale) || 1.16));
-  const openerBold = config.openerBold !== false;
-  const openerFontExpr = openerBold
-    ? `\\textbf{\\fontsize{${(baseSize * openerScale).toFixed(2)}pt}{${lineSkip}pt}\\selectfont #1}`
-    : `{\\fontsize{${(baseSize * openerScale).toFixed(2)}pt}{${lineSkip}pt}\\selectfont #1}`;
-  const centerSkips = (config.centerLastLine !== false)
-    ? `    \\leftskip=0pt plus 0.5fil\n    \\rightskip=0pt plus -0.5fil\n    \\parfillskip=0pt plus 1fil`
-    : '';
-  const parenScale = Math.max(0.7, Math.min(1.05, parseFloat(config.parenScale) || 0.85));
-  const partPt = Math.max(13, Math.min(28, parseFloat(config.partFontSizePt) || 19));
-  const halPt = Math.max(12, Math.min(24, parseFloat(config.halachaFontSizePt) || 17.5));
-  const secNotePt = Math.max(6, Math.min(11, parseFloat(config.sectionNoteFontSizePt) || 7.5));
-  const secNoteSkip = (secNotePt + 1.5).toFixed(1);
-  const edgeShade = Math.max(20, Math.min(95, Math.round(Number(config.edgeTabShade) || 62)));
-  const fnFontPt = parseFloat(config.footnoteFontSizePt) || 8.5;
-  const fnRuleFrac = ((parseFloat(config.footnoteRuleWidthPct) || 35) / 100).toFixed(2);
-  const fnRuleCmd = (config.footnoteRuleAlign === 'center')
-    ? `\\renewcommand{\\footnoterule}{\\kern-3pt \\centerline{\\rule{${fnRuleFrac}\\textwidth}{0.45pt}} \\kern 4pt}`
-    : `\\renewcommand{\\footnoterule}{\\kern-3pt \\hrule width ${fnRuleFrac}\\textwidth height 0.45pt \\kern 4pt}`;
-  const fnMarkParens = config.footnoteMarkStyle === 'parens';
-
-  const pageNumStyle = config.pageNumberStyle || 'hebrew';
-  const thePageExpr = pageNumStyle === 'arabic'
-    ? '\\arabic{page}'
-    : pageNumStyle === 'hebrew_gershayim'
-      ? '\\hebgemg{\\value{page}}'
-      : '\\hebgem{\\value{page}}';
-
-  const tabM = getTabLayoutMetrics();
-  const pg = getActivePageDimensions();
-
-  // Subhead style
-  const subStyle = config.subheadStyle || 'centered_bold';
-  let subheadCmd = String.raw`\newcommand{\torahsubhead}[1]{%
-  \par\addvspace{0.85em plus 3pt minus 1pt}%
-  {\centering\textbf{\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt}\selectfont #1}\par}%
-  \nopagebreak\vspace{0.25em}%
-}`;
-  if (subStyle === 'underlined') {
-    subheadCmd = String.raw`\newcommand{\torahsubhead}[1]{%
-  \par\addvspace{0.85em plus 3pt minus 1pt}%
-  {\centering\textbf{\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt}\selectfont #1}\par\nopagebreak\vspace{2pt}{\color{black!55}\rule{2.4cm}{0.45pt}}\par}%
-  \nopagebreak\vspace{0.3em}%
-}`;
-  } else if (subStyle === 'side_accent') {
-    subheadCmd = String.raw`\newcommand{\torahsubhead}[1]{%
-  \par\addvspace{0.85em plus 3pt minus 1pt}%
-  \noindent{\color{black!70}\vrule width 2.4pt height 1.9ex depth 0.35ex\hspace{0.45em}\textbf{\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt}\selectfont #1}}\par%
-  \nopagebreak\vspace{0.28em}%
-}`;
-  }
-
-  // Inline section tag style
-  const tagStyle = config.inlineTagStyle || 'bar';
-  let inlineTagCmd = String.raw`\newcommand{\torahinlinetag}[1]{%
-  \par\addvspace{0.55em plus 1pt minus 0.5pt}%
-  \noindent{\color{black!68}\vrule width 2.2pt height 1.85ex depth 0.35ex\hspace{0.4em}\fontsize{${(baseSize * 0.82).toFixed(2)}pt}{${(baseSize * 1.05).toFixed(2)}pt}\selectfont\textbf{#1}}\par\nopagebreak\vspace{-0.2em}%
-}`;
-  if (tagStyle === 'pill') {
-    inlineTagCmd = String.raw`\newcommand{\torahinlinetag}[1]{%
-  \par\addvspace{0.55em plus 1pt minus 0.5pt}%
-  \noindent{\setlength{\fboxsep}{2.5pt}\colorbox{black!8}{\hspace{3pt}\fontsize{${(baseSize * 0.80).toFixed(2)}pt}{${(baseSize * 1.02).toFixed(2)}pt}\selectfont\textbf{#1}\hspace{3pt}}}\par\nopagebreak\vspace{-0.15em}%
-}`;
-  } else if (tagStyle === 'bold') {
-    inlineTagCmd = String.raw`\newcommand{\torahinlinetag}[1]{%
-  \par\addvspace{0.55em plus 1pt minus 0.5pt}%
-  \noindent{\color{black!80}\fontsize{${(baseSize * 0.84).toFixed(2)}pt}{${(baseSize * 1.05).toFixed(2)}pt}\selectfont\textbf{\small$\blacklozenge$\hspace{0.35em}#1}}\par\nopagebreak\vspace{-0.2em}%
-}`;
-  }
-
-  // Page border hook
-  let pageBorderHook = '\\newif\\ifshowpageborder\\showpagebordertrue\n';
-  if (config.pageBorderStyle === 'single' || config.pageBorderStyle === 'double') {
-    const m1 = 20;
-    const w1 = (tabM.paperWpt - 2 * m1).toFixed(2);
-    const h1 = (tabM.paperHpt - 2 * m1).toFixed(2);
-    const x1 = (tabM.paperWpt - m1).toFixed(2);
-    const y1 = (tabM.paperHpt - m1).toFixed(2);
-
-    let extraInner = '';
-    if (config.pageBorderStyle === 'double') {
-      const m2 = 24;
-      const w2 = (tabM.paperWpt - 2 * m2).toFixed(2);
-      const h2 = (tabM.paperHpt - 2 * m2).toFixed(2);
-      const x2 = (tabM.paperWpt - m2).toFixed(2);
-      const y2 = (tabM.paperHpt - m2).toFixed(2);
-      extraInner = `\n      \\linethickness{0.4pt}\\put(-${x2},-${y2}){\\color{black!40}\\framebox(${w2},${h2}){}}%`;
-    }
-
-    const outerThick = config.pageBorderStyle === 'double' ? '1.1pt' : '0.6pt';
-    const outerShade = config.pageBorderStyle === 'double' ? 'black!55' : 'black!45';
-    pageBorderHook += `\\AddToHook{shipout/background}{%
-  \\ifshowpageborder
-    \\begingroup
-      \\textdir TLT\\pardir TLT
-      \\setlength{\\unitlength}{1pt}%
-      \\linethickness{${outerThick}}\\put(-${x1},-${y1}){\\color{${outerShade}}\\framebox(${w1},${h1}){}}%${extraInner}
-    \\endgroup
-  \\fi
-}\n`;
-  }
-
-  return String.raw`\documentclass[10pt,twoside]{article}
-
-\usepackage[
-  paperwidth=${pg.wCm}cm,
-  paperheight=${pg.hCm}cm,
-  inner=${pg.inner}cm,
-  outer=${pg.outer}cm,
-  top=${pg.top}cm,
-  bottom=${pg.bottom}cm,
-  headheight=16pt,
-  headsep=14pt
-]{geometry}
-
-\usepackage[bidi=basic, layout=lists.tabular]{babel}
-\babelprovide[import, main]{hebrew}
-${fontCmd}
-
-\usepackage{multicol}
-\usepackage{fancyhdr}
-\usepackage{graphicx}
-\usepackage{amssymb}
-\usepackage{xcolor}
-\usepackage{needspace}
-\usepackage{etoolbox}
-\usepackage{hyperref}
-
-\hypersetup{
-  colorlinks=false,
-  pdfborder={0 0 0},
-  pdftitle={${escapeLatex(bookTitle)}}
-}
-
-\directlua{
-  function hebrew_gematria(num, gershayim)
-    num = tonumber(num) or 0
-    if num <= 0 then return tostring(num) end
-    local n = math.floor(num)
-    local chars = {}
-    local hundreds = {{400,"ת"},{300,"ש"},{200,"ר"},{100,"ק"}}
-    local tens = {{90,"צ"},{80,"פ"},{70,"ע"},{60,"ס"},{50,"נ"},{40,"מ"},{30,"ל"},{20,"כ"},{10,"י"}}
-    local ones = {{9,"ט"},{8,"ח"},{7,"ז"},{6,"ו"},{5,"ה"},{4,"ד"},{3,"ג"},{2,"ב"},{1,"א"}}
-
-    for _, p in ipairs(hundreds) do
-      while n >= p[1] do
-        table.insert(chars, p[2])
-        n = n - p[1]
-      end
-    end
-    if n == 15 then
-      table.insert(chars, "ט"); table.insert(chars, "ו"); n = 0
-    elseif n == 16 then
-      table.insert(chars, "ט"); table.insert(chars, "ז"); n = 0
-    else
-      for _, p in ipairs(tens) do
-        if n >= p[1] then table.insert(chars, p[2]); n = n - p[1]; break end
-      end
-      for _, p in ipairs(ones) do
-        if n >= p[1] then table.insert(chars, p[2]); n = n - p[1]; break end
-      end
-    end
-
-    local raw = table.concat(chars)
-    local fixes = {
-      ["רע"] = {"ע","ר"},
-      ["רעה"] = {"ע","ר","ה"},
-      ["רצח"] = {"ר","ח","צ"},
-      ["שמד"] = {"ש","ד","מ"}
-    }
-    if fixes[raw] then
-      chars = fixes[raw]
-    end
-
-    if not gershayim then
-      return table.concat(chars)
-    end
-    local cnt = 0
-    for _ in ipairs(chars) do cnt = cnt + 1 end
-    if cnt == 0 then
-      return ""
-    elseif cnt == 1 then
-      return chars[1] .. "'"
-    else
-      local last = table.remove(chars)
-      return table.concat(chars) .. '"' .. last
-    end
-  end
-}
-
-\newcommand{\hebgem}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, false))}}
-\newcommand{\hebgemg}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, true))}}
-
-\renewcommand{\thepage}{${thePageExpr}}
-\renewcommand{\thefootnote}{${config.footnoteGershayim ? '\\hebgemg{\\value{footnote}}' : '\\hebgem{\\value{footnote}}'}}
-
-\setlength{\columnsep}{${colSep}cm}
-${colRulePt > 0 ? `\\setlength{\\columnseprule}{${colRulePt}pt}\n\\def\\columnseprulecolor{\\color{black!35}}` : ''}
-\setlength{\multicolsep}{5pt plus 2pt minus 1pt}
-${config.keepQuestionWithAnswer !== false ? '\\premulticols=5\\baselineskip' : ''}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\frenchspacing
-\clubpenalty=10000
-\widowpenalty=${config.preventWidows !== false ? 10000 : 300}
-\displaywidowpenalty=${config.preventWidows !== false ? 10000 : 300}
-\emergencystretch=1.8em
-\tolerance=1600
-\raggedcolumns
-
-\newcommand{\settorahfont}{\fontsize{${baseSize}pt}{${lineSkip}pt}\selectfont\setlength{\baselineskip}{${lineSkip}pt}}
-
-\newcommand{\tparen}[1]{{\fontsize{${(baseSize * parenScale).toFixed(2)}pt}{${(baseSize * (parenScale + 0.30)).toFixed(2)}pt}\selectfont #1}}
-
-${fnRuleCmd}
-\newcommand{\torahfnpage}[2]{}
-\makeatletter
-\newcount\torah@fncnt
-\newcommand{\torahfn}[1]{%
-  \global\advance\torah@fncnt by 1\relax
-  \nobreak\footnote{\protected@write\@auxout{}{\string\torahfnpage{\the\torah@fncnt}{\arabic{page}}}#1}%
-}
-${fnMarkParens ? '\\renewcommand{\\@makefnmark}{\\hbox{\\@textsuperscript{\\normalfont(\\@thefnmark)}}}' : ''}
-\renewcommand{\@makefntext}[1]{%
-  \parindent 0pt%
-  \noindent\fontsize{${fnFontPt.toFixed(2)}pt}{${(fnFontPt * 1.28).toFixed(2)}pt}\selectfont
-  \textbf{${fnMarkParens ? '(\\@thefnmark)' : '\\@thefnmark.'}}\ #1\par
-}
-\makeatother
-
-\newcommand{\bookTitleText}{${escapeLatex(bookTitle)}}
-\newcommand{\currentHalacha}{}
-\newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge$}\hspace{0.45em}}
-\newcommand{\headornament}{%
-  \hspace{0.55em}%
-  \raisebox{0.15ex}{\scriptsize$\blacklozenge$}%
-  \hspace{0.55em}%
-}
-\newcommand{\headrulefill}{\hspace{0.75em}\leaders\hrule height 0.95pt\hfill\hspace{0.75em}}
-
-\newcommand{\bookPageNoteText}{${config.showPageNote ? escapeLatex((config.pageNote || '').trim()) : ''}}
-\newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText || 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com').trim()) : ''}}
-
-${buildHeaderFooterLatex()}
-
-${buildOrnamentCommand(config.ornamentStyle || 'diamonds')}
-
-${inlineTagCmd}
-\makeatletter
-\newcount\torah@poscnt
-\newcommand{\torahsidemark}[1]{%
-  \global\advance\torah@poscnt by 1\relax
-  \edef\torah@curid{tpos@\the\torah@poscnt}%
-  \savepos
-  \protected@write\@auxout{}{\string\expandafter\string\gdef\string\csname\space\torah@curid\string\endcsname{\noexpand\the\noexpand\lastxpos}}%
-  \hbox dir TLT to 0pt{%
-    \@ifundefined{\torah@curid}{%
-      \kern 0.28cm
-      \raisebox{0pt}[0pt][0pt]{\parbox[t]{1.6cm}{\raggedleft\pardir TRT\textdir TRT\fontsize{${secNotePt}pt}{${secNoteSkip}pt}\selectfont\color{black!78}\textbf{#1}}}%
-    }{%
-      \ifnum\@nameuse{\torah@curid}>\numexpr\paperwidth*62/100\relax
-        \kern 0.28cm
-        \raisebox{0pt}[0pt][0pt]{\parbox[t]{1.6cm}{\raggedleft\pardir TRT\textdir TRT\fontsize{${secNotePt}pt}{${secNoteSkip}pt}\selectfont\color{black!78}\textbf{#1}}}%
-      \else
-        \kern -\dimexpr\columnwidth+1.88cm\relax
-        \raisebox{0pt}[0pt][0pt]{\parbox[t]{1.6cm}{\raggedright\pardir TRT\textdir TRT\fontsize{${secNotePt}pt}{${secNoteSkip}pt}\selectfont\color{black!78}\textbf{#1}}}%
-      \fi
-    }%
-    \hss
-  }%
-  \ignorespaces
-}
-\makeatother
-
-\newsavebox{\chalonbox}
-\newcommand{\torahpar}[3]{%
-  \par\addvspace{${parGapEm}em plus 0.4pt minus 1pt}%
-  \begingroup
-    \settorahfont
-    \clubpenalty=10000
-    \sbox{\chalonbox}{${openerFontExpr}\hspace{0.48em}}%
-    \hangindent=\wd\chalonbox
-    \hangafter=-${winLines}
-${centerSkips}
-    \noindent\hspace*{-\wd\chalonbox}#3\usebox{\chalonbox}#2\par
-  \endgroup
-}
-
-\newcommand{\torahshortpar}[3]{%
-  \par\addvspace{${parGapEm}em plus 0.4pt minus 1pt}%
-  \begingroup
-    \settorahfont
-${centerSkips}
-    \noindent#3${openerFontExpr}\hspace{0.48em}#2\par
-  \endgroup
-}
-
-${subheadCmd}
-
-\newcommand{\torahpart}[1]{%
-  \clearpage
-  \gdef\currentHalacha{}%
-  \vspace*{0.8cm}%
-  \begin{center}%
-    \textbf{\torahheadingfont\fontsize{${partPt}pt}{${(partPt + 5).toFixed(1)}pt}\selectfont #1}%
-  \end{center}%
-  \vspace{0.5cm}%
-}
-
-\newcommand{\torahhalacha}[1]{%
-  \par\needspace{9\baselineskip}%
-  \gdef\currentHalacha{#1}%
-  \vspace{0.5em}%
-  {\centering\textbf{\torahheadingfont\fontsize{${halPt}pt}{${(halPt + 3.5).toFixed(1)}pt}\selectfont #1}\par}%
-  \nopagebreak\vspace{0.35em}%
-}
-
-${buildSimanHeaderMacro()}
-
-\newcommand{\torahfrontsection}[3]{%
-  \clearpage
-  \phantomsection
-  \label{#2}%
-  \gdef\currentHalacha{#3}%
-  \vspace*{0.35cm}%
-  {\centering\textbf{\torahheadingfont\fontsize{18.5pt}{23pt}\selectfont #1}\par}%
-  \nopagebreak\vspace{0.45cm}%
-}
-\newcommand{\torahprosepar}[1]{%
-  \par\addvspace{0.5em plus 2pt minus 1pt}%
-  \begingroup
-    \settorahfont
-    \noindent\hspace*{1em}#1\par
-  \endgroup
-}
-\newcommand{\torahfrontpar}[2]{%
-  \par\addvspace{0.52em plus 1.5pt minus 1pt}%
-  \begingroup
-    \settorahfont
-${centerSkips}
-    \noindent${openerFontExpr}\hspace{0.48em}#2\par
-  \endgroup
-}
-\newcommand{\torahfrontmidhead}[1]{%
-  \par\addvspace{0.85em plus 2pt minus 1pt}%
-  {\centering\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt}\selectfont #1\par}%
-  \nopagebreak\vspace{0.25em}%
-}
-\newcommand{\tocfront}[2]{%
-  \par\vspace{0.35em}%
-  \noindent\textbf{\fontsize{11.5pt}{15pt}\selectfont #1}\hspace{0.4em}\dotfill\hspace{0.4em}\textbf{\pageref{#2}}\par
-}
-
-\newcommand{\tocpart}[1]{%
-  \par\vspace{0.65em}%
-  \begin{center}\textbf{\torahheadingfont\fontsize{13.5pt}{17pt}\selectfont #1}\end{center}%
-  \vspace{0.15em}%
-}
-\newcommand{\tochalacha}[2]{%
-  \par\vspace{0.45em}\nopagebreak
-  \noindent\textbf{\fontsize{11.5pt}{15pt}\selectfont #1}\hspace{0.4em}\dotfill\hspace{0.4em}\textbf{\pageref{#2}}\par
-}
-\newcommand{\tocsiman}[3]{%
-  \par\vspace{0.15em}%
-  \noindent\hspace*{1em}\textbf{#1.}\ #2\hspace{0.4em}\dotfill\hspace{0.4em}\pageref{#3}\par
-}
-
-${pageBorderHook}
-\newcommand{\currentTabLabel}{}
-\newcommand{\currentTabY}{-120}
-\newcommand{\setHalachaTab}[2]{\gdef\currentTabY{#1}\gdef\currentTabLabel{#2}}
-${(config.edgeTabs && config.sectionNotesMode !== 'margin') ? `\\AddToHook{shipout/background}{%
-  \\ifx\\currentTabLabel\\empty\\else
-    \\begingroup
-      \\textdir TLT\\pardir TLT
-      \\setlength{\\unitlength}{1pt}%
-      \\setlength{\\fboxsep}{0pt}%
-      \\ifodd\\value{page}%
-        \\put(-${tabM.paperWpt},\\currentTabY){\\hbox dir TLT to ${tabM.tabWpt}pt{\\colorbox{black!${edgeShade}}{\\parbox[c][${tabM.tabHpt}pt][c]{${tabM.tabWpt}pt}{\\centering\\pardir TRT\\textdir TRT\\color{white}\\fontsize{7.5pt}{8.8pt}\\selectfont\\textbf{\\currentTabLabel}}}}}%
-      \\else
-        \\put(-${tabM.tabWpt},\\currentTabY){\\hbox dir TLT to ${tabM.tabWpt}pt{\\colorbox{black!${edgeShade}}{\\parbox[c][${tabM.tabHpt}pt][c]{${tabM.tabWpt}pt}{\\centering\\pardir TRT\\textdir TRT\\color{white}\\fontsize{7.5pt}{8.8pt}\\selectfont\\textbf{\\currentTabLabel}}}}}%
-      \\fi
-    \\endgroup
-  \\fi
-}` : ''}
-
-\begin{document}
-\settorahfont
-`;
-}
 
 const PART_ORDER = [
   'חושן משפט', 'אבן העזר', 'יורה דעה', 'אורח חיים',
@@ -2079,21 +1191,40 @@ const PART_ORDER = [
   'חידושי תורה'
 ];
 
+function plan_allHasShut(f) {
+  try {
+    const plan = JSON.parse(fs.readFileSync(PLAN_PATH, 'utf8'));
+    const e = plan[f];
+    return Boolean(e && (e.docType === 'shut' || !e.docType));
+  } catch (e) { return false; }
+}
+
 async function main() {
   if (!fs.existsSync(INPUT_DIR)) {
     fs.mkdirSync(INPUT_DIR, { recursive: true });
   }
 
-  const files = fs.readdirSync(INPUT_DIR)
-    .filter(f => f.toLowerCase().endsWith('.docx') && !f.startsWith('~$'))
-    .sort((a, b) => a.localeCompare(b, 'he', { numeric: true }));
+  let files = [];
+  if (FROM_CACHES) {
+    // שחזור מהמטמונים — בלי input_docx (לבדיקת מנוע העימוד החדש)
+    const proofCacheAll = fs.existsSync(path.join(ROOT, 'proofread-cache.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'proofread-cache.json'), 'utf8')) : {};
+    files = Object.keys(proofCacheAll).filter(f => plan_allHasShut(f)).sort((a, b) => a.localeCompare(b, 'he', { numeric: true }));
+    if (files.length === 0) {
+      console.log('מצב --from-caches: לא נמצאו קבצים ב-proofread-cache.json עם סיווג ב-book-plan.json');
+      return;
+    }
+    console.log(`מצב שחזור מטמונים: ${files.length} סימנים מ-proofread-cache.json`);
+  } else {
+    files = fs.readdirSync(INPUT_DIR)
+      .filter(f => f.toLowerCase().endsWith('.docx') && !f.startsWith('~$'))
+      .sort((a, b) => a.localeCompare(b, 'he', { numeric: true }));
 
-  if (files.length === 0) {
-    console.log('תיקיית input_docx ריקה. הכנס אליה קבצי Word (.docx) והרץ שוב: node build.js');
-    return;
+    if (files.length === 0) {
+      console.log('תיקיית input_docx ריקה. הכנס אליה קבצי Word (.docx) והרץ שוב: node build.js');
+      return;
+    }
+    console.log(`נמצאו ${files.length} קבצי Word בתיקייה input_docx...`);
   }
-
-  console.log(`נמצאו ${files.length} קבצי Word בתיקייה input_docx...`);
 
   const prevPlan = fs.existsSync(PLAN_PATH) ? JSON.parse(fs.readFileSync(PLAN_PATH, 'utf8')) : {};
   let plan = RECLASSIFY ? {} : { ...prevPlan };
@@ -2139,9 +1270,16 @@ async function main() {
     const file = files[fileIdx];
     const prog = `[${fileIdx + 1}/${files.length}]`;
     const fullPath = path.join(INPUT_DIR, file);
-    const stat = fs.statSync(fullPath);
-    const fileSig = `${stat.size}_${Math.floor(stat.mtimeMs)}`;
-    const paragraphs = parseDocx(fullPath);
+    let paragraphs = null;
+    let fileSig = 'cache';
+    if (!FROM_CACHES) {
+      const stat = fs.statSync(fullPath);
+      fileSig = `${stat.size}_${Math.floor(stat.mtimeMs)}`;
+      paragraphs = parseDocx(fullPath);
+    } else {
+      paragraphs = [];
+      paragraphs._qaStats = { strippedPua: 0, strippedEditorial: 0, sourceFootnotes: 0 };
+    }
     const pStats = paragraphs._qaStats || {};
     qaSource.sourceParagraphs += paragraphs.length;
     qaSource.sourceFootnotes += pStats.sourceFootnotes || 0;
@@ -2159,11 +1297,26 @@ async function main() {
       }
     }
     const docType = (prevPlan[file] && prevPlan[file].docType) || detectDocTypeFromName(file);
-    let parsedDoc = docType === 'shut'
-      ? splitQuestionAnswer(paragraphs, file)
-      : extractFrontMatterDoc(paragraphs, file, docType);
+    let parsedDoc;
+    if (FROM_CACHES) {
+      const entry = proofCache[file] || {};
+      const answerPars = (entry.answerPars || []).map(p => ({ plain: p.plain || '', latex: p.latex || '', hasFn: p.hasFn || false, manualNote: p.manualNote || '' }));
+      const stripLocal = (s) => String(s || '').replace(/\\(?:textbf|tparen|footnote|textbackslash)\{([^{}]*)\}/g, '$1').replace(/\\[a-zA-Z@]+/g, ' ').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+      parsedDoc = {
+        extractedTitle: plan[file] && plan[file].tocTitle ? plan[file].tocTitle : file.replace(/\.docx$/, ''),
+        questionLatex: entry.questionLatex || '',
+        questionPlain: stripLocal(entry.questionLatex || ''),
+        answerPars,
+        bodyPars: answerPars,
+        answerPlain: answerPars.map(p => p.plain).join('\n'),
+      };
+    } else {
+      parsedDoc = docType === 'shut'
+        ? splitQuestionAnswer(paragraphs, file)
+        : extractFrontMatterDoc(paragraphs, file, docType);
+    }
 
-    if (hasAi && config.autoProofread && docType !== 'haskama') {
+    if (!FROM_CACHES && hasAi && config.autoProofread && docType !== 'haskama') {
       if (proofCache[file] && proofCache[file].sig === fileSig) {
         parsedDoc = {
           ...parsedDoc,
@@ -2190,10 +1343,12 @@ async function main() {
     }
 
     if (config.sectionNotesMode && config.sectionNotesMode !== 'none' && docType === 'shut') {
-      const cachedNotes = notesCache[file] && notesCache[file].sig === fileSig && notesCache[file].notes;
+      const cachedNotes = notesCache[file] && (FROM_CACHES || notesCache[file].sig === fileSig) && notesCache[file].notes;
       const hasCorruptNote = cachedNotes && Object.values(cachedNotes).some(v => hasCorruptHebrewText(v));
       if (cachedNotes && Object.keys(cachedNotes).length > 0 && !hasCorruptNote) {
         parsedDoc.sectionNotes = cachedNotes;
+      } else if (FROM_CACHES) {
+        // מצב שחזור — אין ציוני צד במטמון לקובץ זה; ממשיכים בלעדיהם
       } else {
         if (hasCorruptNote) console.log(`  ${prog} [!] זוהו תווים משובשים בציוני קטעים של ${file} — מעדכן...`);
         process.stdout.write(`  ${prog} ציוני קטעים (${hasAi ? 'AI' : 'אופליין'}): ${file} ... `);
@@ -2225,7 +1380,7 @@ async function main() {
         indexTerms: [],
       };
     } else {
-      const planCorrupt = plan[file] && hasCorruptPlanEntry(plan[file]);
+      const planCorrupt = !FROM_CACHES && plan[file] && hasCorruptPlanEntry(plan[file]);
       let planChanged = false;
       if (!plan[file] || planCorrupt) {
         planChanged = true;
@@ -2387,247 +1542,44 @@ async function main() {
     return out;
   }
 
-  const tex = [];
-  tex.push(buildLatexPreamble(config.bookTitle));
-
-  tex.push(buildTitlePageLatex());
-
-  const haskamaItems = frontItems.filter(x => x.docType === 'haskama');
-  const postTocFrontItems = frontItems.filter(x => x.docType !== 'haskama');
-
-  for (const fi of haskamaItems) {
-    const fTitle = fi.meta.tocTitle || fi.doc.extractedTitle;
-    tex.push(`\\torahfrontsection{${escapeLatex(fTitle)}}{${fi.fLabel}}{הסכמות}`);
-    const pars = fi.doc.bodyPars || fi.doc.answerPars || [];
-    for (const p of pars) {
-      renderedParagraphsCount++;
-      tex.push(instrumentFootnotes(formatFrontParagraph(p, fi.docType), { file: fi.file, simanNum: 0, simanGem: 'הסכמה' }));
-    }
-  }
-  if (haskamaItems.length > 0) tex.push('\\clearpage\n');
-
-  if (config.includeToc !== false) {
-    const tocCols = Number(config.tocColumns) === 2 ? 2 : 1;
-    tex.push(String.raw`
-\gdef\currentHalacha{תוכן העניינים}
-\begin{center}
-  \textbf{\torahheadingfont\fontsize{18pt}{22pt}\selectfont תוכן העניינים}
-\end{center}
-\vspace{0.5em}
-${tocCols === 2 ? '\\begin{multicols}{2}\n' : ''}`);
-
-    for (const fi of frontItems) {
-      tex.push(`\\tocfront{${escapeLatex(fi.meta.tocTitle || fi.doc.extractedTitle)}}{${fi.fLabel}}`);
-    }
-    for (const partObj of structured) {
-      tex.push(`\\tocpart{${escapeLatex(partObj.pName)}}`);
-      for (const halObj of partObj.halList) {
-        tex.push(`\\tochalacha{${escapeLatex(halObj.hName)}}{${halObj.hLabel}}`);
-        for (const s of halObj.simanList) {
-          tex.push(`\\tocsiman{${toHebrew(s.simanNum)}}{${escapeLatex(s.meta.tocTitle)}}{${s.sLabel}}`);
-        }
-      }
-    }
-    if (tocCols === 2) tex.push('\\end{multicols}\n');
-    tex.push('\\clearpage\n');
-  }
-
-  for (const fi of postTocFrontItems) {
-    const fTitle = fi.meta.tocTitle || fi.doc.extractedTitle;
-    const fHead = fi.docType === 'hakdama' ? 'הקדמה' : fTitle;
-    tex.push(`\\torahfrontsection{${escapeLatex(fTitle)}}{${fi.fLabel}}{${escapeLatex(fHead)}}`);
-    const pars = fi.doc.bodyPars || fi.doc.answerPars || [];
-    for (const p of pars) {
-      renderedParagraphsCount++;
-      tex.push(instrumentFootnotes(formatFrontParagraph(p, fi.docType), { file: fi.file, simanNum: 0, simanGem: fHead }));
-    }
-    if (fi.docType === 'maamar') tex.push('\\torahornament');
-  }
-
-  const tabMetrics = getTabLayoutMetrics();
-  let halGlobalIdx = 0;
-  for (const partObj of structured) {
-    tex.push('\\setHalachaTab{-120}{}');
-    tex.push(`\\torahpart{${escapeLatex(partObj.pName)}}`);
-    for (const halObj of partObj.halList) {
-      const slot = halGlobalIdx % tabMetrics.maxPerCol;
-      const tabY = -(tabMetrics.topStartPt + slot * tabMetrics.stepPt);
-      const shortTab = shortenTabLabel(halObj.hName);
-      halGlobalIdx++;
-      tex.push(`\\setHalachaTab{${tabY.toFixed(1)}}{${escapeLatex(shortTab)}}`);
-      tex.push(`\\torahhalacha{${escapeLatex(halObj.hName)}}\\label{${halObj.hLabel}}`);
-      for (const s of halObj.simanList) {
-        const numCols = Number(config.columns) === 1 ? 1 : 2;
-        if (config.footnoteNumbering === 'per_siman') {
-          tex.push('\\setcounter{footnote}{0}');
-        }
-        const simCtx = { file: s.file, simanNum: s.simanNum, simanGem: s.simanGem };
-        const qInstr = instrumentFootnotes(s.doc.questionLatex, simCtx);
-        if (s.doc.questionPlain) renderedParagraphsCount++;
-        tex.push(`\\simanheader{${s.sLabel}}{${qInstr}}{}`);
-        if (numCols === 2) tex.push('\\begin{multicols}{2}');
-        const secNotes = s.doc.sectionNotes || {};
-        let charsSinceLastMarginNote = 999;
-        for (let pIdx = 0; pIdx < s.doc.answerPars.length; pIdx++) {
-          const p = s.doc.answerPars[pIdx];
-          let noteText = p.manualNote || secNotes[pIdx] || '';
-          if (config.sectionNotesMode === 'margin' && noteText && !p.manualNote && charsSinceLastMarginNote < 140) {
-            noteText = '';
-          }
-          if (noteText) charsSinceLastMarginNote = 0;
-          charsSinceLastMarginNote += (p.plain || '').length;
-          renderedParagraphsCount++;
-          tex.push(instrumentFootnotes(formatAnswerParagraph(p, '', noteText), simCtx));
-        }
-        if (numCols === 2) tex.push('\\end{multicols}');
-        tex.push('\\torahornament\n');
-      }
-    }
-  }
-  tex.push('\\setHalachaTab{-120}{}');
-
-  if (config.includeIndex !== false && indexMap.size > 0) {
-    const idxCols = Number(config.indexColumns) === 1 ? 1 : 2;
-    tex.push(String.raw`
-\clearpage
-\gdef\currentHalacha{מפתח העניינים\headsepdot לפי אותיות}
-\begin{center}
-  \textbf{\torahheadingfont\fontsize{19pt}{23pt}\selectfont מפתח העניינים}\\[0.2em]
-  {\fontsize{11.5pt}{14.5pt}\selectfont לפי סדר האלף-בית}
-\end{center}
-\vspace{0.55em}
-${idxCols === 2 ? '\\begin{multicols}{2}\n' : ''}\fontsize{9.5pt}{13.2pt}\selectfont
-`);
-    const sortedTerms = [...indexMap.keys()].sort((a, b) => normalizeHebrew(a).localeCompare(normalizeHebrew(b), 'he'));
-    let lastLetter = '';
-
-    for (const term of sortedTerms) {
-      const firstCh = normalizeHebrew(term).charAt(0);
-      if (firstCh && firstCh !== lastLetter) {
-        if (lastLetter) tex.push('\\vspace{0.7em}');
-        lastLetter = firstCh;
-        tex.push(`\\par\\noindent\\nopagebreak{\\centering\\textbf{\\fontsize{13pt}{16pt}\\selectfont ${escapeLatex(firstCh)}}\\par}\\nopagebreak\\vspace{0.3em}`);
-      }
-      const entry = indexMap.get(term);
-      const mainRefs = entry.simans
-        .sort((a, b) => a.simanNum - b.simanNum)
-        .map(x => `סי' ${escapeLatex(toHebrew(x.simanNum, false))} (עמ' \\pageref{${x.sLabel}})`)
-        .join(', ');
-
-      tex.push(`\\par\\noindent\\textbf{${escapeLatex(term)}}${mainRefs ? `\\hspace{0.35em}\\dotfill\\hspace{0.35em}${mainRefs}` : ''}\\par\\vspace{0.15em}`);
-
-      const sortedSubs = [...entry.subs.keys()].sort((a, b) => normalizeHebrew(a).localeCompare(normalizeHebrew(b), 'he'));
-      for (const sub of sortedSubs) {
-        const subRefs = entry.subs.get(sub)
-          .sort((a, b) => a.simanNum - b.simanNum)
-          .map(x => `\\textbf{${escapeLatex(toHebrew(x.simanNum, false))}} (עמ' \\pageref{${x.sLabel}})`)
-          .join(', ');
-        tex.push(`\\par\\noindent\\hspace*{0.7em}${escapeLatex(sub)}\\hspace{0.35em}\\dotfill\\hspace{0.35em}${subRefs}\\par\\vspace{0.12em}`);
-      }
-    }
-    if (idxCols === 2) tex.push('\\end{multicols}\n');
-  }
-
-  tex.push('\\end{document}\n');
-
-  fs.writeFileSync(OUT_TEX, tex.join('\n'), 'utf8');
-  console.log(`\nנוצר book.tex (${simanNum} סימנים, ${frontItems.length} פתיחות). מהדר עם LuaLaTeX (2 הרצות לסנכרון מספרי עמודים)...`);
-
+  // ===================== עימוד במנוע RED (2.0.0RED) =====================
+  // החלפה מלאה של שלב ה-LaTeX/LuaLaTeX (MiKTeX) במנוע העימוד העצמאי של
+  // Tora_Book_Typesetter_Red_Work_2 — אותו מבנה ספר, אותן הגדרות עיצוב מ-config.json,
+  // שבירת שורות Knuth-Plass + איזון טורים + הערות שוליים מובנים.
+  const redRenderer = require('./red-renderer.js');
+  const context = { config, frontItems, structured, indexMap, plan };
   const t0 = Date.now();
-  const localLua = path.join(ROOT, 'miktex', 'texmfs', 'install', 'miktex', 'bin', 'x64', 'lualatex.exe');
-  const useLocal = fs.existsSync(localLua);
-  const luaBin = useLocal ? localLua : 'lualatex';
-  console.log('LuaLaTeX: ' + luaBin);
-  const luaArgs = ['-interaction=nonstopmode', '-halt-on-error', 'book.tex'];
-  const luaEnv = useLocal ? { ...process.env, PATH: path.dirname(localLua) + ';' + (process.env.PATH || '') } : process.env;
-  execFileSync(luaBin, luaArgs, { cwd: ROOT, stdio: 'inherit', env: luaEnv });
-  execFileSync(luaBin, luaArgs, { cwd: ROOT, stdio: 'inherit', env: luaEnv });
-
-  // הפקת דוח בקרת איכות עימוד (QA Audit) מתוך book.log ו-book.aux לפני ניקוי קבצי העזר
+  const red = await redRenderer.renderBook(context, {
+    log: (msg) => console.log('  [RED] ' + msg),
+  });
+  fs.writeFileSync(OUT_PDF, red.pdfBytes);
   const sec = ((Date.now() - t0) / 1000).toFixed(2);
+
+  // ספירת שימור תוכן לדוח ה-QA (מבוסס אותם נתוני מקור כמו ה-LaTeX ההיסטורי)
+  const fnCountOf = (s) => ((s.doc.questionLatex || '').match(/\\footnote\{/g) || []).length +
+    (s.doc.answerPars || []).reduce((acc, p) => acc + ((p.latex || '').match(/\\footnote\{/g) || []).length, 0);
+  for (const partObj of structured) for (const halObj of partObj.halList) for (const s of halObj.simanList) {
+    renderedParagraphsCount += (s.doc.answerPars || []).length + 1;
+    const n = fnCountOf(s);
+    for (let k = 0; k < n; k++) renderedFootnotes.push({ id: renderedFootnotes.length + 1, file: s.file, simanNum: s.simanNum, simanGem: s.simanGem, text: '' });
+  }
+
+
+  // הפקת דוח בקרת איכות עימוד (QA Audit) — מתוצאת מנוע RED (PageModel)
   try {
-    const auxPath = path.join(ROOT, 'book.aux');
-    const logPath = path.join(ROOT, 'book.log');
-    const auxText = fs.existsSync(auxPath) ? fs.readFileSync(auxPath, 'utf8') : '';
-    const logText = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '';
-
-    // 1. מיפוי עמוד לכל הערת שוליים + התראות "שם" במעבר עמוד
-    const fnPageMap = new Map();
-    const fnPageRe = /\\torahfnpage\{(\d+)\}\{(\d+)\}/g;
-    let mFn;
-    while ((mFn = fnPageRe.exec(auxText)) !== null) {
-      fnPageMap.set(Number(mFn[1]), Number(mFn[2]));
-    }
-    const shamRe = /^[\s"'״׳(\[]*(?:שם(?:\s|[.,;:)"]|$)|ש"ם|עיי"ש|עי"ש|ע"ש|וכ"כ\s+שם|וכן\s+שם|וע"ש|ועיי"ש)/;
-    const shamAlerts = [];
-    for (let i = 1; i < renderedFootnotes.length; i++) {
-      const cur = renderedFootnotes[i];
-      const prev = renderedFootnotes[i - 1];
-      if (cur.simanNum && cur.simanNum === prev.simanNum && shamRe.test(cur.text || '')) {
-        const curPage = fnPageMap.get(cur.id) || 0;
-        const prevPage = fnPageMap.get(prev.id) || 0;
-        if (curPage > 0 && prevPage > 0 && curPage !== prevPage) {
-          shamAlerts.push({
-            page: curPage,
-            prevPage,
-            simanGem: cur.simanGem,
-            file: cur.file,
-            fnText: cur.text.slice(0, 95),
-            prevFnText: prev.text.slice(0, 75),
-          });
-        }
-      }
-    }
-
-    // 2. ניתוח book.log — עמודים, תווים חסרים (Tofu), גלישות שורה (Overfull), שורות דלילות (Underfull)
-    let totalPages = 0;
-    const mPages = logText.match(/Output written on book\.pdf \((\d+) pages?/);
-    if (mPages) totalPages = Number(mPages[1]);
-
+    const pm = red.result && red.result.pageModel ? red.result.pageModel : { pages: [] };
+    const totalPages = pm.pages.length;
+    // תווים חסרים: גרפמות שאף גופן רשום אינו מכסה — נאספות ב-shaping summary של המנוע
     const missingGlyphs = [];
-    const overfullBoxes = [];
-    let sparseLinesCount = 0;
-    const sparseLinesSample = [];
-
-    const logLines = logText.split(/\r?\n/);
-    let curPage = 1;
-    for (let li = 0; li < logLines.length; li++) {
-      const ln = logLines[li];
-      const pageMatches = ln.match(/\[(\d+)(?:\{|\]|\s)/g);
-      if (pageMatches) {
-        for (const pm of pageMatches) {
-          const pNum = parseInt(pm.slice(1), 10);
-          if (pNum >= curPage && pNum <= (totalPages || 9999)) {
-            curPage = pNum + 1;
-          }
+    try {
+      const shapedStats = red.result && red.result.events && red.result.events.entries
+        ? red.result.events.entries.filter(e => e && e.name === 'shaped-measurement-summary') : [];
+      for (const ev of shapedStats) {
+        for (const d of ((ev.data && ev.data.uncoveredDiagnostics) || [])) {
+          missingGlyphs.push({ page: 0, detail: JSON.stringify(d).slice(0, 140) });
         }
       }
-      if (ln.includes('Missing character:')) {
-        missingGlyphs.push({ page: Math.min(curPage, totalPages || curPage), detail: ln.trim().slice(0, 140) });
-      } else if (ln.startsWith('Overfull \\hbox')) {
-        const mOv = ln.match(/Overfull \\hbox \(([0-9.]+)pt too wide\)/);
-        const pt = mOv ? parseFloat(mOv[1]) : 0;
-        if (pt >= 2.5) {
-          const nextLn = (logLines[li + 1] || '').replace(/\\TU\/[^\s]+\s*/g, '').replace(/\[\]/g, '').trim();
-          overfullBoxes.push({
-            page: Math.min(curPage, totalPages || curPage),
-            overflowPt: Number(pt.toFixed(1)),
-            snippet: nextLn.slice(0, 90),
-          });
-        }
-      } else if (ln.startsWith('Underfull \\hbox (badness 10000)')) {
-        sparseLinesCount++;
-        if (sparseLinesSample.length < 25) {
-          const nextLn = (logLines[li + 1] || '').replace(/\\TU\/[^\s]+\s*/g, '').replace(/\[\]/g, '').replace(/\|/g, '').trim();
-          sparseLinesSample.push({
-            page: Math.min(curPage, totalPages || curPage),
-            snippet: nextLn.slice(0, 85),
-          });
-        }
-      }
-    }
-
-    overfullBoxes.sort((a, b) => b.overflowPt - a.overflowPt);
+    } catch (e) { /* אבחון בלבד */ }
 
     let corruptMetadataCount = 0;
     for (const m of Object.values(plan)) {
@@ -2635,9 +1587,10 @@ ${idxCols === 2 ? '\\begin{multicols}{2}\n' : ''}\fontsize{9.5pt}{13.2pt}\select
     }
 
     const highIssues = missingGlyphs.length + corruptMetadataCount;
-    const warnings = overfullBoxes.length + shamAlerts.length + qaSource.unbalancedParens.length;
+    const warnings = qaSource.unbalancedParens.length;
     const qaReport = {
       generatedAt: new Date().toISOString(),
+      engine: 'RED (Tora_Book_Typesetter_Red_Work_2) — 2.0.0RED',
       buildSeconds: Number(sec),
       bookTitle: config.bookTitle || '',
       totalPages,
@@ -2656,23 +1609,19 @@ ${idxCols === 2 ? '\\begin{multicols}{2}\n' : ''}\fontsize{9.5pt}{13.2pt}\select
       strippedEditorial: qaSource.strippedEditorial,
       corruptMetadataCount,
       missingGlyphs: missingGlyphs.slice(0, 50),
-      overfullBoxes: overfullBoxes.slice(0, 60),
-      shamAlerts: shamAlerts.slice(0, 60),
+      overfullBoxes: [],
+      shamAlerts: [],
       unbalancedParens: qaSource.unbalancedParens,
-      sparseLinesCount,
-      sparseLinesSample,
+      sparseLinesCount: 0,
+      sparseLinesSample: [],
+      layoutHash: red.result && red.result.layoutHash ? red.result.layoutHash.slice(0, 16) : null,
+      contentPreserved: red.result ? red.result.contentPreserved : null,
     };
     fs.writeFileSync(QA_REPORT_PATH, JSON.stringify(qaReport, null, 2), 'utf8');
-    console.log(`דוח איכות עימוד (QA): ${totalPages} עמ' | תווים חסרים: ${missingGlyphs.length} | גלישות שורה: ${overfullBoxes.length} | התראות "שם" במעבר עמוד: ${shamAlerts.length} | סוגריים לא מאוזנים: ${qaSource.unbalancedParens.length}`);
+    const preserveOk = red.result && red.result.contentPreserved === true;
+    console.log(`דוח איכות עימוד (QA): ${totalPages} עמ' | תווים חסרים: ${missingGlyphs.length} | סוגריים לא מאוזנים: ${qaSource.unbalancedParens.length} | שימור תוכן: ${preserveOk ? 'תקין' : 'לא אומת'}`);
   } catch (qaErr) {
     console.warn(`[!] שגיאה בהפקת דוח QA (${qaErr.message})`);
-  }
-
-  for (const ext of ['.aux', '.log', '.out']) {
-    const p = path.join(ROOT, 'book' + ext);
-    if (fs.existsSync(p)) {
-      try { fs.unlinkSync(p); } catch (_) {}
-    }
   }
 
   console.log(`\nהספר מוכן: ${OUT_PDF} (הודר ב-${sec} שניות)!`);

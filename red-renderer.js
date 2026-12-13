@@ -1,0 +1,978 @@
+// red-renderer.js — TorahTypeset 2.0.0RED
+// מנוע העימוד החדש: Tora_Book_Typesetter_Red_Work_2 (מנוע RED) במקום LuaLaTeX/MiKTeX.
+// מודול זה ממפה את config.json + המבנה המוכן של build.js אל:
+//   1) מפרט גאומטריה (global.__TORAH_GEOMETRY_SPEC) — לפני טעינת המנוע.
+//   2) מפרט שערים (global.__TORAH_SHAAR_SPEC).
+//   3) הגדרות מנוע RED — ערכים מפורשים מהתצורה בלבד (ברירות המחדל של RED אינן
+//      משפיעות על התוצאה — החלטת משתמש מפורשת).
+//   4) טקסט מקור בפורמט המנוע (כותרות 0-7, טווחי גופן, תוויות הערות).
+//   5) עימוד דו-שלבי (מפתח עניינים עם מספרי עמודים) + עיטורי המשך (תיבת שאלה,
+//      מסגרות, עיטורי סיום) + ייצוא PDF.
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const FONTS_DIR = path.join(ROOT, 'fonts');
+
+// ---------- קבועים ----------
+const FN_OPEN = '\u27E6';  // ⟦ — תוחם הערת שוליים פרטי (אינו מופיע בתוכן)
+const FN_CLOSE = '\u27E7'; // ⟧
+const CM_TO_PX = 96 / 2.54;
+const PT_TO_PX = 96 / 72;
+
+function clampNum(v, min, max, fb) {
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb;
+}
+
+// ---------- ממדי עמוד (זהה ל-build.js) ----------
+function getActivePageDimensions(config) {
+  const presets = {
+    b5_jis: { wCm: 18.2, hCm: 25.7, inner: 2.6, outer: 2.4, top: 2.6, bottom: 2.4 },
+    torah_17x24: { wCm: 17.0, hCm: 24.0, inner: 2.2, outer: 1.6, top: 2.1, bottom: 2.0 },
+    a5: { wCm: 14.8, hCm: 21.0, inner: 1.9, outer: 1.5, top: 1.9, bottom: 1.8 },
+    a4: { wCm: 21.0, hCm: 29.7, inner: 2.5, outer: 2.2, top: 2.4, bottom: 2.3 },
+    custom: {
+      wCm: clampNum(config.customPageWidthCm, 10, 30, 18.2),
+      hCm: clampNum(config.customPageHeightCm, 14, 40, 25.7),
+      inner: 2.2, outer: 1.8, top: 2.2, bottom: 2.0,
+    },
+  };
+  const base = presets[config.pageSize] || presets.b5_jis;
+  if (config.customMargins) {
+    return {
+      wCm: base.wCm, hCm: base.hCm,
+      inner: clampNum(config.marginInnerCm, 0.8, 5.0, base.inner),
+      outer: clampNum(config.marginOuterCm, 0.8, 5.0, base.outer),
+      top: clampNum(config.marginTopCm, 0.8, 5.0, base.top),
+      bottom: clampNum(config.marginBottomCm, 0.8, 5.0, base.bottom),
+    };
+  }
+  return base;
+}
+
+// ---------- 1) מפרט גאומטריה מ-config.json ----------
+function configToGeometrySpec(config) {
+  const dims = getActivePageDimensions(config);
+  const pageW = dims.wCm * CM_TO_PX;
+  const pageH = dims.hCm * CM_TO_PX;
+  const inner = dims.inner * CM_TO_PX;
+  const outer = dims.outer * CM_TO_PX;
+  const top = dims.top * CM_TO_PX;
+  const bottom = dims.bottom * CM_TO_PX;
+
+  const baseSize = parseFloat(config.fontSize) || 12;
+  const lineH = baseSize * (parseFloat(config.lineSpacingFactor) || 1.36) * PT_TO_PX;
+
+  const flowTop = top + 4;
+  const flowBottom = pageH - bottom;
+  const flowH = flowBottom - flowTop;
+
+  const numCols = Number(config.columns) === 1 ? 1 : 2;
+  const colSep = clampNum(config.columnSepCm, 0.1, 3.0, 0.65) * CM_TO_PX;
+  const contentW = pageW - inner - outer;
+
+  let colW, colRX, colLX, singleW, marginW;
+  if (numCols === 2) {
+    colW = (contentW - colSep) / 2;
+    colRX = pageW - inner - colW; // עמודה ימנית (ראשונה ב-RTL)
+    colLX = outer;
+    singleW = contentW;
+  } else {
+    colW = contentW; colRX = outer; colLX = outer; singleW = contentW;
+  }
+
+  // הערות צד (sectionNotesMode=margin) — רוחב תיבת הצד 1.6 ס"מ כמו torahsidemark
+  const secNotePt = clampNum(config.sectionNoteFontSizePt, 5, 11, 7.5);
+  marginW = Math.min(1.6 * CM_TO_PX, outer - 14);
+
+  const fnFontPt = parseFloat(config.footnoteFontSizePt) || 8.5;
+  const fnPitch = fnFontPt * 1.28 * PT_TO_PX;
+  const partPt = clampNum(config.partFontSizePt, 13, 28, 19);
+  const halPt = clampNum(config.halachaFontSizePt, 12, 24, 17.5);
+  const simanStyle = config.simanHeaderStyle || 'classic';
+  const simanPt = simanStyle === 'classic' ? 13.5 : 14;
+  const qLabelPt = 12.5;
+  const titlePt = clampNum(config.titleFontSizePt, 22, 48, 36);
+
+  // ---- עוגני אזור פתיחת הסימן (sign-open) ----
+  // סדר האלמנטים כמו \simanheader: פס "סימן" -> (תווית שאלה) -> תיבת השאלה -> (תווית תשובה)
+  const simanBandY = flowTop + 6;
+  const simanBandH = Math.max(18, Math.round(simanPt * PT_TO_PX * 1.35));
+  const qLabelH = 22;   // שורת תווית "שאלה:" 12.5pt + ריווח
+  const boxPadTop = 11; // fboxsep 8pt
+  const h2TitleY = simanBandY + simanBandH + 8 + qLabelH + 6 + boxPadTop;
+  const h2TitlePitch = Math.max(lineH, 18);
+  const boxPadBottom = 11;
+  const aLabelH = 20;
+  const h2AreaH = (h2TitleY - flowTop) + 2 * h2TitlePitch + boxPadBottom + 20 + aLabelH + 6;
+  const h2SpanDelta = Math.round(simanBandH * 0.4);
+
+  const tocBodyPt = 11.5;
+  const tocTitleBlockH = 74;
+  const tocFirstTop = flowTop + tocTitleBlockH;
+  const tocContTop = flowTop + 2;
+  const tocStretchBottom = flowBottom - 10;
+
+  return {
+    geo: {
+      PAGE_W: r2(pageW), PAGE_H: r2(pageH),
+      COL_W: r2(colW),
+      COL_R_X: r2(colRX), COL_L_X: r2(colLX),
+      MARGIN_R_X: r2(colRX + colW + 4), MARGIN_L_X: r2(Math.max(6, colLX - marginW - 4)), MARGIN_W: r2(marginW),
+      FLOW_TOP: r2(flowTop),
+      FLOW_H: r2(flowH),
+      LINE_H: r2(lineH),
+      H2_SPACER: 0,
+      HEADER_BASELINE: r2(flowTop - 24),
+      FOLIO_BASELINE: r2(pageH - Math.max(30, bottom * 0.45)),
+      FN_AREA_TOP: r2(flowBottom - 60),
+      FN_PITCH: r2(fnPitch),
+      TOC_NUM_X: r2(outer - 26 > 8 ? outer - 26 : 22),
+      TOC_TITLE_X1: r2(pageW - (outer - 26 > 8 ? outer - 26 : 22)),
+      TOC_STAIR: 8,
+      MN_PITCH: r2(secNotePt * 1.2 * PT_TO_PX),
+    },
+    flowBottom: r2(flowBottom),
+    h2AreaH: r2(h2AreaH),
+    h2SpanAreaH: r2(h2AreaH - h2SpanDelta),
+    h2SimanY: r2(simanBandY),
+    h2SimanYSpan: r2(simanBandY - h2SpanDelta),
+    h2TitleY: r2(h2TitleY),
+    h2TitleYSpan: r2(h2TitleY - h2SpanDelta),
+    h2TitlePitch: r2(h2TitlePitch),
+    hdrSideSlotOffset: r2(pageW * 0.214),
+    h0AreaH: r2(74),
+    singleW: r2(singleW),
+    titleWPct: 0.82,
+    h0LineH: r2(18.5 * 1.34 * PT_TO_PX),
+    h0TitleY: r2(flowTop + 14),
+    tocTitleBlockH, tocFirstTop: r2(tocFirstTop), tocContTop: r2(tocContTop), tocStretchBottom: r2(tocStretchBottom),
+    tocStreamX1: r2(pageW - 36),
+    tocStreamPitch: r2(tocBodyPt * 1.3 * PT_TO_PX),
+    tocStreamBlockMargin: 24,
+    tocStreamRowH: { 1: 46, 2: 42 },
+    tocStreamTitlePitch: 24,
+    tocStreamPipePt: 9,
+    szCore: {
+      body: baseSize,
+      h0Title: 18.5, h0Body: baseSize,
+      h2: baseSize, siman: simanPt, h3: halPt,
+      h4: 12.5, h5: r2(baseSize * 1.08), h6: r2(baseSize * 0.84),
+      parenDelta: -r2(baseSize * (1 - clampNum(config.parenScale, 0.7, 1.05, 0.85))),
+      fnBody: fnFontPt, fnMarker: 8, marginNote: secNotePt, folio: 10.5,
+      hdrR: 11.5, hdrC: 10.5, hdrL: 11.5, divider: 6.75,
+      tocNum: 10.5, tocTitle: 18,
+      tocLevel: { 1: 13.5, 2: tocBodyPt, 3: tocBodyPt, 4: 10, 5: 9.5, 6: 9, 7: 8.8 }
+    },
+  };
+}
+
+function r2(v) { return Math.round(v * 100) / 100; }
+
+// ---------- 2) מפרט שערים ----------
+function configToShaarSpec(config) {
+  const dims = getActivePageDimensions(config);
+  const pageH = dims.hCm * CM_TO_PX;
+  const titlePt = clampNum(config.titleFontSizePt, 22, 48, 36);
+  const topLabel = String(config.titleTopLabel != null ? config.titleTopLabel : '').trim();
+  const authorPrefix = String(config.titleAuthorPrefix != null ? config.titleAuthorPrefix : '').trim();
+  const subtitle = String(config.subtitle || '').trim();
+  // פריסה אנכית מוכוונת-עמוד (כמו ה-LaTeX המקורי, ביחס לגובה)
+  const hasTop = Boolean(topLabel);
+  const yTopLabel = pageH * (hasTop ? 0.115 : 0.115);
+  const yTitle = pageH * (hasTop ? 0.175 : 0.145);
+  const ySubtitle = pageH * (subtitle ? 0.255 : 0.245);
+  const yPrefix = pageH * 0.52;
+  const yAuthor = pageH * 0.565;
+  const partPt = clampNum(config.partFontSizePt, 13, 28, 19);
+  return {
+    main: {
+      topLabel, title: String(config.bookTitle || '').trim(), titleSizePt: titlePt,
+      subtitle, subtitleSizePt: 15,
+      prefix: authorPrefix, prefixSizePt: 13,
+      author: String(config.author || '').trim(), authorSizePt: 16,
+      yTopLabel: r2(yTopLabel), yTitle: r2(yTitle), ySubtitle: r2(ySubtitle),
+      yPrefix: r2(yPrefix), yAuthor: r2(yAuthor),
+      titleFont: 'TorahBold', labelFont: 'TorahBody', subtitleFont: 'TorahBody',
+      authorFont: 'TorahBold',
+    },
+    part: {
+      titleSizePt: partPt, titleY: r2(pageH * 0.38),
+      subSizePt: r2(partPt * 0.7), subY: r2(pageH * 0.46),
+      font: 'TorahBold', subFont: 'TorahBody',
+    },
+  };
+}
+
+// ---------- 3) רישום גופנים ----------
+function resolveFontPair(config) {
+  const mainName = String(config.fontName || 'Livorna').trim() || 'Livorna';
+  const headName = String(config.headingFontName || '').trim();
+  const files = fs.readdirSync(FONTS_DIR).filter(f => /\.(ttf)$/i.test(f));
+  const pickPair = (base) => {
+    const baseClean = base.replace(/(regular|bold|light|black)$/i, '').trim() || base;
+    let matching = files.filter(f => f.toLowerCase().includes(baseClean.toLowerCase()));
+    if (!matching.length) matching = files.filter(f => f.toLowerCase().includes('livorna'));
+    if (!matching.length) matching = files.slice(0, 2);
+    const bold = matching.find(f => /bold|bd|heavy|black|\bb\b/i.test(f));
+    const reg = matching.find(f => f !== bold && !/italic|oblique/i.test(f)) || matching[0] || files[0];
+    return { reg: bold ? reg : (matching[0] || files[0]), bold: bold || reg };
+  };
+  const body = pickPair(mainName);
+  const head = headName && headName.toLowerCase() !== mainName.toLowerCase() ? pickPair(headName) : body;
+  return { body, head };
+}
+
+function registerTorahFonts(engine, pair) {
+  const { registerFont } = engine;
+  const fams = {};
+  const load = (name, file) => {
+    const bytes = fs.readFileSync(path.join(FONTS_DIR, file));
+    const res = registerFont(name, bytes);
+    if (!res.ok) throw new Error(`רישום גופן נכשל (${name}/${file}): ${res.error}`);
+    fams[name] = file;
+    return file;
+  };
+  // זיהוי קובץ בולד לפי הרגיל (LivornaRegular.ttf -> LivornaBold.ttf)
+  let boldFile = pair.body.bold;
+  if (!boldFile || boldFile === pair.body.reg) {
+    const guess = pair.body.reg.replace(/regular/i, 'Bold');
+    boldFile = files_has(guess) ? guess : pair.body.reg;
+  }
+  let headFile = pair.head.reg;
+  load('TorahBody', pair.body.reg);
+  load('TorahBold', boldFile);
+  if (headFile && headFile !== pair.body.reg) {
+    const guess = headFile.replace(/regular/i, 'Bold');
+    load('TorahHead', headFile);
+    load('TorahHeadBold', files_has(guess) ? guess : headFile);
+  }
+  return {
+    families: fams,
+    bodyFont: 'TorahBody',
+    boldFont: 'TorahBold',
+    headFont: headFile && headFile !== pair.body.reg ? 'TorahHead' : 'TorahBody',
+    headBoldFont: headFile && headFile !== pair.body.reg ? 'TorahHeadBold' : 'TorahBold',
+  };
+}
+function files_has(f) { try { return fs.statSync(path.join(FONTS_DIR, f)).isFile(); } catch (e) { return false; } }
+
+// ---------- 4) הפיכת LaTeX (מ-build.js) חזרה לרצף RED ----------
+// ה-LaTeX נוצר ממקור נקי עם escapeLatex/styleParensInLatex/textbf/tparen/footnote — הפיכה מלאה.
+function parseBalanced(s, i, open) {
+  // i מצביע אחרי ה'{'. מחזיר {body, next} — תוכן הסוגריים המאוזן והאינדקס אחרי '}'
+  let depth = 1, j = i;
+  while (j < s.length && depth > 0) {
+    if (s[j] === '\\' && j + 1 < s.length) { j += 2; continue; }
+    if (s[j] === '{') depth++;
+    else if (s[j] === '}') depth--;
+    j++;
+  }
+  return { body: s.slice(i, depth === 0 ? j - 1 : j), next: j };
+}
+
+function unescapeLatexChars(s) {
+  return String(s)
+    .replace(/\\textbackslash\{\}/g, '\\')
+    .replace(/\\textasciicircum\{\}/g, '^')
+    .replace(/\\textasciitilde\{\}/g, '~')
+    .replace(/\\([#$%&_{}])/g, '$1');
+}
+
+/** המרת שרשרת LaTeX לשורת מקור RED (טווחי גופן + תוויות הערות). */
+function latexToRedLine(latex, opts = {}) {
+  const boldFamily = opts.boldFont || 'TorahBold';
+  let out = '';
+  let i = 0;
+  const s = String(latex || '');
+  while (i < s.length) {
+    if (s.startsWith('\\textbackslash{}', i)) { out += '\\'; i += 15; continue; }
+    if (s.startsWith('\\textasciicircum{}', i)) { out += '^'; i += 18; continue; }
+    if (s.startsWith('\\textasciitilde{}', i)) { out += '~'; i += 17; continue; }
+    if (s.startsWith('\\textbf{', i)) {
+      const { body, next } = parseBalanced(s, i + 8, '{');
+      const inner = latexToRedLine(body, { ...opts, raw: true });
+      out += `<${boldFamily}>${inner}</>`;
+      i = next; continue;
+    }
+    if (s.startsWith('\\tparen{', i)) {
+      const { body, next } = parseBalanced(s, i + 8, '{');
+      out += latexToRedLine(body, { ...opts, raw: true });
+      i = next; continue;
+    }
+    if (s.startsWith('\\footnote{', i) || s.startsWith('\\torahfn{', i)) {
+      const at = i + (s.startsWith('\\footnote{', i) ? 10 : 9);
+      const { body, next } = parseBalanced(s, at, '{');
+      const inner = latexToRedLine(body, { ...opts, raw: true });
+      out += FN_OPEN + inner + FN_CLOSE;
+      i = next; continue;
+    }
+    if (s.startsWith('\\textit{', i) || s.startsWith('\\emph{', i) || s.startsWith('\\textsl{', i)) {
+      const at = i + 8;
+      const { body, next } = parseBalanced(s, at, '{');
+      out += latexToRedLine(body, { ...opts, raw: true });
+      i = next; continue;
+    }
+    if (s.startsWith('\\label{', i) || s.startsWith('\\pageref{', i) || s.startsWith('\\ref{', i)) {
+      const at = s.indexOf('{', i) + 1;
+      const { next } = parseBalanced(s, at, '{');
+      i = next; continue; // עוגנים אינם טקסט
+    }
+    if (s[i] === '\\') {
+      const nextCh = i + 1 < s.length ? s[i + 1] : '';
+      if ('#$%&_{}'.includes(nextCh)) { out += nextCh; i += 2; continue; }
+      i += 2; continue; // פקודה לא מוכרת — דילוג שמרני
+    }
+    out += s[i]; i++;
+  }
+  if (opts.raw) return out; // בתוך טווח — כבר ללא תוויות
+  // ניקוי: מרקאפי פונקציה שנותרו, סוגריים כפולים, רווחים
+  return out
+    .replace(/\[\[Q\d+\]\]/g, '')
+    .replace(/\(\s+/g, '(').replace(/\s+\)/g, ')')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** טקסט נקי (ללא טווחים ותוויות) — לכותרות. */
+function latexToPlain(latex) {
+  return latexToRedLine(latex)
+    .replace(/<[^>]*>/g, '')
+    .replace(/[\u27E6\u27E7]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// ---------- 5) מיפוי config.json -> הגדרות מנוע RED ----------
+function configToRedSettings(config, fonts, geoSpec) {
+  const baseSize = parseFloat(config.fontSize) || 12;
+  const halPt = clampNum(config.halachaFontSizePt, 12, 24, 17.5);
+  const partPt = clampNum(config.partFontSizePt, 13, 28, 19);
+  const simanStyle = config.simanHeaderStyle || 'classic';
+  const headerStyle = config.headerStyle || 'classic_rule';
+  const pageStyle = config.pageNumberStyle || 'hebrew';
+  const numInHeader = (config.pageNumberPosition || 'header') === 'header';
+  const qStyle = config.questionBoxStyle || 'classic';
+  const windowOn = config.windowStyle !== false;
+
+  const H = (fontFamily, sizePt) => ({ 'heading-font': fontFamily, 'heading-size-pt': sizePt });
+  const s = {
+    // מדידה + גופן
+    'measure-impl': 'font-metrics',
+    'body-font': fonts.bodyFont,
+    'body-font-size-pt': baseSize,
+    'body-line-height': parseFloat(config.lineSpacingFactor) || 1.36,
+    'body-color': '#000000',
+    'paren-font': '',
+    'paren-style-scale': clampNum(config.parenScale, 0.7, 1.05, 0.85),
+    'body-last-line-align': config.centerLastLine !== false ? 'center' : 'stretch',
+
+    // כותרות: 0=פתיחות, 1=חלקים (שער-משנה), 2=סימנים, 3=הלכות, 5=כותרות-משנה, 6=תגיות, 7=ציוני צד
+    'heading-0-mode': 'new-page',
+    'heading-0-font': fonts.headBoldFont,
+    'heading-0-size-pt': 18.5,
+    'heading-1-mode': 'sub-shaar',
+    'heading-1-font': fonts.headBoldFont,
+    'heading-1-size-pt': partPt,
+    'heading-2-mode': 'new-page',
+    'heading-2-font': fonts.headBoldFont,
+    'heading-2-size-pt': baseSize,
+    'heading-3-mode': 'full-width',
+    'heading-3-font': fonts.headBoldFont,
+    'heading-3-size-pt': halPt,
+    'heading-4-mode': 'regular',
+    'heading-4-font': fonts.headBoldFont,
+    'heading-4-size-pt': 12.5,
+    'heading-5-mode': 'regular',
+    'heading-5-font': fonts.headBoldFont,
+    'heading-5-size-pt': r2(baseSize * 1.08),
+    'heading-6-mode': 'regular',
+    'heading-6-font': fonts.headBoldFont,
+    'heading-6-size-pt': r2(baseSize * 0.84),
+    'heading-7-mode': 'side-note',
+
+    // פותחת (מילה ראשונה מוגדלת)
+    'first-word-mode': windowOn ? 'drop' : 'none',
+    'first-word-length': 1,
+    'first-word-size-em': clampNum(config.openerScale, 0.95, 1.6, 1.16),
+    'first-word-font': fonts.boldFont,
+    'first-word-align-cap-top': true,
+    'first-word-threshold-lines': windowOn ? 4 : 2,
+
+    // הערות שוליים (כמו \footnote)
+    'note-placement-mode': 'footnotes',
+    'footnotes-enabled': true,
+    'fn-delim-open': FN_OPEN,
+    'fn-delim-close': FN_CLOSE,
+    'footnote-marker-style': (config.footnoteGershayim ? 'hebrew-geresh' : 'hebrew'),
+    'footnote-marker-superscript': (config.footnoteMarkStyle || 'superscript') === 'superscript',
+    'footnote-marker-body-size-pt': 8,
+    'footnote-marker-list-size-pt': r2((parseFloat(config.footnoteFontSizePt) || 8.5) * 1.05),
+    'footnote-body-size-pt': parseFloat(config.footnoteFontSizePt) || 8.5,
+    'footnote-reset-policy': config.footnoteNumbering === 'per_siman' ? 'section' : 'continuous',
+    'footnote-columns': 1,
+    'footnote-separator-rule': (parseFloat(config.footnoteRuleWidthPct) || 35) > 0 ? 'regular' : 'none',
+    'pdf-note-links': true,
+    'fn-placement-mode': 'body-first',
+    'fn-bar-max-height-px': Math.round(geoSpec.geo.FLOW_H * 0.4),
+
+    // הערות צד (ציוני קטעים) — כמו \torahsidemark
+    's-note-body-font': fonts.boldFont,
+    's-note-body-color': '#000000',
+    'f-note-body-font': fonts.bodyFont,
+    'f-note-body-color': '#000000',
+    'side-note-align': 'right',
+
+    // סימנים
+    'siman-enabled': true,
+    'siman-reset-on-part': false,
+    'siman-font': fonts.headBoldFont,
+    'siman-size-pt': simanStyle === 'classic' ? 13.5 : 14,
+    'siman-orn-kind': 'none',
+    'torah-siman-prefix': (simanStyle === 'classic') ? '' : 'סימן ',
+    'torah-siman-gershayim': true,
+
+    // מספור עמודים
+    'page-num-format': pageStyle === 'arabic' ? 'decimal' : 'hebrew',
+    'gematria-geresh': pageStyle === 'hebrew_gershayim',
+    'page-num-position': numInHeader ? 'in-header' : (config.pageNumberPosition === 'footer_outer' ? 'outer' : 'bottom-center'),
+    'page-num-initial-value': 1,
+    'page-num-start-idx': 0,
+    'page-num-font': fonts.headBoldFont,
+    'page-num-size-pt': 10.5,
+    'count-shaar-pages': true,
+    'count-shaar-back-pages': false,
+    'count-shaar-sub-pages': true,
+    'count-toc-pages': true,
+    'count-blank-pages': true,
+    'count-endnote-pages': true,
+    'show-folio-shaar-main': false,
+    'show-folio-shaar-sub': false,
+    'show-folio-blank': false,
+    'show-folio-toc': true,
+    'odd-start-h0': Boolean(config.blankPageAfterTitle !== false),
+    'odd-start-h1': false,
+    'odd-start-h2': false,
+    'odd-start-toc': false,
+
+    // כותרות עליונות — ספר + הלכה רצה + מספר עמוד (כמו fancyhdr)
+    'header-enabled': headerStyle !== 'none' && headerStyle !== 'minimal',
+    'header-preset': 'custom',
+    'header-verso-same-as-recto': false,
+    'header-recto-right-source': 'book-name',
+    'header-recto-center-source': 'h2',
+    'header-recto-left-source': numInHeader ? 'page-num' : 'none',
+    'header-verso-right-source': numInHeader ? 'page-num' : 'none',
+    'header-verso-center-source': 'h2',
+    'header-verso-left-source': 'book-name',
+    'header-recto-right-size-pt': 11.5,
+    'header-recto-center-size-pt': 10.5,
+    'header-recto-left-size-pt': 11.5,
+    'header-verso-right-size-pt': 11.5,
+    'header-verso-center-size-pt': 10.5,
+    'header-verso-left-size-pt': 11.5,
+    'header-recto-right-font': fonts.headBoldFont,
+    'header-recto-center-font': fonts.bodyFont,
+    'header-recto-left-font': fonts.headBoldFont,
+    'header-verso-right-font': fonts.headBoldFont,
+    'header-verso-center-font': fonts.bodyFont,
+    'header-verso-left-font': fonts.headBoldFont,
+    'header-separator-line': (headerStyle === 'underline' || headerStyle === 'centered_simple') ? 'black' : 'none',
+    'header-opening-dedicated': false,
+
+    // תוכן עניינים
+    'toc-general-enabled': config.includeToc !== false,
+    'toc-detail-enabled': false,
+    'toc-level-0-show': true,
+    'toc-level-1-show': true,
+    'toc-level-2-show': true,
+    'toc-level-3-show': true,
+    'toc-level-4-show': false,
+    'toc-level-5-show': false,
+    'toc-level-6-show': false,
+    'toc-level-3-inline': false,
+    'toc-level-2-inline': false,
+    'general-toc-count-numbering': false,
+    'detailed-toc-count-numbering': false,
+    'toc-title-font': fonts.headBoldFont,
+    'toc-title-size-pt': 18,
+    'toc-general-level-0-size-pt': 11.5,
+    'toc-general-level-1-size-pt': 13.5,
+    'toc-general-level-2-size-pt': 11.5,
+    'toc-general-level-3-size-pt': 11.5,
+    'toc-general-level-0-font': fonts.headBoldFont,
+    'toc-general-level-1-font': fonts.headBoldFont,
+    'toc-general-level-2-font': fonts.bodyFont,
+    'toc-general-level-3-font': fonts.headBoldFont,
+
+    // שערים — הראשי מהמפרט; אחורי כבוי (כמו המקור: אין שער אחורי)
+    'shaar-back-enabled': false,
+    'show-shaar-sub': true,
+    'shaar-main-enabled': true,
+    'background-page-type': 'none',
+    'theme-set-id': '',
+
+    // איכות עימוד (מנוע RED — מנוע האיכות המקורי שלו)
+    'aq-enabled': true,
+    'balance-chapter-end': 'balance',
+    'prevent-widows-top': config.preventWidows !== false ? 2 : 0,
+    'prevent-widows-bottom': config.preventWidows !== false ? 2 : 0,
+    'prevent-orphans-top': 2,
+    'prevent-orphans-bottom': 2,
+
+    // טווחי גופן inline — כמו \\textbf ב-LaTeX (מנוע RED דורש הצהרת סמנים)
+    '_inline-font-markers': [
+      { id: 'torah-bold', open: '<TorahBold>', close: '</>', family: fonts.boldFont },
+    ],
+    '_inline-font-families': [fonts.bodyFont, fonts.boldFont],
+
+    // ייצוא
+    'pdf-crop-marks': false,
+    'export-bleed-mm': 0,
+    'offline-guard': false,
+    'trace-verbosity': 'off',
+    'diagnostics-enabled': false,
+  };
+
+  if (headerStyle === 'centered_simple') {
+    s['header-recto-right-source'] = 'none';
+    s['header-recto-left-source'] = 'none';
+    s['header-recto-center-source'] = numInHeader ? 'book-name' : 'book-name';
+    s['header-verso-right-source'] = 'none';
+    s['header-verso-left-source'] = 'none';
+    s['header-verso-center-source'] = 'book-name';
+    if (numInHeader) {
+      s['header-recto-left-source'] = 'page-num';
+      s['header-verso-right-source'] = 'page-num';
+    }
+  }
+  if (headerStyle === 'minimal') {
+    s['header-enabled'] = true;
+    s['header-separator-line'] = 'none';
+  }
+  if (qStyle === 'classic' || qStyle === 'regular') {
+    // אין תיבה — טקסט השאלה בלבד בפס ה-H2
+  }
+  return s;
+}
+
+// ---------- 6) בניית טקסט המקור RED ----------
+// זיהוי כותרת-משנה — העתק נאמן של isSubheadPar מ-build.js (אותם כללים בדיוק)
+function isSubheadPar(par) {
+  if (par && par.explicitHeadingLevel >= 3 && par.explicitHeadingLevel <= 6) return true;
+  if (par && par.hasFn) return false;
+  const plain = (par && par.plain || '').trim();
+  if (plain.length === 0) return false;
+  const words = plain.split(/\s+/).filter(Boolean);
+  const trimmedLatex = (par && par.latex || '').trim();
+  const boldMatch = trimmedLatex.match(/^\\textbf\{([\s\S]+)\}[.:]?$/);
+  const isAllBold = Boolean(boldMatch && boldMatch[1].indexOf('\\textbf{') === -1);
+  if (isAllBold && words.length <= 9 && plain.length <= 65 && /[?!]$/.test(plain) === false) return true;
+  if (/[!?:;]$/.test(plain)) return false;
+  if (/\.$/.test(plain)) {
+    const headRe = /^(דין|בדין|גדר|גדרי|סוגיא|הלכות|בענין|בעניין|איסור|חיוב|פטור)\s+/;
+    return words.length <= 4 && plain.length <= 36 && headRe.test(plain);
+  }
+  if (words.length >= 1 && words.length <= 7 && plain.length <= 48) return true;
+  return false;
+}
+
+// context: { config, frontItems, structured, indexMap, plan } — אותם המבנים של build.js
+function sanitizeForRed(text) {
+  return String(text || '')
+    .replace(/[<>]/g, '')            // תווי טווח-גופן אינם חוקיים בתוכן
+    .replace(/[\u27E6\u27E7]/g, '')  // תוחמי הערות פרטיים
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildRedSource(context, opts = {}) {
+  const { config, frontItems, structured } = context;
+  const L = [];
+  L.push(`שם הספר - ${sanitizeForRed(config.bookTitle)}`);
+  if (config.subtitle) L.push(`נושא - ${sanitizeForRed(config.subtitle)}`);
+  if (config.author) L.push(`שם המחבר - ${sanitizeForRed(config.author)}`);
+  if (config.showCopyrightFooter && config.copyrightText) L.push(`שמירת זכויות - ${sanitizeForRed(config.copyrightText)}`);
+
+  const notesMode = config.sectionNotesMode || 'none';
+  const isMarginMode = notesMode === 'margin';
+  const isInlineMode = notesMode === 'inline';
+
+  // ---- פתיחות (הסכמות ואחרי-תוכן) — כמו torahfrontsection + פסקאות פרוזה ----
+  const haskamaItems = frontItems.filter(x => x.docType === 'haskama');
+  const postTocFrontItems = frontItems.filter(x => x.docType !== 'haskama');
+  const emitFront = (fi) => {
+    const fTitle = fi.meta.tocTitle || fi.doc.extractedTitle || '';
+    L.push('');
+    L.push(`כותרת 0 - ${sanitizeForRed(fTitle)}`);
+    const pars = fi.doc.bodyPars || fi.doc.answerPars || [];
+    for (const p of pars) {
+      if (isSubheadPar(p)) {
+        const clean = latexToPlain(p.latex).replace(/\.$/, '').trim();
+        if (clean) L.push(`כותרת 5 - ${sanitizeForRed(clean)}`);
+        continue;
+      }
+      const line = latexToRedLine(p.latex);
+      if (!line) continue;
+      L.push(line);
+    }
+  };
+  for (const fi of haskamaItems) emitFront(fi);
+
+  // ---- גוף הספר: חלקים -> הלכות -> סימנים ----
+  // החלק הראשון נפתח בשער-משנה שנושא גם את שם ההלכה הראשונה
+  // ("כותרת 1 - <חלק> - <הלכה ראשונה>" — splitPartTitle מפצל במקף הראשון).
+  const firstHalachaOfPart = new Map();
+  for (const partObj of structured) {
+    const first = partObj.halList[0];
+    if (first) firstHalachaOfPart.set(partObj.pName, first.hName);
+  }
+
+  let firstPart = true;
+  const halachaEmitted = new Set();
+  for (const partObj of structured) {
+    if (firstPart) {
+      const firstHal = firstHalachaOfPart.get(partObj.pName) || '';
+      L.push('');
+      L.push(`כותרת 1 - ${sanitizeForRed(partObj.pName)}${firstHal ? ' - ' + sanitizeForRed(firstHal) : ''}`);
+      halachaEmitted.add(partObj.pName + '|' + firstHal);
+      firstPart = false;
+    } else {
+      L.push('');
+      L.push(`כותרת 1 - ${sanitizeForRed(partObj.pName)}`);
+    }
+    for (const halObj of partObj.halList) {
+      const halKey = partObj.pName + '|' + halObj.hName;
+      if (!halachaEmitted.has(halKey)) {
+        L.push(`כותרת 3 - ${sanitizeForRed(halObj.hName)}`);
+        halachaEmitted.add(halKey);
+      }
+      for (const s of halObj.simanList) {
+        const qLabel = String(config.questionLabel != null ? config.questionLabel : '').trim();
+        const aLabel = String(config.answerLabel != null ? config.answerLabel : '').trim();
+        const qText = sanitizeForRed(latexToPlain(s.doc.questionLatex || s.meta.tocTitle || ''));
+        L.push(`כותרת 2 - ${qLabel && !/^שאלה/.test(qText) ? qLabel + ' ' : ''}${qText}`);
+        if (aLabel) L.push(`כותרת 6 - ${sanitizeForRed(aLabel)}`);
+        const secNotes = s.doc.sectionNotes || {};
+        const pars = s.doc.answerPars || [];
+        let charsSinceLastMarginNote = 999;
+        for (let pIdx = 0; pIdx < pars.length; pIdx++) {
+          const p = pars[pIdx];
+          let noteText = p.manualNote || secNotes[pIdx] || '';
+          if (isMarginMode && noteText && !p.manualNote && charsSinceLastMarginNote < 140) noteText = '';
+          if (noteText) charsSinceLastMarginNote = 0;
+          charsSinceLastMarginNote += (p.plain || '').length;
+          if (noteText && isMarginMode) {
+            L.push(`כותרת 7 - ${sanitizeForRed(noteText)}`);
+          } else if (noteText && isInlineMode) {
+            L.push(`כותרת 6 - ${sanitizeForRed(noteText)}`);
+          }
+          if (isSubheadPar(p)) {
+            const clean = latexToPlain(p.latex).replace(/\.$/, '').trim();
+            if (clean) L.push(`כותרת 5 - ${sanitizeForRed(clean)}`);
+            continue;
+          }
+          L.push(latexToRedLine(p.latex));
+        }
+      }
+    }
+  }
+
+  // ---- מפתח העניינים (דו-שלבי: עם simanPages מהמעבר הראשון) ----
+  if (context.indexMap && context.indexMap.size > 0 && config.includeIndex !== false) {
+    const simanPages = opts.simanPages || null; // Map<simanNum, folioText> מהמעבר הקודם
+    const gemOf = (n) => hebrewNumeral(n);
+    const norm = (s) => String(s).replace(/[ךםןףץ]/g, c => 'כמנפצ'.charAt('ךםןףץ'.indexOf(c))).trim();
+    const sortedTerms = [...context.indexMap.keys()].sort((a, b) => norm(a).localeCompare(norm(b), 'he'));
+    L.push('');
+    L.push('כותרת 0 - מפתח העניינים');
+    L.push('לפי סדר האלף-בית');
+    let lastLetter = '';
+    for (const term of sortedTerms) {
+      const firstCh = norm(term).charAt(0);
+      if (firstCh && firstCh !== lastLetter) {
+        lastLetter = firstCh;
+        L.push(`כותרת 5 - ${firstCh}`);
+      }
+      const entry = context.indexMap.get(term);
+      const refs = entry.simans
+        .sort((a, b) => a.simanNum - b.simanNum)
+        .map(x => {
+          const gem = gemOf(x.simanNum);
+          const fol = simanPages && simanPages.get(x.simanNum);
+          return `סי' ${gem}${fol ? ` (עמ' ${fol})` : ''}`;
+        })
+        .join(', ');
+      L.push(`<TorahBold>${sanitizeForRed(term)}</>${refs ? ' ' + dots(10) + ' ' + refs : ''}`);
+      const sortedSubs = [...entry.subs.keys()].sort((a, b) => norm(a).localeCompare(norm(b), 'he'));
+      for (const sub of sortedSubs) {
+        const subRefs = entry.subs.get(sub)
+          .sort((a, b) => a.simanNum - b.simanNum)
+          .map(x => {
+            const fol = simanPages && simanPages.get(x.simanNum);
+            return `<TorahBold>${gemOf(x.simanNum)}</>${fol ? ` (עמ' ${fol})` : ''}`;
+          })
+          .join(', ');
+        L.push(`\u00A0\u00A0\u00A0${sanitizeForRed(sub)} ${dots(8)} ${subRefs}`);
+      }
+    }
+  }
+
+  return L.join('\n');
+}
+
+function dots(n) { return ' . '.repeat(Math.max(1, n)).trim(); }
+
+function hebrewNumeral(num) {
+  if (num <= 0) return String(num);
+  let n = Math.floor(num);
+  const chars = [];
+  const hundreds = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק']];
+  const tens = [[90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י']];
+  const ones = [[9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+  for (const [val, ch] of hundreds) while (n >= val) { chars.push(ch); n -= val; }
+  if (n === 15) { chars.push('ט', 'ו'); n = 0; }
+  else if (n === 16) { chars.push('ט', 'ז'); n = 0; }
+  else {
+    for (const [val, ch] of tens) { if (n >= val) { chars.push(ch); n -= val; break; } }
+    for (const [val, ch] of ones) { if (n >= val) { chars.push(ch); n -= val; break; } }
+  }
+  return chars.join('');
+}
+
+// ---------- 7) עיטורי המשך על ה-PageModel (תיבת שאלה, מסגרות, עיטורי סיום) ----------
+function pt(v) { return Math.round(v * 0.75 * 100) / 100; }
+
+function mkRect(pageHPx, x, y, w, h, color, mode) {
+  // mode: 'fill' | 'stroke' — pdfOps בפורמט הכותב (y מתחתית העמוד)
+  const yTop = pt(pageHPx - (y + h));
+  const r = color[0], g = color[1], b = color[2];
+  if (mode === 'fill') {
+    return [`${r} ${g} ${b} rg ${pt(x)} ${yTop} ${pt(w)} ${pt(h)} re f`];
+  }
+  return [`${r} ${g} ${b} RG 1 w ${pt(x)} ${yTop} ${pt(w)} ${pt(h)} re S`];
+}
+
+function lineBBoxOfSpanning(lines) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const ln of lines) {
+    minY = Math.min(minY, ln.y);
+    maxY = Math.max(maxY, ln.y + (ln.h || 0));
+    for (const w of (ln.words || [])) {
+      minX = Math.min(minX, w.x);
+      maxX = Math.max(maxX, w.x + (w.w || 0));
+    }
+  }
+  if (!Number.isFinite(minX)) return null;
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
+
+function bottomOfContent(page) {
+  let bottom = 0;
+  for (const ln of (page.lines || [])) bottom = Math.max(bottom, ln.y + (ln.h || 0));
+  for (const fn of (page.footnotes || [])) {
+    for (const w of (fn.words || [])) bottom = Math.max(bottom, (w.baselineY || 0) + 4);
+  }
+  return bottom;
+}
+
+/** תיבת השאלה (shaded/framed/side_bar), מסגרות עמוד, עיטורי סיום, מסגרות שער. */
+function decorateTorah(pageModel, config, geoSpec, fontBytes) {
+  const G = geoSpec.geo;
+  const pageHPx = G.PAGE_H;
+  const qStyle = config.questionBoxStyle || 'classic';
+  const borderStyle = config.pageBorderStyle || 'none';
+  const ornStyle = config.ornamentStyle || 'diamonds';
+  const titleStyle = config.titlePageStyle || 'classic';
+  const pages = pageModel.pages || [];
+
+  const signOpenIdx = [];
+  pages.forEach((p, i) => { if (p.type === 'sign-open') signOpenIdx.push(i); });
+
+  const addDeco = (page, deco) => { if (!page.decorations) page.decorations = []; page.decorations.push(deco); };
+
+  // --- תיבת השאלה סביב שורות כותרת ה-H2 בעמודי פתיחת-סימן ---
+  if (qStyle === 'shaded' || qStyle === 'framed' || qStyle === 'side_bar') {
+    const boxW = Math.round((geoSpec.singleW) * (geoSpec.titleWPct));
+    for (const p of pages) {
+      if (p.type !== 'sign-open' || !p.spanning) continue;
+      const spanLines = (p.lines || []).filter(l => l.area === 'spanning');
+      if (!spanLines.length) continue;
+      const bbox = lineBBoxOfSpanning(spanLines);
+      if (!bbox) continue;
+      const pad = 11;
+      const x = Math.round((G.PAGE_W - boxW) / 2);
+      const y = bbox.y - pad;
+      const h = bbox.h + pad * 2;
+      const w = boxW;
+      if (qStyle === 'shaded') {
+        addDeco(p, { x, y, w, h, kind: 'torah-qbox', slot: 'qbox', zOrder: -1,
+          ink: { type: 'rect', color: [0.94, 0.94, 0.94] }, pdfOps: mkRect(pageHPx, x, y, w, h, [0.94, 0.94, 0.94], 'fill') });
+      } else if (qStyle === 'framed') {
+        addDeco(p, { x, y, w, h, kind: 'torah-qbox', slot: 'qbox', zOrder: 10,
+          ink: { type: 'rect', color: [1, 1, 1], stroke: { color: [0.55, 0.55, 0.55], widthPt: 0.55 } },
+          pdfOps: mkRect(pageHPx, x, y, w, h, [0.45, 0.45, 0.45], 'stroke') });
+      } else { // side_bar
+        addDeco(p, { x: x + w - 3, y, w: 3, h, kind: 'torah-qbox', slot: 'qbox-bar', zOrder: 10,
+          ink: { type: 'rect', color: [0.35, 0.35, 0.35] }, pdfOps: mkRect(pageHPx, x + w - 3, y, 3, h, [0.35, 0.35, 0.35], 'fill') });
+      }
+    }
+  }
+
+  // --- עיטור סיום-סימן בתחתית התוכן של העמוד שלפני פתיחת סימן (כמו \torahornament) ---
+  if (ornStyle !== 'none') {
+    const ends = new Set();
+    for (const idx of signOpenIdx) { if (idx > 0) ends.add(idx - 1); }
+    // העמוד האחרון של הסימן האחרון — לפני מפתח העניינים/סוף הספר
+    for (let i = pages.length - 1; i >= 0; i--) {
+      if (pages[i].type === 'sign-open' || pages[i].type === 'regular') { ends.add(i === pages.length - 1 ? i : i); break; }
+    }
+    for (const i of ends) {
+      const p = pages[i];
+      if (!p || (p.type !== 'regular' && p.type !== 'sign-open')) continue;
+      const bottom = bottomOfContent(p);
+      const ornY = Math.round(bottom + 14);
+      if (ornY > geoSpec.flowBottom - 20) continue;
+      const cx = G.PAGE_W / 2;
+      const rules = ornStyle === 'line' || ornStyle === 'flourish' || ornStyle === 'diamonds';
+      const decos = [];
+      const gray = [0.45, 0.45, 0.45], dark = [0.25, 0.25, 0.25];
+      if (ornStyle === 'line') {
+        decos.push({ x: cx - 56, y: ornY, w: 112, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx - 56, ornY, 112, 1, gray, 'fill') });
+      } else {
+        // diamonds / stars / flourish — קווים + מעויצים (וקטורי)
+        const ruleW = ornStyle === 'flourish' ? 45 : 34;
+        const dd = (dcx, dcy, r) => ({
+          x: dcx - r, y: dcy - r, w: r * 2, h: r * 2, kind: 'torah-orn', slot: 'orn-diamond', zOrder: 10,
+          ink: { type: 'rect', color: dark },
+          vector: [{ t: 'diamond', cx: dcx, cy: dcy, r, color: dark }],
+          pdfOps: [`${dark[0]} ${dark[1]} ${dark[2]} rg ${pt(dcx - r)} ${pt(pageHPx - dcy - r)} m ${pt(dcx)} ${pt(pageHPx - (dcy - r))} l ${pt(dcx + r)} ${pt(pageHPx - dcy - r)} l ${pt(dcx)} ${pt(pageHPx - (dcy + r))} l h f`]
+        });
+        if (rules) decos.push({ x: cx - ruleW - 22, y: ornY + 3, w: ruleW, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx - ruleW - 22, ornY + 3, ruleW, 1, gray, 'fill') });
+        decos.push(dd(cx - 14, ornY + 3, 3));
+        decos.push(dd(cx, ornY + 3, 4.5));
+        decos.push(dd(cx + 14, ornY + 3, 3));
+        if (rules) decos.push({ x: cx + 22, y: ornY + 3, w: ruleW, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx + 22, ornY + 3, ruleW, 1, gray, 'fill') });
+      }
+      for (const d of decos) addDeco(p, d);
+    }
+  }
+
+  // --- מסגרת עמוד (single/double) — כמו pageBorderHook ---
+  if (borderStyle === 'single' || borderStyle === 'double') {
+    const m1 = 20 * PT_TO_PX;
+    for (const p of pages) {
+      if (p.type === 'shaar-main' || p.type === 'blank') continue;
+      const c1 = borderStyle === 'double' ? [0.55, 0.55, 0.55] : [0.45, 0.45, 0.45];
+      addDeco(p, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-border', slot: 'border-1', zOrder: 10, ink: { type: 'rect', color: c1 }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, c1, 'stroke') });
+      if (borderStyle === 'double') {
+        const m2 = 24 * PT_TO_PX;
+        addDeco(p, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-border', slot: 'border-2', zOrder: 10, ink: { type: 'rect', color: [0.6, 0.6, 0.6] }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.6, 0.6, 0.6], 'stroke') });
+      }
+    }
+  }
+
+  // --- מסגרות ועיטורי עמוד השער (כמו buildTitlePageLatex) ---
+  const titlePage = pages.find(p => p.type === 'shaar-main');
+  if (titlePage) {
+    if (titleStyle === 'double_frame' || titleStyle === 'ornate_frame') {
+      const m1 = 0.3 * CM_TO_PX, m2 = m1 + 0.55 * CM_TO_PX;
+      addDeco(titlePage, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-title-frame', slot: 'tf1', zOrder: 10, ink: { type: 'rect', color: [0.15, 0.15, 0.15] }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, [0.15, 0.15, 0.15], 'stroke') });
+      addDeco(titlePage, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-title-frame', slot: 'tf2', zOrder: 10, ink: { type: 'rect', color: [0.55, 0.55, 0.55] }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.55, 0.55, 0.55], 'stroke') });
+    }
+    if (titleStyle === 'ornate_frame') {
+      // שורת חוטים ומעויצים מעל ומתחת לשער — כמו הגרסה המקורית
+      const yRule1 = G.PAGE_H * 0.095, yRule2 = G.PAGE_H * 0.93;
+      const rw = G.PAGE_W * 0.38;
+      for (const [label, yr] of [['tfo-1', yRule1], ['tfo-2', yRule2]]) {
+        const cy = yr + 3;
+        addDeco(titlePage, { x: G.PAGE_W / 2 - rw - 26, y: cy, w: rw, h: 1, kind: 'torah-title-orn', slot: label + 'l', zOrder: 10, ink: { type: 'rect', color: [0.65, 0.65, 0.65] }, pdfOps: mkRect(pageHPx, G.PAGE_W / 2 - rw - 26, cy, rw, 1, [0.65, 0.65, 0.65], 'fill') });
+        addDeco(titlePage, { x: G.PAGE_W / 2 + 26, y: cy, w: rw, h: 1, kind: 'torah-title-orn', slot: label + 'r', zOrder: 10, ink: { type: 'rect', color: [0.65, 0.65, 0.65] }, pdfOps: mkRect(pageHPx, G.PAGE_W / 2 + 26, cy, rw, 1, [0.65, 0.65, 0.65], 'fill') });
+      }
+    }
+    if (titleStyle === 'minimal') {
+      const rw = G.PAGE_W * 0.28;
+      const y1 = G.PAGE_H * 0.13, y2 = G.PAGE_H * 0.33;
+      for (const [label, yr] of [['tfm-1', y1], ['tfm-2', y2]]) {
+        addDeco(titlePage, { x: G.PAGE_W / 2 - rw / 2, y: yr, w: rw, h: 1, kind: 'torah-title-orn', slot: label, zOrder: 10, ink: { type: 'rect', color: [0.45, 0.45, 0.45] }, pdfOps: mkRect(pageHPx, G.PAGE_W / 2 - rw / 2, yr, rw, 1, [0.45, 0.45, 0.45], 'fill') });
+      }
+    }
+  }
+}
+
+// ---------- 8) איסוף מספרי עמודים לפי סימן מה-PageModel ----------
+function collectSimanFolios(pageModel) {
+  const map = new Map();
+  let i = 0;
+  for (const p of (pageModel.pages || [])) {
+    if (p.type !== 'sign-open') continue;
+    i++;
+    const folioText = p.folio && p.folio.text ? String(p.folio.text) : String(i);
+    map.set(i, folioText);
+  }
+  return map;
+}
+
+// ---------- 9) הרינדור המלא ----------
+async function renderBook(context, opts = {}) {
+  const config = context.config || {};
+  const geoSpec = configToGeometrySpec(config);
+  global.__TORAH_GEOMETRY_SPEC = geoSpec;
+  global.__TORAH_SHAAR_SPEC = configToShaarSpec(config);
+
+  // טעינת המנוע — רק אחרי הצבת המפרטים (הקבועים מפורקים בזמן ה-require)
+  const pipeline = require('./red-engine/core/pipeline');
+  const { getDefaultSettings } = require('./red-engine/core/settings-registry');
+  const { exportPdfFromModel } = require('./red-engine/output/export-api');
+  const measureApi = require('./red-engine/typography/measure-api');
+
+  const pair = resolveFontPair(config);
+  const fonts = registerTorahFonts(measureApi, pair);
+  const bodyBytes = fs.readFileSync(path.join(FONTS_DIR, pair.body.reg));
+
+  const settings = { ...getDefaultSettings(), ...configToRedSettings(config, fonts, geoSpec) };
+
+  const log = opts.log || (() => {});
+
+  // מעבר ראשון — עימוד ללא מספרי עמודים במפתח
+  log('מעבר 1: עימוד ראשוני (מיקום סימנים ועמודים)...');
+  const src1 = buildRedSource(context, {});
+  const t0 = Date.now();
+  const result1 = pipeline.typeset(src1, settings, {});
+  log(`  הושלם: ${result1.pageModel.pages.length} עמודים (${((Date.now() - t0) / 1000).toFixed(1)} שניות)`);
+
+  const simanPages = collectSimanFolios(result1.pageModel);
+
+  // מעבר שני — מפתח עניינים עם מספרי עמודים (כמו שתי ההרצות של LuaLaTeX)
+  log('מעבר 2: עימוד סופי כולל מפתח העניינים...');
+  const src2 = buildRedSource(context, { simanPages });
+  let result;
+  if (src2 === src1) {
+    result = result1;
+  } else {
+    const t1 = Date.now();
+    result = pipeline.typeset(src2, settings, {});
+    log(`  הושלם: ${result.pageModel.pages.length} עמודים (${((Date.now() - t1) / 1000).toFixed(1)} שניות)`);
+  }
+
+  // עיטורי המשך (תיבת שאלה, מסגרות, עיטורי סיום)
+  decorateTorah(result.pageModel, config, geoSpec, bodyBytes);
+
+  // ייצוא PDF
+  log('ייצוא PDF (גופנים מוטמעים, סימניות, קישורי תוכן)...');
+  const exp = exportPdfFromModel(result.pageModel, settings, bodyBytes, fonts.bodyFont, {});
+  if (!exp.ok) throw new Error('ייצוא ה-PDF נכשל: ' + exp.error);
+
+  return {
+    pdfBytes: Buffer.from(exp.bytes),
+    pages: result.pageModel.pages.length,
+    simanPages,
+    result,
+    src: src2,
+    fonts,
+  };
+}
+
+module.exports = { configToGeometrySpec, configToShaarSpec, resolveFontPair, registerTorahFonts, latexToRedLine, latexToPlain, configToRedSettings, buildRedSource, decorateTorah, renderBook, collectSimanFolios, hebrewNumeral, sanitizeForRed, FN_OPEN, FN_CLOSE, CM_TO_PX, PT_TO_PX, r2, getActivePageDimensions, clampNum };
