@@ -1,0 +1,351 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[
+  paperwidth=18.2cm,
+  paperheight=25.7cm,
+  inner=2.6cm,
+  outer=2.4cm,
+  top=2.6cm,
+  bottom=2.4cm,
+  headheight=16pt,
+  headsep=14pt
+]{geometry}
+
+\usepackage[bidi=basic, layout=lists.tabular]{babel}
+\babelprovide[import, main]{hebrew}
+\babelfont{rm}[Path=./fonts/, Script=Hebrew, Renderer=HarfBuzz, BoldFont=FrankRuhlLibre-Bold.ttf]{FrankRuhlLibre-Regular.ttf}
+
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdftitle={מעט צרי}
+}
+
+% --- מנוע גימטריה עברית ב-Lua (ט"ו, ט"ז, וצירופים חריגים) ---
+\directlua{
+  function hebrew_gematria(num, gershayim)
+    num = tonumber(num) or 0
+    if num <= 0 then return tostring(num) end
+    local n = math.floor(num)
+    local chars = {}
+    local hundreds = {{400,"ת"},{300,"ש"},{200,"ר"},{100,"ק"}}
+    local tens = {{90,"צ"},{80,"פ"},{70,"ע"},{60,"ס"},{50,"נ"},{40,"מ"},{30,"ל"},{20,"כ"},{10,"י"}}
+    local ones = {{9,"ט"},{8,"ח"},{7,"ז"},{6,"ו"},{5,"ה"},{4,"ד"},{3,"ג"},{2,"ב"},{1,"א"}}
+
+    for _, p in ipairs(hundreds) do
+      while n >= p[1] do
+        table.insert(chars, p[2])
+        n = n - p[1]
+      end
+    end
+    if n == 15 then
+      table.insert(chars, "ט"); table.insert(chars, "ו"); n = 0
+    elseif n == 16 then
+      table.insert(chars, "ט"); table.insert(chars, "ז"); n = 0
+    else
+      for _, p in ipairs(tens) do
+        if n >= p[1] then table.insert(chars, p[2]); n = n - p[1]; break end
+      end
+      for _, p in ipairs(ones) do
+        if n >= p[1] then table.insert(chars, p[2]); n = n - p[1]; break end
+      end
+    end
+
+    local raw = table.concat(chars)
+    local fixes = {
+      ["רע"] = {"ע","ר"},
+      ["רעה"] = {"ע","ר","ה"},
+      ["רצח"] = {"ר","ח","צ"},
+      ["שמד"] = {"ש","ד","מ"}
+    }
+    if fixes[raw] then
+      chars = fixes[raw]
+    end
+
+    if not gershayim then
+      return table.concat(chars)
+    end
+    local cnt = 0
+    for _ in ipairs(chars) do cnt = cnt + 1 end
+    if cnt == 0 then
+      return ""
+    elseif cnt == 1 then
+      return chars[1] .. "'"
+    else
+      local last = table.remove(chars)
+      return table.concat(chars) .. '"' .. last
+    end
+  end
+}
+
+\newcommand{\hebgem}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, false))}}
+\newcommand{\hebgemg}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, true))}}
+
+% מספור עמודים והערות שוליים בגימטריה
+\renewcommand{\thepage}{\hebgem{\value{page}}}
+\renewcommand{\thefootnote}{\hebgem{\value{footnote}}}
+
+% וידוא סדר טורים מימין לשמאל ב-multicol
+\makeatletter
+% babel handles RTL columns
+\makeatother
+
+\setlength{\columnsep}{0.65cm}
+\setlength{\multicolsep}{6pt plus 2pt minus 2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 1.5pt}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=300
+\displaywidowpenalty=300
+\emergencystretch=1.8em
+\tolerance=1600
+\flushcolumns
+
+% גודל גופן בסיסי
+\newcommand{\settorahfont}{\fontsize{12pt}{16.32pt}\selectfont}
+
+% הקטנת סוגריים (מראי מקומות)
+\newcommand{\tparen}[1]{{\fontsize{10.20pt}{13.80pt}\selectfont #1}}
+
+% עיצוב הערות שוליים בתחתית העמוד
+\renewcommand{\footnoterule}{\kern-3pt \hrule width 0.35\textwidth height 0.45pt \kern 4pt}
+\makeatletter
+\renewcommand{\@makefntext}[1]{%
+  \parindent 0pt%
+  \noindent\fontsize{8.50pt}{10.88pt}\selectfont
+  \textbf{\@thefnmark.}\ #1\par
+}
+\makeatother
+
+% כותרות רצות מתהפכות (ימין/שמאל) — עיצוב ספר תורני מוקפד
+\newcommand{\bookTitleText}{מעט צרי}
+\newcommand{\currentHalacha}{}
+\newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge$}\hspace{0.45em}}
+\newcommand{\headornament}{%
+  \hspace{0.55em}%
+  \raisebox{0.15ex}{\scriptsize$\blacklozenge$}%
+  \hspace{0.55em}%
+}
+\newcommand{\headrulefill}{\hspace{0.75em}\leaders\hrule height 0.95pt\hfill\hspace{0.75em}}
+
+\newcommand{\bookPageNoteText}{}
+\newcommand{\bookCopyrightText}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{%
+  \ifx\bookPageNoteText\empty\else
+    {\fontsize{8.5pt}{11pt}\selectfont\color{black!75}\bookPageNoteText}%
+    \ifx\bookCopyrightText\empty\else\quad\cdot\quad\fi
+  \fi
+  \ifx\bookCopyrightText\empty\else
+    {\fontsize{8.5pt}{11pt}\selectfont\color{black!65}\bookCopyrightText}%
+  \fi
+}
+\fancyhead[RO]{%
+  \makebox[\textwidth][s]{%
+    \fontsize{11.5pt}{14pt}\selectfont
+    \textbf{\bookTitleText}%
+    \ifx\currentHalacha\empty\else\headornament{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\fi
+    \headrulefill
+    \textbf{\thepage}%
+  }%
+}
+\fancyhead[LE]{%
+  \makebox[\textwidth][s]{%
+    \fontsize{11.5pt}{14pt}\selectfont
+    \textbf{\thepage}%
+    \headrulefill
+    \ifx\currentHalacha\empty\else{\fontsize{10.5pt}{13pt}\selectfont\currentHalacha}\headornament\fi
+    \textbf{\bookTitleText}%
+  }%
+}
+
+% עיטור סיום סימן
+\newcommand{\torahornament}{%
+  \par\nopagebreak\vspace{0.55em}%
+  \begin{center}%
+    \raisebox{2.2pt}{\color{black!65}\rule{1.2cm}{0.45pt}}%
+    \hspace{5pt}%
+    \raisebox{1.2pt}{\rotatebox{45}{\color{black!75}\rule{2.6pt}{2.6pt}}}%
+    \hspace{5pt}%
+    \raisebox{0.2pt}{\rotatebox{45}{\rule{4.6pt}{4.6pt}}}%
+    \hspace{5pt}%
+    \raisebox{1.2pt}{\rotatebox{45}{\color{black!75}\rule{2.6pt}{2.6pt}}}%
+    \hspace{5pt}%
+    \raisebox{2.2pt}{\color{black!65}\rule{1.2cm}{0.45pt}}%
+  \end{center}%
+  \vspace{0.7em}%
+}
+
+% --- פסקאות "תג": חלון (2 שורות) + שורה אחרונה ממורכזת ---
+\newsavebox{\chalonbox}
+\newcommand{\torahpar}[2]{%
+  \par\addvspace{0.48em plus 3pt minus 1pt}%
+  \begingroup
+    \settorahfont
+    \clubpenalty=10000
+    \sbox{\chalonbox}{\textbf{\fontsize{13.92pt}{16.32pt}\selectfont #1}\hspace{0.48em}}%
+    \hangindent=\wd\chalonbox
+    \hangafter=-2
+    \leftskip=0pt plus 0.5fil
+    \rightskip=0pt plus -0.5fil
+    \parfillskip=0pt plus 1fil
+    \noindent\hspace*{-\wd\chalonbox}\usebox{\chalonbox}#2\par
+  \endgroup
+}
+
+% פסקה קצרה (1-2 שורות) — פתיחה מודגשת ללא הזחת חלון בשורה השנייה, עם מרכוז שורה אחרונה לרוחב כל הטור
+\newcommand{\torahshortpar}[2]{%
+  \par\addvspace{0.48em plus 2pt minus 1pt}%
+  \begingroup
+    \settorahfont
+    \leftskip=0pt plus 0.5fil
+    \rightskip=0pt plus -0.5fil
+    \parfillskip=0pt plus 1fil
+    \noindent\textbf{\fontsize{13.92pt}{16.32pt}\selectfont #1}\hspace{0.48em}#2\par
+  \endgroup
+}
+
+% כותרת משנה ממורכזת בתוך הטור (גודל אחיד ומודגש)
+\newcommand{\torahsubhead}[1]{%
+  \par\addvspace{0.85em plus 3pt minus 1pt}%
+  {\centering\textbf{\fontsize{12.96pt}{16.32pt}\selectfont #1}\par}%
+  \nopagebreak\vspace{0.25em}%
+}
+
+% חלק בספר (שער משנה)
+\newcommand{\torahpart}[1]{%
+  \clearpage
+  \gdef\currentHalacha{}%
+  \vspace*{0.8cm}%
+  \begin{center}%
+    \textbf{\fontsize{19pt}{24pt}\selectfont #1}%
+  \end{center}%
+  \vspace{0.5cm}%
+}
+
+% כותרת הלכות (גופן מוגדל ורווח מדויק ללא פער מיותר)
+\newcommand{\torahhalacha}[1]{%
+  \par\needspace{9\baselineskip}%
+  \gdef\currentHalacha{#1}%
+  \vspace{0.5em}%
+  {\centering\textbf{\fontsize{17.5pt}{21pt}\selectfont #1}\par}%
+  \nopagebreak\vspace{0.35em}%
+}
+
+% כותרת סימן + שאלה + תשובה
+\newcounter{siman}
+\newcommand{\simanheader}[3]{%
+  \par\refstepcounter{siman}%
+  \label{#1}%
+  \needspace{8\baselineskip}%
+  \vspace{0.25em}%
+  {\centering
+    \textbf{\fontsize{13.5pt}{17pt}\selectfont \hebgemg{\value{siman}}}\par
+    \if\relax\detokenize{#2}\relax\else
+      \vspace{0.65em}%
+      \textbf{\fontsize{12.5pt}{16pt}\selectfont שאלה:}\par
+      \vspace{0.65em}%
+      \begin{minipage}{0.82\textwidth}%
+        \fontsize{12pt}{16.8pt}\selectfont\bfseries
+        \leftskip=0pt plus 0.5fil
+        \rightskip=0pt plus -0.5fil
+        \parfillskip=0pt plus 1fil
+        #2\par
+      \end{minipage}\par
+      \vspace{1.2em}%
+    \fi
+    \textbf{\fontsize{11.5pt}{15pt}\selectfont תשובה:}\par}%
+  \nopagebreak\vspace{0.65em}%
+}
+
+% שורות תוכן עניינים
+\newcommand{\tocpart}[1]{%
+  \par\vspace{0.65em}%
+  \begin{center}\textbf{\fontsize{13.5pt}{17pt}\selectfont #1}\end{center}%
+  \vspace{0.15em}%
+}
+\newcommand{\tochalacha}[2]{%
+  \par\vspace{0.45em}\nopagebreak
+  \noindent\textbf{\fontsize{11.5pt}{15pt}\selectfont #1}\hspace{0.4em}\dotfill\hspace{0.4em}\textbf{\pageref{#2}}\par
+}
+\newcommand{\tocsiman}[3]{%
+  \par\vspace{0.15em}%
+  \noindent\hspace*{1em}\textbf{#1.}\ #2\hspace{0.4em}\dotfill\hspace{0.4em}\pageref{#3}\par
+}
+
+\begin{document}
+\settorahfont
+
+
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2.5cm}
+  {\fontsize{15pt}{20pt}\selectfont שאלות ותשובות}\\[0.5cm]
+  {\fontsize{36pt}{42pt}\selectfont\textbf{מעט צרי}}\\[0.5cm]
+  {\fontsize{15pt}{20pt}\selectfont עיונים וביאורים וברורי דין בשו"ע חושן משפט}\\[1.5cm]
+  \torahornament
+  \vspace{1.2cm}
+  {\fontsize{13pt}{18pt}\selectfont בעזר החונן לאדם דעת}\\[0.35cm]
+  {\fontsize{16pt}{20pt}\selectfont\textbf{אליהו הכהן כץ}}
+\end{center}
+\clearpage
+
+
+\gdef\currentHalacha{תוכן העניינים}
+\begin{center}
+  \textbf{\fontsize{18pt}{22pt}\selectfont תוכן העניינים}
+\end{center}
+\vspace{0.5em}
+
+\tocpart{חושן משפט}
+\tochalacha{הלכות אבידה ומציאה}{hal:1}
+\tocsiman{א}{אברך שהחזיר אבידה}{sim:1}
+\clearpage
+
+\torahpart{חושן משפט}
+\torahhalacha{הלכות אבידה ומציאה}\label{hal:1}
+\simanheader{sim:1}{מצא עגלה בדרך לכולל. ואם יביא את העגלה יאחר לכולל. האם חייב להשיב את העגלה}{}
+\begin{multicols}{2}
+\torahpar{כתב}{השולחן ערוך \tparen{(חו"מ רסה א)} 'הרואה אבידה חייב להחזיר בחנם, אם הוא בטל. אבל אם היה עוסק במלאכה ובטל ממלאכתו ששוה דינר, והחזיר אבדה ששוה מאה דינר, לא יאמר לו: תן לי דינר שהפסדתי, אלא נותן לו שכרו כפועל בטל שיבטל מאותה מלאכה שהיה עוסק בה. הגה: ויש מפרשים כפועל בטל כפי מה שרוצה לבטל ולהתעסק בהשבתה, כגון שהיה עוסק במלאכה שנותנין עליה ד' דינרין, ואם היה בטל לגמרי נוטל דינר, ולהתעסק בהשבתה נוטל שני דינרין, צריך ליתן ב' דינרין, אף על פי שמגיע לו דינר בשכר ההשבה. ואם שכר ההשבה הוא יותר ממלאכתו, א"צ ליתן לו רק כדי שכר מלאכתו. והא דמותר ליקח שכר השבה, היינו שאין הבעלים שם ועשה מעצמו והשיב, אבל אם שם הבעלים ולא התנה, איהו דאפסיד אנפשיה ואין לו אלא כפועל בטל לגמרי, ולא מה שהיה נוטל לטרוח בהשבתה \tparen{(טור)}. ואם התנה עם הבעלים או בפני ב"ד שיטול מה שיפסיד, והרשוהו, ה"ז נוטל. \tparen{( וצריך להשיב, מאחר שרוצין לשלם דמי הפסדו, וגם הם מחוייבים ליתן לו כל מה שפסקו, אפילו אם פסקו לו יותר מן הראוי)} \tparen{(טור)}. ואם אין שם בעלים ולא ב"ד, שלו קודם'.}
+\torahsubhead{שכר לימוד תורה}
+\torahpar{איתא}{בגמרא \tparen{(נדרים לו:)} 'מלמדו מדרש הלכות ואגדות אבל לא ילמדנו מקרא מקרא מ"ט לא ילמדנו משום דקמהני ליה מדרש נמי קמהני ליה אמר שמואל במקום שנוטלין שכר על המקרא ואין נוטלין שכר על המדרש מאי פסקא הא קמ"ל דאפילו במקום שנוטלין שכר על המקרא שרי למשקל על המדרש לא שרי למשקל מאי שנא מדרש דלא דכתיב ואותי צוה ה' בעת ההיא ללמד אתכם וכתיב ראה למדתי אתכם חוקים ומשפטים כאשר צוני ה' מה אני בחנם אף אתם נמי בחנם מקרא נמי בחנם רב אמר שכר שימור ורבי יוחנן אמר שכר פיסוק טעמים'.}
+\torahpar{כתב}{הר"ן \tparen{(שם)} ז"ל: 'ולענין הלכה קיימא לן הכי דעל המדרש לא שרי למשקל מיהו ה"מ שכר לימוד אבל אגר בטלה שרי - והכי איתא בירושלמי דגרסינן התם יכול אף על מקרא ותרגום כן ת"ל חוקים ומשפטים חוקים ומשפטים אתם מלמדים בחנם ואי אתם מלמדים בחנם מקרא ותרגום וכן חמי מתניא נסבין אגריהון אמר ר' יודן בר' ישמעאל שכר בטלן הם נוטלין'.}
+\torahpar{כתב}{הר"ן ז"ל: 'ורבי יוחנן אמר שכר פיסוק טעמים - שמלמדין להם טעמים דלאו מדאורייתא נינהו הלכך לא הוו בכלל חוקים ומשפטים ואיכא בין רב לרבי יוחנן ללמד מקרא לגדול דלא בעי שימור דלרב אסור דס"ל דפיסוק טעמים דאורייתא ולרבי יוחנן שרי משום שכר פיסוק טעמים הלכך לענין הלכה כיון דקיי"ל דרב ור' יוחנן הלכה כר' יוחנן נקטינן דאפי' מגדול שרי ליטול שכר על המקרא וכך הם דברי הרמב"ם ז"ל בפ"ו מהלכות נדרים'.}
+\torahpar{איתא}{בתוספות \tparen{(בכורות כט. ד"ה מה אני בחנם כו')} 'וא"ת ושחד לא תקח דכתב רחמנא \tparen{(שמות כג)} למה לי ולאו פירכא היא דתרי מילי נינהו כדמוכח בריש פ' בתרא דכתובות \tparen{(דף קה.)} דבתורת אגרא היינו שכר טרחו ובתורת שוחד היינו להשתדל לדונו יפה ולהפוך בזכותיה כדאמר התם אפי' לזכות את הזכאי ולחייב את החייב ואין לתמוה על דייני גזירות שבירושלים שהיו נוטלין שכרן מתרומת הלשכה דבלאו טעמא דאגר בטלה דמוכח שרי התם כיון דכל עסקם היה על זה ולא היו עוסקין בשום מלאכה שעל כרחם צריכין להתפרנס ומה שנוהגין עכשיו ללמוד תורה בשכר אם אין לו במה להתפרנס שרי ואפי' יש לו אם הוא שכר בטילה דמוכח שמניח כל עסקיו ומשא ומתן שלו מסתברא דחשיב מוכח יותר מקרנא דתהי חמרא ושקיל זוזא ועוד בקטנים שרי מטעם שימור ושכר פיסוק טעמים כדמוכח פרק אין בין המודר \tparen{(נדרים לז.)}'.}
+\torahpar{כתב}{השולחן ערוך \tparen{(יו"ד רמו ה)} 'מקום שנהגו ללמד תורה שבכתב בשכר, מותר ללמד בשכר, אבל תורה שבע"פ אסור ללמד בשכר. לא מצא מי שילמדנו בחנם, ילמוד בשכר. ואף על פי שהוצרך ללמוד בשכר, לא יאמר: כשם שלמדתי בשכר כך אלמד בשכר, אלא ילמד לאחרים בחנם. ומה שנהגו האידנא ללמד הכל בשכר, אם אין לו במה להתפרנס, שרי, ואפילו יש לו, אם הוא שכר בטלה דמוכח, שמניח כל עסקיו ומשאו ומתנו, שרי. \tparen{( וכל חידושי סופרים, דהיינו מה שנתקן מדרבנן, מותר ליטול שכר ללמדו)}. \tparen{(הגהות מיימוני פ"א)}'.}
+\torahshortpar{עלה}{שמותר לו ליקח שכר.}
+\torahpar{אם}{כן נראה לומר בדידן שביד לוקח האבידה לומר לבעל האבידה שישלם לו את השכר שהפסיד כתוצאה מכך שהגיע מאוחר לכולל.}
+\end{multicols}
+\torahornament
+
+
+\clearpage
+\gdef\currentHalacha{מפתח העניינים\headsepdot לפי אותיות}
+\begin{center}
+  \textbf{\fontsize{19pt}{23pt}\selectfont מפתח העניינים}\\[0.2em]
+  {\fontsize{11.5pt}{14.5pt}\selectfont לפי סדר האלף-בית}
+\end{center}
+\vspace{0.55em}
+\begin{multicols}{2}
+\fontsize{9.5pt}{13.2pt}\selectfont
+
+\par\noindent\nopagebreak{\centering\textbf{\fontsize{13pt}{16pt}\selectfont א}\par}\nopagebreak\vspace{0.3em}
+\par\noindent\textbf{אבידה ומציאה}\par\vspace{0.15em}
+\par\noindent\hspace*{0.7em}אברך שהחזיר אבידה\hspace{0.35em}\dotfill\hspace{0.35em}\textbf{א} (עמ' \pageref{sim:1})\par\vspace{0.12em}
+\end{multicols}
+
+\end{document}
