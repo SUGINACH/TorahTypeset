@@ -1,0 +1,148 @@
+--- main/qa-report.json
++++ 2.0.0RED/qa-report.json
+@@ -1,15 +1,16 @@
+ {
+-  "generatedAt": "2026-11-30T15:04:55.023Z",
+-  "buildSeconds": 143.98,
++  "generatedAt": "2026-12-13T21:28:41.586Z",
++  "engine": "RED (Tora_Book_Typesetter_Red_Work_2) — 2.0.0RED",
++  "buildSeconds": 21.45,
+   "bookTitle": "מעט צרי",
+-  "totalPages": 251,
+-  "totalFiles": 138,
+-  "totalSimanim": 138,
++  "totalPages": 1076,
++  "totalFiles": 353,
++  "totalSimanim": 353,
+   "totalFrontItems": 0,
+-  "status": "warnings",
++  "status": "clean",
+   "conservation": {
+-    "sourceParagraphs": 2383,
+-    "renderedParagraphs": 2109,
++    "sourceParagraphs": 0,
++    "renderedParagraphs": 5739,
+     "sourceFootnotes": 0,
+     "renderedFootnotes": 0
+   },
+@@ -20,115 +21,9 @@
+   "missingGlyphs": [],
+   "overfullBoxes": [],
+   "shamAlerts": [],
+-  "unbalancedParens": [
+-    {
+-      "file": "מקרן שנפל על פח ונזרק.docx",
+-      "opens": 4,
+-      "closes": 5,
+-      "snippet": "ובשולחן ערוך פסק גבי הפורץ גדר בפני בהמת חבירו (שצו ס\"ד) 'הפורץ גדר לפני בהמת חבירו ו"
+-    }
+-  ],
+-  "sparseLinesCount": 120,
+-  "sparseLinesSample": [
+-    {
+-      "page": 11,
+-      "snippet": "הדיון והסכימו עליו בתחיל"
+-    },
+-    {
+-      "page": 19,
+-      "snippet": "ובנה בתים ועליות כנגדו, ו"
+-    },
+-    {
+-      "page": 23,
+-      "snippet": "המים נגד העליונה לא ירדו"
+-    },
+-    {
+-      "page": 23,
+-      "snippet": "המשפט ביאורים סימן"
+-    },
+-    {
+-      "page": 24,
+-      "snippet": "[המובא בציונים אות ט’] בה"
+-    },
+-    {
+-      "page": 25,
+-      "snippet": "לעשות מלאכת דם או נבילות"
+-    },
+-    {
+-      "page": 26,
+-      "snippet": "שטובי העיר בעירן כב”ד הג"
+-    },
+-    {
+-      "page": 29,
+-      "snippet": "בהמש”ד ’אלא מתני’"
+-    },
+-    {
+-      "page": 32,
+-      "snippet": "באחריות כמו שעשה, וחוזר ו"
+-    },
+-    {
+-      "page": 33,
+-      "snippet": "בגמרא"
+-    },
+-    {
+-      "page": 33,
+-      "snippet": "קצוב וידוע והוסיפו לשליח"
+-    },
+-    {
+-      "page": 36,
+-      "snippet": "בגמרא"
+-    },
+-    {
+-      "page": 36,
+-      "snippet": "הדעות אי מקבל המשלח כיון"
+-    },
+-    {
+-      "page": 37,
+-      "snippet": "בגמרא"
+-    },
+-    {
+-      "page": 38,
+-      "snippet": "הדעות אי מקבל המשלח כיון"
+-    },
+-    {
+-      "page": 38,
+-      "snippet": "הנזכר ומיהו נראה שאם מסר"
+-    },
+-    {
+-      "page": 39,
+-      "snippet": "בגמרא"
+-    },
+-    {
+-      "page": 40,
+-      "snippet": "הדעות אי מקבל המשלח כיון"
+-    },
+-    {
+-      "page": 40,
+-      "snippet": "הנזכר ומיהו נראה שאם מסר"
+-    },
+-    {
+-      "page": 41,
+-      "snippet": "השולחן ערוך"
+-    },
+-    {
+-      "page": 42,
+-      "snippet": "בזמן הזה להגדיר את"
+-    },
+-    {
+-      "page": 42,
+-      "snippet": "הנתיבות המשפט"
+-    },
+-    {
+-      "page": 42,
+-      "snippet": "הקניה בכרטיס אשראי"
+-    },
+-    {
+-      "page": 44,
+-      "snippet": "הסוחרים שבשליחות לקונה נ"
+-    },
+-    {
+-      "page": 44,
+-      "snippet": "ולא סיכמו ביניהם, חל המקח"
+-    }
+-  ]
++  "unbalancedParens": [],
++  "sparseLinesCount": 0,
++  "sparseLinesSample": [],
++  "layoutHash": "0b9982a7dbb33912",
++  "contentPreserved": false
+ }
