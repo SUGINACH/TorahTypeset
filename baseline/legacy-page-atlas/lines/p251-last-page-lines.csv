@@ -1,0 +1,81 @@
+﻿page,zone,seq,x0,y0,x1,y1,baseline,width,size,sizes,font,fonts,flags,rtl,text
+251,header,1,412.99,47.61,442.21,59.07,56.17,29.22,11.46,11.46:7,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,מעט צרי
+251,header,2,295.99,48.35,406.68,58.81,56.17,110.69,10.46,10.46:23;6.97:2,FontbitLivorna,MSAM7;FontbitLivorna,4,0,♦מפתח העניינים ♦לפי אותיות
+251,header,3,68.03,47.61,80.49,59.07,56.17,12.47,11.46,11.46:3,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,רנא
+251,right,4,383.73,76.59,442.2,86.06,83.66,58.47,9.46,9.46:17,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שינוי מדעת המשאיל
+251,left,5,68.04,76.59,239.28,86.06,83.66,171.24,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שכר שדכנים ומתווכים . . . . . . . . . . . . . . . . נט (עמ’ קו(
+251,left,6,68.04,90.88,239.28,100.34,97.95,171.24,9.46,9.46:54,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שליח ששכר פועלים שלא כהוגן . . . . . . . . . יח (עמ’ לה(
+251,right,7,264.34,91.16,435.58,100.63,98.23,171.24,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,אחריות השואל . . . . . . . . . . . . . . . . . . . צא (עמ’ קסח(
+251,left,8,68.03,105.17,239.28,114.63,112.24,171.25,9.46,9.46:53,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,תשלום שכר לפי קצב העבודה . . . . . . . . . עג (עמ’ קלד(
+251,right,9,427.44,105.45,442.2,114.91,112.52,14.76,9.46,9.46:4,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שיער
+251,left,10,211.99,119.45,245.9,128.92,126.52,33.91,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות רכב
+251,right,11,264.33,120.02,435.58,129.48,127.09,171.25,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,בעלות האב . . . . . . . . . . . . . . . . . . . . . . קכו (עמ’ רכ(
+251,left,12,68.03,134.02,239.28,143.49,141.09,171.25,9.46,9.46:62,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חיוב קנס על פגם . . . . . . . . . . . . . . . . . . סב (עמ’ קיב(
+251,right,13,421.01,134.31,442.2,143.77,141.38,21.19,9.46,9.46:6,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות
+251,left,14,218.14,148.31,245.9,157.77,155.38,27.76,9.46,9.46:8,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכר דירה
+251,right,15,264.34,148.88,435.58,158.34,155.95,171.24,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,טענת מום בכלי מושכר . . . . . . . . . . . . . קכח (עמ’ רכז(
+251,left,16,68.04,162.88,239.28,172.34,169.95,171.24,9.46,9.46:53,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,תשלום עבור דיור שלא ברשות . . . . . . . . קלז (עמ’ רמא(
+251,right,17,264.34,163.16,435.58,172.63,170.23,171.24,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,קרקע ושכירות בתים . . . . . . . . . . . . . . . . . לז (עמ’ סח(
+251,left,18,217.95,177.17,245.9,186.63,184.24,27.96,9.46,9.46:8,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכר פועל
+251,right,19,408.8,177.45,442.2,186.91,184.52,33.4,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות בית
+251,left,20,68.04,191.74,239.28,201.2,198.81,171.24,9.46,9.46:48,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,הבטחת תשלום מופרז בשעת סכנה . . . . . עה (עמ’ קלט(
+251,right,21,264.34,192.02,435.58,201.48,199.09,171.24,9.46,9.46:48,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,השכרת משנה שלא מדעת בעל הבית . . . . קלז (עמ’ רמא(
+251,left,22,204.14,206.02,245.9,215.49,213.09,41.77,9.46,9.46:12,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכר פועל בטל
+251,right,23,264.33,206.31,435.58,215.77,213.38,171.25,9.46,9.46:58,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,טענת מקח טעות ברעש . . . . . . . . . . . . . . . יב (עמ’ כד(
+251,right,24,404.34,220.59,442.2,230.06,227.66,37.86,9.46,9.46:11,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות בתים
+251,left,25,68.04,220.59,239.28,230.06,227.66,171.24,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,בהשבת אבידה . . . . . . . . . . . . . . . . . . . . . . נ (עמ’ צא(
+251,left,26,211.44,234.88,245.9,244.34,241.95,34.46,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכר פועלים
+251,right,27,264.33,235.16,435.58,244.63,242.23,171.25,9.46,9.46:58,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,ביטול השכירות מחמת אונס . . . . . . . . . . . . סו (עמ’ קיז(
+251,right,28,264.33,249.45,435.58,258.91,256.52,171.25,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,הפרת תנאי בביטוח הנכס . . . . . . . . . . . . קלא (עמ’ רלג(
+251,left,29,68.04,249.45,239.28,258.91,256.52,171.24,9.46,9.46:54,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שלא עבד מחמת אונס . . . . . . . . . . קלה (עמ’ רלט(
+251,right,30,264.33,263.74,435.58,273.2,270.81,171.25,9.46,9.46:50,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חובת תשלום שכירות בזמן שאינו יכול לדור . נה (עמ’ צח(
+251,left,31,213.29,263.74,245.9,273.2,270.81,32.61,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שליח ציבור
+251,right,32,264.34,278.02,435.58,287.49,285.09,171.24,9.46,9.46:66,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שינוי נסיבות . . . . . . . . . . . . . . . . . . . . . . קל (עמ’ רל(
+251,left,33,68.03,278.31,239.28,287.77,285.38,171.25,9.46,9.46:59,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,החלפת חזן בחפץ הקהל . . . . . . . . . . . . . . . נז (עמ’ קב(
+251,right,34,264.34,292.31,435.58,301.77,299.38,171.24,9.46,9.46:49,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שיפוץ הדירה במהלך תקופת השכירות . . . קלג (עמ’ רלו(
+251,left,35,223.79,292.59,245.9,302.06,299.66,22.11,9.46,9.46:6,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שליחות
+251,right,36,264.33,306.59,435.58,316.06,313.67,171.24,9.46,9.46:63,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שנה מעוברת . . . . . . . . . . . . . . . . . . . . . סד (עמ’ קיד(
+251,left,37,68.04,307.16,239.28,316.63,314.23,171.24,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חריגה מהוראות המשלח . . . . . . . . . . . . . . יח (עמ’ לה(
+251,right,38,264.34,320.88,435.58,330.35,327.95,171.24,9.46,9.46:55,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,תנאי שבעל פה כנגד שטר . . . . . . . . . . . קלב (עמ’ רלד(
+251,left,39,68.04,321.45,239.28,330.91,328.52,171.24,9.46,9.46:62,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,מותר המעות והרווחים . . . . . . . . . . . . . . . . . כ (עמ’ לז(
+251,right,40,406.02,335.17,442.2,344.63,342.24,36.18,9.46,9.46:11,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות חנות
+251,left,41,68.04,335.74,239.28,345.2,342.81,171.24,9.46,9.46:63,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,קנייה עבור חברו . . . . . . . . . . . . . . . . . . . כב (עמ’ מא(
+251,right,42,264.33,349.74,435.58,359.2,356.81,171.25,9.46,9.46:51,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,מניעת תשלום עקב אי-קיום תנאים . . . . . קלא (עמ’ רלג(
+251,left,43,68.03,350.02,239.28,359.49,357.09,171.25,9.46,9.46:58,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שכר שליח שביצע פעולתו . . . . . . . . . . . . . . פ (עמ’ קנ(
+251,right,44,399.11,364.02,442.2,373.49,371.1,43.09,9.46,9.46:13,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שכירות פועלים
+251,left,45,68.03,364.31,239.28,373.77,371.38,171.25,9.46,9.46:60,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שליח חינם שחזר בו . . . . . . . . . . . . . . . . עב (עמ’ קלא(
+251,right,46,264.34,378.59,435.58,388.06,385.67,171.24,9.46,9.46:62,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,אונס ומכת מדינה . . . . . . . . . . . . . . . . . . עו (עמ’ קמא(
+251,left,47,68.04,378.59,239.28,388.06,385.67,171.24,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,שליחות קטן . . . . . . . . . . . . . . . . . . . . . . לד (עמ’ סב(
+251,right,48,264.33,392.88,435.58,402.34,399.95,171.25,9.46,9.46:59,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דייק תיווך ושיעור השכר . . . . . . . . . . . . . עח (עמ’ קמה(
+251,left,49,68.04,392.88,239.28,402.34,399.95,171.24,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,תוספת שכר או הנחה לשליח . . . . . . . . . . . . יט (עמ’ לו(
+251,right,50,264.34,407.17,435.58,416.63,414.24,171.24,9.46,9.46:65,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דין אונס הפועל . . . . . . . . . . . . . . . . . . . . עד (עמ’ קלו(
+251,left,51,205.04,407.17,245.9,416.63,414.24,40.86,9.46,9.46:11,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שמירת חפצים
+251,right,52,264.34,421.45,435.58,430.92,428.52,171.24,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דין פועל שחזר בו . . . . . . . . . . . . . . . . . סט (עמ’ קכח(
+251,left,53,68.03,421.74,239.28,431.2,428.81,171.25,9.46,9.46:51,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,אחריות שומרים בהופעה בית ספרית . . . . . פה (עמ’ קנו(
+251,right,54,264.33,435.74,435.58,445.2,442.81,171.25,9.46,9.46:67,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דיני אומנים . . . . . . . . . . . . . . . . . . . . . . . סא (עמ’ קי(
+251,left,55,173.99,436.02,245.9,445.49,443.1,71.91,9.46,9.46:21,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,שמירת רכב ותנאי תשלום
+251,right,56,264.33,450.03,435.58,459.49,457.1,171.25,9.46,9.46:56,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,הפסקת עבודה מחמת אונס . . . . . . . . . . . . סז (עמ’ קכג(
+251,left,57,68.04,450.59,239.28,460.06,457.67,171.24,9.46,9.46:62,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,המתנה לגרר . . . . . . . . . . . . . . . . . . . . קכט (עמ’ רכח(
+251,right,58,264.33,464.31,435.58,473.78,471.38,171.24,9.46,9.46:54,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,הפסקת שכירות באמצע הדרך . . . . . . . . . . סג (עמ’ קיג(
+251,left,59,153.84,468.9,160.1,481.85,478.58,6.27,12.95,12.95:1,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,ת
+251,right,60,264.33,478.6,435.58,488.06,485.67,171.25,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,התחייבות האב לשכירות בנו . . . . . . . . . . . סד (עמ’ קיד(
+251,left,61,201.32,487.5,245.91,496.96,494.57,44.59,9.46,9.46:12,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,תוספת במושכר
+251,right,62,264.33,492.89,435.58,502.35,499.96,171.25,9.46,9.46:62,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חובות המטפל . . . . . . . . . . . . . . . . . . . . סח (עמ’ קכו(
+251,left,63,68.04,502.07,239.28,511.53,509.14,171.24,9.46,9.46:55,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,סירוב השוכר לתשלום נוסף . . . . . . . . . . קלד (עמ’ רלח(
+251,right,64,264.34,507.17,435.58,516.64,514.24,171.24,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חזרה מן המלאכה . . . . . . . . . . . . . . . . . . עב (עמ’ קלא(
+251,left,65,164.19,516.35,245.91,525.82,523.42,81.72,9.46,9.46:25,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,תחילתו בפשיעה וסופו באונס
+251,right,66,264.33,521.46,435.58,530.92,528.53,171.25,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,טעות במסגרת השירות . . . . . . . . . . . . . . פב (עמ’ קנב(
+251,left,67,68.04,530.92,239.28,540.39,537.99,171.24,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דיני שומרים . . . . . . . . . . . . . . . . . . . . . צא (עמ’ קסח(
+251,right,68,264.34,535.74,435.58,545.21,542.82,171.24,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,מנהג המדינה . . . . . . . . . . . . . . . . . . . . . סה (עמ’ קטז(
+251,left,69,231.66,545.21,245.91,554.67,552.28,14.24,9.46,9.46:5,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,תיווך
+251,right,70,264.33,550.03,435.58,559.5,557.1,171.25,9.46,9.46:60,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,מעשה שלא הצליח . . . . . . . . . . . . . . . . . . נח (עמ’ קד(
+251,left,71,68.03,559.78,239.28,569.24,566.85,171.25,9.46,9.46:56,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,דמי תיווך בשינוי היקף העסקה . . . . . . . . . עח (עמ’ קמה(
+251,right,72,264.33,564.32,435.58,573.78,571.39,171.25,9.46,9.46:52,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שהלך למלאכתו ולא מצאה . . . . . . . . ע (עמ’ קכט(
+251,left,73,213.61,574.07,245.91,583.53,581.14,32.29,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,תנאי בממון
+251,right,74,264.33,578.6,435.58,588.07,585.67,171.24,9.46,9.46:60,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שחזר מחמת אונס . . . . . . . . . . . . . . . . פ (עמ’ קנ(
+251,left,75,68.03,588.64,239.28,598.1,595.71,171.25,9.46,9.46:61,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,תוקף קנין על קבלת פסול . . . . . . . . . . . . . . . ג (עמ’ יב(
+251,right,76,264.34,592.89,435.58,602.36,599.96,171.24,9.46,9.46:63,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שחלה . . . . . . . . . . . . . . . . . . . . . . עא (עמ’ קל(
+251,left,77,208.3,602.92,245.91,612.39,609.99,37.6,9.46,9.46:10,FontbitLivorna-Bold,FontbitLivorna-Bold,20,0,תפיסת הפקר
+251,right,78,264.33,607.18,435.58,616.64,614.25,171.25,9.46,9.46:64,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שלא עבד . . . . . . . . . . . . . . . . . . . . . נז (עמ’ קב(
+251,left,79,68.03,617.49,239.28,626.96,624.56,171.25,9.46,9.46:57,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,חצר וקרקע שאינה של אדם . . . . . . . . . . . . . ח (עמ’ יט(
+251,right,80,264.33,621.46,435.58,630.93,628.53,171.25,9.46,9.46:55,FontbitLivorna,FontbitLivorna;FontbitLivorna-Bold,4,0,פועל שלא עבד מחמת אונס . . . . . . . . . . . עז (עמ’ קמד(

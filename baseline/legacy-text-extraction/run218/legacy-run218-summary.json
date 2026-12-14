@@ -1,0 +1,104 @@
+{
+ "pdf": "/home/z/my-project/work/baseline/run-main-218/book.pdf",
+ "label": "legacy-run218",
+ "pages": 424,
+ "kinds": {
+  "title": 1,
+  "blank": 1,
+  "toc": 9,
+  "body": 400,
+  "index": 13
+ },
+ "page_size": {
+  "w": 515.91,
+  "h": 728.5
+ },
+ "text_edges": {
+  "odd": {
+   "L": 68.03,
+   "R": 442.2,
+   "rcol_x0": 264.33,
+   "lcol_x1": 245.9,
+   "gutter": 18.43,
+   "G": 255.12,
+   "colw": 177.87
+  },
+  "even": {
+   "L": 73.7,
+   "R": 447.87,
+   "rcol_x0": 269.99,
+   "lcol_x1": 251.57,
+   "gutter": 18.42,
+   "G": 260.78,
+   "colw": 177.88
+  }
+ },
+ "header_rule": {
+  "y": 55.69,
+  "x0_odd": 89.6,
+  "x1_odd": 334.79,
+  "x0_even": 181.11,
+  "x1_even": 426.95
+ },
+ "body": {
+  "pages": 400,
+  "right_top": 83.66,
+  "right_bottom": 650.45,
+  "right_bottom_max": 666.2,
+  "left_top": 83.66,
+  "left_bottom": 648.76,
+  "left_bottom_max": 662.34,
+  "right_pitch": 16.26,
+  "left_pitch": 16.26,
+  "right_lines_median": 27.0,
+  "left_lines_median": 27.0,
+  "right_lines_max": 36,
+  "left_lines_max": 36,
+  "imbalance_pt_median_all": 0.55,
+  "siman_end_pages": {
+   "n": 207,
+   "imbalance_pt_median": 0.23,
+   "imbalance_pt_p90_abs": 28.84
+  },
+  "continuation_pages": {
+   "n": 193,
+   "imbalance_pt_median": 0.95,
+   "imbalance_pt_p90_abs": 22.7
+  },
+  "pages_single_column": 0,
+  "pages_with_overflow": 3,
+  "pages_overfull_column": 0,
+  "overfull_pt_max": 0,
+  "lowest_glyph_bottom_max": 669.04,
+  "bottom_whitespace_min": 59.47,
+  "gap_median_pt": 2.82,
+  "gap_p90_pt": 4.33,
+  "gap_p99_pt": 5.82,
+  "gap_max_pt": 12.76,
+  "lead_gap_median_pt": 5.75,
+  "gap_over_1em_pct_median": 0.0,
+  "gap_over_1em_pct_max": 0.94,
+  "chars_per_long_line_right": 33.5,
+  "chars_per_long_line_left": 33.55
+ },
+ "elements": {
+  "ornament": 218,
+  "part_title": 2,
+  "halacha_title": 42,
+  "siman_heading": 217,
+  "question_box": 215,
+  "subhead": 394
+ },
+ "totals": {
+  "side_note_lines": 3732,
+  "bold_lead_lines": 217,
+  "niqqud_chars": 0,
+  "geresh_like": 6717,
+  "gershayim_like": 9925,
+  "maqaf_chars": 0,
+  "hyphen_chars": 321,
+  "paren_chars": 8231,
+  "pages_with_footnote_rule": 0,
+  "pages_with_small_text_le_9pt": 0
+ }
+}

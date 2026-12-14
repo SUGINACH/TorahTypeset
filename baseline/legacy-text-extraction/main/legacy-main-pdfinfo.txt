@@ -1,0 +1,22 @@
+Title:           מעט צרי
+Subject:         
+Keywords:        
+Author:          
+Creator:         LaTeX with hyperref
+Producer:        LuaTeX-1.24.0
+CreationDate:    Mon Nov 30 15:03:51 2026 UTC
+ModDate:         Mon Nov 30 15:03:51 2026 UTC
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           251
+Encrypted:       no
+Page size:       515.905 x 728.504 pts
+Page rot:        0
+File size:       1592065 bytes
+Optimized:       no
+PDF version:     1.5
