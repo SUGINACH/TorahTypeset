@@ -25,6 +25,9 @@ import re
 import sys
 from collections import Counter, OrderedDict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tt_secrets as SECRETS  # noqa: E402
+
 WT_MAIN, WT_2, WT_RED, OUT, TEXDIST, LOG = sys.argv[1:7]
 
 
@@ -317,8 +320,12 @@ order = sorted(rows.items(), key=lambda kv: (-kv[1]["used_in_main_book_tex_body"
 with open(os.path.join(OUT, "LEGACY_MACRO_INVENTORY.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(next(iter(order))[1].keys()))
     w.writeheader()
+    # a definition head may quote a default value verbatim (the copyright
+    # footer of build.js:82 contains an e-mail address): never reproduced, only masked
+    secrets = SECRETS.load_all([os.path.join(WT_MAIN, "config.json")],
+                               [os.path.join(WT_MAIN, "build.js")])
     for _, r in order:
-        w.writerow(r)
+        w.writerow({k: SECRETS.mask_text(str(v), secrets) for k, v in r.items()})
 
 # ---------------------------------------------------------------- markdown summary
 L = ["### מאקרו-יסוד: כל הפקודות והסביבות בשימוש בגוף `main/book.tex` (מיון לפי תדירות)", ""]
@@ -348,7 +355,7 @@ L.append("")
 L.append("קובצי TeX שנטענו בהידור הישן ושימשו לסיווג: " + ", ".join("`" + os.path.basename(p) + "`" for p in FILES))
 L.append("")
 with open(os.path.join(OUT, "stage1_macro_summary.md"), "w", encoding="utf-8") as f:
-    f.write("\n".join(L) + "\n")
+    f.write(SECRETS.mask_text("\n".join(L) + "\n", secrets))
 
 kinds = Counter(r["kind"] for _, r in order)
 unknown = [n for n, r in order if r["defined_by_loaded_tex_file"].startswith("unknown")]

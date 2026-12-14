@@ -23,9 +23,16 @@ import sys
 import unicodedata
 from collections import Counter, OrderedDict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tt_secrets as SECRETS  # noqa: E402
+
 REPO, WT_MAIN, WT_2, WT_RED, OUT = sys.argv[1:6]
 BRANCHES = ["main", "2", "2.0.0RED", "gh-pages"]
 WT = {"main": WT_MAIN, "2": WT_2, "2.0.0RED": WT_RED}
+# values that no output of this script may contain: the API key, the
+# copyright footer of the config files and the hard-coded default of build.js
+SECRETS_ALL = SECRETS.load_all([os.path.join(WT[b], "config.json") for b in ("main", "2", "2.0.0RED")],
+                               [os.path.join(WT[b], "build.js") for b in ("main", "2", "2.0.0RED")])
 SENSITIVE = re.compile(r"(?i)(api[_\-]?key|apikey|secret|token|password|passwd|credential)")
 MASK = "<מוסתר: ערך לא ריק>"
 VENDOR = ("miktex/", "node_modules/")
@@ -401,7 +408,10 @@ for k in all_keys:
 with open(os.path.join(OUT, "CONFIG_CATALOG.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(catalog_rows[0].keys()))
     w.writeheader()
-    w.writerows(catalog_rows)
+    # the default copyright footer (build.js:82) is a default value like any
+    # other, but it is never reproduced in our documents — only masked
+    secrets = SECRETS_ALL
+    w.writerows({k: SECRETS.mask_text(str(v), secrets) for k, v in row.items()} for row in catalog_rows)
 
 
 # ---------------------------------------------------------------- diffs (no secrets)
@@ -413,6 +423,8 @@ os.makedirs(DIFF_DIR, exist_ok=True)
 def save_diff(name, a_text, b_text, label_a, label_b):
     d = difflib.unified_diff(a_text.splitlines(), b_text.splitlines(), label_a, label_b, lineterm="", n=3)
     text = "\n".join(d)
+    # a changed line of the builders can quote the copyright default: masked, like in every other output
+    text = SECRETS.mask_text(text, SECRETS_ALL)
     with open(os.path.join(DIFF_DIR, name), "w", encoding="utf-8") as f:
         f.write(text if text else "(identical)\n")
     return text.count("\n+") , text.count("\n-")
@@ -640,7 +652,7 @@ for k in sorted(set(qa_main) | set(qa_red)):
     L.append(f"| `{k}` | {fm} | {fr} |")
 
 with open(os.path.join(OUT, "stage1_tables.md"), "w", encoding="-utf-8" if False else "utf-8") as f:
-    f.write("\n".join(L) + "\n")
+    f.write(SECRETS.mask_text("\n".join(L) + "\n", secrets))
 
 print(json.dumps({
     "provenance_rows": len(prov_rows), "config_keys": len(all_keys),

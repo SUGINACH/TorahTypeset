@@ -480,7 +480,7 @@
 | `hebrew_gematria` | lua-function (inside directlua/luacode in preamble) | yes | yes |  | function hebrew_gematria(num, gershayim) num = tonumber(num) or 0 if num <= 0 then return tostring(num) end |
 | `@makefnmark` | macro | yes | no |  | \\renewcommand{\\@makefnmark}{\\hbox{\\@textsuperscript{\\normalfont(\\@thefnmark)}}}' : ''} \renewcommand{\@makefntext}[1]{% \parindent 0pt% \noindent\fontsize{${fnFont… |
 | `@makefntext` | macro | yes | yes | 1 | \renewcommand{\@makefntext}[1]{% \parindent 0pt% \noindent\fontsize{${fnFontPt.toFixed(2)}pt}{${(fnFontPt * 1.28).toFixed(2)}pt}\selectfont \textbf{${fnMarkParens ? '(\\… |
-| `bookCopyrightText` | macro | yes | yes |  | \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText \|\| 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com').trim()) : ''}} ${… |
+| `bookCopyrightText` | macro | yes | yes |  | \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText \|\| '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>').trim()) : ''}} ${… |
 | `bookPageNoteText` | macro | yes | yes |  | \newcommand{\bookPageNoteText}{${config.showPageNote ? escapeLatex((config.pageNote \|\| '').trim()) : ''}} \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? … |
 | `bookTitleText` | macro | yes | yes |  | \newcommand{\bookTitleText}{${escapeLatex(bookTitle)}} \newcommand{\currentHalacha}{} \newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge… |
 | `columnseprulecolor` | macro | yes | no |  | \\def\\columnseprulecolor{\\color{black!35}}` : ''} \setlength{\multicolsep}{5pt plus 2pt minus 1pt} ${config.keepQuestionWithAnswer !== false ? '\\premulticols=5\\basel… |

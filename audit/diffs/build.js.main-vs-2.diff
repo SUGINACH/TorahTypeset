@@ -82,7 +82,7 @@
 -  copyPdfToDesktop: true,
    pageNote: '',
    showPageNote: true,
-   copyrightText: 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com',
+   copyrightText: '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>',
 @@ -85,7 +49,7 @@
    strictPrimaryPart: true,
    autoProofread: true,
@@ -1665,7 +1665,7 @@
  \newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge$}\hspace{0.45em}}
 @@ -1925,119 +940,141 @@
  \newcommand{\bookPageNoteText}{${config.showPageNote ? escapeLatex((config.pageNote || '').trim()) : ''}}
- \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText || 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com').trim()) : ''}}
+ \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>').trim()) : ''}}
  
 -${buildHeaderFooterLatex()}
 -

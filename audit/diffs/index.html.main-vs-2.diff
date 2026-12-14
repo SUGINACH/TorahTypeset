@@ -1715,7 +1715,7 @@
        </div>
 @@ -1629,25 +633,6 @@
    <footer class="app-footer" id="footerCopyright">
-     כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com
+     <מוסתר — טקסט זכויות ברירת המחדל של build.js:82>
    </footer>
 -
 -  <!-- Save Custom Profile Modal -->
@@ -2061,7 +2061,7 @@
 -      document.getElementById('cfgSubheadStyle').value = c.subheadStyle || 'centered_bold';
 +    function renderAll() {
 +      const c = state.config || {};
-+      const cp = c.copyrightText || 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com';
++      const cp = c.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>';
 +      document.getElementById('footerCopyright').textContent = cp;
  
        document.getElementById('cfgFootnoteNumbering').value = c.footnoteNumbering || 'running';
@@ -2499,7 +2499,7 @@
 -
 -    function renderAll() {
 -      const c = state.config || {};
--      const cp = c.copyrightText || 'כל הזכויות שמורות ל: המחשב שלי 7416347@gmail.com';
+-      const cp = c.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>';
 -      document.getElementById('footerCopyright').textContent = cp;
        document.getElementById('filesCount').textContent = state.files.length;
  
