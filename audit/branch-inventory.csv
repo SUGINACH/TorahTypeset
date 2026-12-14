@@ -1,0 +1,693 @@
+﻿path,size_bytes,git_type,git_blob_sha_first,branches_present,identical_across_branches,presumed_role,sha256
+1.png,1457022,blob,db2d954730a7f9ad64224de2b7dde04f6dc0c2bc,main;2;2.0.0RED,yes,other,64788d4b9c0b224d8c88cc9435c7a1e66ba14b14be3549b0aeb2bf654ffade92@main+2+2.0.0RED
+README.md,14,blob,0e2d129275db5fa6c8662320fa09eea1ba664515,main;2;2.0.0RED,no,other,acaee76c7a67ec88fbab8ff78abceaea05728f78edd8087aa23b9e3952099916@main+2;febca1f6a33f00f53e3ec60e1ba61405353bf47c62ee2baf6a0a6451af182b1f@2.0.0RED
+TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md,72741,blob,67c6413ba97fa643e88aaab8161f5283d2144cc7,2.0.0RED,yes,other,b4a622015572aee7635885217761e8a3ef3b94494b1b8258e5395332217bb91b@2.0.0RED
+app.ico,90814,blob,21b4970d96e96d201b7fa1eb96996fad657667f5,main;2.0.0RED,yes,other,d1bb71b3ce002199bab38385a63edb41193f506336bb2d8319e46b274050b388@main+2.0.0RED
+book-plan.json,296796,blob,4a1d968342d4ae79e899c13c8106dc9c09129e15,main;2;2.0.0RED,no,book-plan,caf0f8dcc73966f2e984843450572d8926c2406899a299c65729dd749f00752b@main+2.0.0RED;4e43d25f3a5b418ed4970e3ac925940be42a24cc64c756df8daea10331877548@2
+book.pdf,1592065,blob,d0f3615a4e7176da801cfa618f02599b7d08cded,main;2;2.0.0RED;gh-pages,no,generated-pdf,81a6292314a367b51a4be9deaca580d12bcdd6727ddc57399be5492084788421@main;161b86e0d3f521004c5834075283ee3ef47cde49f064659cb696d98c5fd525bb@2;06b8ef23a77c556cbbfb55319e9bc078f41d61e8260be8e5176d7d8dd29bc79a@2.0.0RED+gh-pages
+book.tex,1145077,blob,94743739073bde08d426eef8ae18f087faf05c27,main;2,no,generated-latex,623d8b6c7f2fe137a4fdae643dc266a29b96e6e47c4722cc3b61f301108ae44c@main;24f757bd8649baf55a7688acc904ca7dd7dca175e11983580f4f8736341ada4b@2
+build.js,118383,blob,ea8ef02450d9166182f5bebed6446ef29aabb4d0,main;2;2.0.0RED,no,legacy-build-script,f6480965265778038bd81df0cd3d76992372bf8b6ba8d4a5d2926f4d30eab477@main;618005077856516f8be7dc3698d1af2bfecb39c761917bab0fcb7c941830ad80@2;286202006f461a47cbdf1e79e2c52667dd10631d4521895018c003ab7a1968a6@2.0.0RED
+build.js.bak,57571,blob,2cbe2051027d99a5a6cfc52827b427da08e09336,main;2.0.0RED,yes,legacy-build-backup,4f7237097e969b48de2a632768fa71b6f4b464c426bb8953ac04339842a7e0c4@main+2.0.0RED
+build.js.bak2,58473,blob,d95dc256c3f7be1f44d081756e028aa0207b6376,main;2.0.0RED,yes,legacy-build-backup,be33e91ad073c8899a99d3133f5f03a1611fdfe9cab69b89a0694343a8ffe03f@main+2.0.0RED
+build.js.bak3,64109,blob,d02d52cdfc5f453f58e1091d8cb5f16e09ac026f,main;2.0.0RED,yes,legacy-build-backup,05fc78e06219b42fff9dde4d37143dbcfa79714c959d907976a536b555b9eeb8@main+2.0.0RED
+build.js.bak4,69996,blob,64ae4d954f6277ac8b6089f188900fa095cfd0ef,main;2.0.0RED,yes,legacy-build-backup,cf6e3110a983b6b83174d6853a947800d2dfaed98a027b5e4b09887c9387afee@main+2.0.0RED
+build.js.bak5,74290,blob,2bc3e55d6dc950d171bacd1f9c65410bcdd39a0b,main;2.0.0RED,yes,legacy-build-backup,d6ebc53a965459b9563c383ffdebcda5cd47bf50aed13622c97f2591f3a6cd0d@main+2.0.0RED
+build.js.bak6,77286,blob,5b2310aae26367b80ae552224c4aa2ca5d4bf9d5,main;2.0.0RED,yes,legacy-build-backup,0a6018da8b36c83aa6ade9ce6285ed75ae46fe3b7050f52f639406d48ff2418c@main+2.0.0RED
+config.json,2283,blob,df1754a29f37bd9c6d19c2e4753a79f337cd8e44,main;2;2.0.0RED,no,user-config,4b577f9b209cca44173d1fd377d19e0c538174e648c4d02ec0cc760ea335c6e2@main+2.0.0RED;def9f8b95c65c500c2770404d89f676be764bef38c4e988a067dddde50cee6d3@2
+config.personal.bak.json,1006,blob,85f753b9acc9d5856c5152f1465f2ee4ea62d7b8,main;2.0.0RED,yes,user-config-backup,d3e08a242b1b7f39433c4c79de64585a1993e42a88534c335c2652fc784a7da4@main+2.0.0RED
+fonts/FbwLivorna (1).otf,109632,blob,05c72cf14cb01546575c474ac39ea47d2bb370f8,main;2.0.0RED,yes,font,ed309df1c804a0659526ca09c3287c0e25a33f175d4f2b1516f98c1f7cab9f49@main+2.0.0RED
+fonts/FbwLivornaBold (1).otf,108864,blob,286f326a5915ca3bb1cc6a7c5f2d998f8ad023e5,main;2.0.0RED,yes,font,062983d9ed7b3d064f9c4845a9b37923e3b0d4c1b598b52b876eda40e22817a6@main+2.0.0RED
+fonts/FrankRuhlLibre-Bold.ttf,70904,blob,2460335f1d93f57b697b9de01d79ed7a5cd2ff70,main;2.0.0RED,yes,font,066a05f9d5a7ff789fa43330dc64e166ebe6265c90837516324a4710c022b4bf@main+2.0.0RED
+fonts/FrankRuhlLibre-Regular.ttf,70828,blob,28612e29a6f0087491337bba54571a7a51e89edf,main;2.0.0RED,yes,font,f9022784f98a64ef7a38f01ea18f8e441913a9a9fda2a178bef2bdc448459f2e@main+2.0.0RED
+fonts/LivornaBold.ttf,38760,blob,2a3c61cb46fb10a93cbaf8f322f06fc6f69aa673,main;2;2.0.0RED,yes,font,2835ca1e56f9ba4b57506781ef84735bea5d7f76156bc8eb8f3408da84f8669f@main+2+2.0.0RED
+fonts/LivornaRegular.ttf,39224,blob,44bf5922f22d020e1d6be5684fe7ca40894b3363,main;2;2.0.0RED,yes,font,c2a6e2ad32959fd7b865ed6b6fec490f15cfca9befa34827be6ccdb1590eaa4e@main+2+2.0.0RED
+fonts/desktop.ini,97,blob,1a89829e29b449ec5f5f9ba2401b1e46c3afebb3,2,yes,font,961ccc94c650f2d1767afde769801686197e420a4c4fae020fa65308ad4444ba@2
+index.html,144981,blob,b3aa7f73349cb8727e2d3251a0d1322e1bf6a770,main;2;2.0.0RED;gh-pages,no,local-ui,b4281885e48dfdfbdeb2de087cca690e5942670435b6cb018259fa6fdf511688@main+2.0.0RED;a191b6f6389c77b6595c25cbd3757632a7975b20649b27a2e2260ea29af0745d@2;eb2c7102a100c6bf013c175dcfa48e8f187bfd062ed2911f2f3f947809dddbf8@gh-pages
+index.html.bak3,48395,blob,24283fe3e44a104f1b7d77379e7968e481c12229,main;2.0.0RED,yes,other,3d01af2bf8bf11fac037ffbef552ce43020b162b3de188cb003cb32d7b030381@main+2.0.0RED
+index.html.bak4,54799,blob,b5b1c569040d70ba5b9198b53912beda14bf5d58,main;2.0.0RED,yes,other,e43320370287a36a879271422fa04780089fb06451353b59f5709adb01bbb93b@main+2.0.0RED
+input_docx/'בעל מסעדה שלקח אחוזים מ'טיפ.docx,42435,blob,175c78fb8c74b20d193418cd16f0a0f981038bd8,2.0.0RED,yes,source-docx,
+input_docx/1,1,blob,8b137891791fe96927ad78e64b0aad7bded08bdc,2.0.0RED,yes,source-docx,
+input_docx/אב ששילם עבור בנו חוב אחד ושילם בנו לאחר מכן.docx,28575,blob,8008441bb3f52cd4a2e1909a1f119b9b5be8a88f,2.0.0RED,yes,source-docx,
+input_docx/אברכים שחתמו ערבות לראש כולל בעל כורחם.docx,32532,blob,ef046fdb5f582fd4ec3353c865ae4d73b8f335ce,2.0.0RED,yes,source-docx,
+input_docx/אדם שברח ממכונית והזיק רכב חונה.docx,38601,blob,5ce48fc84bb49952ad4cd6c24ca23b04e781274e,2.0.0RED,yes,source-docx,
+input_docx/אדם שגר בדירה המיועדת למפונים.docx,17548,blob,539d5248a5f14cbfecad3c2d205ba0ec83a5a41f,2.0.0RED,yes,source-docx,
+input_docx/אדם שחפץ לפתוח עמדת מחשבים בבניין.docx,32159,blob,1f9ed39d0df3b3328f549b5fd190e16519b7106f,2.0.0RED,yes,source-docx,
+input_docx/אדם שנקטעה אצבעו בבניין עם כהן.docx,18184,blob,0e478bfdc4df5e3af44b24522027787abdb92849,2.0.0RED,yes,source-docx,
+input_docx/אדם שקונה דירה וחושב המוכר שזולה.docx,29813,blob,2fe96ba12868465ddaa32063081516ce2dd2b031,2.0.0RED,yes,source-docx,
+input_docx/אוטובוסים למירון שנעצרו באמצע בהוראת המשטרה.docx,23240,blob,51aeea77f8477713380d45e11ec5c9f15fc2823d,2.0.0RED,yes,source-docx,
+input_docx/אוטיסט שמרעיש בבית ומפריע לשכנים.docx,33646,blob,51a785d3561b15fd8d6404385a80d8f57664a3f5,2.0.0RED,yes,source-docx,
+input_docx/אולם שביטל המזמין את האירוע.docx,46293,blob,556e0f23dcdc07adad0805ebb9a74b4fea1b787e,2.0.0RED,yes,source-docx,
+input_docx/אולם שהכין אוכל ופרצה מלחמה.docx,45676,blob,c8d40490c562726d22c82664014d9ee0a34a6afa,2.0.0RED,yes,source-docx,
+input_docx/אולם שהעסיק שבחי''ם ונסגר.docx,35908,blob,bc45c1cd4466c308dc0d7dfc851aae4bde80c696,2.0.0RED,yes,source-docx,
+input_docx/אולם שמחות שנשפך מיץ והחליק ותבע את הביטוח.docx,28819,blob,2f562edc26927571658e1c982b1901b57b20b7fc,2.0.0RED,yes,source-docx,
+input_docx/אולם שנמנעה חתונה עקב המלחמה.docx,47840,blob,9b2b2149ae114d454b2da155a6553e7a9805510d,2.0.0RED,yes,source-docx,
+input_docx/אומן שכתב מגילות ונעלם הקונה.docx,45077,blob,cf04a51133b42379193da1a49fe27c4ec478d5ae,2.0.0RED,yes,source-docx,
+input_docx/אופניים של כולל שנגנבו.docx,28674,blob,8909c7bdd3a51b84b15303c7a9ad7944c6b4f4a1,2.0.0RED,yes,source-docx,
+input_docx/אופניים שלקח בטעות כיון שחשב שמרשה בעל הבית.docx,18732,blob,2ce4444f69a526ec3642afd6989cb3b972eb801f,2.0.0RED,yes,source-docx,
+input_docx/אטם דירה במקום קבלן.docx,46581,blob,ccda152fd948c61e833382d79b0eda5bc99b5d6e,2.0.0RED,yes,source-docx,
+input_docx/איבד המלווה צ'ק פיקדון של הלווה.docx,20744,blob,af7e96526d5439395a283cf72300f185bd459884,2.0.0RED,yes,source-docx,
+input_docx/איבד מסמך סיכום שעות לעובדת.docx,42222,blob,56358ae23f9d9b0cd6097b2471a174a757dc7838,2.0.0RED,yes,source-docx,
+input_docx/איבד מפתח של רכב.docx,19854,blob,cc082bb210b1e92e6e3b05a5dede6112e49782a2,2.0.0RED,yes,source-docx,
+input_docx/איבדו כסף של פועל.docx,16094,blob,fd5cce0479572b6789b7c7cad64abd67cb972cdc,2.0.0RED,yes,source-docx,
+input_docx/איום בהליכה לערכאות לצורך ביטול קנס.docx,45782,blob,6486ae2e85c425e40f485a8807c9b58fd3986801,2.0.0RED,yes,source-docx,
+input_docx/אילן שנפל על גג חבירו.docx,36608,blob,d2b22c79480229ec9dc39121d6b133a7732a38ef,2.0.0RED,yes,source-docx,
+input_docx/אכל בחתונה בלא שהכיר את הצדדים.docx,31656,blob,55ffe5e1f4a28a5b3da97fb3fe2f126015cfe76e,2.0.0RED,yes,source-docx,
+input_docx/אנשים ששאלו ביחד מקרר ונהרס.docx,40962,blob,c44d0b27015fdd1c2fc1d81a83e7b67998e08dcb,2.0.0RED,yes,source-docx,
+input_docx/ארון שהגיע עם ידיות בטעות.docx,51954,blob,ba49dbb66a77299d6f279a40f14ebf06d545ced4,2.0.0RED,yes,source-docx,
+input_docx/אשה שגנבה זרע לגבי תשלום מזונות מהבעל.docx,19807,blob,c3f78e73ec8be4512746e0ef2d21e3f0e5b7d4d2,2.0.0RED,yes,source-docx,
+input_docx/אשה שהצביעה בגלל התחייבות כספית.docx,42915,blob,d52205a5c8fb74fe013f1ab8e1e1cc9dd56978e1,2.0.0RED,yes,source-docx,
+input_docx/אשה שלבשה בגדים רחבים ולא ידע המעסיק שהיא מעוברת.docx,37603,blob,fd36aec6cb0f8f6f0494ade030be284e66799c80,2.0.0RED,yes,source-docx,
+input_docx/אשה שמחלה על כסף שידוכין.docx,39955,blob,565b558c2608e3ae978c61894e871967322b6876,2.0.0RED,yes,source-docx,
+input_docx/אשה שנפטר בעלה ל''ע ורוצה לבטל מקח.docx,29396,blob,1d24774763f192ce08433ecf9366a792fdcab1b0,2.0.0RED,yes,source-docx,
+input_docx/אשה ששברה עם עגלה מראת רכב ברשות הרבים.docx,18715,blob,a945724e0deb16452f4246c47df51dfada4184d8,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שהוזק ביום השני.docx,44250,blob,ef977190e82c6dce83f2e959f93a2641fc4cef04,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שהחזיר עקב פגם קצת לפני החג.docx,43227,blob,db64febcdef0700aaeb0617998f804dadbd131b7,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שהציע מישהו לקונה מחיר גבוה יותר.docx,40831,blob,71c9cef4862d0cee5b5ea51b26073dca6a94b372,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שהתייבש ביום השני.docx,45587,blob,b927c4d2e1f9408b460ade3806f3185b335ed5c4,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שהתייבש בסוף חג הסוכות.docx,40719,blob,24dbc2a439027cef90fafb41e46a602756d4cf32,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שישנו עליו.docx,28144,blob,90c9b12278e02267c10d178ac6d348d48df1224a,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שלא נקצצו דמיו.docx,36266,blob,22e3af220fe3f2ffa94506c3abba849980ea4059,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שנהרס לשואל.docx,50051,blob,e16660232eec0ff4c91c14d883775925ff9aa666,2.0.0RED,yes,source-docx,
+input_docx/אתרוג שנלקח לרב ונפסל.docx,40567,blob,9e1e371c5d2ed9854cabe17d3ff2a2e497ad4ecd,2.0.0RED,yes,source-docx,
+input_docx/בגדים שנהרסו מרטיבות בבית שכור.docx,18067,blob,16c3f51edc01583bcecaf039ca55808a81c9f719,2.0.0RED,yes,source-docx,
+input_docx/בדיני יחלוקו למי שייך החפץ.docx,42381,blob,ff4fbf7931d1cbcf2a8c55f09b45b08d0007ecee,2.0.0RED,yes,source-docx,
+input_docx/בונה עם שכנים וקיבל הנחה מהקבלן.docx,35998,blob,295557e72b483d5235357fa591f24f874f4e1dc9,2.0.0RED,yes,source-docx,
+input_docx/בורג במקווה שהזיק.docx,31846,blob,91a10f4c9d77bf24f8cb4d285ce0d46264087bb8,2.0.0RED,yes,source-docx,
+input_docx/בחור שאיבד כסף בפורים האם מקבל מילגה.docx,41338,blob,af6e3b89ae84ae22a383ffb3740738407d46e43a,2.0.0RED,yes,source-docx,
+input_docx/בחור שחילק מתנות לבחורים על חשבון אמו.docx,42143,blob,c698d5e108b0d1dcc9bc3a279d87dfcafd917bae,2.0.0RED,yes,source-docx,
+input_docx/בחור שענה תשובות בחידון נושא פרסים.docx,40132,blob,e25ca3658894e0ebb1db3e0858f9f14f0d703b9c,2.0.0RED,yes,source-docx,
+input_docx/בחורי ישיבה ששכרו דירה ולא נפתחה הישיבה.docx,19569,blob,41d1f56d5c6a803e26a47b2a729da54ec7cf0504,2.0.0RED,yes,source-docx,
+input_docx/בחורים שהשתכרו בפורים קטן.docx,45138,blob,5a8bd8c484efc79c54c58be782f9a970b10144a2,2.0.0RED,yes,source-docx,
+input_docx/ביטוח שהמשיך לבטח אחרי שהופסק התשלום.docx,30413,blob,eda3f03ddefb58f9cadad0bbdcd38ea3c8519e25,2.0.0RED,yes,source-docx,
+input_docx/ביטול הסכם על מלמד תינוקות.docx,44263,blob,002abea488a6b84fc48fbfaebbc56dd52594485c,2.0.0RED,yes,source-docx,
+input_docx/ביטול מקח בנחש שהתגלה בצימר.docx,34295,blob,e1a1de87e05129ba22ec1145ff69968b8278efc6,2.0.0RED,yes,source-docx,
+input_docx/ביטול מקח מזוייף כאשר הגוי ימכור ליהודי אחר.docx,43042,blob,7e716dacc9cbcd44055b1b3693f2ae3be0471574,2.0.0RED,yes,source-docx,
+input_docx/ביטל תור במרפאה והפסיד הרופא כסף.docx,35497,blob,01af2fbe66e3f43f44443d37de8395c491de6672,2.0.0RED,yes,source-docx,
+input_docx/ביעור באתרוג של קטן.docx,21167,blob,634153e43dc359325ab125125b4616f79a931c79,2.0.0RED,yes,source-docx,
+input_docx/בית ברחוב רשב''ם אחר פטירת ר' חיים.docx,37998,blob,6714ce0331ee92041da99f05e85e4f61dd01a47d,2.0.0RED,yes,source-docx,
+input_docx/בית דין שנאבדה הכתובה.docx,19773,blob,ad9105d8847cdc4949e7a2085e70d5f4174e730c,2.0.0RED,yes,source-docx,
+input_docx/בלע שיני זהב ולקחם אחר יציאתם.docx,39884,blob,4cd0f96c779d90c31ffac71d9ec74ffe66efa6b0,2.0.0RED,yes,source-docx,
+input_docx/בנה בדירה ומכרה למי משלמים על היסודות.docx,31803,blob,09e8c7f3489754e6a5df0d37a6d022abf428d89d,2.0.0RED,yes,source-docx,
+input_docx/בנה דירת ארבעה חדרים במקום שלושה חדרים.docx,36839,blob,1759f90d7cc8041b1a6a19930e3296b8a148f6c2,2.0.0RED,yes,source-docx,
+input_docx/בניית בניין במקום סוכה.docx,44060,blob,fa26e93f9ba8d335dba3ba6ed956fca65d6a374b,2.0.0RED,yes,source-docx,
+input_docx/בנית מעקה לאדם זקן בבנין.docx,42650,blob,f4d115ce4d681f06474c21821ae0bac631a6c1d8,2.0.0RED,yes,source-docx,
+input_docx/בעל שמחה שכותב שאין כניסה לעניים.docx,33435,blob,4645a9da40b85d39850f2bc1caf9d89edfe996ab,2.0.0RED,yes,source-docx,
+input_docx/בעלות על ארוחה בבית מלון.docx,50060,blob,55950e4ca7c9da160e5844e7b2e17a63da2c566c,2.0.0RED,yes,source-docx,
+input_docx/בעלות על פרחים המונחים על קבר.docx,18724,blob,2691620ac76df00bbf8f2cd90606e41679cf0a86,2.0.0RED,yes,source-docx,
+input_docx/בעלות על תמונות מחתונה כאשר התגרשו.docx,19283,blob,1158a624699158e71e7f16cae5d155e2a1d825bb,2.0.0RED,yes,source-docx,
+input_docx/בענין אדם שבנה מעל מרפסת סוכה של חבירו.docx,43239,blob,cfe21e61cab56c03df6ff09ed6603f752c7e41a2,2.0.0RED,yes,source-docx,
+input_docx/בקבוקי בירה שנזרקו ממקרר של בית כנסת ע''י הגבאי.docx,29857,blob,86238c8a6fae7550d448a4fa7dc390f90866e807,2.0.0RED,yes,source-docx,
+input_docx/גבאי שאיבד בשכרותו כסף של פורים.docx,47887,blob,bbb18cac4094b3b313703e1b19f1a66997fa4dbd,2.0.0RED,yes,source-docx,
+input_docx/גבאי שניתק פלטה ונהרס הקוגל.docx,28104,blob,8e7e67adaaa609f07939233d5612a746bf7b6128,2.0.0RED,yes,source-docx,
+input_docx/גבאי ששכח סיכום ומכר זימון בפחות כסף.docx,40073,blob,57ca5c02fc506ccf64f9531681304871938a7484,2.0.0RED,yes,source-docx,
+input_docx/גבאים שרוצים למכור זכות בארון קודש במחיר גבוה.docx,42079,blob,593f7e0699ff3a96ee8fd403feb21ede79e6c5ae,2.0.0RED,yes,source-docx,
+input_docx/גביר שלא מסכים שיתנו לדרייבער.docx,27785,blob,33c38ed98ac62c5053173e6e1e02e9ca3f360216,2.0.0RED,yes,source-docx,
+input_docx/גזילת יסודות בנייה מגוי.docx,31693,blob,f310663764ab23600b923a65c506c9ad21be693f,2.0.0RED,yes,source-docx,
+input_docx/גחלים ששרפו רכב.docx,41358,blob,70300ee801048fe2ea45faeb28811c3f9ed6bcc1,2.0.0RED,yes,source-docx,
+input_docx/גילה לפקח למי שייכת פסולת בנייה.docx,30844,blob,bf71c845b519457f6a345a0bca3a2988c08c52de,2.0.0RED,yes,source-docx,
+input_docx/גמ''ח שנגנבו ממנו מעות.docx,44919,blob,99acf0b4ba6405f4a3f35a43733ccb5bf90edb85,2.0.0RED,yes,source-docx,
+input_docx/גנב מצות בשביל קמחא דפסחא.docx,36126,blob,e840aabc2f16547fc72747e3fa78506b4d71ec1c,2.0.0RED,yes,source-docx,
+input_docx/גניבה משומר שטוען המפקיד שלא שומר על העיניים.docx,31561,blob,174e833da43263fd0abacde9cfa96e6145e3d46e,2.0.0RED,yes,source-docx,
+input_docx/גניבת ארנק מאדם לצורך מניעת עישון סמים.docx,18994,blob,2de3563d9f1dfdba403547ff75a86a07d9f85be5,2.0.0RED,yes,source-docx,
+input_docx/גניבת כסף מועד בית.docx,17459,blob,e1d00505cbaaac623cd49c8a96e1f43c8404c3fb,2.0.0RED,yes,source-docx,
+input_docx/גניבת מגילת יסוד.docx,15820,blob,3e7fc15a1152dae3b5a863e4e6f1b2129c4af23d,2.0.0RED,yes,source-docx,
+input_docx/גנננת שהתלכלכו בגדי ילדים עדינים.docx,27649,blob,6e7cf4b4c782dae04434b959ed139bfa8ccc1776,2.0.0RED,yes,source-docx,
+input_docx/גננת שלא הלבישה סינר נהרסו בגדי הילדים.docx,18356,blob,b1c78abcda6ea6dec86b66b4fcce4ebd08a33447,2.0.0RED,yes,source-docx,
+input_docx/דוקרנים בכביש שהזיקו.docx,48098,blob,ee246038840cdc717b5cbea89ab78294fe0759b4,2.0.0RED,yes,source-docx,
+input_docx/דיבר ערבית באוטובוס כדי להפחיד נוסעים.docx,29930,blob,023642eb38b5954cd57d1c5808c8f306490a9503,2.0.0RED,yes,source-docx,
+input_docx/דיון על מרפסת.docx,42475,blob,414ca7681f5d336a3d3d0da4f8f3572078bb28d0,2.0.0RED,yes,source-docx,
+input_docx/דיין שלוקח מגמ''ח וחפץ בעל הגמ''ח לדון אצלו.docx,19740,blob,147c4e0a7f4f04cb2ac1ade4c8fa43632092ea1f,2.0.0RED,yes,source-docx,
+input_docx/דייר שדורש מעלית שבת ומתנגדים השכנים.docx,38730,blob,ed58d0ba5d9f37d0cd057642765b1d7752380640,2.0.0RED,yes,source-docx,
+input_docx/דין בשבת ובערב שבת.docx,44546,blob,380569a27f1065f77b8f1da900326148e7618466,2.0.0RED,yes,source-docx,
+input_docx/דין שוחד מעורך דין.docx,18039,blob,038abc07507984340669c822f7d105389936df00,2.0.0RED,yes,source-docx,
+input_docx/דיני חניה.docx,25982,blob,29ba6f37e64d34d451962fbc866a75055d82fd4c,2.0.0RED,yes,source-docx,
+input_docx/דרש מכל אדם שנכנס למקלט סכום גבוה.docx,19096,blob,bd538974b40460f0c68c4d6530ecbe161a0480e7,2.0.0RED,yes,source-docx,
+input_docx/האכילה תינוק בטעות מטרנה במקום חלב אם.docx,19093,blob,41c88c2019fda2214d04b6a5f43ad663fd6621fd,2.0.0RED,yes,source-docx,
+input_docx/האם מותר להשכיר דירה של אחר עם הרהיטים.docx,24765,blob,c1112f2336ff05de8d81c09006eb1bca32d2a1cc,2.0.0RED,yes,source-docx,
+input_docx/הבטיח בשואה בנין לחבירו עבור אוכל.docx,16461,blob,fb267ad4ad1289bfbe617f1b4e10fb3e90931697,2.0.0RED,yes,source-docx,
+input_docx/הבטיח לקבלן סוודר של אדמו''ר וחפץ לשלם במעות במקום לתת את הסוודר.docx,18167,blob,b96867f75e6f3d4704624f0c112ba4cb639cd379,2.0.0RED,yes,source-docx,
+input_docx/הבטיחה כסף על מעבר קופת חולים ופוטרה.docx,30801,blob,9b3ac8bd6ecd8ece38aa52ae89ae7d47c10a69db,2.0.0RED,yes,source-docx,
+input_docx/הגיש בקשה מוטעית לעמותה.docx,36882,blob,cbe4358a636993351fd00f2356eb3070eb706113,2.0.0RED,yes,source-docx,
+input_docx/הדחת חזן שאיים בהליכה לערכאות.docx,31951,blob,f807f62acd73916aea384c4792224b9e8826ce3b,2.0.0RED,yes,source-docx,
+input_docx/הדליק מדורה של ילדים קודם לג בעומר.docx,39009,blob,f0d98ca7c371140173c97f613f0a740eca9851de,2.0.0RED,yes,source-docx,
+input_docx/הדליק נר חנוכה והזיק הנר.docx,21190,blob,1daa76bb2962799cd6bba38a66d5daaca403dd88,2.0.0RED,yes,source-docx,
+input_docx/הדליק נרות חנוכה בבית חנוכיה של חבירו והזיקו.docx,21948,blob,b991f9954761f77901bae089374ac3c025b0aaba,2.0.0RED,yes,source-docx,
+input_docx/הוביל סחורה של קנביס ולא ידע מכך.docx,17977,blob,7681a3857e196550bcc6ccf8dd877a3d6dcd502a,2.0.0RED,yes,source-docx,
+input_docx/הוספת בורר נגד דעתם של הבעלי דין.docx,49803,blob,d457f9eb1c219bd6a8f0ccb108223a84e5223bac,2.0.0RED,yes,source-docx,
+input_docx/הוציאו היתרים ומתנגד הקומה התחתונה לשלם.docx,54324,blob,164f9eabc5039ee7ca4dae2ac4fdf57efa66d856,2.0.0RED,yes,source-docx,
+input_docx/הזיק ציציות יקרות.docx,48181,blob,1403f4724c0774ba53d72f72c5670d995a92030f,2.0.0RED,yes,source-docx,
+input_docx/הזמין עוגות לברית והתבטלה הברית.docx,47656,blob,7228015c54574aabacb2b33bd38663fbeecd55e6,2.0.0RED,yes,source-docx,
+input_docx/הזמינו לחתונה ולא הגיע.docx,50906,blob,a9e30bc4be377dcaa87887f3c169f6fd21a3cf75,2.0.0RED,yes,source-docx,
+input_docx/החזר נזק גוי כאשר אינו יודע.docx,44976,blob,1bc73cb9975a7642720d8ec0c55d8342b52ec16d,2.0.0RED,yes,source-docx,
+input_docx/החזרת אוכל פג תוקף שלקח מחנות.docx,32948,blob,e7d5ffed29b5378093a990b78d8f563aa08e71c6,2.0.0RED,yes,source-docx,
+input_docx/הטיית מכר בהלכה.docx,39076,blob,08bc7940bc6c8e1f49fc1e4d54d45ddded07ff53,2.0.0RED,yes,source-docx,
+input_docx/הטעיית עכו''ם בשליח.docx,45680,blob,59011f2af80b004fa672e20dced0e18343c161f0,2.0.0RED,yes,source-docx,
+input_docx/הטעין הגוי ברב קו יותר ממה שהתכוון.docx,45733,blob,4cacfa07ed9c596f9b1e980ef4160e7f8756c6c8,2.0.0RED,yes,source-docx,
+input_docx/הטריפו בהמות בשביל להרוויח.docx,46050,blob,e9871185d936c880be1bc319f21e3ea361bb92b6,2.0.0RED,yes,source-docx,
+input_docx/היזק ראיה בנוף.docx,46939,blob,e572070bf319613da5c6c1d2629c4da6c32ac19e,2.0.0RED,yes,source-docx,
+input_docx/היתר לומר לשון הרע באשה שיצא עליה שם רע.docx,41131,blob,61354531204288f4e571a3a6ba1993c4b54e1283,2.0.0RED,yes,source-docx,
+input_docx/הכניס מלח למכונת סוכר וניזוקה המכונה.docx,56163,blob,df9d68d5b0233506c6f579609703d0898cd49473,2.0.0RED,yes,source-docx,
+input_docx/הלווה כסף והתברר שמזוייף.docx,39072,blob,3aa4e97e3e2584c0fb123baed5c26f46016cce15,2.0.0RED,yes,source-docx,
+input_docx/הלכו לנופש וחלק ביטלו בגלל לוויה.docx,47647,blob,856bbe53df0bc7105fa9520d261bc13ac09d69f6,2.0.0RED,yes,source-docx,
+input_docx/הלשין על גג אסבסט של שכנים.docx,35856,blob,2c658d0e3951535473c928a4d42f3e5cad3bc2ee,2.0.0RED,yes,source-docx,
+input_docx/הנחת ספרים ליד גניזה.docx,15820,blob,44e2590fe346c0f60137489c3fdf50ffc394d77f,2.0.0RED,yes,source-docx,
+input_docx/הניח ויסקי בחברה שמוכרת חמץ לגוי בלא ידיעת החברה.docx,32579,blob,a96cf44caae264784cb370831ee5f18009aa0499,2.0.0RED,yes,source-docx,
+input_docx/הניח שקית תה בחליפת חבירו.docx,50260,blob,603e649753ad53c78e1452a596e1e3a550431b80,2.0.0RED,yes,source-docx,
+input_docx/העביר משלוח מנות עם כסף.docx,18909,blob,7b2b9a6b34352c801c57bf13db098e56c875d362,2.0.0RED,yes,source-docx,
+input_docx/העסיק סופרים בתנאי שלא יצביעו בבחירות והצביעו.docx,33514,blob,f09e5ac98eb865d3a1f343db69d4765cc02d288a,2.0.0RED,yes,source-docx,
+input_docx/הפיל חנוכיה ושברה.docx,17356,blob,82b073dca188cb6f76a75dc403567c88a8e546b1,2.0.0RED,yes,source-docx,
+input_docx/הפסד בביטול מלאכה בלוויה.docx,47657,blob,047d9cd870655e3a8318f5229ba94e50514e3204,2.0.0RED,yes,source-docx,
+input_docx/הפקר בספרים.docx,45018,blob,3aea1ad07c260439377446f2ae51a97d1c9f8a93,2.0.0RED,yes,source-docx,
+input_docx/הפרעה לשכנים בגידול תרנגולים לאוטיסט.docx,43224,blob,6a7d44dbe6276f455c2d6557a42475563c970e08,2.0.0RED,yes,source-docx,
+input_docx/הצטרפות לתביעת מנהל על אי תשלום.docx,30034,blob,0caf91c6507b2ff1c4d032800ca8b1f4883bbec4,2.0.0RED,yes,source-docx,
+input_docx/הציל ספר תורה ונהרסה לו החליפה.docx,43947,blob,2790722de3f2328d770276147dd004a23a5253cb,2.0.0RED,yes,source-docx,
+input_docx/הרס מזגן כאשר פרץ לבית.docx,34633,blob,56d6b42b50bba68611d65ec0948cfeb36a8903ce,2.0.0RED,yes,source-docx,
+input_docx/הרצאה זולה שהתברר שהשומעים אנשים אמידים.docx,37946,blob,db666982069ad938fb35269e765eb93797b9146b,2.0.0RED,yes,source-docx,
+input_docx/השאיר את הבית פתוח ונגנבו דברים.docx,40346,blob,736f11acca47c2adf95521c035bcb19079703ad6,2.0.0RED,yes,source-docx,
+input_docx/השאיר חשבון פתוח בצרכנייה וקנו על חשבונו.docx,33769,blob,80b8af059ebed02835efe84eaf9178e63a25cc98,2.0.0RED,yes,source-docx,
+input_docx/השיג שוכר לדירה.docx,47275,blob,da9b74bee2f0a2748d8027436b3e0fcb4658e76b,2.0.0RED,yes,source-docx,
+input_docx/השכיר דירה לפסח והשתמש בחלק המכור לגוי.docx,36861,blob,d233863a10436b5e96c22d0116e4b88479dcc372,2.0.0RED,yes,source-docx,
+input_docx/השכיר מחסן ועשאו חנות.docx,34910,blob,a770ff18c33074c6d31a6b0bc508472e834a99dd,2.0.0RED,yes,source-docx,
+input_docx/השכרה לאנשים מודרנים.docx,30241,blob,5fb683f5dad805fc2a2243855acb85ffd3e0d52b,2.0.0RED,yes,source-docx,
+input_docx/השכרת דירה בשבת כאשר המשכיר לא מסכים.docx,34262,blob,1765dc31befeab77c64d578293cad3ff341f4391,2.0.0RED,yes,source-docx,
+input_docx/השכרת דירה עם מטלטלין.docx,31583,blob,787cff10dd29a5271f50618cb9a562b1ec1edc20,2.0.0RED,yes,source-docx,
+input_docx/השכרת חניה לאחר.docx,15692,blob,90c74ab19a663be22892d9f4ce484c07854e5c33,2.0.0RED,yes,source-docx,
+input_docx/השקיע כספים עבור אנשים והתברר שמדובר בהונאה.docx,18903,blob,7b4bb4506d03e0e4f202a27db4e5ac750c88f1a3,2.0.0RED,yes,source-docx,
+input_docx/השקעה על ידי מתווך שהרוויח עוד דברים.docx,43986,blob,29a370ec6b03658b9135c557299b0dc73e238038,2.0.0RED,yes,source-docx,
+input_docx/השתמש בדירה בשבת במקרר ללא התקן שבת.docx,37091,blob,702a09a47f8c18def3901f737d1d3de178353acf,2.0.0RED,yes,source-docx,
+input_docx/השתתפות המחותן בתשלום על כשרות טובה יותר בחתונה.docx,31513,blob,a0a10aef68c8b278219d404d29748d5fc649f157,2.0.0RED,yes,source-docx,
+input_docx/התחייב לשלם נופש לחבירו וחזר בו.docx,33821,blob,1c505c7f1d4ad980a2a01fedc0b842871fec7fec,2.0.0RED,yes,source-docx,
+input_docx/התחייבות לנדוניה כאשר הצד השני לא עמד בהתחייבותו.docx,20231,blob,6dca9e59eb0661aba1f7be618859e4646bf91770,2.0.0RED,yes,source-docx,
+input_docx/התחייבות עליה לתורה למקום לא מוגדר.docx,17778,blob,6524ada3344fceabd6f00f2ca6d1892c05538773,2.0.0RED,yes,source-docx,
+input_docx/התעטש על אוכל והפסידו.docx,23462,blob,4f8eb7bacec282f584f30931312ab05f0369b5c6,2.0.0RED,yes,source-docx,
+input_docx/התקלקלו מכשירי חשמל לשוכר בגלל שקע מקולקל.docx,17267,blob,53d238a21039148dd05cd57923415689277d7df3,2.0.0RED,yes,source-docx,
+input_docx/התקנת מזגן במקלט בשעת מלחמה.docx,42071,blob,caacd29e0b92c491529bb0d0473d470c9618720d,2.0.0RED,yes,source-docx,
+input_docx/זוג שהתגרש לענין תשלום דמי הדירה.docx,56577,blob,238bf57721fe29164cbf41ee17db4b40beebf186,2.0.0RED,yes,source-docx,
+input_docx/זכייה בחפצים שנשכחו במקווה.docx,39733,blob,62f66280d251d1bceb865f4337da18b30b16668a,2.0.0RED,yes,source-docx,
+input_docx/זמר שביטל אירוע.docx,27482,blob,4dd53d3d8adab10b2c9eec6c8fa658fd69e102ea,2.0.0RED,yes,source-docx,
+input_docx/חבלה בעצמו לצורך השתתפות בחתונה.docx,21022,blob,f60abaf49cb91e08dfe0f716d8b77d4a6cb59319,2.0.0RED,yes,source-docx,
+input_docx/חברת שליחויות שזיכתה שליח בסכום כספי.docx,31655,blob,dcf706178c832f69fcbbda67df390ac91c539161,2.0.0RED,yes,source-docx,
+input_docx/חדר ייחוד שהשתמשו באחר בטעות.docx,36083,blob,6bdf200c785ca4dde6143ad91680f47d8053cbdc,2.0.0RED,yes,source-docx,
+input_docx/חזקה במקום הדלקת החנוכיה.docx,39600,blob,a7e155e18a3f93276dbc64c26f9b63abbaa6c0ca,2.0.0RED,yes,source-docx,
+input_docx/חזקה בתשלום לחזן.docx,23807,blob,2a5576ba700088ce22629959385753c4246e703d,2.0.0RED,yes,source-docx,
+input_docx/חזרה מקניית רהיט במחיר גבוה.docx,52008,blob,4855903e83589b16e42975a8b6520ade948866c9,2.0.0RED,yes,source-docx,
+input_docx/חיוב בחורים בישיבה שלא עברה ביקורת דתות.docx,19218,blob,e15915a3d6e1a21e288f092abd0f8105fd06c723,2.0.0RED,yes,source-docx,
+input_docx/חיוב בעל בתשלום הרזיית אשתו.docx,20100,blob,3d4279221f6ee05cc222c33b537acfea1dd4e075,2.0.0RED,yes,source-docx,
+input_docx/חיוב הכנסת אנשים למקלט פרטי.docx,42257,blob,9686dde412bf01c7b722b10d7098b0a8deae7147,2.0.0RED,yes,source-docx,
+input_docx/חיוב השתתפות בתיקון מעלית של שכן מקומה ראשונה.docx,42719,blob,fcdea6625ccf20e7f99a18681ecb15ea3f5fe66a,2.0.0RED,yes,source-docx,
+input_docx/חיוב יורשים באמא שנתנה בירושה טבעת לבתה.docx,41256,blob,441e4b168a0f323822d3609f28bf4236a223054a,2.0.0RED,yes,source-docx,
+input_docx/חיוב משכיר לתקן בית שנפגע מטילים.docx,32953,blob,3cf44070d114c275d7ca6692f50cca142ad73c67,2.0.0RED,yes,source-docx,
+input_docx/חיוב צביעת בית בשוכר בית שנמכר.docx,45108,blob,d3ccc3f6c65bdca3f90417f217cf945b64397243,2.0.0RED,yes,source-docx,
+input_docx/חיוב שכן בחיזוק מבנים מרעידות אדמה.docx,49185,blob,d382666fee6ff73f1924094d5299737bf4c28d47,2.0.0RED,yes,source-docx,
+input_docx/חיוב תיקון נזילה בערב שבת.docx,29423,blob,3bddc28d23871636d52ea1e81552f745bd58346d,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום בבעלים של חתול שנכנס לבית ואכל.docx,43772,blob,719e03cd4f5a6fd9367218c60854280a0f6f21b4,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום בשובר שמשה שהציל ילדה.docx,52474,blob,93943650bc72bb20e468d15d292559e69f959d8c,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום היהלומים בנחום איש גמזו.docx,40986,blob,3a56fc2573ae3c483dec1aa073dc27295e9c6d43,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום המשכיר ברכב שכור שעלה באש.docx,30244,blob,e757aa4d270fcc986efea77746f44212ba147630,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום השכרת דירה לאחר ללא רשות בעל הבית.docx,38525,blob,32fd613ae148748039fa9630c8799952b76ecb9a,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום לספר שהוריד את פאות הראש.docx,35425,blob,072ff81279b2f3e08b2246237f31a478e3ac53bb,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום על התקנת מזוזה בכניסה לבניין.docx,31971,blob,57c1b88067186faddb442d352802e3c7138e03b5,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום על קריאת מגילה שכבה החשמל.docx,47008,blob,f7330aeb9919d8e26e1bb0995c80647d5ecca236,2.0.0RED,yes,source-docx,
+input_docx/חיוב תשלום שכירות רכבים בבחורים שתלו מודעות של מפלגה על גבי רכב של מפלגה אחרת.docx,16118,blob,08786a7752119e9a9f4b3412389cd8b2d4ccdd02,2.0.0RED,yes,source-docx,
+input_docx/חמץ שנגנב.docx,30718,blob,a7d7534969c2852c47c8623207a7048c91e41ee4,2.0.0RED,yes,source-docx,
+input_docx/חתימה על פינוי בינוי.docx,51460,blob,817eb82d8a8d70d551605cb34becbd269c307080,2.0.0RED,yes,source-docx,
+input_docx/חתן בממון חמיו.docx,17398,blob,b61b223e342fdb6bf5bf792075fed6d8afd8200b,2.0.0RED,yes,source-docx,
+input_docx/טבעת קידושין שהתברר ששייכת לחנות.docx,19199,blob,4fcac0fe516b6c3d91fac38ee24c308a13010000,2.0.0RED,yes,source-docx,
+input_docx/טיול שבוטל עקב פטירת אדם גדול.docx,22211,blob,f66ea03d79cbe2bc42e185e8cc9865ca60452254,2.0.0RED,yes,source-docx,
+input_docx/טילים מאיראן יורד לשדה חבירו.docx,42165,blob,e105d0577a0874213a9b315a93dbd130199e6ea9,2.0.0RED,yes,source-docx,
+input_docx/טעה בעל קורא בקריאה.docx,18814,blob,d4b929e4cafd53e1d4a2d98cd417554327c6fd2d,2.0.0RED,yes,source-docx,
+input_docx/טרמפולינה שהתפוצצה מקפיצה מרובה.docx,32812,blob,3ae6230d51042468904b34085cb56ed841dd3a09,2.0.0RED,yes,source-docx,
+input_docx/טשולנט שנמצא בערב שבת.docx,44284,blob,8d162d56a37ac9860d32027eadc14068563d7c7d,2.0.0RED,yes,source-docx,
+input_docx/יהודי שרימה גוי שמצא אבידה ששייכת ליהודי אחר.docx,34462,blob,4622c07a1f37d288ff95bb9a87875675606fe185,2.0.0RED,yes,source-docx,
+input_docx/יונים שמלכלכים כתוצאה מבניה.docx,43728,blob,012bc912188cf2c3c85468b1ca4262ac61f0062c,2.0.0RED,yes,source-docx,
+input_docx/יורד כאשר הזיק לחבירו.docx,53894,blob,84e89c228b9ab82bd247fce782f1c32a6d57df6a,2.0.0RED,yes,source-docx,
+input_docx/יורשים שתובעים לפנות בית כנסת.docx,15942,blob,10fb492bf879942cfc428f56c524531b236eb17b,2.0.0RED,yes,source-docx,
+input_docx/ייאוש מת באסון מירון.docx,32877,blob,07d158bb04b79b561e5f7fc0d5b2f5880820e46d,2.0.0RED,yes,source-docx,
+input_docx/ילדה עם מחלה מדבקת בבניין.docx,19783,blob,44cdfdcedeffc85d3ce4b5da32e9af1a38bc52c8,2.0.0RED,yes,source-docx,
+input_docx/ילדים הזורקים חפצים לרשות השכן.docx,38133,blob,9d9c453a3e25da0fa7884a1f9a9b211c72f62175,2.0.0RED,yes,source-docx,
+input_docx/ירושה בקטנים.docx,20039,blob,4ec9e1bb8e263bf1d875cd8f38c35abdf3034e97,2.0.0RED,yes,source-docx,
+input_docx/ירידת ערך ברכב.docx,53933,blob,bf69f1bd52dccbb803e1ca12536263f5ac57f88e,2.0.0RED,yes,source-docx,
+input_docx/כבשים שמתו מתרופה מוטעית.docx,20679,blob,f350b3383e5931908ef6f629a1c4851dabaa30bb,2.0.0RED,yes,source-docx,
+input_docx/כובע וחליפה שנלקחו בטעות.docx,20244,blob,c3d5c2845b993fafee133bfe53a9dce9a2dd681f,2.0.0RED,yes,source-docx,
+input_docx/כורסא שנתן במתנה והתברר שהיתה טעות בחברה.docx,54211,blob,f88c2f04fecf461c0631405e4faf1b27666ef087,2.0.0RED,yes,source-docx,
+input_docx/כלב שאכל מסוכה.docx,43823,blob,7464e9482978b39ca36f8115588fd8310c9ef6c9,2.0.0RED,yes,source-docx,
+input_docx/כניסה למקווה פרטי בלי תשלום.docx,23956,blob,c2f6c717ddd610a9dbb9c86c88672b9fbda2de73,2.0.0RED,yes,source-docx,
+input_docx/כסף של סוחר סמים שהושאר במקלט.docx,41066,blob,88a4b4ef73115168e381ed77268494146ec2a875,2.0.0RED,yes,source-docx,
+input_docx/כסף שנמצא בכספומט.docx,38230,blob,02fcd47e07a6058a08165b756d7211048c027e7a,2.0.0RED,yes,source-docx,
+input_docx/כפייה לשימוש בבניין לישיבה.docx,38557,blob,32de1de2f6fea790168efffda6280d26c3b9d3e1,2.0.0RED,yes,source-docx,
+input_docx/כריכה חזון יחזקאל סופי.docx,46970,blob,790444db849c6ec8ba1dc2be321f76227fedb2e5,2.0.0RED,yes,source-docx,
+input_docx/כריכה רגילה סופי.docx,37869,blob,bde3053cea6bbb3a69f2aba89c5de4dd8173c555,2.0.0RED,yes,source-docx,
+input_docx/כשרות לעדות בעובד במס הכנסה.docx,49651,blob,e712642ed661956584b948249cd98a7f5797495f,2.0.0RED,yes,source-docx,
+input_docx/כתובה שנכתבה בעט גזול.docx,34597,blob,b171dcaf876b538fcc4ebe22c9df6e60e5a6c1e2,2.0.0RED,yes,source-docx,
+input_docx/לא הוציא קבלה והפסיד הגביר כסף.docx,18981,blob,56d43e8165abbed0de3948681d21c29f56b28717,2.0.0RED,yes,source-docx,
+input_docx/לא הספיק להקליט הודעת הספד על רב.docx,46326,blob,62d3fcf4d4ff97031d84d58223c1190f74759128,2.0.0RED,yes,source-docx,
+input_docx/לא זוכר כמה הכניס לקופת גניזה.docx,35559,blob,dd2be9f25b1ebc110d12aab9c818e3f21d40996c,2.0.0RED,yes,source-docx,
+input_docx/לא שילם השוכר ועד בית.docx,43906,blob,2f56764251ee7359ceab24e9b21b345f7c20dc86,2.0.0RED,yes,source-docx,
+input_docx/להודיע לשכן על החשכת דירתו.docx,39499,blob,e5621daee8034e7d7f66fa8862f33db590c9313b,2.0.0RED,yes,source-docx,
+input_docx/לחץ על פורט דולרים.docx,41678,blob,6bc869c8419b4dde7d1bbf1a12096fcbbbb80f1c,2.0.0RED,yes,source-docx,
+input_docx/לימוזינה לחתונה שפגע בה רכב אחר.docx,19506,blob,a0e81cc2e1e8d566284bca99d017b5323258d52f,2.0.0RED,yes,source-docx,
+input_docx/לפיד בהכנסת ס''ת ששרף שטריימל.docx,29444,blob,9ebcbd787c7d897e45a5351cfaf19d5fd7067199,2.0.0RED,yes,source-docx,
+input_docx/לצאת ידי חובה באתרוג השותפין.docx,41188,blob,f5c46321963c3aa2fc81188b5ef6d850656f4330,2.0.0RED,yes,source-docx,
+input_docx/לקח אתרוג לבדיקה ונפסל.docx,49544,blob,54239f9d0df55a087d728490b5bf84c969c59e50,2.0.0RED,yes,source-docx,
+input_docx/לקח בטעות מזוודת חבירו.docx,49986,blob,1bdf35c44829ec6efc4ef7a2804707e9fe7ab5ef,2.0.0RED,yes,source-docx,
+input_docx/לקח חלה מחנות על דעת לשלם אחר שבת.docx,33306,blob,751f590c5becda27b32eb7f85c07f6ac762d66cd,2.0.0RED,yes,source-docx,
+input_docx/לקח מגבת מצימר בטעות.docx,50266,blob,5768930c633fcfa00ad5adb1834014240be0cb77,2.0.0RED,yes,source-docx,
+input_docx/לקח רכב של אחר לתיקון בכפר ערבי וניזוק.docx,32301,blob,3ceb571852e4ef55450907e0e01f71519c4c0716,2.0.0RED,yes,source-docx,
+input_docx/לקחת יהלום מתכשיט אשתו.docx,18237,blob,10ebd5bdb02c056543f9002c60a72d63eb5938cd,2.0.0RED,yes,source-docx,
+input_docx/לקיחת כרטיס רב קו מקטן.docx,36924,blob,57dfb44c3bf584cca6cf16110e4c56b69d60dfb4,2.0.0RED,yes,source-docx,
+input_docx/לקיחת משכנתא על דירת בנו.docx,19957,blob,8c74d5688f9aa7efb6272d3d04d605b7ed086a5a,2.0.0RED,yes,source-docx,
+input_docx/מאבטח שהתברר שהיו כדורים לא נכונים ברובה.docx,30538,blob,74129fb10c74749ca7fc595feceb1e8206c6fa29,2.0.0RED,yes,source-docx,
+input_docx/מגיה ספר תורה שביטל עבודתו כיון שעולות נשים לתורה.docx,31632,blob,e772eb585fd028301738a72508ba2273e7d06e92,2.0.0RED,yes,source-docx,
+input_docx/מגיה שהפסיד בהפסקת עבודתו בבית כנסת שמעלה נשים.docx,21457,blob,7c0aef07816095dcab1eee0059b1d421cd86f86e,2.0.0RED,yes,source-docx,
+input_docx/מגילה שנהרסה עקב דמעות של הקורא.docx,42685,blob,b0ac2b82c89afa5ac11f91a9513aaac6f819e6e7,2.0.0RED,yes,source-docx,
+input_docx/מוהל שקיבל תשלום עבור הנסיעה ממקום אחר.docx,42660,blob,eb6bfe3a07cf56c4295110573019bdcc6483e073,2.0.0RED,yes,source-docx,
+input_docx/מונית בפקק כתוצאה מהפגנה.docx,37507,blob,af2ef4f6f54129cca94699c2cf782a3437b1b76a,2.0.0RED,yes,source-docx,
+input_docx/מונית שעשתה נסיעות בזמן המתנה.docx,28945,blob,4a95737f825a74606762d8f18b8b2c079c3a3b1e,2.0.0RED,yes,source-docx,
+input_docx/מונית_שנוהגת_בה_אשה_לענין_ביטול_מקח.docx,18290,blob,6419a537f3bb416c343ebe2e9212943990992ad3,2.0.0RED,yes,source-docx,
+input_docx/מוצרים שהושארו בדלת בית של אדם אחר.docx,54906,blob,ade99337d5eed07cac9af33f636edb117e31e602,2.0.0RED,yes,source-docx,
+input_docx/מורה לדינים אם נחשבת מלמד תינוקות.docx,49788,blob,f870b31c2561062179e64a5b1232e8067113d06e,2.0.0RED,yes,source-docx,
+input_docx/מורה שהחרימה חפץ ואינה זוכרת ממי.docx,28205,blob,2ee903e65e9e0c7a17bca645ed4e4e884210c07d,2.0.0RED,yes,source-docx,
+input_docx/מורה שטעתה לגבי לבוש של תלמידה.docx,38306,blob,9e093657aa2b18fa652fbe0747eca380a160fe47,2.0.0RED,yes,source-docx,
+input_docx/מורות שנסעו ברכב הסעות בלי לשלם.docx,17579,blob,c60506ebd01be591409fadc7b8eb4b0021530441,2.0.0RED,yes,source-docx,
+input_docx/מזגן שהותקן מעל סוכה וכשר לדעת החזו''א.docx,28519,blob,6a199fd17ac784708d0e0a3e34e07f693685e7a9,2.0.0RED,yes,source-docx,
+input_docx/מזגן שמפריע לסוכה.docx,41910,blob,d832fce29a98816bd736d1eff3aca106b978b46f,2.0.0RED,yes,source-docx,
+input_docx/מזגן שמפריע לשכן.docx,29894,blob,440f406b68d1b2db85677f9973e321912872959e,2.0.0RED,yes,source-docx,
+input_docx/מזוזות שנגנבו מבית המשכיר.docx,17431,blob,2214d2eaffb64f00f6a064b180c7ace6eb25f11d,2.0.0RED,yes,source-docx,
+input_docx/מחוסר אמנה בדרשה בחתונה.docx,41384,blob,ab636eb69d14cd435eade6539eb111255c638d6f,2.0.0RED,yes,source-docx,
+input_docx/מחותנים שקנו דירה בעזרת מתווך.docx,43415,blob,28e37e81b4b8bac571e523ec2d393482ccc657c2,2.0.0RED,yes,source-docx,
+input_docx/מחילה בטעות על חוב לחבירו.docx,54465,blob,5b9fc7e30d03042daa1319d411c449d0a648f513,2.0.0RED,yes,source-docx,
+input_docx/מטבעות שנפלו למים.docx,47018,blob,562bfcb6cfca89a7a0d53ab736c97b4c4e400c4a,2.0.0RED,yes,source-docx,
+input_docx/מטפלת שביטל את הכנסת הילד ברגע האחרון.docx,37406,blob,36f9456ddd2dfeb2f8d3c4cbb007bbde766c80f4,2.0.0RED,yes,source-docx,
+input_docx/מטפלת שהזיקה בכך שרשמה שם על סוודר.docx,35637,blob,34c8c734e69cc8e01e11cf0b37af9ad8adc438a7,2.0.0RED,yes,source-docx,
+input_docx/מיילדת שנולד התינוק בניתוח.docx,42098,blob,8af50789f7bb3117631608c062159aa8a2c1d051,2.0.0RED,yes,source-docx,
+input_docx/מים הנוטפים מחבלי כביסה.docx,34460,blob,7198d89aa65538d8265330b783148aaa963ac9fa,2.0.0RED,yes,source-docx,
+input_docx/מים שנשפכים ומפריעים לאחר בנייה.docx,44495,blob,f730f6643f27b7942b5ca00bfa3279cd80698287,2.0.0RED,yes,source-docx,
+input_docx/מכונת כביסה שהרסה בגדים.docx,17886,blob,9616f8e5a665de42ec28f4554fbbd57f2f71119c,2.0.0RED,yes,source-docx,
+input_docx/מכירת אתרוגים המפריעה לשכנים.docx,44094,blob,3b748e19c3d60af7e6876fc5d6ecdcc31f700a38,2.0.0RED,yes,source-docx,
+input_docx/מכנסיים שהתפרקו בכביסה.docx,18084,blob,0e470be58c1a377172799dffcc48dda777804d35,2.0.0RED,yes,source-docx,
+input_docx/מלווה שמציג הסרטה כראיה להלוואה.docx,52872,blob,aafaedb2b2812359a455471e40f32a7eef6c13ae,2.0.0RED,yes,source-docx,
+input_docx/מלון שהבטיח שיהיה מקווה ולא היה.docx,49220,blob,54b5b278727a942e2b4c393760f34b6b99ab6dae,2.0.0RED,yes,source-docx,
+input_docx/מלון שהילדים הרסו בו וילונות.docx,45707,blob,2df4220bc31e0ac2c40cfa77d3c7f8dabec64ea4,2.0.0RED,yes,source-docx,
+input_docx/מלון שהתברר שיש בו פשפשים.docx,43426,blob,3465a2f0b412c37357149dcf1cba04de28fc9494,2.0.0RED,yes,source-docx,
+input_docx/מלח במשחטה שהתברר שהיה גנוב.docx,50112,blob,e35c6a0d4aef998d040794e9998e41c992cf842f,2.0.0RED,yes,source-docx,
+input_docx/מלמד שהגיע ללמד בב' דרר''ח במקום בא' דר''ח.docx,45708,blob,bd50b145a9282363ddeb21669f15346a38934f3e,2.0.0RED,yes,source-docx,
+input_docx/מלמד שהוצרך ללכת עקב נפילת בנו.docx,39622,blob,58a5dbfb78846c15065e4326e2c32a3e96fcb0f7,2.0.0RED,yes,source-docx,
+input_docx/מלמד שמערבב את מתנות הפורים.docx,50435,blob,0f10abab0b6f1814cb46fdd76946411698468ebe,2.0.0RED,yes,source-docx,
+input_docx/מלמד שרוצה לטוס ליארצייט.docx,46468,blob,c950179a414dbae75ac5ca4f25452c8bdbc89af3,2.0.0RED,yes,source-docx,
+input_docx/מסירת גן לשלטונות בגלל אבעבועות רוח.docx,26407,blob,3e5babf5aa8f20b33149776b32dadedd3d16d816,2.0.0RED,yes,source-docx,
+input_docx/מסמרים שפוזרו על כביש.docx,46076,blob,2b66fd9ff7d7ad17b92bfe1e0df58f7f667cd737,2.0.0RED,yes,source-docx,
+input_docx/מעביד שהרוויח כסף בתלוש עבור עובד.docx,37966,blob,b18bf65cdc3eee75ded3830d681e5e8b26a2d9fc,2.0.0RED,yes,source-docx,
+input_docx/מעסיק שהשיג כסף לעובד בלי ידיעתו.docx,37454,blob,a13438f835f3361af068fe4936c467380dddd9a9,2.0.0RED,yes,source-docx,
+input_docx/מפגר שהזיק.docx,43741,blob,6536e80243d9da057142b84bac9afa3b5bc13d1a,2.0.0RED,yes,source-docx,
+input_docx/מצא כסף בגמרא שלמד בה איש צוות מהישיבה.docx,52572,blob,1796ae649c8030e04bd9c59583e0fcdf2a868e14,2.0.0RED,yes,source-docx,
+input_docx/מצא כסף בכותל.docx,37648,blob,0ce8e9593d17befac3e58ddfa37215b93bd54482,2.0.0RED,yes,source-docx,
+input_docx/מצא ספה ברשות הרבים שקנה אותה גוי.docx,50498,blob,bbaf06dd3aed693dcf55e28fb6c0139a6f2bee2d,2.0.0RED,yes,source-docx,
+input_docx/מצא עשר ממתקים נוספים בחבילת ממתקים.docx,39589,blob,a4d667d9746f69728860db7a4c5c4a5923577152,2.0.0RED,yes,source-docx,
+input_docx/מצא שרשרת ונאבד ממנה יהלום.docx,40790,blob,7c0574c900b0f3d893014d30c77fdbe1d0aa7b8c,2.0.0RED,yes,source-docx,
+input_docx/מציאה בבית חולים שרובו גויים.docx,24130,blob,5679f16fb2cf0a22cce964a77079483ef9bcc3ff,2.0.0RED,yes,source-docx,
+input_docx/מקובל שבוטלה מלאכתו וטוען שישלמו לו עבור הצום.docx,29485,blob,e75d574b98917fe8cecbb9b122ceb603dc3d8556,2.0.0RED,yes,source-docx,
+input_docx/מרזב שנשפך לכלוך על כובע.docx,19329,blob,0747b7d612794d7d2010ff177a9cd22cd0653e2e,2.0.0RED,yes,source-docx,
+input_docx/משגיח שפוטר כיון שהלך בלי מסכה.docx,28621,blob,6ee663d6d6a4eccfb0d8f449e6791f5e652d6f78,2.0.0RED,yes,source-docx,
+input_docx/משולח שקיבל כסף מגביר עבור הוצאת מתרימים.docx,41462,blob,2464ecec5f8a4ca0b33bbd0a6392f5684840b3d9,2.0.0RED,yes,source-docx,
+input_docx/משחק שנהרס וקיבלה הגננת פיצוי.docx,36648,blob,b23c546d8c560be6d65353e2a60255264df8b2ad,2.0.0RED,yes,source-docx,
+input_docx/משטה אני בך בהכנסת בחור לישיבה.docx,29090,blob,9b208108e99cd5d0c4e771c5973ed32dcaeb68be,2.0.0RED,yes,source-docx,
+input_docx/משטה אני בך בשידוך.docx,32952,blob,c8cea5edb0050c1840ad4530d84f4b4616443089,2.0.0RED,yes,source-docx,
+input_docx/משכיר שהניח אקונומיקה בכלי סבון.docx,36255,blob,5ff159fdc41c78b8a6490d6d81fcbf3083504f96,2.0.0RED,yes,source-docx,
+input_docx/משכיר שהשתמש בבית בזמן שכירות.docx,17936,blob,9ea7287a49ed81807b27e8cc3a6cbd6fdb6fe0f8,2.0.0RED,yes,source-docx,
+input_docx/משכיר שטעה בזמן היציאה.docx,16990,blob,663813394d7fac12e339f342af86bbbd84eff9f5,2.0.0RED,yes,source-docx,
+input_docx/משכיר שלא הודיע לשוכר שעליו להוריד את המזוזות ונהרסו.docx,43914,blob,7d1fb5cea7fdd1d94cabcf75fbcf9f7dbf87ec31,2.0.0RED,yes,source-docx,
+input_docx/משכיר שמשתמשת השוכרת בדירה לדברים אסורים.docx,43377,blob,282935f8035c8a442770595cb01ab09bb784c0d6,2.0.0RED,yes,source-docx,
+input_docx/משכיר שסגר גם שתי אנשים על שכירות דירה בטעות.docx,39120,blob,e4a8fee77d4c39ecbe5770a07f8e83247a148cf1,2.0.0RED,yes,source-docx,
+input_docx/משלוח מנות שהחזירו אחר הפורים.docx,49478,blob,5e289f35c34100e3f7f7a31158e88ebec282bb80,2.0.0RED,yes,source-docx,
+input_docx/משתמש בחלק מדירת חבירו בלי טאבו.docx,54283,blob,5cc4853491aa07b4ace81e4d511fecbc0420a9d1,2.0.0RED,yes,source-docx,
+input_docx/מתווך בדין משטה אני בך.docx,43328,blob,892c5b3547f99694e1db08a19b1f0a35807cdb86,2.0.0RED,yes,source-docx,
+input_docx/מתווך השקעות שיצא העסקה אל הפועל לאחר שנתיים.docx,45449,blob,37d5adff5b6f700ae5c81182e1262f0c1300fb6a,2.0.0RED,yes,source-docx,
+input_docx/מתווך וקונה שלא סיכמו ביניהם מחיר.docx,41782,blob,fe0674d7f56d11502970142062a0a97d868b46c2,2.0.0RED,yes,source-docx,
+input_docx/מתווך ספרי תורה רוצה לשקר במחיר.docx,36525,blob,44aeeb44b408e4f55b88eca3a15a4ccc759b4940,2.0.0RED,yes,source-docx,
+input_docx/מתווך שהסתדרו בלעדיו.docx,36992,blob,7997af9835847c9c018a1a380b2675c9ee41ada5,2.0.0RED,yes,source-docx,
+input_docx/מתווך שידעה האשה על הדירה בלעדיו.docx,28632,blob,4cb7e476a931ca0f45ad52a693662abd8375af03,2.0.0RED,yes,source-docx,
+input_docx/מתווך שתכנן להשכיר ובסוף קנו את הדירה.docx,43968,blob,a94ade80bdf7a0a770fa3d54e88f26bae403907c,2.0.0RED,yes,source-docx,
+input_docx/מתנה כשלא ידע שהילד בטהרת הקודש.docx,37489,blob,60fb3f8bbc1c993fa374488c1234f16076e501b0,2.0.0RED,yes,source-docx,
+input_docx/מתנות לאביונים שנתן רק לאביון אחד.docx,40589,blob,8e7cae0ba349ef5cb79f369c63a380d4ea10f9b8,2.0.0RED,yes,source-docx,
+input_docx/נאבד גביע קידוש שהביאה לשבת משותפת.docx,35313,blob,0cd22fe1e55aee8e4ed7ba2ceed88bec7e13c32c,2.0.0RED,yes,source-docx,
+input_docx/נאבד לבן כסף שנתן אביו.docx,37215,blob,d71a2f444c49f5ee7652b18ec4b4ba9d39622b2f,2.0.0RED,yes,source-docx,
+input_docx/נגיעה באברך עם ראש כולל.docx,49744,blob,c268402f88fe631d9a57b4d09c2b7e77db74301c,2.0.0RED,yes,source-docx,
+input_docx/נגיעה לדיין ברופא שמטופל אצלו.docx,36484,blob,a7f0e70cf6df5b2397736e65b9eab0e89a2e79b5,2.0.0RED,yes,source-docx,
+input_docx/נגן שקיבל מתנה בעבור שישמע דברי תורה ורוצה לבטל המתנה.docx,20889,blob,f53a9ef6ac61a522c8767e4a8a6750afa40ef6b4,2.0.0RED,yes,source-docx,
+input_docx/נהג חדש שעשה תאונה.docx,39050,blob,4d1e2d5095c95fa9eab6934998fbbbe13fa106a9,2.0.0RED,yes,source-docx,
+input_docx/נהג מונית ערבי שהגיע לאסוף נוסע.docx,18032,blob,e3b9a92612aecde5b862d07db23288c86e061421,2.0.0RED,yes,source-docx,
+input_docx/נהג מונת ערבי שהגיע לאסוף נוסע.docx,18032,blob,e3b9a92612aecde5b862d07db23288c86e061421,2.0.0RED,yes,source-docx,
+input_docx/נהג שלא סגר את תא המטען ונפלו מזוודות.docx,19115,blob,bb5a89d218dec11acb6df91c4c2bfb79a76dd1e7,2.0.0RED,yes,source-docx,
+input_docx/נהג שנסע במהירות גבוהה לבקשת הנוסע ועשה תאונה.docx,42796,blob,7b1fef7cd0a6f7e74503464309e4d8e96faf7107,2.0.0RED,yes,source-docx,
+input_docx/נהרס רכב המשכיר בחצי הדרך.docx,38938,blob,33f4689333fcef79041a5dc3ea340e337b1b2b54,2.0.0RED,yes,source-docx,
+input_docx/נוחר במלון ומפריע לאחר.docx,54886,blob,79607eff24d989ba19fe794adfc6e76922ccd269,2.0.0RED,yes,source-docx,
+input_docx/נוסע בביזנעס בלי לשלם.docx,17590,blob,667bf2a5557b5aeafd8ed1a9dc4f7dcb4c48a0f9,2.0.0RED,yes,source-docx,
+input_docx/נזילה בבית השוכר.docx,44213,blob,989d09c3df62939e87ec7575a4a8962f6fd62826,2.0.0RED,yes,source-docx,
+input_docx/נזק מאקונומיקה שהתיזה מעגלה בחנות.docx,22062,blob,a428400591caace7bed50de0003ddd815406d7b4,2.0.0RED,yes,source-docx,
+input_docx/ניקוי יבש ששלח בלי רשות לניקוי יבש אחר ונהרס הבגד.docx,49695,blob,537f4d2f74119859292b1beced7c614f49d7e6e9,2.0.0RED,yes,source-docx,
+input_docx/נכנס במקום שאין כניסה ופגע בו רכב אחר.docx,29511,blob,a142682b7d8dee376307892b3ca00884937af52d,2.0.0RED,yes,source-docx,
+input_docx/נמצאה מעטפה עם כסף שכתוב שם עליה.docx,40535,blob,5d79d04e5520004dac083a7710fc81ec66aa7724,2.0.0RED,yes,source-docx,
+input_docx/נסע באופנוע להציל חיים ונהרס האופנוע.docx,30313,blob,992eb19333917d08d1efb467dd0b296d65c65e89,2.0.0RED,yes,source-docx,
+input_docx/נסע ברכב והקיא על חבירו.docx,46107,blob,c7825eea135806a88d406a235de13388a2fc64dd,2.0.0RED,yes,source-docx,
+input_docx/נסע על טרקטורון לשמח יתום.docx,31503,blob,4b26ad948ac301b5bd2398dcded363c0d1943567,2.0.0RED,yes,source-docx,
+input_docx/נסע עם מכונית להציל אנשים במלחמה ונהרסה המכונית.docx,50042,blob,6d942f3f7b1dc49e5cab3fc4fe2008aeaf150357,2.0.0RED,yes,source-docx,
+input_docx/נסע עם רכב של בחירות והחליפו השלטים.docx,37484,blob,6f0afb3fc51c036255870a6e074bd1be8afb1ca1,2.0.0RED,yes,source-docx,
+input_docx/נפל ילד מהגג והזיק רכב חונה.docx,14659,blob,62e70db3d3de99c356e35c32689f308b30f8dc07,2.0.0RED,yes,source-docx,
+input_docx/נפצים שגרמו לזמזומים באוזן.docx,17252,blob,acdb23fac78d71a5d2255e4d95822e1b597bc760,2.0.0RED,yes,source-docx,
+input_docx/נקרע גיד של סופר סת''ם.docx,36194,blob,bfb1c270b4e3a8e7d576c00c5da1af7c4fb843ed,2.0.0RED,yes,source-docx,
+input_docx/נשים שהחליפו ביניהם אצל חלפן כספים.docx,35110,blob,da4af8382dc88f0947e182f810982df161adf624,2.0.0RED,yes,source-docx,
+input_docx/נתן אוכל לעילוי נשמת וטעו בשם הנפטר.docx,44883,blob,b9ef6c251afc47035f080dac8518c89acc51f739,2.0.0RED,yes,source-docx,
+input_docx/נתן אישור לקניית תכשיט והתכוון בשקלים ולא בדולרים.docx,29194,blob,3fc668f46b9afbc8115af2e902ec70d74b5bea2e,2.0.0RED,yes,source-docx,
+input_docx/נתן סכום כסף גדול לשליח ונגנב ממנו במטוס.docx,17169,blob,7ff615ce1d2e8048e9d31bfbdcb0710b758ad121,2.0.0RED,yes,source-docx,
+input_docx/נתן צוואה בטעות.docx,32859,blob,d018c33e7794e05dc2389faeda8b1533b42e07af,2.0.0RED,yes,source-docx,
+input_docx/סוכן טיסות שהתבטלה הטיסה עקב המלחמה.docx,29772,blob,43a2472f058066669190951c5138cef7c789c934,2.0.0RED,yes,source-docx,
+input_docx/סופר שכתב ספר תורה על קלף לא טוב.docx,19153,blob,46d70c5c9a741a862e7167805d58a791fc076953,2.0.0RED,yes,source-docx,
+input_docx/סטה מהדרך למנוע תאונה ופגע ברכב.docx,33000,blob,d44ef4c6f871e6e6bfe0c3bd9c623494bf257ece,2.0.0RED,yes,source-docx,
+input_docx/סטנדר שאדם אחר שילם עבורו.docx,42634,blob,6a28548ab92b66b1fb078e0532dbb6f6a806945e,2.0.0RED,yes,source-docx,
+input_docx/סטנדר של רב שנפטר.docx,18120,blob,77010fcbcd0cec50cedda42b439089ccbab212f8,2.0.0RED,yes,source-docx,
+input_docx/סיכום השקעה עם מתווך שהרוויח עוד דברים.docx,44254,blob,eb37dcffc200e6fbee8939f3391a3f739fb4d1f1,2.0.0RED,yes,source-docx,
+input_docx/סיכם עם שוכר וחזר בו.docx,26323,blob,49f2eecf9581244ad636896f978f1391ca88e591,2.0.0RED,yes,source-docx,
+input_docx/סיכמו עם יורש על ריווח ועלו מחירי הדירות.docx,33032,blob,8d6e2840ab75c57c6cf3b0c60bd72a02e639c681,2.0.0RED,yes,source-docx,
+input_docx/סמך על אדם בנתינת הלוואה לאדם אחר.docx,41855,blob,281d8d08dac6cec64b61e2bef2e5d71e0348f0b3,2.0.0RED,yes,source-docx,
+input_docx/ספר בבית שמשך הילד את מכונת התספורת ונשברה.docx,46436,blob,c946d8da607b0d46651d2decbb366a88922dabfb,2.0.0RED,yes,source-docx,
+input_docx/ספר שנאבד לספריה.docx,41061,blob,d8f016d182a66ab8cb41547d98669a038f6e3824,2.0.0RED,yes,source-docx,
+input_docx/ספרים שחולקו במקום לשמרם ליתומים.docx,17678,blob,54f81de175b029f2401a97297bdc535913b39278,2.0.0RED,yes,source-docx,
+input_docx/עבודה בזול שהתברר שהשומעים בעלי ממון.docx,37897,blob,9508a556b3452f809b223e0217daf546f2dd3219,2.0.0RED,yes,source-docx,
+input_docx/עד על כתובה שהתברר שחשוד בעריות.docx,48325,blob,c316f0c3cab0f4809e0d6b0ae03ddb4558198989,2.0.0RED,yes,source-docx,
+input_docx/עדות באדם שמתפלל במטוס.docx,43751,blob,5e4d188f25ce8c10363a928f428fd3bfd9aa4cba,2.0.0RED,yes,source-docx,
+input_docx/עובד שהרוויח בעל הבית מכך שהחזיק נשק.docx,39392,blob,07a3f24fa9d43fb537462c76b40ea9492f8c70ee,2.0.0RED,yes,source-docx,
+input_docx/עובדת במטבח ששברה מיקסר.docx,42817,blob,233ec7840661cefae480a91ce6d1041168995faa,2.0.0RED,yes,source-docx,
+input_docx/עובדת ששכחה לכבות אור בעבודה.docx,41800,blob,96964adb4cb38fd1a24aed7ae80c40fe57c77fed,2.0.0RED,yes,source-docx,
+input_docx/עורך דין שהרוויח כסף בעקיפין.docx,44695,blob,de2fd5e1c69181f8bb706a3f43e24d7539454785,2.0.0RED,yes,source-docx,
+input_docx/עורך דין שמרוויח לפי אחוזים.docx,50874,blob,c31e88329d32dd0659ae50c1b6a9c1492f525532,2.0.0RED,yes,source-docx,
+input_docx/עזר לשני בהכוונה של רכב וניזוק הרכב.docx,46235,blob,56fd71bd019c7358ebf01385f24b355b968a5973,2.0.0RED,yes,source-docx,
+input_docx/עכברים שאכלו עגלה.docx,44680,blob,1fef33c8c6ea695e6ac450a13ac6f3c9f41d9069,2.0.0RED,yes,source-docx,
+input_docx/עכברים שהגיעו כתוצאה מבניה.docx,44981,blob,59d367e52e41090467886cf931c105c58f6c6380,2.0.0RED,yes,source-docx,
+input_docx/עליה לתורה שבוטלה עקב מלחמה.docx,19294,blob,3d9bd26757d587bcca13fd0b684815a8fd5d1a61,2.0.0RED,yes,source-docx,
+input_docx/עני המהפך בחררה בגביר בדינר לישיבה.docx,17422,blob,cd946f263d0226db7ceb5c998b8f6ff0ce70e54d,2.0.0RED,yes,source-docx,
+input_docx/עני המהפך בחררה בתרומה.docx,39953,blob,1ca7c63bae0bb78bc016a95afd0ba6b500b45b4f,2.0.0RED,yes,source-docx,
+input_docx/עץ עם שורשים.docx,40321,blob,cc7663b4ec168f60afec091451c355f6bf849b38,2.0.0RED,yes,source-docx,
+input_docx/עץ שמפריע לשכן אחרי קציצה בסוכות.docx,40958,blob,48af0c9986f5de664cb84ffcb73932f38a23c081,2.0.0RED,yes,source-docx,
+input_docx/ערבי שהשאיר קרשים לבניית סוכה.docx,39561,blob,5c4289ad5b134870bca65565507050e348ed55f6,2.0.0RED,yes,source-docx,
+input_docx/עריסה שנלקחה מגמ''ח והתברר ששבורה.docx,35194,blob,77c4cbf6811e1c08fdcfafc88c5ec25f775423fd,2.0.0RED,yes,source-docx,
+input_docx/עשיר שאינו נותן מספיק מזונות לאשתו.docx,41478,blob,7d20f7e6983db02c5ac6639e3d69ca21ea8b21ed,2.0.0RED,yes,source-docx,
+input_docx/פדיון הבן בירושה.docx,21352,blob,fdcb1cafc5a80cf2ba89dde8410289251ccb0512,2.0.0RED,yes,source-docx,
+input_docx/פוסק שטעה לגבי כשרות אתרוג.docx,45303,blob,d10aa0d28132e7f9fa435792e9d4930c8abe0268,2.0.0RED,yes,source-docx,
+input_docx/פועל שגרם לפיצוץ בצינור.docx,38716,blob,ec484568324fc76abb18be4d3cb9caa569b81846,2.0.0RED,yes,source-docx,
+input_docx/פועל שעשה עבודה עבור קבלן שפשט את הרגל.docx,66539,blob,be26113b7d651aecea1a20d5894ad2a76d4b064f,2.0.0RED,yes,source-docx,
+input_docx/פיטורי משגיח ששכנע מפעל לעבור כשרות.docx,41190,blob,233f1f6dab7617afb632b41f6b6c88fe184366bc,2.0.0RED,yes,source-docx,
+input_docx/פינה מכולה של חבירו.docx,45105,blob,4774ca4b8582f117e59bf4f4e161d86014296a09,2.0.0RED,yes,source-docx,
+input_docx/פיצויים אחרי עבודה ארוכת שנים.docx,26338,blob,68765943b808dc437922103a4fca9403203e530d,2.0.0RED,yes,source-docx,
+input_docx/פיצויים על עבירת עריות באשה.docx,21374,blob,b122cedb85f67d3a9fd142beb601718b4e604c01,2.0.0RED,yes,source-docx,
+input_docx/פלאפון שנתן לקטן ונשבר.docx,39776,blob,8b2933f66052d5168a849255e6932cb7f32d0145,2.0.0RED,yes,source-docx,
+input_docx/פסנתר שנמכר יחד עם הבית.docx,34000,blob,bb2796c0895aafa2253c9a577719bfd95673cac4,2.0.0RED,yes,source-docx,
+input_docx/פעמון בית ספר שצלצל בשעות הלילה.docx,45972,blob,9769bb1586fd09ad000e48a1755d366da6d5a72e,2.0.0RED,yes,source-docx,
+input_docx/פקדון בבקבוקים.docx,30867,blob,743bbd2889cc5cba4d26a6b65f90b0c488d8f8f8,2.0.0RED,yes,source-docx,
+input_docx/פרוזבול כאשר בידו לטעון פרוע.docx,51933,blob,5ef2e416d21819ea1daa9a1e3c343ae166c4dccd,2.0.0RED,yes,source-docx,
+input_docx/פרץ לדירה והתברר שהזמינוהו גנבים.docx,47044,blob,c3ef10d259d72630606ecf60994857804749d07d,2.0.0RED,yes,source-docx,
+input_docx/פתח דלת של רכב והזיקה.docx,29750,blob,6fd841aa6beb3402b138e0039b0e11079989d965,2.0.0RED,yes,source-docx,
+input_docx/פתיחת מכירת מוצרי שבת ליד מכירה קיימת.docx,56190,blob,9f6d882a0c116b47e8816dcdbf100f450fcd3f8e,2.0.0RED,yes,source-docx,
+input_docx/פתיחת עסק לקוסמטיקה בשכירות.docx,21532,blob,894aae111840eb6faec447a451a61b6b5f2d4672,2.0.0RED,yes,source-docx,
+input_docx/צ'ק שנזרק על ידי המלווה.docx,19603,blob,80a07b8fa90cdf3dd36ca9815322d3f862789546,2.0.0RED,yes,source-docx,
+input_docx/צוללנים שמצאו שעון יקר והחזירו לבעלים.docx,18362,blob,b49aa8c92c5de69d70a511d0a3af5c7d583ec8f4,2.0.0RED,yes,source-docx,
+input_docx/קבורת המאבד עצמו לדעת.docx,45702,blob,2c8229e5014d99cd0278cff2dc4e77802cc9c139,2.0.0RED,yes,source-docx,
+input_docx/קבלן שבנה אחרי צו הריסה ולא הודיע לבעלים.docx,42358,blob,4f55097cb5ee03669bf780a6174d03cb6f612a1b,2.0.0RED,yes,source-docx,
+input_docx/קבלן שמקבל תשלום באיחור.docx,38973,blob,11dadf58d5b8e2292ee3dd24a52200c1a5d1e0e1,2.0.0RED,yes,source-docx,
+input_docx/קדימה לחיוב בקדיש על סבו.docx,47926,blob,6d982d2656376c8334bd7edcaf2d3a98455b1566,2.0.0RED,yes,source-docx,
+input_docx/קולטים שהתפוצצו כיון שלא פתח את המים.docx,17400,blob,7b952481fce08d6c62afba10d66c341446acdc4a,2.0.0RED,yes,source-docx,
+input_docx/קונטרסים שנהרסו בבר מצווה.docx,38076,blob,5584bd68c11e1731b5478c24c265415e314b4242,2.0.0RED,yes,source-docx,
+input_docx/קופת צדקה שנאבדה.docx,36115,blob,5baa4be4ca8e41c9598c4290a8960abf96beaed8,2.0.0RED,yes,source-docx,
+input_docx/קטן שהזיק קורקינט בהשאלה.docx,40179,blob,1d5d634f24fefa730da0bfe5cfafd7692735b3e3,2.0.0RED,yes,source-docx,
+input_docx/קטן שהחזיר אתרוג בלי ידיעת המוכר.docx,44314,blob,c7994d05ccfff9224ac5c97269aad792f3156992,2.0.0RED,yes,source-docx,
+input_docx/קטן שמצא כסף בסופר והחזירו לקופאי.docx,46724,blob,92617f543dc1438a4fc8e26d2c2a4d67a2085d39,2.0.0RED,yes,source-docx,
+input_docx/קטן שמצא כסף וגררו ברגלו.docx,38216,blob,35003f7dcef80af923229f8b4f2e40057a31b420,2.0.0RED,yes,source-docx,
+input_docx/קטן שנודע לו שאביו לא שילם עבור הוצאותיו הרפואיות.docx,37477,blob,84dd9682ba65100daf4978c074098daa110ff558,2.0.0RED,yes,source-docx,
+input_docx/קטן ששבר כיור בבית המשכיר.docx,38896,blob,7fd82b577d6df6e53b86cf2b7b6199636f780da0,2.0.0RED,yes,source-docx,
+input_docx/קטנים שקפצו על כיסא כלה ונשבר.docx,41233,blob,288a2a87a20b6227906c9af5d2537a8bd7e8875b,2.0.0RED,yes,source-docx,
+input_docx/קיבל כסף על תיווך בבניין.docx,42730,blob,fb16c7d7494eb74a8524c102566841486379b2c0,2.0.0RED,yes,source-docx,
+input_docx/קים לי בקדימה לחזנות.docx,50306,blob,17d8e5aed44e601312f5b2cd5778ab8b4f53d1cf,2.0.0RED,yes,source-docx,
+input_docx/קמחא דפסחא באדם שעבר דירה.docx,47219,blob,a02d5deb9a5ed5a821958911c687641750930587,2.0.0RED,yes,source-docx,
+input_docx/קנה בטעות את עליית התוכחה.docx,41713,blob,707479a8c0f6c312aac0859d72997ec38a59fe86,2.0.0RED,yes,source-docx,
+input_docx/קנה דירה וחזר בו והביא אדם אחר במקום לקנות.docx,35171,blob,f00f5b381795b8bfe6d7e610e36ea325f0d39cf3,2.0.0RED,yes,source-docx,
+input_docx/קנה דירה ומכרה המוכר בטאבו למישהו אחר.docx,51193,blob,5295cda3d2eb56aed767c17be3dc1dd37693f8f5,2.0.0RED,yes,source-docx,
+input_docx/קנה מוצר והיה בו עובש וזרקו.docx,43961,blob,cc51afcd7f6e6c2fe59804d0cd323ad75891d626,2.0.0RED,yes,source-docx,
+input_docx/קנה מחנות חליפה לפגישה והחזירה לאחר מכן.docx,39961,blob,eb32d0ebffe661277181cc5e592a12feca1a25b0,2.0.0RED,yes,source-docx,
+input_docx/קנה מיקסר והרוויח אחוזים.docx,33732,blob,85dfb698f0fc916e718d2d5549f5d5c83f530ed9,2.0.0RED,yes,source-docx,
+input_docx/קנה משקפיים ולא הגיעו אליו.docx,54665,blob,f3d865e8e0db05582e8a1231a5bccbaf248e6173,2.0.0RED,yes,source-docx,
+input_docx/קנה פלאפל ולא עבד האשראי.docx,45659,blob,a502278a5b11c0965862ebb3eddd581561d8d672,2.0.0RED,yes,source-docx,
+input_docx/קנה רכב והתברר שהמנוע גנוב.docx,44803,blob,3f240ceffb0dca465259991dd8315538e2ac177f,2.0.0RED,yes,source-docx,
+input_docx/קנו טבעות והרוויחו טבעות נוספות בזול.docx,19075,blob,a3541908217737a26630ef0b51c7039f69df0380,2.0.0RED,yes,source-docx,
+input_docx/קנו רהיטים והתברר שיש עליהם מחלוקת.docx,41166,blob,ac76585a4a802be3de92100e0efd06b278f750ef,2.0.0RED,yes,source-docx,
+input_docx/קפה שנשפך על ספר.docx,42890,blob,00a5b6c382e5bde6c399f3aaccc3a290d9332193,2.0.0RED,yes,source-docx,
+input_docx/קציצת אילן מעל סוכה.docx,42620,blob,fc9fde578d356d6e1cec9288b8f0201e97646250,2.0.0RED,yes,source-docx,
+input_docx/קראוון שהתברר שהמחיר של ההובלה עולה יותר.docx,60119,blob,3205d9517a0783004c14712e5b1372e2b577eebe,2.0.0RED,yes,source-docx,
+input_docx/קריאת עיתונים של השכן.docx,49514,blob,8ed1fa64ed84c0b83a5e26eb2553c9c24feae062,2.0.0RED,yes,source-docx,
+input_docx/קשר אופניים לאופניים אחרות ונגנבו.docx,40326,blob,e1952791fc2630ee1e394f38e746a2a71e2a77cf,2.0.0RED,yes,source-docx,
+input_docx/ראש כולל שגרם לכך שאברכים לא יקבלו סיוע מקרן.docx,38872,blob,65098ac1786c583efa761a73eea718e19faa7159,2.0.0RED,yes,source-docx,
+input_docx/רב שטעה בפסק דין בהנחת מזגן.docx,18628,blob,150fe3d916a4835d6daac7afec14b1691da5148a,2.0.0RED,yes,source-docx,
+input_docx/רופא שעקר בטעות שן בריאה.docx,46703,blob,0fec6ba862055a31f0a1f7ba847e5bffa6778583,2.0.0RED,yes,source-docx,
+input_docx/ריח רע מחנות דגים בשכירות.docx,48808,blob,de0de4232cffbd0eaccf99ed710a3c7d8f6471d4,2.0.0RED,yes,source-docx,
+input_docx/רכב עם תג נכה שהוחלף.docx,44658,blob,03d0d3992c82f76d91a52c900ec60979714ca736,2.0.0RED,yes,source-docx,
+input_docx/רעש כתוצאה מבניה לענין ביטול שכירות.docx,30440,blob,948953a7493b25a5978311b467ce3fb3efd2ac7c,2.0.0RED,yes,source-docx,
+input_docx/רעש כתוצאה ממחסור בבידוד.docx,35237,blob,404266f81eb0e58781f9434c33ea1980f14c05a9,2.0.0RED,yes,source-docx,
+input_docx/רעש מהדלקת ל''ג בעומר.docx,43545,blob,3eeaf500488b4c76bb99b9e9ea0382addf6aad63,2.0.0RED,yes,source-docx,
+input_docx/רעש ממחללי שבת במלון.docx,29072,blob,597f1cb4dc2408acedad9f05886fabaccd7b667f,2.0.0RED,yes,source-docx,
+input_docx/רעש מקדיחה בשכירות.docx,24087,blob,95bbfcf0fff917d0083e6908e6cfaa684987e8fa,2.0.0RED,yes,source-docx,
+input_docx/שאל אופניים והשאיר צ'ק פיקדון.docx,35420,blob,32169b012862c871cd8b5fee63bf3b2caff9e25e,2.0.0RED,yes,source-docx,
+input_docx/שאל בית חנוכיה ונשרף.docx,17465,blob,ab2a3ebc5504b515b2b6001f475115b088def66c,2.0.0RED,yes,source-docx,
+input_docx/שאל חנוכייה ונשרפה וקיבל מהביטוח סכום גבוה יותר.docx,18721,blob,e1bdda925a98825293d530d1d9458e587c5c4cbe,2.0.0RED,yes,source-docx,
+input_docx/שאל כסאות מגמ''ח האם נחשב בעליו עמו.docx,17865,blob,200fbb8e7130ebb32bc541162b10d8f28830f1d9,2.0.0RED,yes,source-docx,
+input_docx/שאל עט בחתונה ונאבד והתברר שיקר.docx,19400,blob,af5f8727e0b0491fb549e7cd3d47bac031547160,2.0.0RED,yes,source-docx,
+input_docx/שאל עט בטרמפ ונהרס.docx,19112,blob,503f3c16fddaad290e5dd54bebd049c09196c5c0,2.0.0RED,yes,source-docx,
+input_docx/שאל רכב ולא ראה בליטה בכביש ונהרס הרכב.docx,18397,blob,167d71229cb1b4bac4f62cd053c28e9e6eae1d37,2.0.0RED,yes,source-docx,
+input_docx/שאל רכב ונזרקו עליו אבנים.docx,18357,blob,037e225e9c939edc5827b0d2a0062e51f60c6788,2.0.0RED,yes,source-docx,
+input_docx/שאלות בענין המלחמה.docx,42891,blob,6917b7d64e339c459a913ed145d3fc8e7ad30c9e,2.0.0RED,yes,source-docx,
+input_docx/שבר בטעות מכשיר תיקוף באוטובוס.docx,20738,blob,7c1b317dd11287f1028bef574c47d118a574d6e3,2.0.0RED,yes,source-docx,
+input_docx/שבר חפצים כאשר הוציא מהמקלט.docx,33226,blob,acaebe401aa95c26d264dce315ec5e1bece27f13,2.0.0RED,yes,source-docx,
+input_docx/שבר מנעול.docx,44465,blob,039b869ce79ed2e9649c329558563d432fbb0b42,2.0.0RED,yes,source-docx,
+input_docx/שבר מראה בכעסו.docx,36611,blob,82f21d8fd258845449eda41e2f74c43651968347,2.0.0RED,yes,source-docx,
+input_docx/שבר עגלה בנסיעה בכביש.docx,17578,blob,5e7386109c88eb52cde177e487a3d7da8da63cdb,2.0.0RED,yes,source-docx,
+input_docx/שדכן שהציע שידוך במייל ושכח המשודך.docx,36401,blob,4f325b6f96bc14de71a29c288888abfcd45c67f0,2.0.0RED,yes,source-docx,
+input_docx/שדכן שציע שידוך וטעה בפרטים לגבי הבחור.docx,40179,blob,ffaf6babfec0b0d2464e39f44008cedc709739ba,2.0.0RED,yes,source-docx,
+input_docx/שואל שטוען שהנזק לא התרחש ברשותו.docx,41999,blob,92ab0714d08ed5da6d408e908c87897ac2467e49,2.0.0RED,yes,source-docx,
+input_docx/שוחד בכסף מזוייף.docx,32513,blob,d5926dd76284d06bac211983276eae7364764712,2.0.0RED,yes,source-docx,
+input_docx/שוחט שהפסיד את הטיסה.docx,46578,blob,e7ceeb3ca0328921c27724a28bfe29a9bb68a888,2.0.0RED,yes,source-docx,
+input_docx/שוחט שלא שוחט בגלל צוואת ריה''ח.docx,45560,blob,aa9a4975b1c63f2aca9c16d6b68cb1e1c536116d,2.0.0RED,yes,source-docx,
+input_docx/שוחט שמרוויח נקודות בטיסה.docx,43916,blob,305c8cc91efa626d787f3b7320dabb4d9f38ded8,2.0.0RED,yes,source-docx,
+input_docx/שוחטים שהתעכבו בחו''ל בגלל הטעיית בעל הבית.docx,57399,blob,b126aa5cb5147a3f7cf4247bed801e17826007a1,2.0.0RED,yes,source-docx,
+input_docx/שוכר בית וחפץ לבטל עקב חוסר אוויר בשירותים.docx,46082,blob,ccbf4c36daf239c00233fd404b2400be04aea298,2.0.0RED,yes,source-docx,
+input_docx/שוכר רכב שנפגע הרכב כאשר חנה.docx,17328,blob,aafd21afd48f5102cd77bccf127d1f5ee16d76ca,2.0.0RED,yes,source-docx,
+input_docx/שוכר שאיבד מפתח של בית.docx,38554,blob,3e9f1ac06b3e3686aba360b60cb6602555f8f6ec,2.0.0RED,yes,source-docx,
+input_docx/שוכר שדר בדירה אחר שנגמר זמן השכירות.docx,41368,blob,c26c06781fe1b760abf02e0b5402cf300e7a8e4e,2.0.0RED,yes,source-docx,
+input_docx/שוכר שהכשיר מטבח וסדק את הכיור.docx,46995,blob,221066299c4189b67e06f1faf4abb03943128918,2.0.0RED,yes,source-docx,
+input_docx/שוכר שלא שילם ועד בית.docx,40612,blob,fa3b2d2548dde04a8f1a44942f79c68a88e4e4f4,2.0.0RED,yes,source-docx,
+input_docx/שוכר שמת האם מעביר לבנו את זכות השימוש בדירה.docx,20442,blob,a0b1b2f3e2b2c8c76147b9878c51227677236875,2.0.0RED,yes,source-docx,
+input_docx/שוכר שנתן צ'קים.docx,39228,blob,a515b22893642cea102f78168aab50641a776d4f,2.0.0RED,yes,source-docx,
+input_docx/שומר שהתברר שהאקדח שלו היה ריק.docx,42298,blob,5410d64f3f372843b847249f1b5a68a727747a94,2.0.0RED,yes,source-docx,
+input_docx/שומר שפשע בחבילת עצמו.docx,20381,blob,7cdba735620a05a228b49e1a2b4af052032d3557,2.0.0RED,yes,source-docx,
+input_docx/שומר שפשע בשמירה על מזוודה שהוחלפה.docx,49542,blob,8aa11b249fa8109275a16cb4e474b3dce15b8656,2.0.0RED,yes,source-docx,
+input_docx/שותף שנסע לחו''ל לצורך עצמו ועשה פעולה עבור השותפות.docx,18558,blob,f62b5255599a5f24ef6788ce34a9f214d324c390,2.0.0RED,yes,source-docx,
+input_docx/שותף שעבד בשבת וניזוק.docx,17463,blob,54a77d1d9c8d247e021063b9b4da539e5cfb3d7e,2.0.0RED,yes,source-docx,
+input_docx/שיחקו בסביבונים האם נחשבים משחק בקוביא.docx,21259,blob,c04ff1bb698e8381bc9c4546ebe85b755663faac,2.0.0RED,yes,source-docx,
+input_docx/שיכון מפונים בבית שכור.docx,33479,blob,0ddfdb8e45d6f7affc6a06fbba73d2f6391eda9e,2.0.0RED,yes,source-docx,
+input_docx/שיכור שביקש סיגר ושרף ספה.docx,31893,blob,46c502439b2e8fade13f978b6e892e20ccff7fed,2.0.0RED,yes,source-docx,
+input_docx/שיכור שהזיק במוצאי פורים.docx,46119,blob,341031a7b1954579346359eab101645f67b41c78,2.0.0RED,yes,source-docx,
+input_docx/שיכור שהקיא על ספה.docx,31258,blob,e9439bc0e25926e1c74c835bc3b5bc39f018d3c2,2.0.0RED,yes,source-docx,
+input_docx/שיכור שחורר גלגל של רכב.docx,41595,blob,d270c92d580e6b74a82e33f95f475e9bb876b6ca,2.0.0RED,yes,source-docx,
+input_docx/שימוש בתצלומים של שוטר שהיכה חרדי בשבת.docx,23127,blob,39f5f20c870817fae8dc5899ff85db4b740c7a1a,2.0.0RED,yes,source-docx,
+input_docx/שכח הגוי עודף בחנות.docx,55711,blob,f08a495cecf8694a65f9b5bee4bd70a8fc3a404d,2.0.0RED,yes,source-docx,
+input_docx/שכח להכניס אברך לרשימה של קמחא דפסחא.docx,18359,blob,6f6f7a7393864a80ebcb04f8223604e16fbf2dc3,2.0.0RED,yes,source-docx,
+input_docx/שכח למכור חמץ לחבירו.docx,15146,blob,883b301dd17f4d65ffd00f2de42ecc22f0eba35f,2.0.0RED,yes,source-docx,
+input_docx/שכח לנקב על חבירו באוטובוס.docx,33564,blob,662583e91483abba3867c849a17b5d51cb21fa1a,2.0.0RED,yes,source-docx,
+input_docx/שכירות בית לשבת כאשר התברר שהתינוק צהוב.docx,36889,blob,4c7570cee67ce9311d75289aa80205c8afa70b67,2.0.0RED,yes,source-docx,
+input_docx/שכר אופניים לטיול ונגמרה הבטריה.docx,40885,blob,d44783281660af9e15f1240af37f8dfd55284e8a,2.0.0RED,yes,source-docx,
+input_docx/שכר דירה בשבת ולא נעל הדלת ונגנבו חפצים.docx,19842,blob,203dcd7b2fca3119144cb1faf77a687dd090c65b,2.0.0RED,yes,source-docx,
+input_docx/שכר דירה שעברו בה על צוואת ריה''ח.docx,18791,blob,cd623c44756ca73f3d6b0a11ee1cc9abe8c1238c,2.0.0RED,yes,source-docx,
+input_docx/שכר שבת לילד שהפסיד שיעורים.docx,37328,blob,d7fc67da7ad8f0196264e8ea27754378d80d9ef7,2.0.0RED,yes,source-docx,
+input_docx/שכרו דירות במירון בזול לקראת הגעת אדמו''ר.docx,28219,blob,a6cc7abdd4ce89e1090cf050d420da2e3c828b44,2.0.0RED,yes,source-docx,
+input_docx/שלח את בנו לקורס שחייה על דעת שהקופ''ח תשלם.docx,31024,blob,a1cbbdd4eb7717976eaa10b4b877721ccfb0f8a4,2.0.0RED,yes,source-docx,
+input_docx/שלח מוצרים עם ילדו בחזרה לצרכנה.docx,29575,blob,3b9d9f437a31b0bbd50adad31596eab168cee71b,2.0.0RED,yes,source-docx,
+input_docx/שלח מוצרים עם ילדו בחזרה לצרכניה ונאבדו.docx,45163,blob,6bfa9a0b86f6d91dcfcbd51f0205e5564eb1c718,2.0.0RED,yes,source-docx,
+input_docx/שליח צדקה שאיבד את הכסף.docx,32916,blob,c99e9efcb45e58ee21e08f085651b94e2b668d86,2.0.0RED,yes,source-docx,
+input_docx/שליח צדקה שנגנבו ממנו המעות.docx,45980,blob,d06731152b61469378ea94817524d3dd56a03f35,2.0.0RED,yes,source-docx,
+input_docx/שליח שאכל בזמן שליחותו.docx,33359,blob,9ad841de641825c05dc536111773f1db3a1d4112,2.0.0RED,yes,source-docx,
+input_docx/שליח שהדליק נר חנוכה והזיק הנר.docx,18744,blob,3243033df184dbbc8af2ec0cea978c7b4858d83e,2.0.0RED,yes,source-docx,
+input_docx/שליח שהזיק בחנוכייה.docx,38119,blob,cfd9e831b540b4e1c6015398989056f8fa192a63,2.0.0RED,yes,source-docx,
+input_docx/שליח שהניח נעליים שנקנו במבצע ונגנבו.docx,37290,blob,f81f9906e02c2c8cb7985eed4826e90a304409c6,2.0.0RED,yes,source-docx,
+input_docx/שליח שטעה בשעה והוצרך המזמין לשלם מחיר גבוה.docx,39889,blob,73757346289e65b88eb6465e20ba940335b2418e,2.0.0RED,yes,source-docx,
+input_docx/שלל מלחמה בזמנינו.docx,43830,blob,7f11e2055e931b7e1cf65eba79fc078fdaeff50a,2.0.0RED,yes,source-docx,
+input_docx/שמחת בית השואבה המפריעה למנוחת השכנים.docx,44677,blob,99eff8b0afca4deb2ed9aade57292c05021ee712,2.0.0RED,yes,source-docx,
+input_docx/שמן שנטף על ספר תורה והזיקו.docx,43704,blob,c217d0db1589ddaa9fc92055e765f4059e55c9c0,2.0.0RED,yes,source-docx,
+input_docx/שמר על מזוודה בתחנה ונגנבה.docx,30546,blob,44fcfd6f1cdf3c1214b93e5836e76003d67476d7,2.0.0RED,yes,source-docx,
+input_docx/שנים שהזיקו חנוכיה ולא יודעים מי.docx,16318,blob,cad944b01d26d51c78d0b2a948c915b36889c3ae,2.0.0RED,yes,source-docx,
+input_docx/שעון שהתברר שיקר.docx,39447,blob,97893c8c58d302c0a845d19692360fa141c17b42,2.0.0RED,yes,source-docx,
+input_docx/שפך מים על חבירו על מנת שיתעורר.docx,46010,blob,a385a191b8fd100da9d78279c95a8415482f9282,2.0.0RED,yes,source-docx,
+input_docx/שרט את הרכב שריטה קטנה.docx,48586,blob,b9fe5467b7592f7275ef39fe6ef05192c2f051e7,2.0.0RED,yes,source-docx,
+input_docx/שתה יין יקר בחושבו שהוא זול.docx,39396,blob,4cc0a2ff274a2d82a962af8a70b68df0475d79ab,2.0.0RED,yes,source-docx,
+input_docx/שתה מים מכוס והיה בפנים עדשות מגע.docx,45419,blob,d957703e23384afe0d3be4d4da52f2346683af07,2.0.0RED,yes,source-docx,
+input_docx/תולעי משי שמתו.docx,36631,blob,b4e222f45c3fd70c12c397d1ecfe11bbf48923c7,2.0.0RED,yes,source-docx,
+input_docx/תזמורת עם גויים בחתונה.docx,44167,blob,632b4556f02d79a0071183e171b5fce7e06eecc0,2.0.0RED,yes,source-docx,
+input_docx/תיקן בפחות כסף נזק מטילים.docx,25643,blob,6ed572820dde45485b1ce9f8084a8a498ccbdb2d,2.0.0RED,yes,source-docx,
+input_docx/תלית שלט בחירות על יחידה מושכרת.docx,18423,blob,b1b8c5f387849a85caaf85a60e1229da5eb045c2,2.0.0RED,yes,source-docx,
+input_docx/תלמיד חכם שהשתמש בדפים מהבנק לחידושי תורה.docx,42868,blob,436a086a08c2f9defda5bf23053ba8391563b2f9,2.0.0RED,yes,source-docx,
+input_docx/תפיסת מקום באוטובוס לחבירו.docx,24552,blob,9032bfece81d5f1fd787eecb1a6b89008d5cf48f,2.0.0RED,yes,source-docx,
+input_docx/תקיעת שופר שמפריעה לשכן.docx,29165,blob,f31ee823fd88a36a16395aad7efaac4c6ae0f1b1,2.0.0RED,yes,source-docx,
+input_docx/תקנת יהושע בן גמלא ברופא.docx,37791,blob,e74ad84c55923df8d469bc0ce4acbf9440c04136,2.0.0RED,yes,source-docx,
+input_docx/תקע אדם אחר בשופר כי שכח בעל התוקע את השופר.docx,44023,blob,37c7826bb5dd380ff356c23f010df7d8dababc9b,2.0.0RED,yes,source-docx,
+input_docx/תשלום הוצאות עד בבית משפט.docx,38849,blob,2fbb71b38df71433fe48c7a26ce2c302bebf9877,2.0.0RED,yes,source-docx,
+input_docx/תשלום החזרת המקח במקרר שהתברר שלא עובד.docx,29632,blob,8b50199bb8235784524def03cc1cdedcedae44f0,2.0.0RED,yes,source-docx,
+input_docx/תשלום חשבון מים כאשר התפוצץ צינור בדירה מושכרת.docx,43796,blob,d3eb7dce0eaf28c33fc57b68547ec19fd1e7a06c,2.0.0RED,yes,source-docx,
+input_docx/תשלום לבנין שלא רצה מצלמות.docx,26625,blob,24091aa09f8f1984f80b49049a94302d05595c43,2.0.0RED,yes,source-docx,
+input_docx/תשלום לילדי שדכן שנפטר.docx,43900,blob,9b7414574471a7d31ed44a665a5e6df7695b1db3,2.0.0RED,yes,source-docx,
+input_docx/תשלום לישיבה על בחור שקיבל משבר.docx,47815,blob,08f4f44244c745aa533e06ecd9b97228f1451223,2.0.0RED,yes,source-docx,
+input_docx/תשלום למטפלת רגשית שטיפלה ללא רשות האב.docx,35296,blob,438bff6a5384bd0e0fd2b167c02d089f5ea219dd,2.0.0RED,yes,source-docx,
+input_docx/תשלום לסופר בקלף שהתברר שקצר.docx,17484,blob,5e0c134f398be0d7cc181540bb75415e490fb097,2.0.0RED,yes,source-docx,
+input_docx/תשלום לעורך דין שנשלמה עבודתו.docx,49799,blob,21ddfebfc5bbe81174c171c4848f09e83f6b52f7,2.0.0RED,yes,source-docx,
+input_docx/תשלום לרב שאיחר טיסה.docx,15930,blob,7b279f03d35bd7eff5d41596edfc7ca80f5dafcb,2.0.0RED,yes,source-docx,
+input_docx/תשלום לשוכר על פיצוץ בצינור.docx,22835,blob,5593a2e54934599fe1f1193ffc0eca4a89652ff2,2.0.0RED,yes,source-docx,
+input_docx/תשלום לתזמורת שלא הגיעה בגלל המלחמה.docx,20479,blob,0a59f5ae210deb4d321dd0b04e5d4201198af3a0,2.0.0RED,yes,source-docx,
+input_docx/תשלום על בניית מעטפת.docx,32232,blob,aac0eeb5e2b699c0423ee8566c81699ef784c8b5,2.0.0RED,yes,source-docx,
+input_docx/תשלום על דירה בזוג שהתגרש.docx,48005,blob,6cc052ae590ea4642fd397338ea1721bc73eed46,2.0.0RED,yes,source-docx,
+input_docx/תשלום על דלק כאשר קנה מכונית חשמלית.docx,37772,blob,826c9330ec14fa58c33c53e783974d1d8b8383f9,2.0.0RED,yes,source-docx,
+input_docx/תשלום על החלפת מזוזה בבניין.docx,16772,blob,8a3fc0913ef84efe9dc020752b11c1b8c8779caa,2.0.0RED,yes,source-docx,
+input_docx/תשלום שוכר בפיצויים לעובד.docx,17545,blob,7074d71e3b572338db80f6ceaa08321a6607ed99,2.0.0RED,yes,source-docx,
+input_docx/תשלום שכירות על דירה בשדרות במלחמה.docx,41038,blob,07cb862f8a5901582f2b54f300c45214c2107cb4,2.0.0RED,yes,source-docx,
+input_docx/תשלום שכן בטעות מהנדס בבנייה.docx,31792,blob,12a49f73a2c1fc32cb2385ae0d3f00e6f9e5aca7,2.0.0RED,yes,source-docx,
+input_docx/‏‏הקדמה.docx,24329,blob,db08df8bdc24b92a5440b4508948154aca23870a,2.0.0RED,yes,source-docx,
+miktex/texmfs/install/miktex/bin/x64/initexmf.exe,537088,blob,fda22009be995a37df47c02a85337c90f40c2797,main,yes,portable-miktex,d066b5c7ee07eb5756fd0e3fad7e7403b420dd830fd915da5aea3d80716f9f5b@main
+miktex/texmfs/install/miktex/bin/x64/lualatex.exe,6582784,blob,60b68c6171daf52748abd32d3922690fb1003187,main,yes,portable-miktex,4507d518df798a867bdef4f7bcb0e55f6ff4d118544e48aa4d4aa9f375db86f0@main
+miktex/texmfs/install/miktex/bin/x64/luatex.exe,6534656,blob,fd0a510fe92c0ccb8b3d35bfc30be87c8dcc7180,main,yes,portable-miktex,2fbdf86d437049f234452e9f63826750f3ea4d3557c9c2f176f95f917226a90e@main
+miktex/texmfs/install/miktex/bin/x64/miktex-console.exe,1339904,blob,548bf4525c7939c406a10449b038dfbd762c659e,main,yes,portable-miktex,15899457b76b70dc61e07af7a10377e99e73b4b0732dac2894c1410eb0f733e9@main
+miktex/texmfs/install/miktex/bin/x64/pdflatex.exe,2739712,blob,9f487dff1c3bf02dd4e2b456ae7742cb087a554a,main,yes,portable-miktex,de48c5ef651d2ded45e8d82188af22aaeebf0055d679b090609aff1881d97d30@main
+miktex/texmfs/install/miktex/bin/x64/xelatex.exe,1482752,blob,eafbfc4d5e3b26bb4e5cc6c9f518edbe5caaf532,main,yes,portable-miktex,ef2397c0f8638ccb79a46a693be196e64ce90b361fde5cbcd7397a72e13e8ff4@main
+open-app.vbs,183,blob,dbec2c6b3a00b1d1f77a492e7fd275f67d5d8939,main;2.0.0RED,yes,other,f3aa5272c042018a932ec302a50eb411de9276bba6c1e01281621cc428aa83d4@main+2.0.0RED
+package-lock.json,32198,blob,93b64663c09d853f23da7ec1baf39db7cfb5165e,main;2;2.0.0RED,yes,npm-lockfile,119a94c514ca151abc7d583ade94232f6183b2d58cad93e572fc50af63ce1360@main+2+2.0.0RED
+package.json,256,blob,53cab6058445579e8031bd80fcf691d353931379,main;2;2.0.0RED,no,npm-manifest,cfbf79bdc14d9526d23a810f54d66f6468aba6b00c33afe753c1f3e17736e91a@main;24bbb1011df3ce805192c1e29a942334a8271f620d4f7f5aca1043019342110c@2;e8627ba86ff442c3ee56d869dacc579e9ef494dc3d7b9f980816254118a13b01@2.0.0RED
+proofread-cache.json,6098403,blob,24aaf2f0d2c6fb92f338a7366d592103be36f8af,main;2;2.0.0RED,no,cache,17757c0636bcdf4fe2509e9d550f06001766a17da65258da444074d0d83ac446@main+2.0.0RED;04536bf68b262135bfba05bc2722d53224514177a126773184c265e254fef454@2
+qa-report.json,3056,blob,4cc6d28c2f3825c03b19354e09fa36d6d95c54eb,main;2.0.0RED;gh-pages,no,qa-report,d7c19d695f955cead0e84f1ff8c0771940fd4ae74784ba38e6dd73b47b8f9f3c@main;eef18e06407cefd9119d1e20ca74019fb261c59ce821cd87e5a26015836f3307@2.0.0RED;30b5036e8367b1a9eb01d849f9d195e906e1ed5a6438a4bd5c9b4e35380f5b44@gh-pages
+red-engine/assets/asset-resolver.js,17640,blob,683b3deeecaf8e255e85a582322d0084295e8956,2.0.0RED,yes,red-engine,637f542c68726b24f9b35edbbff99e1a5cd1bdb23a5737b6bf715bb40de25314@2.0.0RED
+red-engine/assets/document-image-admission.js,4974,blob,4c8df93fcb3dd9e4e769f9ceaa01d43d2b2abffa,2.0.0RED,yes,red-engine,b64f9f5d8544934d9e609f14f77e7b4b65a0f030b4fdbefcc963dda45642ab7e@2.0.0RED
+red-engine/assets/hash256.js,4470,blob,c069138ad3764be66985fd9ed931183bf26951c5,2.0.0RED,yes,red-engine,62ef4a973db2bde913ab9ab3b2ef941e2382c25ecdcd337a95ce97d9650f895f@2.0.0RED
+red-engine/assets/image-meta.js,10037,blob,b3f3f5a749dbdf807939edabd9054cebf1c1f616,2.0.0RED,yes,red-engine,ad818c9a6d8c21b119d4eb5bb3cdb63d1f9db40b6e0750a662b1913d4d6f9e4e@2.0.0RED
+red-engine/audit/editing-recommendations.js,16725,blob,b9b269b9df7739a02c816614b88146a401e582b6,2.0.0RED,yes,red-engine,fa534e61ca4b08f5096ba5a1a61058a8d5199f8ca57bb9f0d2911e3b892f4ac0@2.0.0RED
+red-engine/audit/sparse-lines.js,4868,blob,d56d74e08e7656d29121d1968e16e6ad892f4d92,2.0.0RED,yes,red-engine,626f2900484ba36c6a058b8281371b19aa77bb95fafafc7735c17a07fd132c1e@2.0.0RED
+red-engine/audit/stage-snapshots.js,13710,blob,6e717e6d002d74d5467f9e078e32d8dbfd19225b,2.0.0RED,yes,red-engine,25fb8183a41a31cce46449876ed78075dd2f8b5a58862490a6e4d871f0d3824a@2.0.0RED
+red-engine/audit/text-edits.js,2193,blob,93467996cb8db3a24eda60159f1480f44783322b,2.0.0RED,yes,red-engine,b1a5173918b22fb5c219026207fa0d62b1213e104bfba58d8a895f0582b52e9b@2.0.0RED
+red-engine/core/canonical-hash.js,2383,blob,25e83e73c90f2d6e9218b5e0ff85e2d99b3cab08,2.0.0RED,yes,red-engine,f1e988843bd014e946dfa8d824c334abd3e6fc17313433df95075f4ab30f1840@2.0.0RED
+red-engine/core/events.js,1982,blob,44ab2010007220345895cc5762cddce5ef75a0bd,2.0.0RED,yes,red-engine,265ed2a77b67917e97dc3baba8bf2391bc78cd6ad952bf2ef396ca32e728cb73@2.0.0RED
+red-engine/core/gematria.js,5841,blob,9abd16bb8226ca18da72320a39415b0eb8069164,2.0.0RED,yes,red-engine,b13e64455435a706612f38f5cb49a0c481eb2e00d84cbacf55b55a9faf114a56@2.0.0RED
+red-engine/core/h3-contract.js,2779,blob,948304318a4763501430f442dadfd294418a1b02,2.0.0RED,yes,red-engine,6f2b5c44410e0a2637540356c5f037095320de6b3eadaeb2b1eb893ecb7f233d@2.0.0RED
+red-engine/core/imud-geometry.js,6425,blob,2f5cec9b7833a5728728980262a6707095899409,2.0.0RED,yes,red-engine,c26ee65aa078843c541f460340ccb655e0587d6186a70cb47c700eb1bda8a823@2.0.0RED
+red-engine/core/ledger.js,2656,blob,28a1fba0dac38e619d870ff0a67e44a8fd3af749,2.0.0RED,yes,red-engine,35eeb5d0661474d5cea1afb4854c9810ad3346a349c176f1456683c10ce10a78@2.0.0RED
+red-engine/core/legacy-settings-map.js,59235,blob,d06e18e3165f707028ceb92848cd6e2f49521fbd,2.0.0RED,yes,red-engine,605056424481a809ac99352b3cd9cee6f2fb1468e89e288cc0a33362623874ea@2.0.0RED
+red-engine/core/materialize.js,128502,blob,002df77ba4b5b71d6d1b03ab455ee323c41df011,2.0.0RED,yes,red-engine,7a783d5caf22c5866b031a1d3c9a983a89173664459b978343fe20a5d38ac7ef@2.0.0RED
+red-engine/core/measure-registry.js,1057,blob,790c93c53503c9ee988399ada4caee11e11956ab,2.0.0RED,yes,red-engine,4a49d564ba85f8ace45ce18cb80ec2d2c02014aedd856cac40a26c4f4d8924da@2.0.0RED
+red-engine/core/page-model.js,52764,blob,8267285e082167e35e52f9a52a2cc3c31e88fa6f,2.0.0RED,yes,red-engine,281bd2ce9bc057fa0857aac7ea35f51a24ff0ea4dc9dc4221d5f02a2ac711b16@2.0.0RED
+red-engine/core/pipeline.js,135863,blob,94a46261c8462577a84d18eb50dbf8d77fa10b45,2.0.0RED,yes,red-engine,f37dc802bb7e392a3f65784ace725c816506c1aba9dc776ece6e79167c52f407@2.0.0RED
+red-engine/core/pua-text.js,1456,blob,ec142abce3c7f10972203c464e53e320071540b6,2.0.0RED,yes,red-engine,052e6459a6bee72cfb6607baa5b2bd78376ddbb81cfd883af001db38f01b7e48@2.0.0RED
+red-engine/core/settings-registry.js,92675,blob,6689af93e4127377640dc3c254fcbce0740ed69a,2.0.0RED,yes,red-engine,ab6d0c2200d558864555777ddbec8062e243603c4256685594e8c2f76caf009c@2.0.0RED
+red-engine/decoration/asset-registry.js,4411,blob,1153db40d614cfce36f6a6785886813590ab73cf,2.0.0RED,yes,red-engine,83c31562427065fca7f4ef0e5f4aaa35b1bbcc31d122120e6826c50f651615de@2.0.0RED
+red-engine/decoration/assets-import.js,4797,blob,fce1c34802c7ca5e16ded8b12a040c0649f7f045,2.0.0RED,yes,red-engine,2266e21f3a10a6d4ea37e1b97d8c10e7230d1b386007d3ff58ec54f56016a7bd@2.0.0RED
+red-engine/decoration/custom-pages.js,9762,blob,042f5832c2406909c67c6534bd34ecddbef265c3,2.0.0RED,yes,red-engine,d40276a0e8414474e7ab7122d087cdcf7e806dcd7b8c9d1d05c6f58a0d51c3f8@2.0.0RED
+red-engine/decoration/dividers.js,5009,blob,35c47ea06534f8552ace82a3a86599b5b423f1ad,2.0.0RED,yes,red-engine,53129183eb3a3351f67fd87a4b508a055ea86b3d6c460f1959eb9a15320df958@2.0.0RED
+red-engine/decoration/folio.js,14036,blob,32a15601052423c98e64952c8139d1d8fca6e309,2.0.0RED,yes,red-engine,dd69039c012130b126f69cc0c8446f5842a556119e88fbd29f98e9dee23c7238@2.0.0RED
+red-engine/decoration/gate-design.js,6773,blob,ba3f976622935a65f7faf3cb9197d3f4de5a813e,2.0.0RED,yes,red-engine,bd105cfa205087f6e10de7fab34a7b8e991f268f27e17afebc4d5e27480767f6@2.0.0RED
+red-engine/decoration/headers-builder.js,11719,blob,61a001e7c224c3e42b991cf150247922072f8695,2.0.0RED,yes,red-engine,75b61783e72765f3e38e4225becf8586bb98a59c4ddc9e7ef967d26779fb5a5c@2.0.0RED
+red-engine/decoration/numbering-audit.js,4715,blob,802cea3025da208b4fc3558c5fdde87e94310d15,2.0.0RED,yes,red-engine,094664813cdf68c0a2a59bc2f100872ec40c0e910d4c695673b92c118a944cfd@2.0.0RED
+red-engine/decoration/ornament-fit.js,10316,blob,ce9f8bb33a4e8fd3b5905256d6dd33dd604e042e,2.0.0RED,yes,red-engine,5aceb20bf0d05e5874062d49762006655894ca7059f5f770927331b32057603f@2.0.0RED
+red-engine/decoration/ornament-ink.js,28449,blob,41b19332fac3711bed43a74d7348d4dc085d9851,2.0.0RED,yes,red-engine,7d85750c06e7c5477de0b05aaee03cdff41a601ab148ccf743c4ccdf2b25c841@2.0.0RED
+red-engine/decoration/ornament-plan.js,44839,blob,f22e1ca2c38f9f4d5734b2d17b6070e4b62b87e8,2.0.0RED,yes,red-engine,edb412b874ed7bb89aeff081c602b7261f7a5dedcb2bc05a999c76e307ab4b8a@2.0.0RED
+red-engine/decoration/page-decorations.js,8975,blob,c01d27d9c80c1122f8c56b8a397182025fe21b7a,2.0.0RED,yes,red-engine,53515952d9d6635ce9a76cb64e0d47d5e331f100c01cc5b5fda81813b34d9c17@2.0.0RED
+red-engine/decoration/shaar-boxes.js,6939,blob,d848f8d7fe107a82b99ea0a2e4c6b245d84072e5,2.0.0RED,yes,red-engine,2407a2b3911d69a994c4fe077059ddb9955ab158a12d041af372b5030ad7ea81@2.0.0RED
+red-engine/decoration/shaar-pages.js,12989,blob,984775f450cc51edd350194ab390226deae0a6e8,2.0.0RED,yes,red-engine,9ec925afc5006e1c78a25255fd94c92699d704636fab269f96f90c84ea96e160@2.0.0RED
+red-engine/decoration/svg-sanitize.js,4874,blob,72a8a90077d3ddf9d6ef0eabab73f3a0e1f6791b,2.0.0RED,yes,red-engine,2aa2d95446861c23040a90c707a62e140673d1e843b35baf1453b18f29b0b0cf@2.0.0RED
+red-engine/decoration/theme-sets.js,6684,blob,704299e87ea5d4e21c6fef9d3cbabef8b0288771,2.0.0RED,yes,red-engine,c960d067bcb3e62e66e2fad019829db5a92337474cc0325f8c24167c189e27a3@2.0.0RED
+red-engine/decoration/toc-builder.js,34286,blob,c53072bf0765158987376da37f0dd0f32376f412,2.0.0RED,yes,red-engine,1b2a763fceaf547b77477dc10f00fc5fd523810242b44bcedfa6b2a405d88cb3@2.0.0RED
+red-engine/extensions/apply-styles.js,10175,blob,86a49974622abf1af6818493bb6806f30b9e1473,2.0.0RED,yes,red-engine,05e2a422df62d13450e8e03b53bb1309da36d43722b7cf07fee2da2c536f39b1@2.0.0RED
+red-engine/extensions/extensions-io.js,5932,blob,a1671f7d31be6848b003ac9f48e6579a575fa0c3,2.0.0RED,yes,red-engine,23ce27013b25cb29c82c6cc9c40ced427de76cc016a9a63f9ac63bb49569447b@2.0.0RED
+red-engine/extensions/style-schema.js,18377,blob,337873d9d6969ba3b42ee8d8129a686e19ffbfd0,2.0.0RED,yes,red-engine,201fa2e45998692fc898c91b7fc9076eacfe2ff676014efa4649878d104964aa@2.0.0RED
+red-engine/import/docx-import.js,34712,blob,bf2901086e333a928ead01bed585fdddbc81fc1c,2.0.0RED,yes,red-engine,e48670b469ad4e36f33cf5db6e774de6fd2f270453e7abe2d972e6b1f9c3a6c3@2.0.0RED
+red-engine/import/xml-lite.js,10816,blob,d66f975b7997cb77a29e9099421963ff0e4bc96f,2.0.0RED,yes,red-engine,0c54b376fea8797be053c019c197d33d2de84d19e9245ba6eb572de64f45f80b@2.0.0RED
+red-engine/import/zip-reader.js,18473,blob,69a5115079e65a8210260edaee2827a559e8f5ec,2.0.0RED,yes,red-engine,2a880919f6d765f0ca0dcc059cf0821f5197925bd7034326f01f4742e4b9c203@2.0.0RED
+red-engine/layout/balancing.js,34171,blob,9bc7ceb5c429386e5dda909f4995de2906aa1f92,2.0.0RED,yes,red-engine,55b349825a6a1c823c1f96d2899446e02fb91a0b2feeb3e0a604eeba9053fa4d@2.0.0RED
+red-engine/layout/candidate-generator.js,6049,blob,c3c753dc0a23d359f3ec401863fc99e9e041ceb3,2.0.0RED,yes,red-engine,1ca238a79da69367fd1613ddce6c3e54ec38651c5ce653e94a64469ed9ce7061@2.0.0RED
+red-engine/layout/column-flow.js,8930,blob,3f7d513c4b518d5b320e3db2078fdc909d2ff396,2.0.0RED,yes,red-engine,5896efc1ede293fdbfddd1e5ab6bbdc2c604cd3f39e48ea5aef27a6e8b8242de@2.0.0RED
+red-engine/layout/constraint-matrix.js,17473,blob,71b7d100925b1444868cec0e94c6812999706f45,2.0.0RED,yes,red-engine,b48a069304e5da3ca504fc4114e3fafe957090ed9050d11a6bae06e7b83fa726@2.0.0RED
+red-engine/layout/decision-trace.js,3068,blob,91439c7246c1569645d8d7b59bc5a91ca1eddb47,2.0.0RED,yes,red-engine,65ea198417eadc90e8ae5d98dc5e8f8d24303cf5ad9b4f18407daebc4b58c8fc@2.0.0RED
+red-engine/layout/dp-planner.js,199326,blob,e2ba6bfc0b72d8a7110d02df12fb3e2c7a3066ba,2.0.0RED,yes,red-engine,88a895b8371dac5b61322fa0b9dd5482ca3554f7f6aeeb5e645bf14df0699ddf@2.0.0RED
+red-engine/layout/endnote-pages.js,12309,blob,73377db04683beab24ff0399bf7363854c3bf23d,2.0.0RED,yes,red-engine,a20585b4552772c6121f35190d2e0613677f9070f6233bfacf4a01ea388cecde@2.0.0RED
+red-engine/layout/footnote-budget.js,14564,blob,ed607edd813121a1d6a1a2d61c2f5b6da78313e9,2.0.0RED,yes,red-engine,6f4da08584844b6f6a7873793de5a5a20006809ccf02a1d4d4d47b32e1d9e95f@2.0.0RED
+red-engine/layout/footnote-lanes.js,2770,blob,e6231ca1250b295eec847a182e36c3bd842f327e,2.0.0RED,yes,red-engine,f8e1d0f5b758678380716a5e0ac02f5679e43149fc5de816c226f2c491a89dcb@2.0.0RED
+red-engine/layout/furniture-geometry.js,4698,blob,d8ad17932b81a94d4d5ee860e1176a5787339a80,2.0.0RED,yes,red-engine,82c7b2ea03aa3939bb225db700982b8a0bbb7127e03bb3d46568a6795ed8e37e@2.0.0RED
+red-engine/layout/headings-escort.js,1861,blob,ba6bf586c11b3e59a8f388c5e2f68b7f0f7aec24,2.0.0RED,yes,red-engine,f27a0df9c6f61cd7b53138cde22343bdcfbee5d335cfd8f370e90219a9b3584d@2.0.0RED
+red-engine/layout/notes-model.js,34102,blob,eedd7d2c7d9317e427f9ef86b2c315727adcdbd6,2.0.0RED,yes,red-engine,66c51cf673a4b9c07bda9c03c016d19a3d1824b3ec644f0d59138b16d52c486d@2.0.0RED
+red-engine/layout/ordering.js,2085,blob,ec226cae825b7a02ec8f45429a5b9824b8236a40,2.0.0RED,yes,red-engine,b53f310c63d2652862f1ec653d0fc1dd521ba5b8d3b433de9532386cde070174@2.0.0RED
+red-engine/layout/page-items.js,24070,blob,1927417a67ef4a84109f00a51a160ddd5263e378,2.0.0RED,yes,red-engine,1be1b22c0a721d41e8d9b4ae0f10520953e63dfd4bc6bfbe335a092a9cace7d7@2.0.0RED
+red-engine/layout/page-templates.js,10916,blob,218568050bc9b724486f8779b29871d40730236c,2.0.0RED,yes,red-engine,3c250d78da5fcd96a23c1fbafaf690336d1712a450b0e7aa638fc929f5e6ec73@2.0.0RED
+red-engine/layout/plan-model.js,17368,blob,6e47d2510b3edf09712cba524721caa0f42ebb5c,2.0.0RED,yes,red-engine,11db159c39b25b150d7d5f4cb820ef000955b19d6f4223001e76e6d5efd86207@2.0.0RED
+red-engine/layout/protections-matrix.js,19636,blob,bb968b00dcc7e4f1360ef7e63379d9a182cf6298,2.0.0RED,yes,red-engine,5a2660942cc085f931eb516b5a16473c0357e5e6384abcaa65ac301b38938388@2.0.0RED
+red-engine/layout/retreat-loop.js,11329,blob,b3cdace3e4af902bec9f1168083a6b24b6a8f13a,2.0.0RED,yes,red-engine,242f5a2e242a0065e20d29f1e5deb6f3a3da250d0bef56e3eac47fc697ecb2d1@2.0.0RED
+red-engine/layout/side-notes.js,19088,blob,76cb9532aab4822e74d5addde774bc249327246f,2.0.0RED,yes,red-engine,cac51b2910efdad9c59d5bd8d5cc6dfa34ab1d657dc03a719eb670e7f85f63fb@2.0.0RED
+red-engine/layout/structural-stamps.js,47166,blob,81e0208230dd40aba91e3c4cdee72d9b52625758,2.0.0RED,yes,red-engine,be3cab45a6d4cf2af3c5e25f846d51605e4e19d9e050bb2a33b9b982d970465b@2.0.0RED
+red-engine/line/breaks.js,8864,blob,46653cb1c2d2cc11630de3c798ea105174efb53e,2.0.0RED,yes,red-engine,c042ef7b4c15050aa00289261ac6e3ecc19bad32ea1cddbff0f2b688b69ce188@2.0.0RED
+red-engine/line/line-items.js,43683,blob,c8fb907a8629154b4367b5157ae4dbf526c56f79,2.0.0RED,yes,red-engine,0ef033b2b6196ac99c9022a71c24fa11aa45d3bb7b8731f665e90a5ab83f9276@2.0.0RED
+red-engine/line/line-model.js,45606,blob,fcb9f31b9a25e33a575033b97cf9577f6c49bc92,2.0.0RED,yes,red-engine,03fc0e3d99dc7f874d505313ade7b9668f31bd5f0f3d8310bfa3be19e229d3c1@2.0.0RED
+red-engine/line/pipeline-bridge.js,34842,blob,a13fb65f8cca2394b5905b43ae60dd9937094ff5,2.0.0RED,yes,red-engine,0d6f9d3050398ee77e55be8e26c6d1e44acd8ed10afa7033092a2bad80f70b5e@2.0.0RED
+red-engine/measure/measure-model.js,5503,blob,2f65e753872b7fcbbee8aef1d8cdb5963110de8f,2.0.0RED,yes,red-engine,3bb60af22c48c5267dffc19cf967d2adae644dcb5a6adfedef70698d29f601dd@2.0.0RED
+red-engine/model/adapter.js,6654,blob,36b6f597cc75e28a4c19131b1e15831fb4a3db00,2.0.0RED,yes,red-engine,b4df18e373223d7bee5267b86ff0a287d8cdc8fcac11e351b509faae88e6a93f@2.0.0RED
+red-engine/model/document-model.js,31283,blob,59973f4cbc26458ec9b7d9129514d5dcf76077be,2.0.0RED,yes,red-engine,e398b9af223848b8798aa1ea32ac29bb4d3adbba5dd667a5e6d6c216e2591de8@2.0.0RED
+red-engine/model/identity.js,3846,blob,23c7a14d8a56e571bb9fc3c04841190aa96f1dbf,2.0.0RED,yes,red-engine,dc42094e285e289c61b15da65121bfd2f466f1e7e2aedca78d55148982a0a6c1@2.0.0RED
+red-engine/model/kinds.js,4960,blob,4273ba0aff7d6e2150273bbcf450931728569471,2.0.0RED,yes,red-engine,2e41502411d300b628a4e8bfac7fe2c53d238ddc5fbaacebe0b8b3b6366132e0@2.0.0RED
+red-engine/model/registry.js,5459,blob,6b00f092e7745dac210142c7ad10b7692fca39af,2.0.0RED,yes,red-engine,c7649b064429ca131ed34f84ed2354d6990f61faf615bde7646b8c23b8709a96@2.0.0RED
+red-engine/model/roundtrip.js,11704,blob,dbfb202d56092be480a463b010074173f1eed36d,2.0.0RED,yes,red-engine,7148f4649ab16bba190effa5a9daaca447b6502f759fb0cc456e44ff2b8e900b@2.0.0RED
+red-engine/model/source-range.js,3693,blob,ab29c823c58b1c2288b7ad713c485eb525d39f37,2.0.0RED,yes,red-engine,5f04ea75dbe2cb64abf7423f8f822f9a137ce10f8e92f63899e52323484685ab@2.0.0RED
+red-engine/model/validate.js,12333,blob,d93026650c943ed2e1d03074d83ba2462df0e9ab,2.0.0RED,yes,red-engine,ce184e3c378f30b891f979e03d3ce4f9835fc47067c248e2f9fd6858af19f90a@2.0.0RED
+red-engine/notes/markers.js,14835,blob,cd1613095488d2439b184bf5b432067ba4fbff4e,2.0.0RED,yes,red-engine,486782c1d59d5750e88a3705616e533794b58b122c1372094b33ade4f6542022@2.0.0RED
+red-engine/output/document-image-raster.js,9530,blob,5ed239c5f70197bc66d6ed71b8d9a52fb4e0bde3,2.0.0RED,yes,red-engine,2a63fd04ba0a0ee675031626b96a8f37679943982c030a391098b7bf163ebac2@2.0.0RED
+red-engine/output/dom-renderer.js,55344,blob,df6d83d21e3861ae9c3cc04c7d70ca3380ad3afb,2.0.0RED,yes,red-engine,8ecb4621394a4da56dab95f3ab703a8cfd9a4e5490c12d44f8b5f317e2f5a74a@2.0.0RED
+red-engine/output/export-api-legacy.js,25863,blob,724a782a6ac8d144ab33d8aafbadb900c01ee0ff,2.0.0RED,yes,red-engine,c9da1512b72b0c578365cbb1220939e3059386ed3511f92d31c8a1447c31ec30@2.0.0RED
+red-engine/output/export-api.js,52333,blob,61206083d1dffe45d430d3013f054641db93c9fe,2.0.0RED,yes,red-engine,28704026ba081e55d1ea56fea40f4528913d57a1ab422879ca52bf5c9dcc5e81@2.0.0RED
+red-engine/output/geometry-projector.js,4040,blob,2ab90c048b7f89a328c130b0505bce0949d1afa7,2.0.0RED,yes,red-engine,3b0efb7af532b5ec464b18df92a6f4e74fc91d50f4e3dd72d24d8f596026dd3f@2.0.0RED
+red-engine/output/html-export.js,14775,blob,5897063a85514a6b39a2460bc4a3c36f358e3b32,2.0.0RED,yes,red-engine,1036192b10c0f4b0b67091d8df229b930f3abc3b7469b25e81e000a48e1f0f1f@2.0.0RED
+red-engine/output/line-font.js,6405,blob,976eca47ca41de5ed27245faeb98468a5db390a2,2.0.0RED,yes,red-engine,3025d79b5c9e337f576d69b1217384839f575b9579241b28b14093a6f92710c7@2.0.0RED
+red-engine/output/pagemodel-dom-renderer.js,60342,blob,06d047bde61f7756a76764f2e3e9975a143511fe,2.0.0RED,yes,red-engine,b1562d962d10e9b236eea94d58eb23850fe1c31a31b1754d9561f100347914f1@2.0.0RED
+red-engine/output/pdf-mark-policy.js,3803,blob,9905aed818eec37e9911d4b1557f18fb882a6e18,2.0.0RED,yes,red-engine,39add7a17a122820f02e65cdea5c9aed6c01fb1800e89933b43e77350fefe845@2.0.0RED
+red-engine/output/pdf-writer.js,74326,blob,2f4ef1776692fde75c5388db67ec5ab9da0fd5ba,2.0.0RED,yes,red-engine,a54afa790e45879fa81db52b314263af03d05940204b7425ab98a45234447c53@2.0.0RED
+red-engine/output/project-io.js,5473,blob,c48f981c55a52e830472e6fe683084a3bca72c48,2.0.0RED,yes,red-engine,236d1a50efc46fc0bc0fdab50bec7af6e927f751feb34e36c0b8136e15b5ce72@2.0.0RED
+red-engine/output/shaar-content.js,17144,blob,0f9a8036d8481aceaa3c703ad0027ed70d6a75e8,2.0.0RED,yes,red-engine,94b2e29e58bcba3d5387d07d46580acd1313a8018bc64550a1a94a5d0f934dcc@2.0.0RED
+red-engine/output/svg-raster.js,24741,blob,e1b4ba71283c11ed7374f7c754d9aaaa0906cbc7,2.0.0RED,yes,red-engine,ad3ac1dd8d957a75f90a38d57c0cda85cdb99bc4bf77522af66dff2d6d60857d@2.0.0RED
+red-engine/output/zip-writer.js,4102,blob,f27de90315002da8dc5cd377d39ac63cb1590c7c,2.0.0RED,yes,red-engine,1e338e0becd07f7ad0df1dcc3f0fddd088d559c1b9bc7b0a87d49200eb228ccc@2.0.0RED
+red-engine/parser/block-tokenizer.js,23616,blob,0631a05511d59c841744c2118750a227838d6d87,2.0.0RED,yes,red-engine,f8eaebf474dab3ecc1b3641ac3a1f289e0af2bc0187c41a9d332b56cadae3a6a@2.0.0RED
+red-engine/parser/bracket-scanner.js,6669,blob,41325b3076cf59e010edbb2218f2ea03fa25a08e,2.0.0RED,yes,red-engine,03c139cf147a2a4c45b1b754888f96857a7fc3a7f9ed4ae4562204d3c234c467@2.0.0RED
+red-engine/parser/dfa-lexer.js,7314,blob,29fc1730f1b2436f18294221963ded40d679ed18,2.0.0RED,yes,red-engine,1395cb1c07a7b779f639f7338f6c3761bff8dc0916120d3e73125269332ab596@2.0.0RED
+red-engine/parser/inline-content.js,18385,blob,c18305011852cdcedc1978cbd55dceaf30219759,2.0.0RED,yes,red-engine,dbe917bc558400947ed8aedc788ebf0c36f00b80ca98df68ffae24c8abd02657@2.0.0RED
+red-engine/typography/dropword.js,5349,blob,12f6808a34511450c432b263bb756e86df92172f,2.0.0RED,yes,red-engine,cb8b03d4ad350af1fb4f0700867a3fd8f3bfefc0e015ad386566b4e2e9a4466b@2.0.0RED
+red-engine/typography/font-keys.js,3091,blob,e6ffce878c36852b4595931bdcf36524bf9f50eb,2.0.0RED,yes,red-engine,08c4812ae5eef911eb70f8a0bf0ce39fff95f96f016bf120c5f9e7bcd6c2d53b@2.0.0RED
+red-engine/typography/font-metrics.js,15974,blob,f42fda6efbca4fc6fd99fbde065b76cf8d3e40ea,2.0.0RED,yes,red-engine,05c56e63adf9cd8bc7fea0fa1797d461dc081bba115e8889ac648284bc3eee0b@2.0.0RED
+red-engine/typography/font-resolution.js,5252,blob,6519163f4a8ef29591e7775631ce1d4d7df62207,2.0.0RED,yes,red-engine,6834f964c60e2df963cadd77029671ab8cd6f9f4d7027e716327000a7762472e@2.0.0RED
+red-engine/typography/font-resolver.js,16386,blob,dc3b6843a8848020efbfb38e58b7c2437abb86a7,2.0.0RED,yes,red-engine,abbc085186787046d8717afca2719aaa55892d6afa9ef3fcaf51f19dec136366@2.0.0RED
+red-engine/typography/font-subset.js,30321,blob,92d877e7a368e2e3e153d1a63d76344b993954a1,2.0.0RED,yes,red-engine,0decbb1db06124d2853e00bab7a57d4ea048cdd2990a18b28469d4eb8028091f@2.0.0RED
+red-engine/typography/glyph-outlines.js,11570,blob,00c4c8ee37a4ad6da3c491f3a3d57b37e1ed22c2,2.0.0RED,yes,red-engine,5dc5d007096aecaf4683dd69f130d917948d510528a7022c9cc3f1e0965202ba@2.0.0RED
+red-engine/typography/glyph-paint-order.js,2442,blob,5ae1f6a49a88004d68f588d4893643822cae2efd,2.0.0RED,yes,red-engine,e220d278925e92262e4998b5e6daa80ea3a911132b3ed81ea2e2b26ea135f93d@2.0.0RED
+red-engine/typography/harfbuzz-shaper.js,61690,blob,7136a5df23842349ce59ee90c6a2180fa07daa9b,2.0.0RED,yes,red-engine,d8b56256ef4185f4b4c0d4168cc1b237f6ae1ad332c11a035a5ee94ed4e0026d@2.0.0RED
+red-engine/typography/kp-linebreak.js,43718,blob,bc1ba48c2c25fd502169c44e57176afd89bae134,2.0.0RED,yes,red-engine,587917ec6f75139dc764c21a64e345c4c1fddf9bf0429821d78f3c7c60f93856@2.0.0RED
+red-engine/typography/line-shaping.js,23342,blob,3ada3fd115fb1a5550d97da506430ca62d0781b0,2.0.0RED,yes,red-engine,cf9927b64f87b888e01fc6471966b1aa7f0f70bb83e0fc96d0e736fc5c78a28f@2.0.0RED
+red-engine/typography/measure-api.js,69707,blob,9c0d0292cb8d7a35d8a5111d57af3b7cf5b6ba89,2.0.0RED,yes,red-engine,49358f6511b3ac0ef7d1f0744f0e11a7a7e9c70b3b5166889295b34f594527de@2.0.0RED
+red-engine/typography/measure-table.js,2866,blob,70fa94bace0fdf04ed0f1365a59477242bde8cba,2.0.0RED,yes,red-engine,3b8e96ce164810c9ac6a34aadee1b5a7fcc04619354be8c950857952761ec4d2@2.0.0RED
+red-engine/typography/note-marker-style.js,1967,blob,69a0bff8869d90c50892bed06188ac134633680e,2.0.0RED,yes,red-engine,7782d78b3b0526f0a47eda40a1475aa51f094d9e16570a4d196ffc9a7691e6c2@2.0.0RED
+red-engine/typography/production-typography-runtime.js,10799,blob,550f6e144b0c09a5ea3d849b930eec51ef096b00,2.0.0RED,yes,red-engine,3f832dee9235b31b47035d45cd03cadbe6b7a3781047624b25c1385d5487d45f@2.0.0RED
+red-engine/typography/protectors.js,7593,blob,bf822b087a4b6f08c38fe193cc06a9171773921b,2.0.0RED,yes,red-engine,01db43801cbac66f8c55b61a7b0b5f413fbb282b32577163dc1ba8124f2725ea@2.0.0RED
+red-engine/typography/run-glyph-index.js,5664,blob,3eb90dbe75e95f175e5e20c7b79b7b3759b2fcc6,2.0.0RED,yes,red-engine,cfb10ba71682f68030224c969f3f7b5847bed21fa6ad0ccc6ebd09ba613ab296@2.0.0RED
+red-engine/typography/shape-memo.js,25628,blob,5f8b94e3fe0c19c40524cec4c9b295ef11b14866,2.0.0RED,yes,red-engine,d827de4ff4db70f8f73fac8de5dd83e3b01255c65dbca9fa4aa4f6c07883ef28@2.0.0RED
+red-engine/typography/shaped-run.js,37045,blob,c23c7a8bef8f5b0ab44047b9403bb0f766e774e5,2.0.0RED,yes,red-engine,50cb1a507f72602dc7a9ed9777fe4120e6328300bc96d95e272b210eee503efe@2.0.0RED
+red-engine/typography/shaping-provider.js,21242,blob,8e9f34e64b43dddc078bce809ada9848bbb6c1b4,2.0.0RED,yes,red-engine,4a9d05ae8ee077941603a7c44a139c1960f0c4474289652fe1a36faa56d796d4@2.0.0RED
+red-engine/typography/text-item-shaping-plan.js,38203,blob,5e78d218b70a54425e12c787deffaa9b551c7634,2.0.0RED,yes,red-engine,4d176c89a5b9fa029f12658edc6c2757835d73bcf19b9372281978a8d385fb44@2.0.0RED
+red-engine/typography/unicode18-bidi-runtime.js,40577,blob,4cae7bd97db1ab01d635a2363b21886f7568b4ea,2.0.0RED,yes,red-engine,459dbba53cfbd65c145d8bdeee4740e59993987401570b1f7af3fbd2000c056c@2.0.0RED
+red-engine/typography/units.js,2550,blob,f51610a50d2b38de5c9042738087e0fff2569037,2.0.0RED,yes,red-engine,7020d2094f3be6c438572a1997a9c9452f9f310284b40cb01b181b76668eac60@2.0.0RED
+red-renderer.js,45313,blob,2e2b9810488d7487882f2cd14fc9d0dc690eb686,2.0.0RED,yes,red-adapter,569ba98976c6ac24da83429a3fcae5d94f13b1ea6dcb6bb07ada944d59f1654e@2.0.0RED
+section-notes-cache.json,296936,blob,ed40fcb27d251a81c0c9afd8623e8f42f14aa438,main;2.0.0RED,yes,cache,876a0e96244d44f04e837143307774b068cb939902adf293138543e4a0a0432b@main+2.0.0RED
+start-silent.vbs,192,blob,22192f2b5a4827c6bc4b5fedccae236ec5091d59,main;2.0.0RED,yes,other,e868ef4a7506b540c974ae467d3d9bcc0f37b3414ad10a4c600c92499cf3f152@main+2.0.0RED
+style-profiles.json,2891,blob,65fe1b5b417f5745b62058b70ee09248e7d5065c,main;2.0.0RED,yes,style-profiles,be4d5caed2bf34c5fa4c84c3a22d6b4eaf3d81c18d933ec7aff9c0e6f43709a3@main+2.0.0RED
+ui-server.js,27370,blob,a1f1699de36511b1b1636d991bc112a7bbfe0ff7,main;2;2.0.0RED,no,local-ui-server,e1f8cc1acfb106bb02d3cd536295c5f87e22d682d6eded4edcdfa9dcad364a86@main+2.0.0RED;499090335e1491139b566fc2ebbabb977f4b389dd6d20549b9fe164548578c63@2
+הפעל_תוכנה.bat,87,blob,3151a703b402f66528886dd663c00fe5a08950b5,main;2;2.0.0RED,no,other,487d3a161dbdf6be77ba0fe44fdad6bf5dac7e863c6369e8736a8609babc1d9f@main+2.0.0RED;31baa430de230f47d2ab46bcfa28c4482308dc004025a9efda56ed396dabc309@2
+‏‏book.tex.TXT,17012,blob,20798cddc507a00cbcfdaf3887b2604c26ff0781,main,yes,other,5c203b8300be5a9f0453dec0bf7ae1ce63d2876d2e1013129d302bf786b73ec2@main

@@ -1,0 +1,765 @@
+100644 blob db2d954730a7f9ad64224de2b7dde04f6dc0c2bc 1457022	1.png
+100644 blob 3639ec7e1b32eedc297473b09f20671afd8adfd2    4080	README.md
+100644 blob 67c6413ba97fa643e88aaab8161f5283d2144cc7   72741	TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md
+100644 blob 21b4970d96e96d201b7fa1eb96996fad657667f5   90814	app.ico
+100644 blob 4a1d968342d4ae79e899c13c8106dc9c09129e15  296796	book-plan.json
+100644 blob 8f07a6c543d62b5fd946a393aab9e00469334e49 18337155	book.pdf
+100644 blob a839e8d9ddee69cc014cff1351de82124d7d5cfd   75998	build.js
+100644 blob 2cbe2051027d99a5a6cfc52827b427da08e09336   57571	build.js.bak
+100644 blob d95dc256c3f7be1f44d081756e028aa0207b6376   58473	build.js.bak2
+100644 blob d02d52cdfc5f453f58e1091d8cb5f16e09ac026f   64109	build.js.bak3
+100644 blob 64ae4d954f6277ac8b6089f188900fa095cfd0ef   69996	build.js.bak4
+100644 blob 2bc3e55d6dc950d171bacd1f9c65410bcdd39a0b   74290	build.js.bak5
+100644 blob 5b2310aae26367b80ae552224c4aa2ca5d4bf9d5   77286	build.js.bak6
+100644 blob df1754a29f37bd9c6d19c2e4753a79f337cd8e44    2283	config.json
+100644 blob 85f753b9acc9d5856c5152f1465f2ee4ea62d7b8    1006	config.personal.bak.json
+100644 blob 05c72cf14cb01546575c474ac39ea47d2bb370f8  109632	fonts/FbwLivorna (1).otf
+100644 blob 286f326a5915ca3bb1cc6a7c5f2d998f8ad023e5  108864	fonts/FbwLivornaBold (1).otf
+100644 blob 2460335f1d93f57b697b9de01d79ed7a5cd2ff70   70904	fonts/FrankRuhlLibre-Bold.ttf
+100644 blob 28612e29a6f0087491337bba54571a7a51e89edf   70828	fonts/FrankRuhlLibre-Regular.ttf
+100644 blob 2a3c61cb46fb10a93cbaf8f322f06fc6f69aa673   38760	fonts/LivornaBold.ttf
+100644 blob 44bf5922f22d020e1d6be5684fe7ca40894b3363   39224	fonts/LivornaRegular.ttf
+100644 blob b3aa7f73349cb8727e2d3251a0d1322e1bf6a770  144981	index.html
+100644 blob 24283fe3e44a104f1b7d77379e7968e481c12229   48395	index.html.bak3
+100644 blob b5b1c569040d70ba5b9198b53912beda14bf5d58   54799	index.html.bak4
+100644 blob 175c78fb8c74b20d193418cd16f0a0f981038bd8   42435	input_docx/'בעל מסעדה שלקח אחוזים מ'טיפ.docx
+100644 blob 8b137891791fe96927ad78e64b0aad7bded08bdc       1	input_docx/1
+100644 blob 8008441bb3f52cd4a2e1909a1f119b9b5be8a88f   28575	input_docx/אב ששילם עבור בנו חוב אחד ושילם בנו לאחר מכן.docx
+100644 blob ef046fdb5f582fd4ec3353c865ae4d73b8f335ce   32532	input_docx/אברכים שחתמו ערבות לראש כולל בעל כורחם.docx
+100644 blob 5ce48fc84bb49952ad4cd6c24ca23b04e781274e   38601	input_docx/אדם שברח ממכונית והזיק רכב חונה.docx
+100644 blob 539d5248a5f14cbfecad3c2d205ba0ec83a5a41f   17548	input_docx/אדם שגר בדירה המיועדת למפונים.docx
+100644 blob 1f9ed39d0df3b3328f549b5fd190e16519b7106f   32159	input_docx/אדם שחפץ לפתוח עמדת מחשבים בבניין.docx
+100644 blob 0e478bfdc4df5e3af44b24522027787abdb92849   18184	input_docx/אדם שנקטעה אצבעו בבניין עם כהן.docx
+100644 blob 2fe96ba12868465ddaa32063081516ce2dd2b031   29813	input_docx/אדם שקונה דירה וחושב המוכר שזולה.docx
+100644 blob 51aeea77f8477713380d45e11ec5c9f15fc2823d   23240	input_docx/אוטובוסים למירון שנעצרו באמצע בהוראת המשטרה.docx
+100644 blob 51a785d3561b15fd8d6404385a80d8f57664a3f5   33646	input_docx/אוטיסט שמרעיש בבית ומפריע לשכנים.docx
+100644 blob 556e0f23dcdc07adad0805ebb9a74b4fea1b787e   46293	input_docx/אולם שביטל המזמין את האירוע.docx
+100644 blob c8d40490c562726d22c82664014d9ee0a34a6afa   45676	input_docx/אולם שהכין אוכל ופרצה מלחמה.docx
+100644 blob bc45c1cd4466c308dc0d7dfc851aae4bde80c696   35908	input_docx/אולם שהעסיק שבחי''ם ונסגר.docx
+100644 blob 2f562edc26927571658e1c982b1901b57b20b7fc   28819	input_docx/אולם שמחות שנשפך מיץ והחליק ותבע את הביטוח.docx
+100644 blob 9b2b2149ae114d454b2da155a6553e7a9805510d   47840	input_docx/אולם שנמנעה חתונה עקב המלחמה.docx
+100644 blob cf04a51133b42379193da1a49fe27c4ec478d5ae   45077	input_docx/אומן שכתב מגילות ונעלם הקונה.docx
+100644 blob 8909c7bdd3a51b84b15303c7a9ad7944c6b4f4a1   28674	input_docx/אופניים של כולל שנגנבו.docx
+100644 blob 2ce4444f69a526ec3642afd6989cb3b972eb801f   18732	input_docx/אופניים שלקח בטעות כיון שחשב שמרשה בעל הבית.docx
+100644 blob ccda152fd948c61e833382d79b0eda5bc99b5d6e   46581	input_docx/אטם דירה במקום קבלן.docx
+100644 blob af7e96526d5439395a283cf72300f185bd459884   20744	input_docx/איבד המלווה צ'ק פיקדון של הלווה.docx
+100644 blob 56358ae23f9d9b0cd6097b2471a174a757dc7838   42222	input_docx/איבד מסמך סיכום שעות לעובדת.docx
+100644 blob cc082bb210b1e92e6e3b05a5dede6112e49782a2   19854	input_docx/איבד מפתח של רכב.docx
+100644 blob fd5cce0479572b6789b7c7cad64abd67cb972cdc   16094	input_docx/איבדו כסף של פועל.docx
+100644 blob 6486ae2e85c425e40f485a8807c9b58fd3986801   45782	input_docx/איום בהליכה לערכאות לצורך ביטול קנס.docx
+100644 blob d2b22c79480229ec9dc39121d6b133a7732a38ef   36608	input_docx/אילן שנפל על גג חבירו.docx
+100644 blob 55ffe5e1f4a28a5b3da97fb3fe2f126015cfe76e   31656	input_docx/אכל בחתונה בלא שהכיר את הצדדים.docx
+100644 blob c44d0b27015fdd1c2fc1d81a83e7b67998e08dcb   40962	input_docx/אנשים ששאלו ביחד מקרר ונהרס.docx
+100644 blob ba49dbb66a77299d6f279a40f14ebf06d545ced4   51954	input_docx/ארון שהגיע עם ידיות בטעות.docx
+100644 blob c3f78e73ec8be4512746e0ef2d21e3f0e5b7d4d2   19807	input_docx/אשה שגנבה זרע לגבי תשלום מזונות מהבעל.docx
+100644 blob d52205a5c8fb74fe013f1ab8e1e1cc9dd56978e1   42915	input_docx/אשה שהצביעה בגלל התחייבות כספית.docx
+100644 blob fd36aec6cb0f8f6f0494ade030be284e66799c80   37603	input_docx/אשה שלבשה בגדים רחבים ולא ידע המעסיק שהיא מעוברת.docx
+100644 blob 565b558c2608e3ae978c61894e871967322b6876   39955	input_docx/אשה שמחלה על כסף שידוכין.docx
+100644 blob 1d24774763f192ce08433ecf9366a792fdcab1b0   29396	input_docx/אשה שנפטר בעלה ל''ע ורוצה לבטל מקח.docx
+100644 blob a945724e0deb16452f4246c47df51dfada4184d8   18715	input_docx/אשה ששברה עם עגלה מראת רכב ברשות הרבים.docx
+100644 blob ef977190e82c6dce83f2e959f93a2641fc4cef04   44250	input_docx/אתרוג שהוזק ביום השני.docx
+100644 blob db64febcdef0700aaeb0617998f804dadbd131b7   43227	input_docx/אתרוג שהחזיר עקב פגם קצת לפני החג.docx
+100644 blob 71c9cef4862d0cee5b5ea51b26073dca6a94b372   40831	input_docx/אתרוג שהציע מישהו לקונה מחיר גבוה יותר.docx
+100644 blob b927c4d2e1f9408b460ade3806f3185b335ed5c4   45587	input_docx/אתרוג שהתייבש ביום השני.docx
+100644 blob 24dbc2a439027cef90fafb41e46a602756d4cf32   40719	input_docx/אתרוג שהתייבש בסוף חג הסוכות.docx
+100644 blob 90c9b12278e02267c10d178ac6d348d48df1224a   28144	input_docx/אתרוג שישנו עליו.docx
+100644 blob 22e3af220fe3f2ffa94506c3abba849980ea4059   36266	input_docx/אתרוג שלא נקצצו דמיו.docx
+100644 blob e16660232eec0ff4c91c14d883775925ff9aa666   50051	input_docx/אתרוג שנהרס לשואל.docx
+100644 blob 9e1e371c5d2ed9854cabe17d3ff2a2e497ad4ecd   40567	input_docx/אתרוג שנלקח לרב ונפסל.docx
+100644 blob 16c3f51edc01583bcecaf039ca55808a81c9f719   18067	input_docx/בגדים שנהרסו מרטיבות בבית שכור.docx
+100644 blob ff4fbf7931d1cbcf2a8c55f09b45b08d0007ecee   42381	input_docx/בדיני יחלוקו למי שייך החפץ.docx
+100644 blob 295557e72b483d5235357fa591f24f874f4e1dc9   35998	input_docx/בונה עם שכנים וקיבל הנחה מהקבלן.docx
+100644 blob 91a10f4c9d77bf24f8cb4d285ce0d46264087bb8   31846	input_docx/בורג במקווה שהזיק.docx
+100644 blob af6e3b89ae84ae22a383ffb3740738407d46e43a   41338	input_docx/בחור שאיבד כסף בפורים האם מקבל מילגה.docx
+100644 blob c698d5e108b0d1dcc9bc3a279d87dfcafd917bae   42143	input_docx/בחור שחילק מתנות לבחורים על חשבון אמו.docx
+100644 blob e25ca3658894e0ebb1db3e0858f9f14f0d703b9c   40132	input_docx/בחור שענה תשובות בחידון נושא פרסים.docx
+100644 blob 41d1f56d5c6a803e26a47b2a729da54ec7cf0504   19569	input_docx/בחורי ישיבה ששכרו דירה ולא נפתחה הישיבה.docx
+100644 blob 5a8bd8c484efc79c54c58be782f9a970b10144a2   45138	input_docx/בחורים שהשתכרו בפורים קטן.docx
+100644 blob eda3f03ddefb58f9cadad0bbdcd38ea3c8519e25   30413	input_docx/ביטוח שהמשיך לבטח אחרי שהופסק התשלום.docx
+100644 blob 002abea488a6b84fc48fbfaebbc56dd52594485c   44263	input_docx/ביטול הסכם על מלמד תינוקות.docx
+100644 blob e1a1de87e05129ba22ec1145ff69968b8278efc6   34295	input_docx/ביטול מקח בנחש שהתגלה בצימר.docx
+100644 blob 7e716dacc9cbcd44055b1b3693f2ae3be0471574   43042	input_docx/ביטול מקח מזוייף כאשר הגוי ימכור ליהודי אחר.docx
+100644 blob 01af2fbe66e3f43f44443d37de8395c491de6672   35497	input_docx/ביטל תור במרפאה והפסיד הרופא כסף.docx
+100644 blob 634153e43dc359325ab125125b4616f79a931c79   21167	input_docx/ביעור באתרוג של קטן.docx
+100644 blob 6714ce0331ee92041da99f05e85e4f61dd01a47d   37998	input_docx/בית ברחוב רשב''ם אחר פטירת ר' חיים.docx
+100644 blob ad9105d8847cdc4949e7a2085e70d5f4174e730c   19773	input_docx/בית דין שנאבדה הכתובה.docx
+100644 blob 4cd0f96c779d90c31ffac71d9ec74ffe66efa6b0   39884	input_docx/בלע שיני זהב ולקחם אחר יציאתם.docx
+100644 blob 09e8c7f3489754e6a5df0d37a6d022abf428d89d   31803	input_docx/בנה בדירה ומכרה למי משלמים על היסודות.docx
+100644 blob 1759f90d7cc8041b1a6a19930e3296b8a148f6c2   36839	input_docx/בנה דירת ארבעה חדרים במקום שלושה חדרים.docx
+100644 blob fa26e93f9ba8d335dba3ba6ed956fca65d6a374b   44060	input_docx/בניית בניין במקום סוכה.docx
+100644 blob f4d115ce4d681f06474c21821ae0bac631a6c1d8   42650	input_docx/בנית מעקה לאדם זקן בבנין.docx
+100644 blob 4645a9da40b85d39850f2bc1caf9d89edfe996ab   33435	input_docx/בעל שמחה שכותב שאין כניסה לעניים.docx
+100644 blob 55950e4ca7c9da160e5844e7b2e17a63da2c566c   50060	input_docx/בעלות על ארוחה בבית מלון.docx
+100644 blob 2691620ac76df00bbf8f2cd90606e41679cf0a86   18724	input_docx/בעלות על פרחים המונחים על קבר.docx
+100644 blob 1158a624699158e71e7f16cae5d155e2a1d825bb   19283	input_docx/בעלות על תמונות מחתונה כאשר התגרשו.docx
+100644 blob cfe21e61cab56c03df6ff09ed6603f752c7e41a2   43239	input_docx/בענין אדם שבנה מעל מרפסת סוכה של חבירו.docx
+100644 blob 86238c8a6fae7550d448a4fa7dc390f90866e807   29857	input_docx/בקבוקי בירה שנזרקו ממקרר של בית כנסת ע''י הגבאי.docx
+100644 blob bbb18cac4094b3b313703e1b19f1a66997fa4dbd   47887	input_docx/גבאי שאיבד בשכרותו כסף של פורים.docx
+100644 blob 8e7e67adaaa609f07939233d5612a746bf7b6128   28104	input_docx/גבאי שניתק פלטה ונהרס הקוגל.docx
+100644 blob 57ca5c02fc506ccf64f9531681304871938a7484   40073	input_docx/גבאי ששכח סיכום ומכר זימון בפחות כסף.docx
+100644 blob 593f7e0699ff3a96ee8fd403feb21ede79e6c5ae   42079	input_docx/גבאים שרוצים למכור זכות בארון קודש במחיר גבוה.docx
+100644 blob 33c38ed98ac62c5053173e6e1e02e9ca3f360216   27785	input_docx/גביר שלא מסכים שיתנו לדרייבער.docx
+100644 blob f310663764ab23600b923a65c506c9ad21be693f   31693	input_docx/גזילת יסודות בנייה מגוי.docx
+100644 blob 70300ee801048fe2ea45faeb28811c3f9ed6bcc1   41358	input_docx/גחלים ששרפו רכב.docx
+100644 blob bf71c845b519457f6a345a0bca3a2988c08c52de   30844	input_docx/גילה לפקח למי שייכת פסולת בנייה.docx
+100644 blob 99acf0b4ba6405f4a3f35a43733ccb5bf90edb85   44919	input_docx/גמ''ח שנגנבו ממנו מעות.docx
+100644 blob e840aabc2f16547fc72747e3fa78506b4d71ec1c   36126	input_docx/גנב מצות בשביל קמחא דפסחא.docx
+100644 blob 174e833da43263fd0abacde9cfa96e6145e3d46e   31561	input_docx/גניבה משומר שטוען המפקיד שלא שומר על העיניים.docx
+100644 blob 2de3563d9f1dfdba403547ff75a86a07d9f85be5   18994	input_docx/גניבת ארנק מאדם לצורך מניעת עישון סמים.docx
+100644 blob e1d00505cbaaac623cd49c8a96e1f43c8404c3fb   17459	input_docx/גניבת כסף מועד בית.docx
+100644 blob 3e7fc15a1152dae3b5a863e4e6f1b2129c4af23d   15820	input_docx/גניבת מגילת יסוד.docx
+100644 blob 6e7cf4b4c782dae04434b959ed139bfa8ccc1776   27649	input_docx/גנננת שהתלכלכו בגדי ילדים עדינים.docx
+100644 blob b1c78abcda6ea6dec86b66b4fcce4ebd08a33447   18356	input_docx/גננת שלא הלבישה סינר נהרסו בגדי הילדים.docx
+100644 blob ee246038840cdc717b5cbea89ab78294fe0759b4   48098	input_docx/דוקרנים בכביש שהזיקו.docx
+100644 blob 023642eb38b5954cd57d1c5808c8f306490a9503   29930	input_docx/דיבר ערבית באוטובוס כדי להפחיד נוסעים.docx
+100644 blob 414ca7681f5d336a3d3d0da4f8f3572078bb28d0   42475	input_docx/דיון על מרפסת.docx
+100644 blob 147c4e0a7f4f04cb2ac1ade4c8fa43632092ea1f   19740	input_docx/דיין שלוקח מגמ''ח וחפץ בעל הגמ''ח לדון אצלו.docx
+100644 blob ed58d0ba5d9f37d0cd057642765b1d7752380640   38730	input_docx/דייר שדורש מעלית שבת ומתנגדים השכנים.docx
+100644 blob 380569a27f1065f77b8f1da900326148e7618466   44546	input_docx/דין בשבת ובערב שבת.docx
+100644 blob 038abc07507984340669c822f7d105389936df00   18039	input_docx/דין שוחד מעורך דין.docx
+100644 blob 29ba6f37e64d34d451962fbc866a75055d82fd4c   25982	input_docx/דיני חניה.docx
+100644 blob bd538974b40460f0c68c4d6530ecbe161a0480e7   19096	input_docx/דרש מכל אדם שנכנס למקלט סכום גבוה.docx
+100644 blob 41c88c2019fda2214d04b6a5f43ad663fd6621fd   19093	input_docx/האכילה תינוק בטעות מטרנה במקום חלב אם.docx
+100644 blob c1112f2336ff05de8d81c09006eb1bca32d2a1cc   24765	input_docx/האם מותר להשכיר דירה של אחר עם הרהיטים.docx
+100644 blob fb267ad4ad1289bfbe617f1b4e10fb3e90931697   16461	input_docx/הבטיח בשואה בנין לחבירו עבור אוכל.docx
+100644 blob b96867f75e6f3d4704624f0c112ba4cb639cd379   18167	input_docx/הבטיח לקבלן סוודר של אדמו''ר וחפץ לשלם במעות במקום לתת את הסוודר.docx
+100644 blob 9b3ac8bd6ecd8ece38aa52ae89ae7d47c10a69db   30801	input_docx/הבטיחה כסף על מעבר קופת חולים ופוטרה.docx
+100644 blob cbe4358a636993351fd00f2356eb3070eb706113   36882	input_docx/הגיש בקשה מוטעית לעמותה.docx
+100644 blob f807f62acd73916aea384c4792224b9e8826ce3b   31951	input_docx/הדחת חזן שאיים בהליכה לערכאות.docx
+100644 blob f0d98ca7c371140173c97f613f0a740eca9851de   39009	input_docx/הדליק מדורה של ילדים קודם לג בעומר.docx
+100644 blob 1daa76bb2962799cd6bba38a66d5daaca403dd88   21190	input_docx/הדליק נר חנוכה והזיק הנר.docx
+100644 blob b991f9954761f77901bae089374ac3c025b0aaba   21948	input_docx/הדליק נרות חנוכה בבית חנוכיה של חבירו והזיקו.docx
+100644 blob 7681a3857e196550bcc6ccf8dd877a3d6dcd502a   17977	input_docx/הוביל סחורה של קנביס ולא ידע מכך.docx
+100644 blob d457f9eb1c219bd6a8f0ccb108223a84e5223bac   49803	input_docx/הוספת בורר נגד דעתם של הבעלי דין.docx
+100644 blob 164f9eabc5039ee7ca4dae2ac4fdf57efa66d856   54324	input_docx/הוציאו היתרים ומתנגד הקומה התחתונה לשלם.docx
+100644 blob 1403f4724c0774ba53d72f72c5670d995a92030f   48181	input_docx/הזיק ציציות יקרות.docx
+100644 blob 7228015c54574aabacb2b33bd38663fbeecd55e6   47656	input_docx/הזמין עוגות לברית והתבטלה הברית.docx
+100644 blob a9e30bc4be377dcaa87887f3c169f6fd21a3cf75   50906	input_docx/הזמינו לחתונה ולא הגיע.docx
+100644 blob 1bc73cb9975a7642720d8ec0c55d8342b52ec16d   44976	input_docx/החזר נזק גוי כאשר אינו יודע.docx
+100644 blob e7d5ffed29b5378093a990b78d8f563aa08e71c6   32948	input_docx/החזרת אוכל פג תוקף שלקח מחנות.docx
+100644 blob 08bc7940bc6c8e1f49fc1e4d54d45ddded07ff53   39076	input_docx/הטיית מכר בהלכה.docx
+100644 blob 59011f2af80b004fa672e20dced0e18343c161f0   45680	input_docx/הטעיית עכו''ם בשליח.docx
+100644 blob 4cacfa07ed9c596f9b1e980ef4160e7f8756c6c8   45733	input_docx/הטעין הגוי ברב קו יותר ממה שהתכוון.docx
+100644 blob e9871185d936c880be1bc319f21e3ea361bb92b6   46050	input_docx/הטריפו בהמות בשביל להרוויח.docx
+100644 blob e572070bf319613da5c6c1d2629c4da6c32ac19e   46939	input_docx/היזק ראיה בנוף.docx
+100644 blob 61354531204288f4e571a3a6ba1993c4b54e1283   41131	input_docx/היתר לומר לשון הרע באשה שיצא עליה שם רע.docx
+100644 blob df9d68d5b0233506c6f579609703d0898cd49473   56163	input_docx/הכניס מלח למכונת סוכר וניזוקה המכונה.docx
+100644 blob 3aa4e97e3e2584c0fb123baed5c26f46016cce15   39072	input_docx/הלווה כסף והתברר שמזוייף.docx
+100644 blob 856bbe53df0bc7105fa9520d261bc13ac09d69f6   47647	input_docx/הלכו לנופש וחלק ביטלו בגלל לוויה.docx
+100644 blob 2c658d0e3951535473c928a4d42f3e5cad3bc2ee   35856	input_docx/הלשין על גג אסבסט של שכנים.docx
+100644 blob 44e2590fe346c0f60137489c3fdf50ffc394d77f   15820	input_docx/הנחת ספרים ליד גניזה.docx
+100644 blob a96cf44caae264784cb370831ee5f18009aa0499   32579	input_docx/הניח ויסקי בחברה שמוכרת חמץ לגוי בלא ידיעת החברה.docx
+100644 blob 603e649753ad53c78e1452a596e1e3a550431b80   50260	input_docx/הניח שקית תה בחליפת חבירו.docx
+100644 blob 7b2b9a6b34352c801c57bf13db098e56c875d362   18909	input_docx/העביר משלוח מנות עם כסף.docx
+100644 blob f09e5ac98eb865d3a1f343db69d4765cc02d288a   33514	input_docx/העסיק סופרים בתנאי שלא יצביעו בבחירות והצביעו.docx
+100644 blob 82b073dca188cb6f76a75dc403567c88a8e546b1   17356	input_docx/הפיל חנוכיה ושברה.docx
+100644 blob 047d9cd870655e3a8318f5229ba94e50514e3204   47657	input_docx/הפסד בביטול מלאכה בלוויה.docx
+100644 blob 3aea1ad07c260439377446f2ae51a97d1c9f8a93   45018	input_docx/הפקר בספרים.docx
+100644 blob 6a7d44dbe6276f455c2d6557a42475563c970e08   43224	input_docx/הפרעה לשכנים בגידול תרנגולים לאוטיסט.docx
+100644 blob 0caf91c6507b2ff1c4d032800ca8b1f4883bbec4   30034	input_docx/הצטרפות לתביעת מנהל על אי תשלום.docx
+100644 blob 2790722de3f2328d770276147dd004a23a5253cb   43947	input_docx/הציל ספר תורה ונהרסה לו החליפה.docx
+100644 blob 56d6b42b50bba68611d65ec0948cfeb36a8903ce   34633	input_docx/הרס מזגן כאשר פרץ לבית.docx
+100644 blob db666982069ad938fb35269e765eb93797b9146b   37946	input_docx/הרצאה זולה שהתברר שהשומעים אנשים אמידים.docx
+100644 blob 736f11acca47c2adf95521c035bcb19079703ad6   40346	input_docx/השאיר את הבית פתוח ונגנבו דברים.docx
+100644 blob 80b8af059ebed02835efe84eaf9178e63a25cc98   33769	input_docx/השאיר חשבון פתוח בצרכנייה וקנו על חשבונו.docx
+100644 blob da9b74bee2f0a2748d8027436b3e0fcb4658e76b   47275	input_docx/השיג שוכר לדירה.docx
+100644 blob d233863a10436b5e96c22d0116e4b88479dcc372   36861	input_docx/השכיר דירה לפסח והשתמש בחלק המכור לגוי.docx
+100644 blob a770ff18c33074c6d31a6b0bc508472e834a99dd   34910	input_docx/השכיר מחסן ועשאו חנות.docx
+100644 blob 5fb683f5dad805fc2a2243855acb85ffd3e0d52b   30241	input_docx/השכרה לאנשים מודרנים.docx
+100644 blob 1765dc31befeab77c64d578293cad3ff341f4391   34262	input_docx/השכרת דירה בשבת כאשר המשכיר לא מסכים.docx
+100644 blob 787cff10dd29a5271f50618cb9a562b1ec1edc20   31583	input_docx/השכרת דירה עם מטלטלין.docx
+100644 blob 90c74ab19a663be22892d9f4ce484c07854e5c33   15692	input_docx/השכרת חניה לאחר.docx
+100644 blob 7b4bb4506d03e0e4f202a27db4e5ac750c88f1a3   18903	input_docx/השקיע כספים עבור אנשים והתברר שמדובר בהונאה.docx
+100644 blob 29a370ec6b03658b9135c557299b0dc73e238038   43986	input_docx/השקעה על ידי מתווך שהרוויח עוד דברים.docx
+100644 blob 702a09a47f8c18def3901f737d1d3de178353acf   37091	input_docx/השתמש בדירה בשבת במקרר ללא התקן שבת.docx
+100644 blob a0a10aef68c8b278219d404d29748d5fc649f157   31513	input_docx/השתתפות המחותן בתשלום על כשרות טובה יותר בחתונה.docx
+100644 blob 1c505c7f1d4ad980a2a01fedc0b842871fec7fec   33821	input_docx/התחייב לשלם נופש לחבירו וחזר בו.docx
+100644 blob 6dca9e59eb0661aba1f7be618859e4646bf91770   20231	input_docx/התחייבות לנדוניה כאשר הצד השני לא עמד בהתחייבותו.docx
+100644 blob 6524ada3344fceabd6f00f2ca6d1892c05538773   17778	input_docx/התחייבות עליה לתורה למקום לא מוגדר.docx
+100644 blob 4f8eb7bacec282f584f30931312ab05f0369b5c6   23462	input_docx/התעטש על אוכל והפסידו.docx
+100644 blob 53d238a21039148dd05cd57923415689277d7df3   17267	input_docx/התקלקלו מכשירי חשמל לשוכר בגלל שקע מקולקל.docx
+100644 blob caacd29e0b92c491529bb0d0473d470c9618720d   42071	input_docx/התקנת מזגן במקלט בשעת מלחמה.docx
+100644 blob 238bf57721fe29164cbf41ee17db4b40beebf186   56577	input_docx/זוג שהתגרש לענין תשלום דמי הדירה.docx
+100644 blob 62f66280d251d1bceb865f4337da18b30b16668a   39733	input_docx/זכייה בחפצים שנשכחו במקווה.docx
+100644 blob 4dd53d3d8adab10b2c9eec6c8fa658fd69e102ea   27482	input_docx/זמר שביטל אירוע.docx
+100644 blob f60abaf49cb91e08dfe0f716d8b77d4a6cb59319   21022	input_docx/חבלה בעצמו לצורך השתתפות בחתונה.docx
+100644 blob dcf706178c832f69fcbbda67df390ac91c539161   31655	input_docx/חברת שליחויות שזיכתה שליח בסכום כספי.docx
+100644 blob 6bdf200c785ca4dde6143ad91680f47d8053cbdc   36083	input_docx/חדר ייחוד שהשתמשו באחר בטעות.docx
+100644 blob a7e155e18a3f93276dbc64c26f9b63abbaa6c0ca   39600	input_docx/חזקה במקום הדלקת החנוכיה.docx
+100644 blob 2a5576ba700088ce22629959385753c4246e703d   23807	input_docx/חזקה בתשלום לחזן.docx
+100644 blob 4855903e83589b16e42975a8b6520ade948866c9   52008	input_docx/חזרה מקניית רהיט במחיר גבוה.docx
+100644 blob e15915a3d6e1a21e288f092abd0f8105fd06c723   19218	input_docx/חיוב בחורים בישיבה שלא עברה ביקורת דתות.docx
+100644 blob 3d4279221f6ee05cc222c33b537acfea1dd4e075   20100	input_docx/חיוב בעל בתשלום הרזיית אשתו.docx
+100644 blob 9686dde412bf01c7b722b10d7098b0a8deae7147   42257	input_docx/חיוב הכנסת אנשים למקלט פרטי.docx
+100644 blob fcdea6625ccf20e7f99a18681ecb15ea3f5fe66a   42719	input_docx/חיוב השתתפות בתיקון מעלית של שכן מקומה ראשונה.docx
+100644 blob 441e4b168a0f323822d3609f28bf4236a223054a   41256	input_docx/חיוב יורשים באמא שנתנה בירושה טבעת לבתה.docx
+100644 blob 3cf44070d114c275d7ca6692f50cca142ad73c67   32953	input_docx/חיוב משכיר לתקן בית שנפגע מטילים.docx
+100644 blob d3ccc3f6c65bdca3f90417f217cf945b64397243   45108	input_docx/חיוב צביעת בית בשוכר בית שנמכר.docx
+100644 blob d382666fee6ff73f1924094d5299737bf4c28d47   49185	input_docx/חיוב שכן בחיזוק מבנים מרעידות אדמה.docx
+100644 blob 3bddc28d23871636d52ea1e81552f745bd58346d   29423	input_docx/חיוב תיקון נזילה בערב שבת.docx
+100644 blob 719e03cd4f5a6fd9367218c60854280a0f6f21b4   43772	input_docx/חיוב תשלום בבעלים של חתול שנכנס לבית ואכל.docx
+100644 blob 93943650bc72bb20e468d15d292559e69f959d8c   52474	input_docx/חיוב תשלום בשובר שמשה שהציל ילדה.docx
+100644 blob 3a56fc2573ae3c483dec1aa073dc27295e9c6d43   40986	input_docx/חיוב תשלום היהלומים בנחום איש גמזו.docx
+100644 blob e757aa4d270fcc986efea77746f44212ba147630   30244	input_docx/חיוב תשלום המשכיר ברכב שכור שעלה באש.docx
+100644 blob 32fd613ae148748039fa9630c8799952b76ecb9a   38525	input_docx/חיוב תשלום השכרת דירה לאחר ללא רשות בעל הבית.docx
+100644 blob 072ff81279b2f3e08b2246237f31a478e3ac53bb   35425	input_docx/חיוב תשלום לספר שהוריד את פאות הראש.docx
+100644 blob 57c1b88067186faddb442d352802e3c7138e03b5   31971	input_docx/חיוב תשלום על התקנת מזוזה בכניסה לבניין.docx
+100644 blob f7330aeb9919d8e26e1bb0995c80647d5ecca236   47008	input_docx/חיוב תשלום על קריאת מגילה שכבה החשמל.docx
+100644 blob 08786a7752119e9a9f4b3412389cd8b2d4ccdd02   16118	input_docx/חיוב תשלום שכירות רכבים בבחורים שתלו מודעות של מפלגה על גבי רכב של מפלגה אחרת.docx
+100644 blob a7d7534969c2852c47c8623207a7048c91e41ee4   30718	input_docx/חמץ שנגנב.docx
+100644 blob 817eb82d8a8d70d551605cb34becbd269c307080   51460	input_docx/חתימה על פינוי בינוי.docx
+100644 blob b61b223e342fdb6bf5bf792075fed6d8afd8200b   17398	input_docx/חתן בממון חמיו.docx
+100644 blob 4fcac0fe516b6c3d91fac38ee24c308a13010000   19199	input_docx/טבעת קידושין שהתברר ששייכת לחנות.docx
+100644 blob f66ea03d79cbe2bc42e185e8cc9865ca60452254   22211	input_docx/טיול שבוטל עקב פטירת אדם גדול.docx
+100644 blob e105d0577a0874213a9b315a93dbd130199e6ea9   42165	input_docx/טילים מאיראן יורד לשדה חבירו.docx
+100644 blob d4b929e4cafd53e1d4a2d98cd417554327c6fd2d   18814	input_docx/טעה בעל קורא בקריאה.docx
+100644 blob 3ae6230d51042468904b34085cb56ed841dd3a09   32812	input_docx/טרמפולינה שהתפוצצה מקפיצה מרובה.docx
+100644 blob 8d162d56a37ac9860d32027eadc14068563d7c7d   44284	input_docx/טשולנט שנמצא בערב שבת.docx
+100644 blob 4622c07a1f37d288ff95bb9a87875675606fe185   34462	input_docx/יהודי שרימה גוי שמצא אבידה ששייכת ליהודי אחר.docx
+100644 blob 012bc912188cf2c3c85468b1ca4262ac61f0062c   43728	input_docx/יונים שמלכלכים כתוצאה מבניה.docx
+100644 blob 84e89c228b9ab82bd247fce782f1c32a6d57df6a   53894	input_docx/יורד כאשר הזיק לחבירו.docx
+100644 blob 10fb492bf879942cfc428f56c524531b236eb17b   15942	input_docx/יורשים שתובעים לפנות בית כנסת.docx
+100644 blob 07d158bb04b79b561e5f7fc0d5b2f5880820e46d   32877	input_docx/ייאוש מת באסון מירון.docx
+100644 blob 44cdfdcedeffc85d3ce4b5da32e9af1a38bc52c8   19783	input_docx/ילדה עם מחלה מדבקת בבניין.docx
+100644 blob 9d9c453a3e25da0fa7884a1f9a9b211c72f62175   38133	input_docx/ילדים הזורקים חפצים לרשות השכן.docx
+100644 blob 4ec9e1bb8e263bf1d875cd8f38c35abdf3034e97   20039	input_docx/ירושה בקטנים.docx
+100644 blob bf69f1bd52dccbb803e1ca12536263f5ac57f88e   53933	input_docx/ירידת ערך ברכב.docx
+100644 blob f350b3383e5931908ef6f629a1c4851dabaa30bb   20679	input_docx/כבשים שמתו מתרופה מוטעית.docx
+100644 blob c3d5c2845b993fafee133bfe53a9dce9a2dd681f   20244	input_docx/כובע וחליפה שנלקחו בטעות.docx
+100644 blob f88c2f04fecf461c0631405e4faf1b27666ef087   54211	input_docx/כורסא שנתן במתנה והתברר שהיתה טעות בחברה.docx
+100644 blob 7464e9482978b39ca36f8115588fd8310c9ef6c9   43823	input_docx/כלב שאכל מסוכה.docx
+100644 blob c2f6c717ddd610a9dbb9c86c88672b9fbda2de73   23956	input_docx/כניסה למקווה פרטי בלי תשלום.docx
+100644 blob 88a4b4ef73115168e381ed77268494146ec2a875   41066	input_docx/כסף של סוחר סמים שהושאר במקלט.docx
+100644 blob 02fcd47e07a6058a08165b756d7211048c027e7a   38230	input_docx/כסף שנמצא בכספומט.docx
+100644 blob 32de1de2f6fea790168efffda6280d26c3b9d3e1   38557	input_docx/כפייה לשימוש בבניין לישיבה.docx
+100644 blob 790444db849c6ec8ba1dc2be321f76227fedb2e5   46970	input_docx/כריכה חזון יחזקאל סופי.docx
+100644 blob bde3053cea6bbb3a69f2aba89c5de4dd8173c555   37869	input_docx/כריכה רגילה סופי.docx
+100644 blob e712642ed661956584b948249cd98a7f5797495f   49651	input_docx/כשרות לעדות בעובד במס הכנסה.docx
+100644 blob b171dcaf876b538fcc4ebe22c9df6e60e5a6c1e2   34597	input_docx/כתובה שנכתבה בעט גזול.docx
+100644 blob 56d43e8165abbed0de3948681d21c29f56b28717   18981	input_docx/לא הוציא קבלה והפסיד הגביר כסף.docx
+100644 blob 62d3fcf4d4ff97031d84d58223c1190f74759128   46326	input_docx/לא הספיק להקליט הודעת הספד על רב.docx
+100644 blob dd2be9f25b1ebc110d12aab9c818e3f21d40996c   35559	input_docx/לא זוכר כמה הכניס לקופת גניזה.docx
+100644 blob 2f56764251ee7359ceab24e9b21b345f7c20dc86   43906	input_docx/לא שילם השוכר ועד בית.docx
+100644 blob e5621daee8034e7d7f66fa8862f33db590c9313b   39499	input_docx/להודיע לשכן על החשכת דירתו.docx
+100644 blob 6bc869c8419b4dde7d1bbf1a12096fcbbbb80f1c   41678	input_docx/לחץ על פורט דולרים.docx
+100644 blob a0e81cc2e1e8d566284bca99d017b5323258d52f   19506	input_docx/לימוזינה לחתונה שפגע בה רכב אחר.docx
+100644 blob 9ebcbd787c7d897e45a5351cfaf19d5fd7067199   29444	input_docx/לפיד בהכנסת ס''ת ששרף שטריימל.docx
+100644 blob f5c46321963c3aa2fc81188b5ef6d850656f4330   41188	input_docx/לצאת ידי חובה באתרוג השותפין.docx
+100644 blob 54239f9d0df55a087d728490b5bf84c969c59e50   49544	input_docx/לקח אתרוג לבדיקה ונפסל.docx
+100644 blob 1bdf35c44829ec6efc4ef7a2804707e9fe7ab5ef   49986	input_docx/לקח בטעות מזוודת חבירו.docx
+100644 blob 751f590c5becda27b32eb7f85c07f6ac762d66cd   33306	input_docx/לקח חלה מחנות על דעת לשלם אחר שבת.docx
+100644 blob 5768930c633fcfa00ad5adb1834014240be0cb77   50266	input_docx/לקח מגבת מצימר בטעות.docx
+100644 blob 3ceb571852e4ef55450907e0e01f71519c4c0716   32301	input_docx/לקח רכב של אחר לתיקון בכפר ערבי וניזוק.docx
+100644 blob 10ebd5bdb02c056543f9002c60a72d63eb5938cd   18237	input_docx/לקחת יהלום מתכשיט אשתו.docx
+100644 blob 57dfb44c3bf584cca6cf16110e4c56b69d60dfb4   36924	input_docx/לקיחת כרטיס רב קו מקטן.docx
+100644 blob 8c74d5688f9aa7efb6272d3d04d605b7ed086a5a   19957	input_docx/לקיחת משכנתא על דירת בנו.docx
+100644 blob 74129fb10c74749ca7fc595feceb1e8206c6fa29   30538	input_docx/מאבטח שהתברר שהיו כדורים לא נכונים ברובה.docx
+100644 blob e772eb585fd028301738a72508ba2273e7d06e92   31632	input_docx/מגיה ספר תורה שביטל עבודתו כיון שעולות נשים לתורה.docx
+100644 blob 7c0aef07816095dcab1eee0059b1d421cd86f86e   21457	input_docx/מגיה שהפסיד בהפסקת עבודתו בבית כנסת שמעלה נשים.docx
+100644 blob b0ac2b82c89afa5ac11f91a9513aaac6f819e6e7   42685	input_docx/מגילה שנהרסה עקב דמעות של הקורא.docx
+100644 blob eb6bfe3a07cf56c4295110573019bdcc6483e073   42660	input_docx/מוהל שקיבל תשלום עבור הנסיעה ממקום אחר.docx
+100644 blob af2ef4f6f54129cca94699c2cf782a3437b1b76a   37507	input_docx/מונית בפקק כתוצאה מהפגנה.docx
+100644 blob 4a95737f825a74606762d8f18b8b2c079c3a3b1e   28945	input_docx/מונית שעשתה נסיעות בזמן המתנה.docx
+100644 blob 6419a537f3bb416c343ebe2e9212943990992ad3   18290	input_docx/מונית_שנוהגת_בה_אשה_לענין_ביטול_מקח.docx
+100644 blob ade99337d5eed07cac9af33f636edb117e31e602   54906	input_docx/מוצרים שהושארו בדלת בית של אדם אחר.docx
+100644 blob f870b31c2561062179e64a5b1232e8067113d06e   49788	input_docx/מורה לדינים אם נחשבת מלמד תינוקות.docx
+100644 blob 2ee903e65e9e0c7a17bca645ed4e4e884210c07d   28205	input_docx/מורה שהחרימה חפץ ואינה זוכרת ממי.docx
+100644 blob 9e093657aa2b18fa652fbe0747eca380a160fe47   38306	input_docx/מורה שטעתה לגבי לבוש של תלמידה.docx
+100644 blob c60506ebd01be591409fadc7b8eb4b0021530441   17579	input_docx/מורות שנסעו ברכב הסעות בלי לשלם.docx
+100644 blob 6a199fd17ac784708d0e0a3e34e07f693685e7a9   28519	input_docx/מזגן שהותקן מעל סוכה וכשר לדעת החזו''א.docx
+100644 blob d832fce29a98816bd736d1eff3aca106b978b46f   41910	input_docx/מזגן שמפריע לסוכה.docx
+100644 blob 440f406b68d1b2db85677f9973e321912872959e   29894	input_docx/מזגן שמפריע לשכן.docx
+100644 blob 2214d2eaffb64f00f6a064b180c7ace6eb25f11d   17431	input_docx/מזוזות שנגנבו מבית המשכיר.docx
+100644 blob ab636eb69d14cd435eade6539eb111255c638d6f   41384	input_docx/מחוסר אמנה בדרשה בחתונה.docx
+100644 blob 28e37e81b4b8bac571e523ec2d393482ccc657c2   43415	input_docx/מחותנים שקנו דירה בעזרת מתווך.docx
+100644 blob 5b9fc7e30d03042daa1319d411c449d0a648f513   54465	input_docx/מחילה בטעות על חוב לחבירו.docx
+100644 blob 562bfcb6cfca89a7a0d53ab736c97b4c4e400c4a   47018	input_docx/מטבעות שנפלו למים.docx
+100644 blob 36f9456ddd2dfeb2f8d3c4cbb007bbde766c80f4   37406	input_docx/מטפלת שביטל את הכנסת הילד ברגע האחרון.docx
+100644 blob 34c8c734e69cc8e01e11cf0b37af9ad8adc438a7   35637	input_docx/מטפלת שהזיקה בכך שרשמה שם על סוודר.docx
+100644 blob 8af50789f7bb3117631608c062159aa8a2c1d051   42098	input_docx/מיילדת שנולד התינוק בניתוח.docx
+100644 blob 7198d89aa65538d8265330b783148aaa963ac9fa   34460	input_docx/מים הנוטפים מחבלי כביסה.docx
+100644 blob f730f6643f27b7942b5ca00bfa3279cd80698287   44495	input_docx/מים שנשפכים ומפריעים לאחר בנייה.docx
+100644 blob 9616f8e5a665de42ec28f4554fbbd57f2f71119c   17886	input_docx/מכונת כביסה שהרסה בגדים.docx
+100644 blob 3b748e19c3d60af7e6876fc5d6ecdcc31f700a38   44094	input_docx/מכירת אתרוגים המפריעה לשכנים.docx
+100644 blob 0e470be58c1a377172799dffcc48dda777804d35   18084	input_docx/מכנסיים שהתפרקו בכביסה.docx
+100644 blob aafaedb2b2812359a455471e40f32a7eef6c13ae   52872	input_docx/מלווה שמציג הסרטה כראיה להלוואה.docx
+100644 blob 54b5b278727a942e2b4c393760f34b6b99ab6dae   49220	input_docx/מלון שהבטיח שיהיה מקווה ולא היה.docx
+100644 blob 2df4220bc31e0ac2c40cfa77d3c7f8dabec64ea4   45707	input_docx/מלון שהילדים הרסו בו וילונות.docx
+100644 blob 3465a2f0b412c37357149dcf1cba04de28fc9494   43426	input_docx/מלון שהתברר שיש בו פשפשים.docx
+100644 blob e35c6a0d4aef998d040794e9998e41c992cf842f   50112	input_docx/מלח במשחטה שהתברר שהיה גנוב.docx
+100644 blob bd50b145a9282363ddeb21669f15346a38934f3e   45708	input_docx/מלמד שהגיע ללמד בב' דרר''ח במקום בא' דר''ח.docx
+100644 blob 58a5dbfb78846c15065e4326e2c32a3e96fcb0f7   39622	input_docx/מלמד שהוצרך ללכת עקב נפילת בנו.docx
+100644 blob 0f10abab0b6f1814cb46fdd76946411698468ebe   50435	input_docx/מלמד שמערבב את מתנות הפורים.docx
+100644 blob c950179a414dbae75ac5ca4f25452c8bdbc89af3   46468	input_docx/מלמד שרוצה לטוס ליארצייט.docx
+100644 blob 3e5babf5aa8f20b33149776b32dadedd3d16d816   26407	input_docx/מסירת גן לשלטונות בגלל אבעבועות רוח.docx
+100644 blob 2b66fd9ff7d7ad17b92bfe1e0df58f7f667cd737   46076	input_docx/מסמרים שפוזרו על כביש.docx
+100644 blob b18bf65cdc3eee75ded3830d681e5e8b26a2d9fc   37966	input_docx/מעביד שהרוויח כסף בתלוש עבור עובד.docx
+100644 blob a13438f835f3361af068fe4936c467380dddd9a9   37454	input_docx/מעסיק שהשיג כסף לעובד בלי ידיעתו.docx
+100644 blob 6536e80243d9da057142b84bac9afa3b5bc13d1a   43741	input_docx/מפגר שהזיק.docx
+100644 blob 1796ae649c8030e04bd9c59583e0fcdf2a868e14   52572	input_docx/מצא כסף בגמרא שלמד בה איש צוות מהישיבה.docx
+100644 blob 0ce8e9593d17befac3e58ddfa37215b93bd54482   37648	input_docx/מצא כסף בכותל.docx
+100644 blob bbaf06dd3aed693dcf55e28fb6c0139a6f2bee2d   50498	input_docx/מצא ספה ברשות הרבים שקנה אותה גוי.docx
+100644 blob a4d667d9746f69728860db7a4c5c4a5923577152   39589	input_docx/מצא עשר ממתקים נוספים בחבילת ממתקים.docx
+100644 blob 7c0574c900b0f3d893014d30c77fdbe1d0aa7b8c   40790	input_docx/מצא שרשרת ונאבד ממנה יהלום.docx
+100644 blob 5679f16fb2cf0a22cce964a77079483ef9bcc3ff   24130	input_docx/מציאה בבית חולים שרובו גויים.docx
+100644 blob e75d574b98917fe8cecbb9b122ceb603dc3d8556   29485	input_docx/מקובל שבוטלה מלאכתו וטוען שישלמו לו עבור הצום.docx
+100644 blob 0747b7d612794d7d2010ff177a9cd22cd0653e2e   19329	input_docx/מרזב שנשפך לכלוך על כובע.docx
+100644 blob 6ee663d6d6a4eccfb0d8f449e6791f5e652d6f78   28621	input_docx/משגיח שפוטר כיון שהלך בלי מסכה.docx
+100644 blob 2464ecec5f8a4ca0b33bbd0a6392f5684840b3d9   41462	input_docx/משולח שקיבל כסף מגביר עבור הוצאת מתרימים.docx
+100644 blob b23c546d8c560be6d65353e2a60255264df8b2ad   36648	input_docx/משחק שנהרס וקיבלה הגננת פיצוי.docx
+100644 blob 9b208108e99cd5d0c4e771c5973ed32dcaeb68be   29090	input_docx/משטה אני בך בהכנסת בחור לישיבה.docx
+100644 blob c8cea5edb0050c1840ad4530d84f4b4616443089   32952	input_docx/משטה אני בך בשידוך.docx
+100644 blob 5ff159fdc41c78b8a6490d6d81fcbf3083504f96   36255	input_docx/משכיר שהניח אקונומיקה בכלי סבון.docx
+100644 blob 9ea7287a49ed81807b27e8cc3a6cbd6fdb6fe0f8   17936	input_docx/משכיר שהשתמש בבית בזמן שכירות.docx
+100644 blob 663813394d7fac12e339f342af86bbbd84eff9f5   16990	input_docx/משכיר שטעה בזמן היציאה.docx
+100644 blob 7d1fb5cea7fdd1d94cabcf75fbcf9f7dbf87ec31   43914	input_docx/משכיר שלא הודיע לשוכר שעליו להוריד את המזוזות ונהרסו.docx
+100644 blob 282935f8035c8a442770595cb01ab09bb784c0d6   43377	input_docx/משכיר שמשתמשת השוכרת בדירה לדברים אסורים.docx
+100644 blob e4a8fee77d4c39ecbe5770a07f8e83247a148cf1   39120	input_docx/משכיר שסגר גם שתי אנשים על שכירות דירה בטעות.docx
+100644 blob 5e289f35c34100e3f7f7a31158e88ebec282bb80   49478	input_docx/משלוח מנות שהחזירו אחר הפורים.docx
+100644 blob 5cc4853491aa07b4ace81e4d511fecbc0420a9d1   54283	input_docx/משתמש בחלק מדירת חבירו בלי טאבו.docx
+100644 blob 892c5b3547f99694e1db08a19b1f0a35807cdb86   43328	input_docx/מתווך בדין משטה אני בך.docx
+100644 blob 37d5adff5b6f700ae5c81182e1262f0c1300fb6a   45449	input_docx/מתווך השקעות שיצא העסקה אל הפועל לאחר שנתיים.docx
+100644 blob fe0674d7f56d11502970142062a0a97d868b46c2   41782	input_docx/מתווך וקונה שלא סיכמו ביניהם מחיר.docx
+100644 blob 44aeeb44b408e4f55b88eca3a15a4ccc759b4940   36525	input_docx/מתווך ספרי תורה רוצה לשקר במחיר.docx
+100644 blob 7997af9835847c9c018a1a380b2675c9ee41ada5   36992	input_docx/מתווך שהסתדרו בלעדיו.docx
+100644 blob 4cb7e476a931ca0f45ad52a693662abd8375af03   28632	input_docx/מתווך שידעה האשה על הדירה בלעדיו.docx
+100644 blob a94ade80bdf7a0a770fa3d54e88f26bae403907c   43968	input_docx/מתווך שתכנן להשכיר ובסוף קנו את הדירה.docx
+100644 blob 60fb3f8bbc1c993fa374488c1234f16076e501b0   37489	input_docx/מתנה כשלא ידע שהילד בטהרת הקודש.docx
+100644 blob 8e7cae0ba349ef5cb79f369c63a380d4ea10f9b8   40589	input_docx/מתנות לאביונים שנתן רק לאביון אחד.docx
+100644 blob 0cd22fe1e55aee8e4ed7ba2ceed88bec7e13c32c   35313	input_docx/נאבד גביע קידוש שהביאה לשבת משותפת.docx
+100644 blob d71a2f444c49f5ee7652b18ec4b4ba9d39622b2f   37215	input_docx/נאבד לבן כסף שנתן אביו.docx
+100644 blob c268402f88fe631d9a57b4d09c2b7e77db74301c   49744	input_docx/נגיעה באברך עם ראש כולל.docx
+100644 blob a7f0e70cf6df5b2397736e65b9eab0e89a2e79b5   36484	input_docx/נגיעה לדיין ברופא שמטופל אצלו.docx
+100644 blob f53a9ef6ac61a522c8767e4a8a6750afa40ef6b4   20889	input_docx/נגן שקיבל מתנה בעבור שישמע דברי תורה ורוצה לבטל המתנה.docx
+100644 blob 4d1e2d5095c95fa9eab6934998fbbbe13fa106a9   39050	input_docx/נהג חדש שעשה תאונה.docx
+100644 blob e3b9a92612aecde5b862d07db23288c86e061421   18032	input_docx/נהג מונית ערבי שהגיע לאסוף נוסע.docx
+100644 blob e3b9a92612aecde5b862d07db23288c86e061421   18032	input_docx/נהג מונת ערבי שהגיע לאסוף נוסע.docx
+100644 blob bb5a89d218dec11acb6df91c4c2bfb79a76dd1e7   19115	input_docx/נהג שלא סגר את תא המטען ונפלו מזוודות.docx
+100644 blob 7b1fef7cd0a6f7e74503464309e4d8e96faf7107   42796	input_docx/נהג שנסע במהירות גבוהה לבקשת הנוסע ועשה תאונה.docx
+100644 blob 33f4689333fcef79041a5dc3ea340e337b1b2b54   38938	input_docx/נהרס רכב המשכיר בחצי הדרך.docx
+100644 blob 79607eff24d989ba19fe794adfc6e76922ccd269   54886	input_docx/נוחר במלון ומפריע לאחר.docx
+100644 blob 667bf2a5557b5aeafd8ed1a9dc4f7dcb4c48a0f9   17590	input_docx/נוסע בביזנעס בלי לשלם.docx
+100644 blob 989d09c3df62939e87ec7575a4a8962f6fd62826   44213	input_docx/נזילה בבית השוכר.docx
+100644 blob a428400591caace7bed50de0003ddd815406d7b4   22062	input_docx/נזק מאקונומיקה שהתיזה מעגלה בחנות.docx
+100644 blob 537f4d2f74119859292b1beced7c614f49d7e6e9   49695	input_docx/ניקוי יבש ששלח בלי רשות לניקוי יבש אחר ונהרס הבגד.docx
+100644 blob a142682b7d8dee376307892b3ca00884937af52d   29511	input_docx/נכנס במקום שאין כניסה ופגע בו רכב אחר.docx
+100644 blob 5d79d04e5520004dac083a7710fc81ec66aa7724   40535	input_docx/נמצאה מעטפה עם כסף שכתוב שם עליה.docx
+100644 blob 992eb19333917d08d1efb467dd0b296d65c65e89   30313	input_docx/נסע באופנוע להציל חיים ונהרס האופנוע.docx
+100644 blob c7825eea135806a88d406a235de13388a2fc64dd   46107	input_docx/נסע ברכב והקיא על חבירו.docx
+100644 blob 4b26ad948ac301b5bd2398dcded363c0d1943567   31503	input_docx/נסע על טרקטורון לשמח יתום.docx
+100644 blob 6d942f3f7b1dc49e5cab3fc4fe2008aeaf150357   50042	input_docx/נסע עם מכונית להציל אנשים במלחמה ונהרסה המכונית.docx
+100644 blob 6f0afb3fc51c036255870a6e074bd1be8afb1ca1   37484	input_docx/נסע עם רכב של בחירות והחליפו השלטים.docx
+100644 blob 62e70db3d3de99c356e35c32689f308b30f8dc07   14659	input_docx/נפל ילד מהגג והזיק רכב חונה.docx
+100644 blob acdb23fac78d71a5d2255e4d95822e1b597bc760   17252	input_docx/נפצים שגרמו לזמזומים באוזן.docx
+100644 blob bfb1c270b4e3a8e7d576c00c5da1af7c4fb843ed   36194	input_docx/נקרע גיד של סופר סת''ם.docx
+100644 blob da4af8382dc88f0947e182f810982df161adf624   35110	input_docx/נשים שהחליפו ביניהם אצל חלפן כספים.docx
+100644 blob b9ef6c251afc47035f080dac8518c89acc51f739   44883	input_docx/נתן אוכל לעילוי נשמת וטעו בשם הנפטר.docx
+100644 blob 3fc668f46b9afbc8115af2e902ec70d74b5bea2e   29194	input_docx/נתן אישור לקניית תכשיט והתכוון בשקלים ולא בדולרים.docx
+100644 blob 7ff615ce1d2e8048e9d31bfbdcb0710b758ad121   17169	input_docx/נתן סכום כסף גדול לשליח ונגנב ממנו במטוס.docx
+100644 blob d018c33e7794e05dc2389faeda8b1533b42e07af   32859	input_docx/נתן צוואה בטעות.docx
+100644 blob 43a2472f058066669190951c5138cef7c789c934   29772	input_docx/סוכן טיסות שהתבטלה הטיסה עקב המלחמה.docx
+100644 blob 46d70c5c9a741a862e7167805d58a791fc076953   19153	input_docx/סופר שכתב ספר תורה על קלף לא טוב.docx
+100644 blob d44ef4c6f871e6e6bfe0c3bd9c623494bf257ece   33000	input_docx/סטה מהדרך למנוע תאונה ופגע ברכב.docx
+100644 blob 6a28548ab92b66b1fb078e0532dbb6f6a806945e   42634	input_docx/סטנדר שאדם אחר שילם עבורו.docx
+100644 blob 77010fcbcd0cec50cedda42b439089ccbab212f8   18120	input_docx/סטנדר של רב שנפטר.docx
+100644 blob eb37dcffc200e6fbee8939f3391a3f739fb4d1f1   44254	input_docx/סיכום השקעה עם מתווך שהרוויח עוד דברים.docx
+100644 blob 49f2eecf9581244ad636896f978f1391ca88e591   26323	input_docx/סיכם עם שוכר וחזר בו.docx
+100644 blob 8d6e2840ab75c57c6cf3b0c60bd72a02e639c681   33032	input_docx/סיכמו עם יורש על ריווח ועלו מחירי הדירות.docx
+100644 blob 281d8d08dac6cec64b61e2bef2e5d71e0348f0b3   41855	input_docx/סמך על אדם בנתינת הלוואה לאדם אחר.docx
+100644 blob c946d8da607b0d46651d2decbb366a88922dabfb   46436	input_docx/ספר בבית שמשך הילד את מכונת התספורת ונשברה.docx
+100644 blob d8f016d182a66ab8cb41547d98669a038f6e3824   41061	input_docx/ספר שנאבד לספריה.docx
+100644 blob 54f81de175b029f2401a97297bdc535913b39278   17678	input_docx/ספרים שחולקו במקום לשמרם ליתומים.docx
+100644 blob 9508a556b3452f809b223e0217daf546f2dd3219   37897	input_docx/עבודה בזול שהתברר שהשומעים בעלי ממון.docx
+100644 blob c316f0c3cab0f4809e0d6b0ae03ddb4558198989   48325	input_docx/עד על כתובה שהתברר שחשוד בעריות.docx
+100644 blob 5e4d188f25ce8c10363a928f428fd3bfd9aa4cba   43751	input_docx/עדות באדם שמתפלל במטוס.docx
+100644 blob 07a3f24fa9d43fb537462c76b40ea9492f8c70ee   39392	input_docx/עובד שהרוויח בעל הבית מכך שהחזיק נשק.docx
+100644 blob 233ec7840661cefae480a91ce6d1041168995faa   42817	input_docx/עובדת במטבח ששברה מיקסר.docx
+100644 blob 96964adb4cb38fd1a24aed7ae80c40fe57c77fed   41800	input_docx/עובדת ששכחה לכבות אור בעבודה.docx
+100644 blob de2fd5e1c69181f8bb706a3f43e24d7539454785   44695	input_docx/עורך דין שהרוויח כסף בעקיפין.docx
+100644 blob c31e88329d32dd0659ae50c1b6a9c1492f525532   50874	input_docx/עורך דין שמרוויח לפי אחוזים.docx
+100644 blob 56fd71bd019c7358ebf01385f24b355b968a5973   46235	input_docx/עזר לשני בהכוונה של רכב וניזוק הרכב.docx
+100644 blob 1fef33c8c6ea695e6ac450a13ac6f3c9f41d9069   44680	input_docx/עכברים שאכלו עגלה.docx
+100644 blob 59d367e52e41090467886cf931c105c58f6c6380   44981	input_docx/עכברים שהגיעו כתוצאה מבניה.docx
+100644 blob 3d9bd26757d587bcca13fd0b684815a8fd5d1a61   19294	input_docx/עליה לתורה שבוטלה עקב מלחמה.docx
+100644 blob cd946f263d0226db7ceb5c998b8f6ff0ce70e54d   17422	input_docx/עני המהפך בחררה בגביר בדינר לישיבה.docx
+100644 blob 1ca7c63bae0bb78bc016a95afd0ba6b500b45b4f   39953	input_docx/עני המהפך בחררה בתרומה.docx
+100644 blob cc7663b4ec168f60afec091451c355f6bf849b38   40321	input_docx/עץ עם שורשים.docx
+100644 blob 48af0c9986f5de664cb84ffcb73932f38a23c081   40958	input_docx/עץ שמפריע לשכן אחרי קציצה בסוכות.docx
+100644 blob 5c4289ad5b134870bca65565507050e348ed55f6   39561	input_docx/ערבי שהשאיר קרשים לבניית סוכה.docx
+100644 blob 77c4cbf6811e1c08fdcfafc88c5ec25f775423fd   35194	input_docx/עריסה שנלקחה מגמ''ח והתברר ששבורה.docx
+100644 blob 7d20f7e6983db02c5ac6639e3d69ca21ea8b21ed   41478	input_docx/עשיר שאינו נותן מספיק מזונות לאשתו.docx
+100644 blob fdcb1cafc5a80cf2ba89dde8410289251ccb0512   21352	input_docx/פדיון הבן בירושה.docx
+100644 blob d10aa0d28132e7f9fa435792e9d4930c8abe0268   45303	input_docx/פוסק שטעה לגבי כשרות אתרוג.docx
+100644 blob ec484568324fc76abb18be4d3cb9caa569b81846   38716	input_docx/פועל שגרם לפיצוץ בצינור.docx
+100644 blob be26113b7d651aecea1a20d5894ad2a76d4b064f   66539	input_docx/פועל שעשה עבודה עבור קבלן שפשט את הרגל.docx
+100644 blob 233f1f6dab7617afb632b41f6b6c88fe184366bc   41190	input_docx/פיטורי משגיח ששכנע מפעל לעבור כשרות.docx
+100644 blob 4774ca4b8582f117e59bf4f4e161d86014296a09   45105	input_docx/פינה מכולה של חבירו.docx
+100644 blob 68765943b808dc437922103a4fca9403203e530d   26338	input_docx/פיצויים אחרי עבודה ארוכת שנים.docx
+100644 blob b122cedb85f67d3a9fd142beb601718b4e604c01   21374	input_docx/פיצויים על עבירת עריות באשה.docx
+100644 blob 8b2933f66052d5168a849255e6932cb7f32d0145   39776	input_docx/פלאפון שנתן לקטן ונשבר.docx
+100644 blob bb2796c0895aafa2253c9a577719bfd95673cac4   34000	input_docx/פסנתר שנמכר יחד עם הבית.docx
+100644 blob 9769bb1586fd09ad000e48a1755d366da6d5a72e   45972	input_docx/פעמון בית ספר שצלצל בשעות הלילה.docx
+100644 blob 743bbd2889cc5cba4d26a6b65f90b0c488d8f8f8   30867	input_docx/פקדון בבקבוקים.docx
+100644 blob 5ef2e416d21819ea1daa9a1e3c343ae166c4dccd   51933	input_docx/פרוזבול כאשר בידו לטעון פרוע.docx
+100644 blob c3ef10d259d72630606ecf60994857804749d07d   47044	input_docx/פרץ לדירה והתברר שהזמינוהו גנבים.docx
+100644 blob 6fd841aa6beb3402b138e0039b0e11079989d965   29750	input_docx/פתח דלת של רכב והזיקה.docx
+100644 blob 9f6d882a0c116b47e8816dcdbf100f450fcd3f8e   56190	input_docx/פתיחת מכירת מוצרי שבת ליד מכירה קיימת.docx
+100644 blob 894aae111840eb6faec447a451a61b6b5f2d4672   21532	input_docx/פתיחת עסק לקוסמטיקה בשכירות.docx
+100644 blob 80a07b8fa90cdf3dd36ca9815322d3f862789546   19603	input_docx/צ'ק שנזרק על ידי המלווה.docx
+100644 blob b49aa8c92c5de69d70a511d0a3af5c7d583ec8f4   18362	input_docx/צוללנים שמצאו שעון יקר והחזירו לבעלים.docx
+100644 blob 2c8229e5014d99cd0278cff2dc4e77802cc9c139   45702	input_docx/קבורת המאבד עצמו לדעת.docx
+100644 blob 4f55097cb5ee03669bf780a6174d03cb6f612a1b   42358	input_docx/קבלן שבנה אחרי צו הריסה ולא הודיע לבעלים.docx
+100644 blob 11dadf58d5b8e2292ee3dd24a52200c1a5d1e0e1   38973	input_docx/קבלן שמקבל תשלום באיחור.docx
+100644 blob 6d982d2656376c8334bd7edcaf2d3a98455b1566   47926	input_docx/קדימה לחיוב בקדיש על סבו.docx
+100644 blob 7b952481fce08d6c62afba10d66c341446acdc4a   17400	input_docx/קולטים שהתפוצצו כיון שלא פתח את המים.docx
+100644 blob 5584bd68c11e1731b5478c24c265415e314b4242   38076	input_docx/קונטרסים שנהרסו בבר מצווה.docx
+100644 blob 5baa4be4ca8e41c9598c4290a8960abf96beaed8   36115	input_docx/קופת צדקה שנאבדה.docx
+100644 blob 1d5d634f24fefa730da0bfe5cfafd7692735b3e3   40179	input_docx/קטן שהזיק קורקינט בהשאלה.docx
+100644 blob c7994d05ccfff9224ac5c97269aad792f3156992   44314	input_docx/קטן שהחזיר אתרוג בלי ידיעת המוכר.docx
+100644 blob 92617f543dc1438a4fc8e26d2c2a4d67a2085d39   46724	input_docx/קטן שמצא כסף בסופר והחזירו לקופאי.docx
+100644 blob 35003f7dcef80af923229f8b4f2e40057a31b420   38216	input_docx/קטן שמצא כסף וגררו ברגלו.docx
+100644 blob 84dd9682ba65100daf4978c074098daa110ff558   37477	input_docx/קטן שנודע לו שאביו לא שילם עבור הוצאותיו הרפואיות.docx
+100644 blob 7fd82b577d6df6e53b86cf2b7b6199636f780da0   38896	input_docx/קטן ששבר כיור בבית המשכיר.docx
+100644 blob 288a2a87a20b6227906c9af5d2537a8bd7e8875b   41233	input_docx/קטנים שקפצו על כיסא כלה ונשבר.docx
+100644 blob fb16c7d7494eb74a8524c102566841486379b2c0   42730	input_docx/קיבל כסף על תיווך בבניין.docx
+100644 blob 17d8e5aed44e601312f5b2cd5778ab8b4f53d1cf   50306	input_docx/קים לי בקדימה לחזנות.docx
+100644 blob a02d5deb9a5ed5a821958911c687641750930587   47219	input_docx/קמחא דפסחא באדם שעבר דירה.docx
+100644 blob 707479a8c0f6c312aac0859d72997ec38a59fe86   41713	input_docx/קנה בטעות את עליית התוכחה.docx
+100644 blob f00f5b381795b8bfe6d7e610e36ea325f0d39cf3   35171	input_docx/קנה דירה וחזר בו והביא אדם אחר במקום לקנות.docx
+100644 blob 5295cda3d2eb56aed767c17be3dc1dd37693f8f5   51193	input_docx/קנה דירה ומכרה המוכר בטאבו למישהו אחר.docx
+100644 blob cc51afcd7f6e6c2fe59804d0cd323ad75891d626   43961	input_docx/קנה מוצר והיה בו עובש וזרקו.docx
+100644 blob eb32d0ebffe661277181cc5e592a12feca1a25b0   39961	input_docx/קנה מחנות חליפה לפגישה והחזירה לאחר מכן.docx
+100644 blob 85dfb698f0fc916e718d2d5549f5d5c83f530ed9   33732	input_docx/קנה מיקסר והרוויח אחוזים.docx
+100644 blob f3d865e8e0db05582e8a1231a5bccbaf248e6173   54665	input_docx/קנה משקפיים ולא הגיעו אליו.docx
+100644 blob a502278a5b11c0965862ebb3eddd581561d8d672   45659	input_docx/קנה פלאפל ולא עבד האשראי.docx
+100644 blob 3f240ceffb0dca465259991dd8315538e2ac177f   44803	input_docx/קנה רכב והתברר שהמנוע גנוב.docx
+100644 blob a3541908217737a26630ef0b51c7039f69df0380   19075	input_docx/קנו טבעות והרוויחו טבעות נוספות בזול.docx
+100644 blob ac76585a4a802be3de92100e0efd06b278f750ef   41166	input_docx/קנו רהיטים והתברר שיש עליהם מחלוקת.docx
+100644 blob 00a5b6c382e5bde6c399f3aaccc3a290d9332193   42890	input_docx/קפה שנשפך על ספר.docx
+100644 blob fc9fde578d356d6e1cec9288b8f0201e97646250   42620	input_docx/קציצת אילן מעל סוכה.docx
+100644 blob 3205d9517a0783004c14712e5b1372e2b577eebe   60119	input_docx/קראוון שהתברר שהמחיר של ההובלה עולה יותר.docx
+100644 blob 8ed1fa64ed84c0b83a5e26eb2553c9c24feae062   49514	input_docx/קריאת עיתונים של השכן.docx
+100644 blob e1952791fc2630ee1e394f38e746a2a71e2a77cf   40326	input_docx/קשר אופניים לאופניים אחרות ונגנבו.docx
+100644 blob 65098ac1786c583efa761a73eea718e19faa7159   38872	input_docx/ראש כולל שגרם לכך שאברכים לא יקבלו סיוע מקרן.docx
+100644 blob 150fe3d916a4835d6daac7afec14b1691da5148a   18628	input_docx/רב שטעה בפסק דין בהנחת מזגן.docx
+100644 blob 0fec6ba862055a31f0a1f7ba847e5bffa6778583   46703	input_docx/רופא שעקר בטעות שן בריאה.docx
+100644 blob de0de4232cffbd0eaccf99ed710a3c7d8f6471d4   48808	input_docx/ריח רע מחנות דגים בשכירות.docx
+100644 blob 03d0d3992c82f76d91a52c900ec60979714ca736   44658	input_docx/רכב עם תג נכה שהוחלף.docx
+100644 blob 948953a7493b25a5978311b467ce3fb3efd2ac7c   30440	input_docx/רעש כתוצאה מבניה לענין ביטול שכירות.docx
+100644 blob 404266f81eb0e58781f9434c33ea1980f14c05a9   35237	input_docx/רעש כתוצאה ממחסור בבידוד.docx
+100644 blob 3eeaf500488b4c76bb99b9e9ea0382addf6aad63   43545	input_docx/רעש מהדלקת ל''ג בעומר.docx
+100644 blob 597f1cb4dc2408acedad9f05886fabaccd7b667f   29072	input_docx/רעש ממחללי שבת במלון.docx
+100644 blob 95bbfcf0fff917d0083e6908e6cfaa684987e8fa   24087	input_docx/רעש מקדיחה בשכירות.docx
+100644 blob 32169b012862c871cd8b5fee63bf3b2caff9e25e   35420	input_docx/שאל אופניים והשאיר צ'ק פיקדון.docx
+100644 blob ab2a3ebc5504b515b2b6001f475115b088def66c   17465	input_docx/שאל בית חנוכיה ונשרף.docx
+100644 blob e1bdda925a98825293d530d1d9458e587c5c4cbe   18721	input_docx/שאל חנוכייה ונשרפה וקיבל מהביטוח סכום גבוה יותר.docx
+100644 blob 200fbb8e7130ebb32bc541162b10d8f28830f1d9   17865	input_docx/שאל כסאות מגמ''ח האם נחשב בעליו עמו.docx
+100644 blob af5f8727e0b0491fb549e7cd3d47bac031547160   19400	input_docx/שאל עט בחתונה ונאבד והתברר שיקר.docx
+100644 blob 503f3c16fddaad290e5dd54bebd049c09196c5c0   19112	input_docx/שאל עט בטרמפ ונהרס.docx
+100644 blob 167d71229cb1b4bac4f62cd053c28e9e6eae1d37   18397	input_docx/שאל רכב ולא ראה בליטה בכביש ונהרס הרכב.docx
+100644 blob 037e225e9c939edc5827b0d2a0062e51f60c6788   18357	input_docx/שאל רכב ונזרקו עליו אבנים.docx
+100644 blob 6917b7d64e339c459a913ed145d3fc8e7ad30c9e   42891	input_docx/שאלות בענין המלחמה.docx
+100644 blob 7c1b317dd11287f1028bef574c47d118a574d6e3   20738	input_docx/שבר בטעות מכשיר תיקוף באוטובוס.docx
+100644 blob acaebe401aa95c26d264dce315ec5e1bece27f13   33226	input_docx/שבר חפצים כאשר הוציא מהמקלט.docx
+100644 blob 039b869ce79ed2e9649c329558563d432fbb0b42   44465	input_docx/שבר מנעול.docx
+100644 blob 82f21d8fd258845449eda41e2f74c43651968347   36611	input_docx/שבר מראה בכעסו.docx
+100644 blob 5e7386109c88eb52cde177e487a3d7da8da63cdb   17578	input_docx/שבר עגלה בנסיעה בכביש.docx
+100644 blob 4f325b6f96bc14de71a29c288888abfcd45c67f0   36401	input_docx/שדכן שהציע שידוך במייל ושכח המשודך.docx
+100644 blob ffaf6babfec0b0d2464e39f44008cedc709739ba   40179	input_docx/שדכן שציע שידוך וטעה בפרטים לגבי הבחור.docx
+100644 blob 92ab0714d08ed5da6d408e908c87897ac2467e49   41999	input_docx/שואל שטוען שהנזק לא התרחש ברשותו.docx
+100644 blob d5926dd76284d06bac211983276eae7364764712   32513	input_docx/שוחד בכסף מזוייף.docx
+100644 blob e7ceeb3ca0328921c27724a28bfe29a9bb68a888   46578	input_docx/שוחט שהפסיד את הטיסה.docx
+100644 blob aa9a4975b1c63f2aca9c16d6b68cb1e1c536116d   45560	input_docx/שוחט שלא שוחט בגלל צוואת ריה''ח.docx
+100644 blob 305c8cc91efa626d787f3b7320dabb4d9f38ded8   43916	input_docx/שוחט שמרוויח נקודות בטיסה.docx
+100644 blob b126aa5cb5147a3f7cf4247bed801e17826007a1   57399	input_docx/שוחטים שהתעכבו בחו''ל בגלל הטעיית בעל הבית.docx
+100644 blob ccbf4c36daf239c00233fd404b2400be04aea298   46082	input_docx/שוכר בית וחפץ לבטל עקב חוסר אוויר בשירותים.docx
+100644 blob aafd21afd48f5102cd77bccf127d1f5ee16d76ca   17328	input_docx/שוכר רכב שנפגע הרכב כאשר חנה.docx
+100644 blob 3e9f1ac06b3e3686aba360b60cb6602555f8f6ec   38554	input_docx/שוכר שאיבד מפתח של בית.docx
+100644 blob c26c06781fe1b760abf02e0b5402cf300e7a8e4e   41368	input_docx/שוכר שדר בדירה אחר שנגמר זמן השכירות.docx
+100644 blob 221066299c4189b67e06f1faf4abb03943128918   46995	input_docx/שוכר שהכשיר מטבח וסדק את הכיור.docx
+100644 blob fa3b2d2548dde04a8f1a44942f79c68a88e4e4f4   40612	input_docx/שוכר שלא שילם ועד בית.docx
+100644 blob a0b1b2f3e2b2c8c76147b9878c51227677236875   20442	input_docx/שוכר שמת האם מעביר לבנו את זכות השימוש בדירה.docx
+100644 blob a515b22893642cea102f78168aab50641a776d4f   39228	input_docx/שוכר שנתן צ'קים.docx
+100644 blob 5410d64f3f372843b847249f1b5a68a727747a94   42298	input_docx/שומר שהתברר שהאקדח שלו היה ריק.docx
+100644 blob 7cdba735620a05a228b49e1a2b4af052032d3557   20381	input_docx/שומר שפשע בחבילת עצמו.docx
+100644 blob 8aa11b249fa8109275a16cb4e474b3dce15b8656   49542	input_docx/שומר שפשע בשמירה על מזוודה שהוחלפה.docx
+100644 blob f62b5255599a5f24ef6788ce34a9f214d324c390   18558	input_docx/שותף שנסע לחו''ל לצורך עצמו ועשה פעולה עבור השותפות.docx
+100644 blob 54a77d1d9c8d247e021063b9b4da539e5cfb3d7e   17463	input_docx/שותף שעבד בשבת וניזוק.docx
+100644 blob c04ff1bb698e8381bc9c4546ebe85b755663faac   21259	input_docx/שיחקו בסביבונים האם נחשבים משחק בקוביא.docx
+100644 blob 0ddfdb8e45d6f7affc6a06fbba73d2f6391eda9e   33479	input_docx/שיכון מפונים בבית שכור.docx
+100644 blob 46c502439b2e8fade13f978b6e892e20ccff7fed   31893	input_docx/שיכור שביקש סיגר ושרף ספה.docx
+100644 blob 341031a7b1954579346359eab101645f67b41c78   46119	input_docx/שיכור שהזיק במוצאי פורים.docx
+100644 blob e9439bc0e25926e1c74c835bc3b5bc39f018d3c2   31258	input_docx/שיכור שהקיא על ספה.docx
+100644 blob d270c92d580e6b74a82e33f95f475e9bb876b6ca   41595	input_docx/שיכור שחורר גלגל של רכב.docx
+100644 blob 39f5f20c870817fae8dc5899ff85db4b740c7a1a   23127	input_docx/שימוש בתצלומים של שוטר שהיכה חרדי בשבת.docx
+100644 blob f08a495cecf8694a65f9b5bee4bd70a8fc3a404d   55711	input_docx/שכח הגוי עודף בחנות.docx
+100644 blob 6f6f7a7393864a80ebcb04f8223604e16fbf2dc3   18359	input_docx/שכח להכניס אברך לרשימה של קמחא דפסחא.docx
+100644 blob 883b301dd17f4d65ffd00f2de42ecc22f0eba35f   15146	input_docx/שכח למכור חמץ לחבירו.docx
+100644 blob 662583e91483abba3867c849a17b5d51cb21fa1a   33564	input_docx/שכח לנקב על חבירו באוטובוס.docx
+100644 blob 4c7570cee67ce9311d75289aa80205c8afa70b67   36889	input_docx/שכירות בית לשבת כאשר התברר שהתינוק צהוב.docx
+100644 blob d44783281660af9e15f1240af37f8dfd55284e8a   40885	input_docx/שכר אופניים לטיול ונגמרה הבטריה.docx
+100644 blob 203dcd7b2fca3119144cb1faf77a687dd090c65b   19842	input_docx/שכר דירה בשבת ולא נעל הדלת ונגנבו חפצים.docx
+100644 blob cd623c44756ca73f3d6b0a11ee1cc9abe8c1238c   18791	input_docx/שכר דירה שעברו בה על צוואת ריה''ח.docx
+100644 blob d7fc67da7ad8f0196264e8ea27754378d80d9ef7   37328	input_docx/שכר שבת לילד שהפסיד שיעורים.docx
+100644 blob a6cc7abdd4ce89e1090cf050d420da2e3c828b44   28219	input_docx/שכרו דירות במירון בזול לקראת הגעת אדמו''ר.docx
+100644 blob a1cbbdd4eb7717976eaa10b4b877721ccfb0f8a4   31024	input_docx/שלח את בנו לקורס שחייה על דעת שהקופ''ח תשלם.docx
+100644 blob 3b9d9f437a31b0bbd50adad31596eab168cee71b   29575	input_docx/שלח מוצרים עם ילדו בחזרה לצרכנה.docx
+100644 blob 6bfa9a0b86f6d91dcfcbd51f0205e5564eb1c718   45163	input_docx/שלח מוצרים עם ילדו בחזרה לצרכניה ונאבדו.docx
+100644 blob c99e9efcb45e58ee21e08f085651b94e2b668d86   32916	input_docx/שליח צדקה שאיבד את הכסף.docx
+100644 blob d06731152b61469378ea94817524d3dd56a03f35   45980	input_docx/שליח צדקה שנגנבו ממנו המעות.docx
+100644 blob 9ad841de641825c05dc536111773f1db3a1d4112   33359	input_docx/שליח שאכל בזמן שליחותו.docx
+100644 blob 3243033df184dbbc8af2ec0cea978c7b4858d83e   18744	input_docx/שליח שהדליק נר חנוכה והזיק הנר.docx
+100644 blob cfd9e831b540b4e1c6015398989056f8fa192a63   38119	input_docx/שליח שהזיק בחנוכייה.docx
+100644 blob f81f9906e02c2c8cb7985eed4826e90a304409c6   37290	input_docx/שליח שהניח נעליים שנקנו במבצע ונגנבו.docx
+100644 blob 73757346289e65b88eb6465e20ba940335b2418e   39889	input_docx/שליח שטעה בשעה והוצרך המזמין לשלם מחיר גבוה.docx
+100644 blob 7f11e2055e931b7e1cf65eba79fc078fdaeff50a   43830	input_docx/שלל מלחמה בזמנינו.docx
+100644 blob 99eff8b0afca4deb2ed9aade57292c05021ee712   44677	input_docx/שמחת בית השואבה המפריעה למנוחת השכנים.docx
+100644 blob c217d0db1589ddaa9fc92055e765f4059e55c9c0   43704	input_docx/שמן שנטף על ספר תורה והזיקו.docx
+100644 blob 44fcfd6f1cdf3c1214b93e5836e76003d67476d7   30546	input_docx/שמר על מזוודה בתחנה ונגנבה.docx
+100644 blob cad944b01d26d51c78d0b2a948c915b36889c3ae   16318	input_docx/שנים שהזיקו חנוכיה ולא יודעים מי.docx
+100644 blob 97893c8c58d302c0a845d19692360fa141c17b42   39447	input_docx/שעון שהתברר שיקר.docx
+100644 blob a385a191b8fd100da9d78279c95a8415482f9282   46010	input_docx/שפך מים על חבירו על מנת שיתעורר.docx
+100644 blob b9fe5467b7592f7275ef39fe6ef05192c2f051e7   48586	input_docx/שרט את הרכב שריטה קטנה.docx
+100644 blob 4cc0a2ff274a2d82a962af8a70b68df0475d79ab   39396	input_docx/שתה יין יקר בחושבו שהוא זול.docx
+100644 blob d957703e23384afe0d3be4d4da52f2346683af07   45419	input_docx/שתה מים מכוס והיה בפנים עדשות מגע.docx
+100644 blob b4e222f45c3fd70c12c397d1ecfe11bbf48923c7   36631	input_docx/תולעי משי שמתו.docx
+100644 blob 632b4556f02d79a0071183e171b5fce7e06eecc0   44167	input_docx/תזמורת עם גויים בחתונה.docx
+100644 blob 6ed572820dde45485b1ce9f8084a8a498ccbdb2d   25643	input_docx/תיקן בפחות כסף נזק מטילים.docx
+100644 blob b1b8c5f387849a85caaf85a60e1229da5eb045c2   18423	input_docx/תלית שלט בחירות על יחידה מושכרת.docx
+100644 blob 436a086a08c2f9defda5bf23053ba8391563b2f9   42868	input_docx/תלמיד חכם שהשתמש בדפים מהבנק לחידושי תורה.docx
+100644 blob 9032bfece81d5f1fd787eecb1a6b89008d5cf48f   24552	input_docx/תפיסת מקום באוטובוס לחבירו.docx
+100644 blob f31ee823fd88a36a16395aad7efaac4c6ae0f1b1   29165	input_docx/תקיעת שופר שמפריעה לשכן.docx
+100644 blob e74ad84c55923df8d469bc0ce4acbf9440c04136   37791	input_docx/תקנת יהושע בן גמלא ברופא.docx
+100644 blob 37c7826bb5dd380ff356c23f010df7d8dababc9b   44023	input_docx/תקע אדם אחר בשופר כי שכח בעל התוקע את השופר.docx
+100644 blob 2fbb71b38df71433fe48c7a26ce2c302bebf9877   38849	input_docx/תשלום הוצאות עד בבית משפט.docx
+100644 blob 8b50199bb8235784524def03cc1cdedcedae44f0   29632	input_docx/תשלום החזרת המקח במקרר שהתברר שלא עובד.docx
+100644 blob d3eb7dce0eaf28c33fc57b68547ec19fd1e7a06c   43796	input_docx/תשלום חשבון מים כאשר התפוצץ צינור בדירה מושכרת.docx
+100644 blob 24091aa09f8f1984f80b49049a94302d05595c43   26625	input_docx/תשלום לבנין שלא רצה מצלמות.docx
+100644 blob 9b7414574471a7d31ed44a665a5e6df7695b1db3   43900	input_docx/תשלום לילדי שדכן שנפטר.docx
+100644 blob 08f4f44244c745aa533e06ecd9b97228f1451223   47815	input_docx/תשלום לישיבה על בחור שקיבל משבר.docx
+100644 blob 438bff6a5384bd0e0fd2b167c02d089f5ea219dd   35296	input_docx/תשלום למטפלת רגשית שטיפלה ללא רשות האב.docx
+100644 blob 5e0c134f398be0d7cc181540bb75415e490fb097   17484	input_docx/תשלום לסופר בקלף שהתברר שקצר.docx
+100644 blob 21ddfebfc5bbe81174c171c4848f09e83f6b52f7   49799	input_docx/תשלום לעורך דין שנשלמה עבודתו.docx
+100644 blob 7b279f03d35bd7eff5d41596edfc7ca80f5dafcb   15930	input_docx/תשלום לרב שאיחר טיסה.docx
+100644 blob 5593a2e54934599fe1f1193ffc0eca4a89652ff2   22835	input_docx/תשלום לשוכר על פיצוץ בצינור.docx
+100644 blob 0a59f5ae210deb4d321dd0b04e5d4201198af3a0   20479	input_docx/תשלום לתזמורת שלא הגיעה בגלל המלחמה.docx
+100644 blob aac0eeb5e2b699c0423ee8566c81699ef784c8b5   32232	input_docx/תשלום על בניית מעטפת.docx
+100644 blob 6cc052ae590ea4642fd397338ea1721bc73eed46   48005	input_docx/תשלום על דירה בזוג שהתגרש.docx
+100644 blob 826c9330ec14fa58c33c53e783974d1d8b8383f9   37772	input_docx/תשלום על דלק כאשר קנה מכונית חשמלית.docx
+100644 blob 8a3fc0913ef84efe9dc020752b11c1b8c8779caa   16772	input_docx/תשלום על החלפת מזוזה בבניין.docx
+100644 blob 7074d71e3b572338db80f6ceaa08321a6607ed99   17545	input_docx/תשלום שוכר בפיצויים לעובד.docx
+100644 blob 07cb862f8a5901582f2b54f300c45214c2107cb4   41038	input_docx/תשלום שכירות על דירה בשדרות במלחמה.docx
+100644 blob 12a49f73a2c1fc32cb2385ae0d3f00e6f9e5aca7   31792	input_docx/תשלום שכן בטעות מהנדס בבנייה.docx
+100644 blob db08df8bdc24b92a5440b4508948154aca23870a   24329	input_docx/‏‏הקדמה.docx
+100644 blob c253516bbda123489fae141ea79bb0a542bdfe4c     303	node_modules/.bin/electron.cmd
+100644 blob 65d0d7a3d55b86eb74f7fec20a484c7dfad61e03     785	node_modules/.bin/electron.ps1
+100644 blob 6767bfe4bb7b3ed761fe9a9e7a8b1c38a8f7fcb0     306	node_modules/.bin/extract-zip.cmd
+100644 blob cf7515cdc96b6fd12856a347a578b09ba8fade0e     797	node_modules/.bin/extract-zip.ps1
+120000 blob 75327ed917b86bd5b24a1154f473c1a9737385aa      33	node_modules/.bin/fxparser
+100644 blob 043b76318eaee8a8a801f21e03e3f79170c683f3     318	node_modules/.bin/fxparser.cmd
+100644 blob 3e7252a13b9e2531f20a8fe467eaccd13d841d22     845	node_modules/.bin/fxparser.ps1
+100644 blob 97c53279f43c10400b9195b128164a5418d77659     389	node_modules/.bin/semver
+100644 blob 9913fa9d0812ac0bcdccc80d2805c013cf2237b7     308	node_modules/.bin/semver.cmd
+100644 blob 314717ad4828ba2866c75d51292fcd0254701070     805	node_modules/.bin/semver.ps1
+100644 blob 1e3d4efa566945fef5c5d4c34676ca3f5dc3f83e    1446	node_modules/.package-lock.json
+100644 blob f748c3de6b97b7dd9ff2a7a230aaca28b74495c8    1106	node_modules/adm-zip/LICENSE
+100644 blob 61f62123adc2c1181c08e793a00838bafb2b85ef    2797	node_modules/adm-zip/README.md
+100644 blob 31dddf2b39c3a0956102a25c984e02a1c3e3b83b   38259	node_modules/adm-zip/adm-zip.js
+100644 blob 61000ad33f174ccb3857dc84b96e3acbd829ae8e   12066	node_modules/adm-zip/headers/entryHeader.js
+100644 blob b54a7222f6c39b2c07ced6df776714d67c32cce1      94	node_modules/adm-zip/headers/index.js
+100644 blob bb3e8a3942732880938fb1c84d950340ed9fe84b    4445	node_modules/adm-zip/headers/mainHeader.js
+100644 blob 992de8f10e102875d4331cd9278da8fac8705f7f    1021	node_modules/adm-zip/methods/deflater.js
+100644 blob 5285677fc69e69e516757bc24780359555ef5bdb     128	node_modules/adm-zip/methods/index.js
+100644 blob 8769e66e82b25541aba80b1ac6429199c9a8179f    1162	node_modules/adm-zip/methods/inflater.js
+100644 blob e1018f6f86721f41a8cc413d46d919c39b41e5fd    5806	node_modules/adm-zip/methods/zipcrypto.js
+100644 blob 59b8baf796a49807cb271e6125fcc576b0716490    1288	node_modules/adm-zip/package.json
+100644 blob 119954bae8533e0d3b62e0dcc3441858ad8856ae    6374	node_modules/adm-zip/util/constants.js
+100644 blob d8b98f084854e7b62085483393e70d1fd686ef07     130	node_modules/adm-zip/util/decoder.js
+100644 blob ad594ed6289e44f1cf8b058ff09834ee4f64ed5a    2868	node_modules/adm-zip/util/errors.js
+100644 blob 720b82787ca35391489a5fc2c1dc47ebc8ca46a4    1892	node_modules/adm-zip/util/fattr.js
+100644 blob 10119cfede7d9935bd82d940f15df84374a1ce5c     226	node_modules/adm-zip/util/index.js
+100644 blob 568076983fd3a023a77d1ccaeb58d0b882dd873e   10416	node_modules/adm-zip/util/utils.js
+100644 blob e7804b6c2dc0d788fa1f814a10a5e865d4cf14ce   15614	node_modules/adm-zip/zipEntry.js
+100644 blob a52db94380b2e4a7f91042e1a16e939eeca46fbc   15795	node_modules/adm-zip/zipFile.js
+100644 blob 74ad07d48f553e811cf6e04809a8f2d355be01c9   23667	node_modules/fast-xml-parser/CHANGELOG.md
+100644 blob d7da622a911188a857eb177bbbb383ac22825cb3    1073	node_modules/fast-xml-parser/LICENSE
+100644 blob 22f2ddff5b40090f05270cd40a3ff32ed8dcaabd   11895	node_modules/fast-xml-parser/README.md
+100644 blob 81075ad2d86669697db7f2ab1a9ae28a3478cd08    1754	node_modules/fast-xml-parser/package.json
+100755 blob 2bc0cd658485a768fac02085e8c0ee1d979d92a2    2517	node_modules/fast-xml-parser/src/cli/cli.js
+100644 blob 89947cc7fbea657b155c055a0c55eaaa3316cb25     375	node_modules/fast-xml-parser/src/cli/man.js
+100644 blob 642da527e57ad4c7d9478b3b2707f1079877b3bc    2412	node_modules/fast-xml-parser/src/cli/read.js
+100644 blob ac08d188c45a75160fee85efdd411cd443b942d2   11887	node_modules/fast-xml-parser/src/fxp.d.ts
+100644 blob 9cfa0ac02ca88c8582f3ee72a91f5c9e99b7b84b     259	node_modules/fast-xml-parser/src/fxp.js
+100644 blob 9fb346bbac068d0657e59f71cc180b6f46f25fd9     611	node_modules/fast-xml-parser/src/ignoreAttributes.js
+100644 blob 34d8feb250d0ae2d221267723fc7896b0d60383d    2371	node_modules/fast-xml-parser/src/util.js
+100644 blob fa5ce9e8f4677de499f13f72744e08abf2d1f206     347	node_modules/fast-xml-parser/src/v5/CharsSymbol.js
+100644 blob 62cc02ff24f70202f403caf3c97f2dcdf4badf09    3831	node_modules/fast-xml-parser/src/v5/EntitiesParser.js
+100755 blob be1f1d4ff94624da3cfadeb8ebeacfbbae03f26f    1897	node_modules/fast-xml-parser/src/v5/OptionsBuilder.js
+100644 blob be2d478e3deb2731c5e4ed3ef6244bf9279dfcc2    1731	node_modules/fast-xml-parser/src/v5/OutputBuilders/BaseOutputBuilder.js
+100644 blob c63f6274c8a8f6cbafe1815646f3de72724bd9ee    2862	node_modules/fast-xml-parser/src/v5/OutputBuilders/JsArrBuilder.js
+100644 blob e0dc1e94709032a35cd21f88bcca3f0675ae7f10    2976	node_modules/fast-xml-parser/src/v5/OutputBuilders/JsMinArrBuilder.js
+100644 blob 37036c526742e12a3c93d6aa7ff0578c9a06c679    4006	node_modules/fast-xml-parser/src/v5/OutputBuilders/JsObjBuilder.js
+100644 blob c71ea94a0ef373ec7f877c51a23d2272a1ab5c90    2356	node_modules/fast-xml-parser/src/v5/OutputBuilders/ParserOptionsBuilder.js
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391       0	node_modules/fast-xml-parser/src/v5/Report.js
+100644 blob d901cc3cc13403ee4a52df69c15cf7f23d1812fc    2356	node_modules/fast-xml-parser/src/v5/TagPath.js
+100644 blob af2360706c247de0fe3fca47273b1899438731e2     280	node_modules/fast-xml-parser/src/v5/TagPathMatcher.js
+100755 blob 6de58ed126f8ba00a0b696edcc87bf9594e3f2ea    3103	node_modules/fast-xml-parser/src/v5/XMLParser.js
+100644 blob c4baab45cf9db23e24b6ad51cb4f2b9a4bcd2485    8068	node_modules/fast-xml-parser/src/v5/Xml2JsParser.js
+100644 blob b77fb68daa2b5fef64424624fa7287744c56fccb    6399	node_modules/fast-xml-parser/src/v5/XmlPartReader.js
+100644 blob 0fba196a4065b6a54594d4cd8ffa6f5d24859f63    3439	node_modules/fast-xml-parser/src/v5/XmlSpecialTagsReader.js
+100644 blob b83ce46064c73581db64ea2f5f7d6968c216c183    3123	node_modules/fast-xml-parser/src/v5/inputSource/BufferSource.js
+100644 blob a996528bd78f9d0c73c4980b9d35dcb37d75b344    3157	node_modules/fast-xml-parser/src/v5/inputSource/StringSource.js
+100644 blob 62cc02ff24f70202f403caf3c97f2dcdf4badf09    3831	node_modules/fast-xml-parser/src/v5/valueParsers/EntitiesParser.js
+100644 blob f8f5d12a24c152d68d56a4630ba871325d58f913     644	node_modules/fast-xml-parser/src/v5/valueParsers/booleanParser.js
+100644 blob 21b80502dd2b1a9fbbe3ce2b3fc3d7a48666d7e2     505	node_modules/fast-xml-parser/src/v5/valueParsers/booleanParserExt.js
+100644 blob 82e21e7550321dbebdb5f7bbd1115f41e908242c    1267	node_modules/fast-xml-parser/src/v5/valueParsers/currency.js
+100644 blob d7f2027d924633be26a4f0cf54d2b686a065a46b     189	node_modules/fast-xml-parser/src/v5/valueParsers/join.js
+100644 blob bef3803c3acd89a95e72e67ea946b71a15e40b4a     286	node_modules/fast-xml-parser/src/v5/valueParsers/number.js
+100644 blob ecce49a14a1d1654c34c835afc54448e900bea8b     145	node_modules/fast-xml-parser/src/v5/valueParsers/trim.js
+100644 blob 3b1b2efb2de07592a6f4154684796bb1b4413c4a   14396	node_modules/fast-xml-parser/src/validator.js
+100644 blob be6712f1da446106c8d31451308b3b23f6ccf71b   10438	node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+100644 blob 655ea286b6bd4c8cad956c17d753ed0fe148ebb2    5704	node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391       0	node_modules/fast-xml-parser/src/xmlbuilder/prettifyJs2Xml.js
+100644 blob 6f874cd8c0ab2f355669ed5f8fe038718b85e824   14449	node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+100644 blob cca9b9d8951383ac84a29f54359b651327e6e802    4685	node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+100644 blob 19850a28cc3f0252a37c2e58ae29e0ff9b6adb0a   26519	node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+100644 blob ffaf59b51ef4e070ed3727cd01c4cc174e16a815    2120	node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+100644 blob 304557380dd8129d4b60f44b94223425b19fbe02    3156	node_modules/fast-xml-parser/src/xmlparser/node2json.js
+100644 blob 931952425920f23145bb0cc9b26bc67e45bd9c3a     692	node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+100644 blob b87b349102d288e39d8b0a1052942faeadc7a6b3     742	node_modules/strnum/.vscode/launch.json
+100644 blob 582e460488f93ead7922c77ad925655e2b0a0cfe     472	node_modules/strnum/CHANGELOG.md
+100644 blob 64505544befa413eb28175a0db3532876a58412a    1077	node_modules/strnum/LICENSE
+100644 blob 419e8ef9d732b648232a2dbda7934680896b4760    3711	node_modules/strnum/README.md
+100644 blob 90a1b963c84851a6073b1c15c501a741d125dfe4     616	node_modules/strnum/package.json
+100644 blob c3bd08e26fa21f517b64c415e32322ef4eac4204    4333	node_modules/strnum/strnum.js
+100644 blob c4766144a1efb939cbf70360f4c9b0e12397d306    8296	node_modules/strnum/strnum.test.js
+100644 blob dbec2c6b3a00b1d1f77a492e7fd275f67d5d8939     183	open-app.vbs
+100644 blob 93b64663c09d853f23da7ec1baf39db7cfb5165e   32198	package-lock.json
+100644 blob cec09e77a9f7863ea643744756e3c12ee0f4c35a     256	package.json
+100644 blob 24aaf2f0d2c6fb92f338a7366d592103be36f8af 6098403	proofread-cache.json
+100644 blob e4b083ac848e1f3dadc146a47a127d2736839650     728	qa-report.json
+100755 blob 683b3deeecaf8e255e85a582322d0084295e8956   17640	red-engine/assets/asset-resolver.js
+100644 blob 4c8df93fcb3dd9e4e769f9ceaa01d43d2b2abffa    4974	red-engine/assets/document-image-admission.js
+100644 blob c069138ad3764be66985fd9ed931183bf26951c5    4470	red-engine/assets/hash256.js
+100755 blob b3f3f5a749dbdf807939edabd9054cebf1c1f616   10037	red-engine/assets/image-meta.js
+100755 blob b9b269b9df7739a02c816614b88146a401e582b6   16725	red-engine/audit/editing-recommendations.js
+100644 blob d56d74e08e7656d29121d1968e16e6ad892f4d92    4868	red-engine/audit/sparse-lines.js
+100755 blob 6e717e6d002d74d5467f9e078e32d8dbfd19225b   13710	red-engine/audit/stage-snapshots.js
+100755 blob 93467996cb8db3a24eda60159f1480f44783322b    2193	red-engine/audit/text-edits.js
+100644 blob 25e83e73c90f2d6e9218b5e0ff85e2d99b3cab08    2383	red-engine/core/canonical-hash.js
+100755 blob 44ab2010007220345895cc5762cddce5ef75a0bd    1982	red-engine/core/events.js
+100644 blob 9abd16bb8226ca18da72320a39415b0eb8069164    5841	red-engine/core/gematria.js
+100755 blob 948304318a4763501430f442dadfd294418a1b02    2779	red-engine/core/h3-contract.js
+100644 blob 2f5cec9b7833a5728728980262a6707095899409    6425	red-engine/core/imud-geometry.js
+100755 blob 28a1fba0dac38e619d870ff0a67e44a8fd3af749    2656	red-engine/core/ledger.js
+100755 blob d06e18e3165f707028ceb92848cd6e2f49521fbd   59235	red-engine/core/legacy-settings-map.js
+100644 blob 002df77ba4b5b71d6d1b03ab455ee323c41df011  128502	red-engine/core/materialize.js
+100644 blob 790c93c53503c9ee988399ada4caee11e11956ab    1057	red-engine/core/measure-registry.js
+100644 blob 8267285e082167e35e52f9a52a2cc3c31e88fa6f   52764	red-engine/core/page-model.js
+100644 blob 94a46261c8462577a84d18eb50dbf8d77fa10b45  135863	red-engine/core/pipeline.js
+100755 blob ec142abce3c7f10972203c464e53e320071540b6    1456	red-engine/core/pua-text.js
+100644 blob 6689af93e4127377640dc3c254fcbce0740ed69a   92675	red-engine/core/settings-registry.js
+100755 blob 1153db40d614cfce36f6a6785886813590ab73cf    4411	red-engine/decoration/asset-registry.js
+100755 blob fce1c34802c7ca5e16ded8b12a040c0649f7f045    4797	red-engine/decoration/assets-import.js
+100755 blob 042f5832c2406909c67c6534bd34ecddbef265c3    9762	red-engine/decoration/custom-pages.js
+100755 blob 35c47ea06534f8552ace82a3a86599b5b423f1ad    5009	red-engine/decoration/dividers.js
+100755 blob 32a15601052423c98e64952c8139d1d8fca6e309   14036	red-engine/decoration/folio.js
+100644 blob ba3f976622935a65f7faf3cb9197d3f4de5a813e    6773	red-engine/decoration/gate-design.js
+100755 blob 61a001e7c224c3e42b991cf150247922072f8695   11719	red-engine/decoration/headers-builder.js
+100755 blob 802cea3025da208b4fc3558c5fdde87e94310d15    4715	red-engine/decoration/numbering-audit.js
+100755 blob ce9f8bb33a4e8fd3b5905256d6dd33dd604e042e   10316	red-engine/decoration/ornament-fit.js
+100755 blob 41b19332fac3711bed43a74d7348d4dc085d9851   28449	red-engine/decoration/ornament-ink.js
+100755 blob f22e1ca2c38f9f4d5734b2d17b6070e4b62b87e8   44839	red-engine/decoration/ornament-plan.js
+100755 blob c01d27d9c80c1122f8c56b8a397182025fe21b7a    8975	red-engine/decoration/page-decorations.js
+100755 blob d848f8d7fe107a82b99ea0a2e4c6b245d84072e5    6939	red-engine/decoration/shaar-boxes.js
+100755 blob 984775f450cc51edd350194ab390226deae0a6e8   12989	red-engine/decoration/shaar-pages.js
+100755 blob 72a8a90077d3ddf9d6ef0eabab73f3a0e1f6791b    4874	red-engine/decoration/svg-sanitize.js
+100755 blob 704299e87ea5d4e21c6fef9d3cbabef8b0288771    6684	red-engine/decoration/theme-sets.js
+100644 blob c53072bf0765158987376da37f0dd0f32376f412   34286	red-engine/decoration/toc-builder.js
+100755 blob 86a49974622abf1af6818493bb6806f30b9e1473   10175	red-engine/extensions/apply-styles.js
+100755 blob a1671f7d31be6848b003ac9f48e6579a575fa0c3    5932	red-engine/extensions/extensions-io.js
+100755 blob 337873d9d6969ba3b42ee8d8129a686e19ffbfd0   18377	red-engine/extensions/style-schema.js
+100755 blob bf2901086e333a928ead01bed585fdddbc81fc1c   34712	red-engine/import/docx-import.js
+100755 blob d66f975b7997cb77a29e9099421963ff0e4bc96f   10816	red-engine/import/xml-lite.js
+100755 blob 69a5115079e65a8210260edaee2827a559e8f5ec   18473	red-engine/import/zip-reader.js
+100755 blob 9bc7ceb5c429386e5dda909f4995de2906aa1f92   34171	red-engine/layout/balancing.js
+100755 blob c3c753dc0a23d359f3ec401863fc99e9e041ceb3    6049	red-engine/layout/candidate-generator.js
+100755 blob 3f7d513c4b518d5b320e3db2078fdc909d2ff396    8930	red-engine/layout/column-flow.js
+100755 blob 71b7d100925b1444868cec0e94c6812999706f45   17473	red-engine/layout/constraint-matrix.js
+100755 blob 91439c7246c1569645d8d7b59bc5a91ca1eddb47    3068	red-engine/layout/decision-trace.js
+100644 blob e2ba6bfc0b72d8a7110d02df12fb3e2c7a3066ba  199326	red-engine/layout/dp-planner.js
+100755 blob 73377db04683beab24ff0399bf7363854c3bf23d   12309	red-engine/layout/endnote-pages.js
+100755 blob ed607edd813121a1d6a1a2d61c2f5b6da78313e9   14564	red-engine/layout/footnote-budget.js
+100755 blob e6231ca1250b295eec847a182e36c3bd842f327e    2770	red-engine/layout/footnote-lanes.js
+100644 blob d8ad17932b81a94d4d5ee860e1176a5787339a80    4698	red-engine/layout/furniture-geometry.js
+100755 blob ba6bf586c11b3e59a8f388c5e2f68b7f0f7aec24    1861	red-engine/layout/headings-escort.js
+100755 blob eedd7d2c7d9317e427f9ef86b2c315727adcdbd6   34102	red-engine/layout/notes-model.js
+100755 blob ec226cae825b7a02ec8f45429a5b9824b8236a40    2085	red-engine/layout/ordering.js
+100755 blob 1927417a67ef4a84109f00a51a160ddd5263e378   24070	red-engine/layout/page-items.js
+100644 blob 218568050bc9b724486f8779b29871d40730236c   10916	red-engine/layout/page-templates.js
+100755 blob 6e47d2510b3edf09712cba524721caa0f42ebb5c   17368	red-engine/layout/plan-model.js
+100755 blob bb968b00dcc7e4f1360ef7e63379d9a182cf6298   19636	red-engine/layout/protections-matrix.js
+100755 blob b3cdace3e4af902bec9f1168083a6b24b6a8f13a   11329	red-engine/layout/retreat-loop.js
+100755 blob 76cb9532aab4822e74d5addde774bc249327246f   19088	red-engine/layout/side-notes.js
+100644 blob 81e0208230dd40aba91e3c4cdee72d9b52625758   47166	red-engine/layout/structural-stamps.js
+100755 blob 46653cb1c2d2cc11630de3c798ea105174efb53e    8864	red-engine/line/breaks.js
+100755 blob c8fb907a8629154b4367b5157ae4dbf526c56f79   43683	red-engine/line/line-items.js
+100755 blob fcb9f31b9a25e33a575033b97cf9577f6c49bc92   45606	red-engine/line/line-model.js
+100755 blob a13fb65f8cca2394b5905b43ae60dd9937094ff5   34842	red-engine/line/pipeline-bridge.js
+100755 blob 2f65e753872b7fcbbee8aef1d8cdb5963110de8f    5503	red-engine/measure/measure-model.js
+100755 blob 36b6f597cc75e28a4c19131b1e15831fb4a3db00    6654	red-engine/model/adapter.js
+100755 blob 59973f4cbc26458ec9b7d9129514d5dcf76077be   31283	red-engine/model/document-model.js
+100755 blob 23c7a14d8a56e571bb9fc3c04841190aa96f1dbf    3846	red-engine/model/identity.js
+100755 blob 4273ba0aff7d6e2150273bbcf450931728569471    4960	red-engine/model/kinds.js
+100755 blob 6b00f092e7745dac210142c7ad10b7692fca39af    5459	red-engine/model/registry.js
+100755 blob dbfb202d56092be480a463b010074173f1eed36d   11704	red-engine/model/roundtrip.js
+100755 blob ab29c823c58b1c2288b7ad713c485eb525d39f37    3693	red-engine/model/source-range.js
+100755 blob d93026650c943ed2e1d03074d83ba2462df0e9ab   12333	red-engine/model/validate.js
+100755 blob cd1613095488d2439b184bf5b432067ba4fbff4e   14835	red-engine/notes/markers.js
+100644 blob 5ed239c5f70197bc66d6ed71b8d9a52fb4e0bde3    9530	red-engine/output/document-image-raster.js
+100755 blob df6d83d21e3861ae9c3cc04c7d70ca3380ad3afb   55344	red-engine/output/dom-renderer.js
+100644 blob 724a782a6ac8d144ab33d8aafbadb900c01ee0ff   25863	red-engine/output/export-api-legacy.js
+100755 blob 61206083d1dffe45d430d3013f054641db93c9fe   52333	red-engine/output/export-api.js
+100755 blob 2ab90c048b7f89a328c130b0505bce0949d1afa7    4040	red-engine/output/geometry-projector.js
+100755 blob 5897063a85514a6b39a2460bc4a3c36f358e3b32   14775	red-engine/output/html-export.js
+100755 blob 976eca47ca41de5ed27245faeb98468a5db390a2    6405	red-engine/output/line-font.js
+100644 blob 06d047bde61f7756a76764f2e3e9975a143511fe   60342	red-engine/output/pagemodel-dom-renderer.js
+100644 blob 9905aed818eec37e9911d4b1557f18fb882a6e18    3803	red-engine/output/pdf-mark-policy.js
+100755 blob 2f4ef1776692fde75c5388db67ec5ab9da0fd5ba   74326	red-engine/output/pdf-writer.js
+100755 blob c48f981c55a52e830472e6fe683084a3bca72c48    5473	red-engine/output/project-io.js
+100755 blob 0f9a8036d8481aceaa3c703ad0027ed70d6a75e8   17144	red-engine/output/shaar-content.js
+100644 blob e1b4ba71283c11ed7374f7c754d9aaaa0906cbc7   24741	red-engine/output/svg-raster.js
+100755 blob f27de90315002da8dc5cd377d39ac63cb1590c7c    4102	red-engine/output/zip-writer.js
+100644 blob 0631a05511d59c841744c2118750a227838d6d87   23616	red-engine/parser/block-tokenizer.js
+100755 blob 41325b3076cf59e010edbb2218f2ea03fa25a08e    6669	red-engine/parser/bracket-scanner.js
+100755 blob 29fc1730f1b2436f18294221963ded40d679ed18    7314	red-engine/parser/dfa-lexer.js
+100755 blob c18305011852cdcedc1978cbd55dceaf30219759   18385	red-engine/parser/inline-content.js
+100755 blob 12f6808a34511450c432b263bb756e86df92172f    5349	red-engine/typography/dropword.js
+100755 blob e6ffce878c36852b4595931bdcf36524bf9f50eb    3091	red-engine/typography/font-keys.js
+100755 blob f42fda6efbca4fc6fd99fbde065b76cf8d3e40ea   15974	red-engine/typography/font-metrics.js
+100644 blob 6519163f4a8ef29591e7775631ce1d4d7df62207    5252	red-engine/typography/font-resolution.js
+100644 blob dc3b6843a8848020efbfb38e58b7c2437abb86a7   16386	red-engine/typography/font-resolver.js
+100755 blob 92d877e7a368e2e3e153d1a63d76344b993954a1   30321	red-engine/typography/font-subset.js
+100644 blob 00c4c8ee37a4ad6da3c491f3a3d57b37e1ed22c2   11570	red-engine/typography/glyph-outlines.js
+100644 blob 5ae1f6a49a88004d68f588d4893643822cae2efd    2442	red-engine/typography/glyph-paint-order.js
+100644 blob 7136a5df23842349ce59ee90c6a2180fa07daa9b   61690	red-engine/typography/harfbuzz-shaper.js
+100755 blob bc1ba48c2c25fd502169c44e57176afd89bae134   43718	red-engine/typography/kp-linebreak.js
+100644 blob 3ada3fd115fb1a5550d97da506430ca62d0781b0   23342	red-engine/typography/line-shaping.js
+100755 blob 9c0d0292cb8d7a35d8a5111d57af3b7cf5b6ba89   69707	red-engine/typography/measure-api.js
+100755 blob 70fa94bace0fdf04ed0f1365a59477242bde8cba    2866	red-engine/typography/measure-table.js
+100644 blob 69a0bff8869d90c50892bed06188ac134633680e    1967	red-engine/typography/note-marker-style.js
+100644 blob 550f6e144b0c09a5ea3d849b930eec51ef096b00   10799	red-engine/typography/production-typography-runtime.js
+100755 blob bf822b087a4b6f08c38fe193cc06a9171773921b    7593	red-engine/typography/protectors.js
+100644 blob 3eb90dbe75e95f175e5e20c7b79b7b3759b2fcc6    5664	red-engine/typography/run-glyph-index.js
+100644 blob 5f8b94e3fe0c19c40524cec4c9b295ef11b14866   25628	red-engine/typography/shape-memo.js
+100644 blob c23c7a8bef8f5b0ab44047b9403bb0f766e774e5   37045	red-engine/typography/shaped-run.js
+100644 blob 8e9f34e64b43dddc078bce809ada9848bbb6c1b4   21242	red-engine/typography/shaping-provider.js
+100644 blob 5e78d218b70a54425e12c787deffaa9b551c7634   38203	red-engine/typography/text-item-shaping-plan.js
+100644 blob 4cae7bd97db1ab01d635a2363b21886f7568b4ea   40577	red-engine/typography/unicode18-bidi-runtime.js
+100755 blob f51610a50d2b38de5c9042738087e0fff2569037    2550	red-engine/typography/units.js
+100644 blob 2e2b9810488d7487882f2cd14fc9d0dc690eb686   45313	red-renderer.js
+100644 blob ed40fcb27d251a81c0c9afd8623e8f42f14aa438  296936	section-notes-cache.json
+100644 blob 22192f2b5a4827c6bc4b5fedccae236ec5091d59     192	start-silent.vbs
+100644 blob 65fe1b5b417f5745b62058b70ee09248e7d5065c    2891	style-profiles.json
+100644 blob a1f1699de36511b1b1636d991bc112a7bbfe0ff7   27370	ui-server.js
+100644 blob 3151a703b402f66528886dd663c00fe5a08950b5      87	הפעל_תוכנה.bat
