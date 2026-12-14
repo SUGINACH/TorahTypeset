@@ -1,0 +1,26 @@
+{
+ "docx_files": 528,
+ "docx_in_plan": 412,
+ "docx_in_proof_cache": 218,
+ "docx_in_notes_cache": 407,
+ "docx_in_plan_and_proof": 218,
+ "docx_proof_sig_matches_checkout": 0,
+ "plan_entries": 549,
+ "plan_entries_without_docx": 137,
+ "plan_entries_without_docx_by_docType": {
+  "shut": 136,
+  "hakdama": 1
+ },
+ "proof_entries": 355,
+ "proof_entries_without_docx": 137,
+ "notes_entries": 542,
+ "docx_front_matter": [
+  [
+   "‏‏הקדמה.docx",
+   "hakdama"
+  ]
+ ],
+ "legacy_book_simanim": 138,
+ "legacy_simanim_matched_to_proof_cache": 138,
+ "legacy_simanim_whose_docx_is_in_repo": 2
+}

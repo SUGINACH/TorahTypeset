@@ -1,0 +1,19 @@
+{
+ "main": {
+  "fontName": "LivornaRegular",
+  "headingFontName": "LivornaBold",
+  "fontSize": "12pt",
+  "columns": 2
+ },
+ "2": {
+  "fontName": "Livorna",
+  "fontSize": "12pt",
+  "columns": 2
+ },
+ "2.0.0RED": {
+  "fontName": "LivornaRegular",
+  "headingFontName": "LivornaBold",
+  "fontSize": "12pt",
+  "columns": 2
+ }
+}
