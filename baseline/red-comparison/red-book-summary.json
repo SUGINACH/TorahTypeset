@@ -1,0 +1,99 @@
+{
+ "pdf": "/home/z/my-project/work/wt-red/book.pdf",
+ "label": "red-book",
+ "pages": 1076,
+ "kinds": {
+  "title": 1,
+  "body": 1075
+ },
+ "page_size": {
+  "w": 515.9,
+  "h": 728.51
+ },
+ "text_edges": {
+  "odd": {
+   "L": 68.03,
+   "R": 433.98,
+   "rcol_x0": 264.33,
+   "lcol_x1": 246.49,
+   "gutter": 17.84,
+   "G": 255.41,
+   "colw": 174.06
+  },
+  "even": {
+   "L": 68.03,
+   "R": 434.47,
+   "rcol_x0": 264.33,
+   "lcol_x1": 246.49,
+   "gutter": 17.84,
+   "G": 255.41,
+   "colw": 174.3
+  }
+ },
+ "header_rule": {
+  "y": null,
+  "x0_odd": null,
+  "x1_odd": null,
+  "x0_even": null,
+  "x1_even": null
+ },
+ "body": {
+  "pages": 1075,
+  "right_top": 87.96,
+  "right_bottom": 653.5,
+  "right_bottom_max": 655.56,
+  "left_top": 88.04,
+  "left_bottom": 653.54,
+  "left_bottom_max": 655.54,
+  "right_pitch": 16.54,
+  "left_pitch": 16.49,
+  "right_lines_median": 28,
+  "left_lines_median": 29,
+  "right_lines_max": 37,
+  "left_lines_max": 37,
+  "imbalance_pt_median_all": 0.0,
+  "siman_end_pages": {
+   "n": 0,
+   "imbalance_pt_median": null,
+   "imbalance_pt_p90_abs": null
+  },
+  "continuation_pages": {
+   "n": 1075,
+   "imbalance_pt_median": 0.0,
+   "imbalance_pt_p90_abs": 3.0
+  },
+  "pages_single_column": 0,
+  "pages_with_overflow": 1027,
+  "pages_overfull_column": 0,
+  "overfull_pt_max": 0,
+  "lowest_glyph_bottom_max": 657.96,
+  "bottom_whitespace_min": 70.55,
+  "gap_median_pt": 14.17,
+  "gap_p90_pt": 19.97,
+  "gap_p99_pt": 25.61,
+  "gap_max_pt": 145.67,
+  "lead_gap_median_pt": 11.36,
+  "gap_over_1em_pct_median": 71.43,
+  "gap_over_1em_pct_max": 100.0,
+  "chars_per_long_line_right": 22.3,
+  "chars_per_long_line_left": 22.6
+ },
+ "elements": {
+  "part_title": 2,
+  "question_box": 351,
+  "subhead": 430,
+  "halacha_title": 121
+ },
+ "totals": {
+  "side_note_lines": 7259,
+  "bold_lead_lines": 702,
+  "niqqud_chars": 0,
+  "geresh_like": 21,
+  "gershayim_like": 330,
+  "maqaf_chars": 0,
+  "hyphen_chars": 510,
+  "paren_chars": 12887,
+  "pages_with_footnote_rule": 0,
+  "pages_with_small_text_le_9pt": 0
+ }
+}

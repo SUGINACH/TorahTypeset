@@ -1,0 +1,10 @@
+--- main/package.json
++++ 2.0.0RED/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "torahtypeset",
+-  "version": "1.0.0",
++  "version": "2.0.0",
+   "main": "ui-server.js",
+   "bin": "ui-server.js",
+   "pkg": {

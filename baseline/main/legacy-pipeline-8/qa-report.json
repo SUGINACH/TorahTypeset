@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-14T01:05:00.344Z",
+  "buildSeconds": 3.18,
+  "bookTitle": "מעט צרי",
+  "totalPages": 21,
+  "totalFiles": 8,
+  "totalSimanim": 7,
+  "totalFrontItems": 1,
+  "status": "warnings",
+  "conservation": {
+    "sourceParagraphs": 164,
+    "renderedParagraphs": 149,
+    "sourceFootnotes": 0,
+    "renderedFootnotes": 0
+  },
+  "strippedPua": 0,
+  "strippedPuaFiles": [],
+  "strippedEditorial": 0,
+  "corruptMetadataCount": 0,
+  "missingGlyphs": [],
+  "overfullBoxes": [],
+  "shamAlerts": [],
+  "unbalancedParens": [
+    {
+      "file": "‏‏הקדמה.docx",
+      "opens": 3,
+      "closes": 4,
+      "snippet": "כתב בשו\"ת רבי עקיבא איגר (מהדו\"ק סו) 'הנה מ\"ש רומפכ\"ת לחייב במזוזה משום שכירות קניא, "
+    }
+  ],
+  "sparseLinesCount": 8,
+  "sparseLinesSample": [
+    {
+      "page": 8,
+      "snippet": "כתב ז”ל: ’ובעניני מסים וכיו”ב"
+    },
+    {
+      "page": 8,
+      "snippet": "שקובעין מנהג כדי למנוע את"
+    },
+    {
+      "page": 8,
+      "snippet": "בהמש”ד ’אלא מתני’ אף לענין כל"
+    },
+    {
+      "page": 12,
+      "snippet": "הש”ך (חו”מ שפח כה) כתב דבעכו”ם"
+    },
+    {
+      "page": 13,
+      "snippet": "שהלוקח יכול להבחינו לאלתר, כגון"
+    },
+    {
+      "page": 16,
+      "snippet": "השולחן ערוך (חו”מ רסז טז) ’כל זמן"
+    },
+    {
+      "page": 17,
+      "snippet": "נראה לומר לדידן דכיון דאין בידו"
+    },
+    {
+      "page": 18,
+      "snippet": "למנות אפוטרופוס ולמה לא ייעצוהו שיצוה"
+    }
+  ]
+}

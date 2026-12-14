@@ -1,0 +1,187 @@
+﻿kind,name,nargs,defined_in_main_build_js,defined_in_branch2_build_js,definition_head_main,used_in_main_book_tex_body,used_in_main_book_tex_preamble,used_in_branch2_book_tex_body,defined_by_loaded_tex_file,first_pass_red_representation,red_adapter_source_refs,red_build_js_source_refs
+macro,tparen,1,yes,yes,\newcommand{\tparen}[1]{{\fontsize{${(baseSize * parenScale).toFixed(2)}pt}{${(baseSize * (parenScale + 0.30)).toFixed(2)}pt}\selectfont #1}} ${fnRuleCmd} \newcommand{\t…,1799,1,93,(builder-defined),unwrapped to plain text — no smaller-paren span,1,4
+macro,torahpar,3,yes,yes,\newcommand{\torahpar}[3]{% \par\addvspace{${parGapEm}em plus 0.4pt minus 1pt}% \begingroup \settorahfont \clubpenalty=10000 \sbox{\chalonbox}{${openerFontExpr}\hspace{0…,1475,1,61,(builder-defined),body line; window via engine first-word-mode (windowLines NOT passed),0,0
+macro,torahsidemark,1,yes,,\newcommand{\torahsidemark}[1]{% \global\advance\torah@poscnt by 1\relax \edef\torah@curid{tpos@\the\torah@poscnt}% \savepos \protected@write\@auxout{}{\string\expandaft…,1327,1,0,(builder-defined),כותרת 7 - … line (margin-note mode; suppressed under 140 chars since previous note unless manual),1,0
+control-sequence,par,,,,,1090,33,26,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+control-sequence,hspace,,,,,954,31,15,latex.ltx (LaTeX kernel),no horizontal-space line in RED source (dropped),0,0
+control-sequence,vspace,,,,,569,22,20,latex.ltx (LaTeX kernel),no vertical-space line in RED source (dropped),0,0
+control-sequence,textbf,,,,,554,24,19,latex.ltx (LaTeX kernel),inline font range <TorahBold>…</> (latexToRedLine),4,8
+control-sequence,noindent,,,,,545,9,13,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+control-sequence,dotfill,,,,,319,3,5,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,pageref,,,,,319,3,5,latex.ltx (LaTeX kernel),index entries rebuilt from collectSimanFolios (positional),1,0
+macro,torahshortpar,3,yes,yes,\newcommand{\torahshortpar}[3]{% \par\addvspace{${parGapEm}em plus 0.4pt minus 1pt}% \begingroup \settorahfont ${centerSkips} \noindent#3${openerFontExpr}\hspace{0.48em}…,273,1,14,(builder-defined),body line (no window),0,0
+macro,torahsubhead,1,yes,yes,\newcommand{\torahsubhead}[1]{% \par\addvspace{0.85em plus 3pt minus 1pt}% {\centering\textbf{\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt…,223,1,8,(builder-defined),כותרת 5 - … line,0,0
+environment,multicols,,,,,139,0,6,multicol.sty,engine column flow ('balance-chapter-end'); no explicit block in RED source,0,0
+macro,torahornament,,yes,yes,\\newcommand{\\torahornament}{\\par\\vspace{0.55em}}`; } if (style === 'line') { return String.raw`\newcommand{\torahornament}{% \par\nopagebreak\vspace{0.55em}% \begin{…,139,1,6,(builder-defined),post-layout vector ornament in decorateTorah (no reserved space; skipped when near page bottom),1,0
+macro,simanheader,3,yes,yes,\newcommand{\simanheader}[3]{% \par\refstepcounter{siman}% \label{#1}% \sbox{\simanmeasurebox}{% \begin{minipage}{\textwidth}% \centering ${simTitleLine} \if\relax\detok…,138,1,5,(builder-defined),כותרת 2 - [שאלה: ]<question> line (buildRedSource),1,0
+macro,tocsiman,3,yes,yes,\newcommand{\tocsiman}[3]{% \par\vspace{0.15em}% \noindent\hspace*{1em}\textbf{#1.}\ #2\hspace{0.4em}\dotfill\hspace{0.4em}\pageref{#3}\par } ${pageBorderHook} \newcomma…,138,1,5,(builder-defined),engine TOC generated from headings,0,0
+control-sequence,nopagebreak,,,,,42,8,8,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+macro,setHalachaTab,2,yes,,\newcommand{\setHalachaTab}[2]{\gdef\currentTabY{#1}\gdef\currentTabLabel{#2}} ${(config.edgeTabs && config.sectionNotesMode !== 'margin') ? `\\AddToHook{shipout/backgro…,37,1,0,(builder-defined),NOT MAPPED (edgeTabs has no adapter mapping),0,0
+control-sequence,label,,,,,35,2,4,latex.ltx (LaTeX kernel),dropped (anchors are not text),1,0
+macro,tochalacha,2,yes,yes,\newcommand{\tochalacha}[2]{% \par\vspace{0.45em}\nopagebreak \noindent\textbf{\fontsize{11.5pt}{15pt}\selectfont #1}\hspace{0.4em}\dotfill\hspace{0.4em}\textbf{\pageref…,35,1,4,(builder-defined),engine TOC generated from headings,0,0
+macro,torahhalacha,1,yes,yes,\newcommand{\torahhalacha}[1]{% \par\needspace{9\baselineskip}% \gdef\currentHalacha{#1}% \vspace{0.5em}% {\centering\textbf{\torahheadingfont\fontsize{${halPt}pt}{${(ha…,35,1,4,(builder-defined),כותרת 3 - <halacha> line,0,0
+control-sequence,fontsize,,,,,30,28,13,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,selectfont,,,,,30,28,13,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,centering,,,,,22,6,4,latex.ltx (LaTeX kernel),dropped (heading modes decide alignment),0,0
+control-symbol,\\ (double backslash),,,,,7,0,5,TeX primitive (line break),to be reviewed (Stage 4),0,0
+control-sequence,textwidth,,,,,5,6,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+control-sequence,clearpage,,,,,4,2,3,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,rule,,,,,4,9,0,latex.ltx (LaTeX kernel),NOT MAPPED in adapter,0,0
+control-sequence,setlength,,,,,4,7,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+macro,torahheadingfont,,yes,,\\newcommand{\\torahheadingfont}{\\sffamily}`; } return `${mainCmd}\n\\newcommand{\\torahheadingfont}{}`; } function getTagName(node) { return Object.keys(node).find(k =…,4,11,0,(builder-defined),implicit (font family TorahHead chosen by adapter),0,0
+environment,center,,,,,3,0,3,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,gdef,,,,,2,6,2,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+macro,currentHalacha,,yes,yes,\newcommand{\currentHalacha}{} \newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge$}\hspace{0.45em}} \newcommand{\headornament}{% \hspace…,2,8,2,(builder-defined),to be reviewed (Stage 4),0,0
+control-sequence,thispagestyle,,,,,2,0,1,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,blacklozenge,,,,,2,6,0,amssymb.sty,to be reviewed (Stage 4),0,0
+control-sequence,color,,,,,2,14,0,xcolor.sty,NOT MAPPED in adapter (text colour),0,0
+control-sequence,fboxrule,,,,,2,0,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,fboxsep,,,,,2,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+control-sequence,fcolorbox,,,,,2,0,0,xcolor.sty,to be reviewed (Stage 4),0,0
+control-sequence,raisebox,,,,,2,18,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+macro,headsepdot,,yes,yes,\newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge$}\hspace{0.45em}} \newcommand{\headornament}{% \hspace{0.55em}% \raisebox{0.15ex}{\sc…,1,1,1,(builder-defined),to be reviewed (Stage 4),0,0
+macro,settorahfont,,yes,yes,\newcommand{\settorahfont}{\fontsize{${baseSize}pt}{${lineSkip}pt}\selectfont\setlength{\baselineskip}{${lineSkip}pt}} \newcommand{\tparen}[1]{{\fontsize{${(baseSize * p…,1,5,1,(builder-defined),to be reviewed (Stage 4),0,0
+macro,tocpart,1,yes,yes,\newcommand{\tocpart}[1]{% \par\vspace{0.65em}% \begin{center}\textbf{\torahheadingfont\fontsize{13.5pt}{17pt}\selectfont #1}\end{center}% \vspace{0.15em}% } \newcommand…,1,1,1,(builder-defined),engine TOC generated from headings (no TOC lines in RED source),0,0
+macro,torahpart,1,yes,yes,\newcommand{\torahpart}[1]{% \clearpage \gdef\currentHalacha{}% \vspace*{0.8cm}% \begin{center}% \textbf{\torahheadingfont\fontsize{${partPt}pt}{${(partPt + 5).toFixed(1…,1,1,1,(builder-defined),כותרת 1 - <part> - <first halacha> line,0,0
+control-sequence,null,,,,,1,0,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+control-sequence,showpageborderfalse,,,,,1,0,0,(builder-defined newif: showpageborder),to be reviewed (Stage 4),0,0
+control-sequence,showpagebordertrue,,,,,1,1,0,(builder-defined newif: showpageborder),to be reviewed (Stage 4),0,0
+control-sequence,textheight,,,,,1,2,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+environment,minipage,,,,,1,0,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+babelfont-family,rm,,,yes,"[branch 2] \\babelfont{rm}[${opts.join(', ')}]{${regFile}}`; } } return `\\babelfont{rm}[Script=Hebrew, Renderer=HarfBuzz, AutoFakeBold=2.2]{${fontName}}`; } // --- קריאת קובץ Word…",0,0,0,(builder-defined),to be reviewed (Stage 4),0,0
+count-register,torah@fncnt,,yes,,\newcount\torah@fncnt \newcommand{\torahfn}[1]{% \global\advance\torah@fncnt by 1\relax \nobreak\footnote{\protected@write\@auxout{}{\string\torahfnpage{\the\torah@fncnt…,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+count-register,torah@poscnt,,yes,,\newcount\torah@poscnt \newcommand{\torahsidemark}[1]{% \global\advance\torah@poscnt by 1\relax \edef\torah@curid{tpos@\the\torah@poscnt}% \savepos \protected@write\@aux…,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+counter,siman,,yes,yes,\newcounter{siman} \newsavebox{\simanmeasurebox} \newcommand{\simanheader}[3]{% \par\refstepcounter{siman}% \label{#1}% \sbox{\simanmeasurebox}{% \begin{minipage}{\textw…,0,0,0,(builder-defined),to be reviewed (Stage 4),0,0
+lua-function (inside directlua/luacode in preamble),hebrew_gematria,,yes,yes,"function hebrew_gematria(num, gershayim) num = tonumber(num) or 0 if num <= 0 then return tostring(num) end",0,0,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,@makefnmark,,yes,,\\renewcommand{\\@makefnmark}{\\hbox{\\@textsuperscript{\\normalfont(\\@thefnmark)}}}' : ''} \renewcommand{\@makefntext}[1]{% \parindent 0pt% \noindent\fontsize{${fnFont…,0,0,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,@makefntext,1,yes,yes,\renewcommand{\@makefntext}[1]{% \parindent 0pt% \noindent\fontsize{${fnFontPt.toFixed(2)}pt}{${(fnFontPt * 1.28).toFixed(2)}pt}\selectfont \textbf{${fnMarkParens ? '(\\…,0,1,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,bookCopyrightText,,yes,yes,\newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? escapeLatex((config.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>').trim()) : ''}} ${…,0,4,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,bookPageNoteText,,yes,yes,\newcommand{\bookPageNoteText}{${config.showPageNote ? escapeLatex((config.pageNote || '').trim()) : ''}} \newcommand{\bookCopyrightText}{${config.showCopyrightFooter ? …,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,bookTitleText,,yes,yes,\newcommand{\bookTitleText}{${escapeLatex(bookTitle)}} \newcommand{\currentHalacha}{} \newcommand{\headsepdot}{\hspace{0.45em}\raisebox{0.12ex}{\scriptsize$\blacklozenge…,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,columnseprulecolor,,yes,,\\def\\columnseprulecolor{\\color{black!35}}` : ''} \setlength{\multicolsep}{5pt plus 2pt minus 1pt} ${config.keepQuestionWithAnswer !== false ? '\\premulticols=5\\basel…,0,0,0,(builder-defined),columnRuleWidthPt NOT MAPPED in adapter,0,0
+macro,currentTabLabel,,yes,,\newcommand{\currentTabLabel}{} \newcommand{\currentTabY}{-120} \newcommand{\setHalachaTab}[2]{\gdef\currentTabY{#1}\gdef\currentTabLabel{#2}} ${(config.edgeTabs && conf…,0,2,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,currentTabY,,yes,,\newcommand{\currentTabY}{-120} \newcommand{\setHalachaTab}[2]{\gdef\currentTabY{#1}\gdef\currentTabLabel{#2}} ${(config.edgeTabs && config.sectionNotesMode !== 'margin'…,0,2,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,footnoterule,,yes,yes,\\renewcommand{\\footnoterule}{\\kern-3pt \\centerline{\\rule{${fnRuleFrac}\\textwidth}{0.45pt}} \\kern 4pt}` : `\\renewcommand{\\footnoterule}{\\kern-3pt \\hrule width …,0,1,0,(builder-defined),engine footnote separator ('footnote-separator-rule'),0,0
+macro,footrulewidth,,yes,yes,\renewcommand{\footrulewidth}{0pt} ${footBlocks} ${headBlocks}`; } function buildSimanHeaderMacro() { const simStyle = config.simanHeaderStyle || 'classic'; const qStyle…,0,1,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,headornament,,yes,yes,\newcommand{\headornament}{% \hspace{0.55em}% \raisebox{0.15ex}{\scriptsize$\blacklozenge$}% \hspace{0.55em}% } \newcommand{\headrulefill}{\hspace{0.75em}\leaders\hrule …,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,headrulefill,,yes,yes,\newcommand{\headrulefill}{\hspace{0.75em}\leaders\hrule height 0.95pt\hfill\hspace{0.75em}} \newcommand{\bookPageNoteText}{${config.showPageNote ? escapeLatex((config.p…,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,headrulewidth,,yes,yes,\renewcommand{\headrulewidth}{${headRuleW}} \renewcommand{\footrulewidth}{0pt} ${footBlocks} ${headBlocks}`; } function buildSimanHeaderMacro() { const simStyle = config…,0,1,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,hebgem,1,yes,yes,"\newcommand{\hebgem}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, false))}} \newcommand{\hebgemg}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr…",0,3,0,(builder-defined),hebrewNumeral() in adapter,0,0
+macro,hebgemg,1,yes,yes,"\newcommand{\hebgemg}[1]{\directlua{tex.sprint(hebrew_gematria(\the\numexpr#1\relax, true))}} \renewcommand{\thepage}{${thePageExpr}} \renewcommand{\thefootnote}{${confi…",0,3,0,(builder-defined),hebrewNumeral() in adapter,0,0
+macro,string,,yes,,\gdef\string\csname\space\torah@curid\string\endcsname{\noexpand\the\noexpand\lastxpos}}% \hbox dir TLT to 0pt{% \@ifundefined{\torah@curid}{% \kern 0.28cm \raisebox{0pt…,0,5,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,thefootnote,,yes,yes,\renewcommand{\thefootnote}{${config.footnoteGershayim ? '\\hebgemg{\\value{footnote}}' : '\\hebgem{\\value{footnote}}'}} \setlength{\columnsep}{${colSep}cm} ${colRulePt…,0,1,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,thepage,,yes,yes,\renewcommand{\thepage}{${thePageExpr}} \renewcommand{\thefootnote}{${config.footnoteGershayim ? '\\hebgemg{\\value{footnote}}' : '\\hebgem{\\value{footnote}}'}} \setlen…,0,3,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,tocfront,2,yes,,\newcommand{\tocfront}[2]{% \par\vspace{0.35em}% \noindent\textbf{\fontsize{11.5pt}{15pt}\selectfont #1}\hspace{0.4em}\dotfill\hspace{0.4em}\textbf{\pageref{#2}}\par } \…,0,1,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,torah@curid,,yes,,\edef\torah@curid{tpos@\the\torah@poscnt}% \savepos \protected@write\@auxout{}{\string\expandafter\string\gdef\string\csname\space\torah@curid\string\endcsname{\noexpand…,0,4,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,torahfn,1,yes,,\newcommand{\torahfn}[1]{% \global\advance\torah@fncnt by 1\relax \nobreak\footnote{\protected@write\@auxout{}{\string\torahfnpage{\the\torah@fncnt}{\arabic{page}}}#1}% …,0,1,0,(builder-defined),note delimiters ⟦…⟧ (latexToRedLine),1,1
+macro,torahfnpage,2,yes,,\newcommand{\torahfnpage}[2]{} \makeatletter \newcount\torah@fncnt \newcommand{\torahfn}[1]{% \global\advance\torah@fncnt by 1\relax \nobreak\footnote{\protected@write\@…,0,2,0,(builder-defined),to be reviewed (Stage 4),0,0
+macro,torahfrontmidhead,1,yes,,\newcommand{\torahfrontmidhead}[1]{% \par\addvspace{0.85em plus 2pt minus 1pt}% {\centering\torahheadingfont\fontsize{${(baseSize * 1.08).toFixed(2)}pt}{${lineSkip}pt}\s…,0,1,0,(builder-defined),כותרת 5 - … line,0,0
+macro,torahfrontpar,2,yes,,\newcommand{\torahfrontpar}[2]{% \par\addvspace{0.52em plus 1.5pt minus 1pt}% \begingroup \settorahfont ${centerSkips} \noindent${openerFontExpr}\hspace{0.48em}#2\par \e…,0,1,0,(builder-defined),body line,0,0
+macro,torahfrontsection,3,yes,,\newcommand{\torahfrontsection}[3]{% \clearpage \phantomsection \label{#2}% \gdef\currentHalacha{#3}% \vspace*{0.35cm}% {\centering\textbf{\torahheadingfont\fontsize{18.…,0,1,0,(builder-defined),כותרת 0 - <title> line (only haskamot are emitted; other front matter is dropped),0,0
+macro,torahinlinetag,1,yes,,\newcommand{\torahinlinetag}[1]{% \par\addvspace{0.55em plus 1pt minus 0.5pt}% \noindent{\color{black!68}\vrule width 2.2pt height 1.85ex depth 0.35ex\hspace{0.4em}\font…,0,1,0,(builder-defined),כותרת 6 - … line (inline-note mode),0,0
+macro,torahprosepar,1,yes,,\newcommand{\torahprosepar}[1]{% \par\addvspace{0.5em plus 2pt minus 1pt}% \begingroup \settorahfont \noindent\hspace*{1em}#1\par \endgroup } \newcommand{\torahfrontpar}…,0,1,0,(builder-defined),body line,0,0
+newif,showpageborder,,yes,,\\newif\\ifshowpageborder\\showpagebordertrue\n'; if (config.pageBorderStyle === 'single' || config.pageBorderStyle === 'double') { const m1 = 20; const w1 = (tabM.paper…,0,0,0,(builder-defined),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,@auxout,,,,,0,2,0,LaTeX kernel internal (@-command),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,@ifundefined,,,,,0,1,0,LaTeX kernel internal (@-command),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,@nameuse,,,,,0,1,0,LaTeX kernel internal (@-command),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,@thefnmark,,,,,0,1,0,LaTeX kernel internal (@-command),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,addvspace,,,,,0,7,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,advance,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,arabic,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,babelfont,,,,,0,1,0,babel.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,babelprovide,,,,,0,1,0,babel.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,baselineskip,,,,,0,4,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,begingroup,,,,,0,4,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,bfseries,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,cdot,,,,,0,1,0,fontmath.ltx,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,clubpenalty,,,,,0,2,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,colorbox,,,,,0,2,0,xcolor.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,columnsep,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,columnwidth,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,csname,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,detokenize,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,dimen,,,,,0,4,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,dimexpr,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,directlua,,,,,0,3,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,displaywidowpenalty,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,documentclass,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,dp,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,edef,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,else,,,,,0,8,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,emergencystretch,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,empty,,,,,0,5,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,endcsname,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,endgroup,,,,,0,4,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,expandafter,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,fancyfoot,,,,,0,1,0,fancyhdr.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,fancyhead,,,,,0,2,0,fancyhdr.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,fancyhf,,,,,0,1,0,fancyhdr.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,fi,,,,,0,9,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,footnote,,,,,0,1,0,latex.ltx (LaTeX kernel),note delimiters ⟦…⟧ (latexToRedLine),3,8
+preamble-only-control-sequence,frenchspacing,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,global,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hangafter,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hangindent,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hbox,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hfill,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hrule,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hss,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ht,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,hypersetup,,,,,0,1,0,hyperref.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,if,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ifdim,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ifnum,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ifshowpageborder,,,,,0,1,0,(builder-defined newif),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ifx,,,,,0,5,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,ignorespaces,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,kern,,,,,0,5,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,lastxpos,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,leaders,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,leftskip,,,,,0,4,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,makeatletter,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,makeatother,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,makebox,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,multicolsep,,,,,0,1,0,multicol.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,needspace,,,,,0,2,0,needspace.sty,no keep-with-next space in RED source (dropped),0,0
+preamble-only-control-sequence,newcommand,,,,,0,34,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,newcount,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,newcounter,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,newif,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,newsavebox,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,nobreak,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,noexpand,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,numexpr,,,,,0,3,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,pagestyle,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,paperwidth,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,parbox,,,,,0,3,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,pardir,,,,,0,3,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,parfillskip,,,,,0,4,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,parindent,,,,,0,2,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,parskip,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,phantomsection,,,,,0,1,0,gettitlestring.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,premulticols,,,,,0,1,0,multicol.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,protected@write,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,quad,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,raggedcolumns,,,,,0,1,0,multicol.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,raggedleft,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,raggedright,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,refstepcounter,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,relax,,,,,0,11,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,renewcommand,,,,,0,6,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,rightskip,,,,,0,4,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,rotatebox,,,,,0,3,0,graphics.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,savepos,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,sbox,,,,,0,2,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,scriptsize,,,,,0,6,0,hyperref.sty,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,space,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,textdir,,,,,0,3,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,the,,,,,0,5,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,tolerance,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,usebox,,,,,0,1,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,usepackage,,,,,0,10,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,value,,,,,0,4,0,latex.ltx (LaTeX kernel),to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,vrule,,,,,0,1,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,wd,,,,,0,2,0,TeX/LuaTeX primitive,to be reviewed (Stage 4),0,0
+preamble-only-control-sequence,widowpenalty,,,,,0,1,0,plain TeX parameter (built into the format),to be reviewed (Stage 4),0,0
+savebox,chalonbox,,yes,yes,\newsavebox{\chalonbox} \newcommand{\torahpar}[3]{% \par\addvspace{${parGapEm}em plus 0.4pt minus 1pt}% \begingroup \settorahfont \clubpenalty=10000 \sbox{\chalonbox}{${…,0,5,0,(builder-defined),to be reviewed (Stage 4),0,0
+savebox,simanmeasurebox,,yes,,\newsavebox{\simanmeasurebox} \newcommand{\simanheader}[3]{% \par\refstepcounter{siman}% \label{#1}% \sbox{\simanmeasurebox}{% \begin{minipage}{\textwidth}% \centering $…,0,4,0,(builder-defined),to be reviewed (Stage 4),0,0

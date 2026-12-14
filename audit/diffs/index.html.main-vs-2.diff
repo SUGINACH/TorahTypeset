@@ -1,0 +1,3028 @@
+--- main/index.html
++++ 2/index.html
+@@ -3,7 +3,6 @@
+ <head>
+   <meta charset="UTF-8" />
+   <title>עימוד תורני — סטודיו להפקת ספרים</title>
+-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAIB0lEQVR42sWXW4xVVxnHf+u2zz5XzmGGYSh3kFJ6HwaoYGM10UhsGyW22jTGWJuQponxSWPiQ9Mno/bJB0OwtY21qDF90dKml0SNSSmlBVoF5FIoAwzD3M+Zc/Y5+7LW8uGcKSWi1ojpSr6Xvff6vv/67/X9138JALhfwe/szp07ze4Xpr4AdhiX5rvvvOB/GsIDIE0b1Ns77+l7effu3el8TQGPScHjLtzwlTtA7rpjffH2oXVVtFJcy5FZy6GTs+w/3joM7pHOsef3ex6TAOh1928Z3PRA9MyTT/h05oj1vpl5n1zjaGbpzBH7zJNP+MFND0R63f1bAMT27d/O/fnMhbd3fXfrTd94+NHUUzA2S8H7a8oAQqC0QRClv3zqZ+aRn+w7ctfqpcOCpTvu/szmBS+8+vT3nFiwQZJFSKn5fwznMtAFfP2Y+/xDP5Z/OlC/R+KyrUPrql5XV3pv0/++uHd4b/He/kfWpNR4m6KrK/3QuqrHZVs1PguMUgJMN4H4qEU9QmmECq+Y4m0KuHnerzLXAwajlMBngQZxBW5/9Wn4bnYQCqm7RW3aIbr0Ls1L7+C9pVBbQ77veoLiEkDgvQd8L5/v5hDicj6E/xDftvvYgxeyB0N0EXuHUAFCBQA0Lh5k8uSLxPX3yZX6KfTdRHlwC2FlKVIqfNqAeYakwXmQPaacdVcs7EoAziFUD7kQ4EHqrh7ZeJbxEy8xdeolpBTUlm/julsfJKyu6W6weIasdYE0bSOVQZkSTgZ4BLlChbHj+6gM3khYWfyhX3QFgAzvHd6r7tqVAZFjbvwE5w89x/iJFzFhhbXbHmVgw70I2WXD2Q6dyaPEc6MIXSAoDeDDhbStIUs9UStCR22K1RrTZ99g2W07gOxfMOA93nmEzhO3mlw89nuaE0cpL1rL0H27KPetQgQFXHsa5z0yXEhcP0vSHEMVB5lLCjSiEN9q4ZM5AhPgbcq5sYRNmzcSTY8QNcYpVAY+2AX6ys2dofI10naD+sWj9K1Yz8rhL2KdxNmEZnOGpH0e4S3CpxSKM2StSZwXhLkCU1MWEY+wZtkCCBUIj5QBxmgmJuv0Lb+F6UtHuwC8/+dfYPI1Zs4dQtomA2s3ErXazE5cwHlQyqCDAGQA3hJ3YnQnQiqFNgHt+kVuWHsbo6Ma6zpYa9GBAWGoVDSjkxMsXLUCY0aBid6Gdsj5voYyjUvHOf7K4+hcAYQB51A6wARhV0qlQkiNEJIwzNNJMlRQBCEROFx7ApMv0skU+UKJfKlKWFpIWChRKYZMTTcp96+GmdOXxal74ApAcv7gs5Rr/WRJBHhMEOCc6/WzwzqHMTl8T9dtlpClFqVzSClIWxPUyoZmrPEI4k4b7yxZZqnVikRRBLoE+RrOJiA1kiyjWCjx98N/oS2qVPrX0Jw8jXcOZQKElHhnAYHNEkwuBCSZE5hcgTiOUToEobBZTCBidK6IEwYTlmh1HI2WZaphqdcbnDwzBuHSrsY4hwSHkIaZsTN0GufRuQpZNIlNWkgVEAQ5lNJIKXHW4l0GOJJOhLMW6xyZtUhlEEKQRZOUiwFvHD7D2FSbdidFK0HeeFYtq1IrS0jqSNmzAkjIbMYnVi7iwOkxzIYhmo1J0mgGnV+ElBJrE0wQEoRFgrBIrljFxk2yuEkczdLptMiHBiEVaadJYaFl7eplVHMdwpwmKPVjvcFmMdoYbK94rwskzqaUa0sYGYvYGuQRQpA0L5Hvu4GgsICgUMPbDvHcJWbHjxJHM7g0QQhNUKiQL/cThDk6cym4jPb0Oco+Q7oCnXqbaOxdtGiBS7FZghpcjkcCDo2UOJsRVhczOiPoJJZcWCJpjmOTJtHsOeqjf2Vu/BTt+iiuM41LIlyW4r0js+DNQhat2cLymz4NtCCL0cLTOPkKk+NnOTtpOT0pGK87knbKXXe20FqC6zFgrYWwxIVmibGJOZb217A2Y+TNp4in38MnTeJOh+l6zOhUzPmpmPGGI2onGFIWmAsMvPUWtw/tY3j7w+QDxYGXf8Gv/niJPxz2jM5Y0IZyMYBOzEg6wPWLzWUhsq57RkfhSkYmWgxt28T5/a8yevY877w3y4FTEQffTzg3I2m7HMbkKOQUhZxB4UjSFNtp0//6Qb71fsSCBWV+uOcYhUXreWjHKjbfuJiVi8vUKiWk1iwZHOQHP90Lsgdgvs+vWzLAnhfe4MLIe/xm7yFOTQYQlFi1dDGf+uQAQ+uXsG5ZhSV9RSrFHIHReA9RYmnMtXn2xSN85+evQqPNNx/6LE899mWEKeFlDofGC43zCt1XxnsHyC4AKQWgefDez/FbWeZYM+bur97JtluXsmFVlf5aEYIceAlO4LzoiWjXM9TwrJCOHw3fxdfu+xJRFLP55hX4XAlLt4XFvOq5HvGXzwIvlBRAnuGhjQwPbbyKmfSX3Y3ollVXcUwewcbh1R9YL+9tT2o/ZI5d13P1fJHQCJ2kmfWQkCaua7t6dk4K0SsoPpJVFB6s9XjfZVV8MElchikkkJBa6xE6kUi979DJWZHNnhXSBEjp0VqhlepSJ2TXHc0H/yaEQEqJUhJxxbfzTFqEMmSzZ8Whk7MCqffJ7bcse23/scaRPc/vlUpEqTQFrBdYx7UNL5CmgBJRuuf5vXL/scaR7bcse02dOvWmZeHNb73+t7GvL1KjuZvXVJ0ulJ1U2kslrl3IxNvZUzz73K/193e93W522HHizadHPvbLqfi4r+f/ABxNhfWy154nAAAAAElFTkSuQmCC" />
+   <style>
+     :root {
+       --bg: #f3f5f4;
+@@ -34,7 +33,7 @@
+     header {
+       background: linear-gradient(135deg, #102a22 0%, #1d473a 100%);
+       color: #fff;
+-      padding: 16px 28px;
++      padding: 18px 28px;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+@@ -43,36 +42,30 @@
+     }
+     .brand { display: flex; align-items: center; gap: 14px; }
+     .brand-badge {
+-      width: 120px;
++      width: 42px;
+       height: 42px;
+       border-radius: 11px;
+-      background: #fdf9ee;
+-      border: 1.5px solid #c8962e;
++      background: rgba(200, 150, 46, 0.18);
++      border: 1px solid rgba(200, 150, 46, 0.5);
+       display: flex;
+       align-items: center;
+       justify-content: center;
+-      overflow: hidden;
+-      padding: 2px 6px;
+       font-size: 18px;
+       font-weight: 800;
+-      color: #14362c;
+-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+-      flex-shrink: 0;
+-    }
+-    .brand-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+-    header h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+-    header .sub { font-size: 12.5px; color: #d5e2dc; margin-top: 3px; }
++      color: #f3cf7a;
++    }
++    header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
++    header .sub { font-size: 13px; color: #d5e2dc; margin-top: 3px; }
+ 
+     .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+     button {
+       cursor: pointer;
+       border: none;
+       border-radius: 10px;
+-      padding: 9px 15px;
++      padding: 10px 16px;
+       font-size: 13.5px;
+       font-weight: 600;
+-      font-family: inherit;
+-      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease, background 0.15s ease;
++      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+     }
+     button:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.96; }
+     button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+@@ -87,11 +80,6 @@
+       background: rgba(255, 255, 255, 0.96);
+       color: var(--primary);
+       border: 1px solid #d4ddd8;
+-    }
+-    .btn-soft {
+-      background: #eaf2ee;
+-      color: var(--primary);
+-      border: 1px solid #d0e0d8;
+     }
+     .btn-danger {
+       background: #fdf2f1;
+@@ -101,25 +89,24 @@
+       font-size: 12px;
+       border-radius: 8px;
+     }
+-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+ 
+     .tabs-wrap {
+-      padding: 12px 28px 0;
++      padding: 14px 28px 0;
+       background: var(--surface-soft);
+       border-bottom: 1px solid var(--border);
+     }
+     .tabs {
+-      max-width: 1280px;
++      max-width: 1180px;
+       margin: 0 auto;
+       display: flex;
+-      gap: 6px;
++      gap: 8px;
+       flex-wrap: wrap;
+     }
+     .tab-btn {
+       background: transparent;
+       color: var(--muted);
+       border-radius: 10px 10px 0 0;
+-      padding: 10px 17px;
++      padding: 11px 18px;
+       font-size: 14px;
+       border: 1px solid transparent;
+       border-bottom: none;
+@@ -135,8 +122,8 @@
+ 
+     .container {
+       flex: 1;
+-      padding: 20px 28px 28px;
+-      max-width: 1280px;
++      padding: 22px 28px 28px;
++      max-width: 1180px;
+       width: 100%;
+       margin: 0 auto;
+     }
+@@ -147,13 +134,13 @@
+       background: var(--surface);
+       border: 1px solid var(--border);
+       border-radius: var(--radius);
+-      padding: 18px 20px;
+-      margin-bottom: 16px;
++      padding: 20px 22px;
++      margin-bottom: 18px;
+       box-shadow: var(--shadow);
+     }
+     .card h2 {
+-      margin: 0 0 13px;
+-      font-size: 15.5px;
++      margin: 0 0 14px;
++      font-size: 16px;
+       font-weight: 700;
+       color: var(--primary);
+       display: flex;
+@@ -163,51 +150,86 @@
+     .card h2::before {
+       content: "";
+       width: 4px;
+-      height: 15px;
++      height: 16px;
+       border-radius: 4px;
+       background: var(--accent);
+       display: inline-block;
+     }
+-
+-    /* Build hero */
+-    .build-hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+-    .build-side-right { display: flex; flex-direction: column; justify-content: center; gap: 8px; width: 175px; flex-shrink: 0; }
+-    .build-side-right .btn-row-col { display: flex; flex-direction: column; gap: 8px; }
+-    .build-side-left { display: flex; align-items: center; justify-content: flex-end; width: 130px; flex-shrink: 0; }
+-    .build-logo-center { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 240px; }
+-    .build-logo-center img { max-width: 100%; height: 152px; width: auto; object-fit: contain; border-radius: 12px; display: block; }
+-
+-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+-    .field label { font-size: 12.5px; font-weight: 600; color: #2b3832; display: flex; justify-content: space-between; align-items: center; }
+-    .field .val-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: #eaf2ee; padding: 1px 7px; border-radius: 999px; }
+-    .field input[type="text"],
+-    .field input[type="number"],
+-    .field input[type="password"],
+-    .field select {
+-      padding: 8px 11px;
++    .build-hero {
++      display: flex;
++      align-items: center;
++      justify-content: space-between;
++      gap: 16px;
++      margin-bottom: 16px;
++    }
++    .build-side-right {
++      display: flex;
++      flex-direction: column;
++      justify-content: center;
++      gap: 8px;
++      width: 175px;
++      flex-shrink: 0;
++    }
++    .build-side-right .btn-row-col {
++      display: flex;
++      flex-direction: column;
++      gap: 8px;
++    }
++    .build-side-left {
++      display: flex;
++      align-items: center;
++      justify-content: flex-end;
++      width: 130px;
++      flex-shrink: 0;
++    }
++    .build-logo-center {
++      flex: 1;
++      display: flex;
++      justify-content: center;
++      align-items: center;
++      min-width: 240px;
++    }
++    .build-logo-center img {
++      max-width: 100%;
++      height: 158px;
++      width: auto;
++      object-fit: contain;
++      border-radius: 12px;
++      display: block;
++    }
++    @media (max-width: 820px) {
++      .build-hero { flex-wrap: wrap; }
++      .build-logo-center img { height: 96px; }
++    }
++
++    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
++    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
++    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
++    .field label { font-size: 13px; font-weight: 600; color: #2b3832; }
++    .field input, .field select {
++      padding: 9px 12px;
+       border: 1px solid #cfd9d4;
+       border-radius: 9px;
+-      font-size: 13.5px;
+-      font-family: inherit;
++      font-size: 14px;
+       background: var(--surface-soft);
+       color: var(--ink);
+       transition: border-color 0.15s ease, background 0.15s ease;
+     }
+-    .field input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+-    .field input:focus, .field select:focus { outline: none; border-color: var(--primary-2); background: #fff; }
++    .field input:focus, .field select:focus {
++      outline: none;
++      border-color: var(--primary-2);
++      background: #fff;
++    }
+     .checkbox-row {
+       display: flex;
+       align-items: center;
+       gap: 9px;
+-      margin: 8px 0;
+-      font-size: 13px;
++      margin: 10px 0;
++      font-size: 13.5px;
+       color: #25302b;
+       cursor: pointer;
+     }
+-    .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
++    .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+     .hint {
+       font-size: 12.5px;
+       color: var(--muted);
+@@ -215,339 +237,38 @@
+       border: 1px solid #f2dfb3;
+       padding: 9px 12px;
+       border-radius: 9px;
+-      margin-bottom: 12px;
+-    }
+-    .divider { border: none; border-top: 1px solid #ebf0ed; margin: 14px 0; }
+-
+-    /* Personal Profile Banner & Presets Strip */
+-    .personal-banner {
+-      background: linear-gradient(135deg, #fdf8ea 0%, #f5efe0 100%);
+-      border: 1.5px solid #d9b25c;
+-      border-radius: 13px;
+-      padding: 14px 18px;
+       margin-bottom: 14px;
+-      display: flex;
+-      justify-content: space-between;
+-      align-items: center;
+-      gap: 14px;
+-      flex-wrap: wrap;
+-    }
+-    .personal-banner-info { display: flex; flex-direction: column; gap: 3px; }
+-    .personal-banner-title { font-size: 14.5px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+-    .personal-banner-desc { font-size: 12.5px; color: #5b533e; }
+-    .personal-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+-
+-    .badge-match {
+-      display: inline-block;
+-      font-size: 11px;
+-      font-weight: 700;
+-      padding: 2px 9px;
+-      border-radius: 999px;
+-      background: #dff2e8;
+-      color: #11583c;
+-      border: 1px solid #a8d9bf;
+-    }
+-    .badge-diff {
+-      display: inline-block;
+-      font-size: 11px;
+-      font-weight: 700;
+-      padding: 2px 9px;
+-      border-radius: 999px;
+-      background: #fff1d6;
+-      color: #8a5a0a;
+-      border: 1px solid #e7c47d;
+-    }
+-
+-    .profiles-row {
+-      display: grid;
+-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+-      gap: 10px;
+-      margin-top: 10px;
+-    }
+-    .profile-card {
+-      background: var(--surface-soft);
+-      border: 1.5px solid var(--border);
+-      border-radius: 11px;
+-      padding: 11px 12px;
+-      cursor: pointer;
+-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+-      position: relative;
+-      display: flex;
+-      flex-direction: column;
+-      gap: 4px;
+-    }
+-    .profile-card:hover { border-color: var(--accent); background: #fff; transform: translateY(-1px); }
+-    .profile-card.active-profile { border-color: var(--primary); background: #f2f8f5; box-shadow: 0 0 0 2px rgba(20, 54, 44, 0.12); }
+-    .profile-card.personal-card { border-color: #d7a63c; background: #fffdf7; }
+-    .profile-card-name { font-size: 13px; font-weight: 700; color: var(--primary); padding-left: 20px; }
+-    .profile-card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+-    .profile-del-btn {
+-      position: absolute;
+-      top: 8px;
+-      left: 8px;
+-      width: 22px;
+-      height: 22px;
+-      padding: 0;
+-      border-radius: 6px;
+-      font-size: 13px;
+-      line-height: 1;
+-      background: #fae9e8;
+-      color: var(--danger);
+-      border: 1px solid #efc6c3;
+-    }
+-
+-    /* Design Studio Split Layout */
+-    .studio-grid {
+-      display: grid;
+-      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.88fr);
+-      gap: 18px;
+-      align-items: start;
+-    }
+-    @media (max-width: 980px) {
+-      .studio-grid { grid-template-columns: 1fr; }
+-      .preview-sticky { position: static !important; }
+-    }
+-
+-    /* Sub-tabs inside Design Studio */
+-    .subtabs {
+-      display: flex;
+-      gap: 6px;
+-      flex-wrap: wrap;
+-      margin-bottom: 14px;
+-      padding: 6px;
+-      background: var(--surface-soft);
+-      border: 1px solid var(--border);
+-      border-radius: 12px;
+-    }
+-    .subtab-btn {
+-      flex: 1;
+-      min-width: 100px;
+-      background: transparent;
+-      color: var(--muted);
+-      padding: 8px 10px;
+-      font-size: 12.5px;
+-      font-weight: 600;
+-      border-radius: 8px;
+-    }
+-    .subtab-btn.active {
+-      background: var(--primary);
+-      color: #fff;
+-      box-shadow: 0 2px 8px rgba(20, 54, 44, 0.22);
+-    }
+-    .subtab-panel { display: none; }
+-    .subtab-panel.active { display: block; }
+-
+-    /* Visual Option Cards (radio-like selectors) */
+-    .visual-choices {
+-      display: grid;
+-      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+-      gap: 8px;
+-      margin-bottom: 12px;
+-    }
+-    .v-choice {
+-      border: 1.5px solid #d7e0dc;
+-      border-radius: 10px;
+-      padding: 9px 8px;
+-      text-align: center;
+-      cursor: pointer;
+-      background: var(--surface-soft);
+-      transition: all 0.14s ease;
+-      display: flex;
+-      flex-direction: column;
+-      align-items: center;
+-      gap: 5px;
+-    }
+-    .v-choice:hover { border-color: var(--accent); background: #fff; }
+-    .v-choice.selected {
+-      border-color: var(--primary);
+-      background: #eef6f2;
+-      box-shadow: 0 0 0 2px rgba(20, 54, 44, 0.12);
+-    }
+-    .v-choice-icon { font-size: 15px; color: var(--primary); font-weight: 700; min-height: 22px; display: flex; align-items: center; justify-content: center; }
+-    .v-choice-label { font-size: 12px; font-weight: 700; color: var(--ink); }
+-    .v-choice-sub { font-size: 10.5px; color: var(--muted); }
+-
+-    /* Live Preview Panel */
+-    .preview-sticky { position: sticky; top: 16px; }
+-    .preview-header {
+-      display: flex;
+-      justify-content: space-between;
+-      align-items: center;
+-      gap: 8px;
+-      margin-bottom: 12px;
+-      flex-wrap: wrap;
+-    }
+-    .preview-toggle {
+-      display: inline-flex;
+-      background: #eef3f0;
+-      border: 1px solid var(--border);
+-      border-radius: 9px;
+-      padding: 3px;
+-      gap: 3px;
+-    }
+-    .preview-toggle button {
+-      padding: 5px 11px;
+-      font-size: 12px;
+-      border-radius: 7px;
+-      background: transparent;
+-      color: var(--muted);
+-    }
+-    .preview-toggle button.active {
+-      background: var(--primary);
+-      color: #fff;
+-    }
+-    .preview-stage {
+-      background: #dfe5e2;
+-      border-radius: 12px;
+-      padding: 16px;
+-      display: flex;
+-      justify-content: center;
+-      align-items: center;
+-      min-height: 450px;
+-      overflow: hidden;
+-    }
+-    .book-sheet {
+-      background: #fffdf8;
+-      color: #161616;
+-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1);
+-      position: relative;
+-      display: flex;
+-      flex-direction: column;
+-      font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+-      transition: width 0.2s ease, height 0.2s ease, padding 0.2s ease;
+-      overflow: hidden;
+-      direction: rtl;
+-      user-select: none;
+-    }
+-    .book-sheet-border-single::after {
+-      content: "";
+-      position: absolute;
+-      inset: 8px;
+-      border: 1px solid rgba(0, 0, 0, 0.42);
+-      pointer-events: none;
+-    }
+-    .book-sheet-border-double::after {
+-      content: "";
+-      position: absolute;
+-      inset: 7px;
+-      border: 1.8px solid rgba(0, 0, 0, 0.55);
+-      pointer-events: none;
+-    }
+-    .book-sheet-border-double::before {
+-      content: "";
+-      position: absolute;
+-      inset: 10px;
+-      border: 0.7px solid rgba(0, 0, 0, 0.4);
+-      pointer-events: none;
+-    }
+-    .pv-edge-tab {
+-      position: absolute;
+-      left: 0;
+-      top: 76px;
+-      width: 18px;
+-      height: 44px;
+-      color: #fff;
+-      font-size: 6.5px;
+-      font-weight: 700;
+-      display: flex;
+-      align-items: center;
+-      justify-content: center;
+-      text-align: center;
+-      line-height: 1.15;
+-      padding: 2px;
+-    }
+-    .pv-running-head {
+-      display: flex;
+-      align-items: center;
+-      justify-content: space-between;
+-      gap: 6px;
+-      font-size: 8.5px;
+-      margin-bottom: 8px;
+-      min-height: 14px;
+-      flex-shrink: 0;
+-    }
+-    .pv-head-line { flex: 1; height: 1px; background: #222; }
+-    .pv-body { flex: 1; display: flex; flex-direction: column; overflow: visible; }
+-    .pv-halacha { text-align: center; font-weight: 700; margin-bottom: 4px; }
+-    .pv-siman { text-align: center; font-weight: 700; margin: 3px 0 5px; }
+-    .pv-q-wrap { display: flex; justify-content: center; margin: 3px 0 6px; }
+-    .pv-q-box { width: 84%; font-size: 8.2px; line-height: 1.38; text-align: justify; }
+-    .pv-a-label { text-align: center; font-weight: 700; font-size: 8.2px; margin-bottom: 4px; }
+-    .pv-cols { display: grid; flex: 1; overflow: visible; position: relative; }
+-    .pv-col-text { text-align: justify; }
+-    .pv-par { margin-bottom: 5px; position: relative; }
+-    .pv-par.pv-center-last { text-align-last: center; }
+-    .pv-margin-note {
+-      position: absolute;
+-      right: -28px;
+-      top: 1px;
+-      width: 24px;
+-      font-size: 5.5px;
+-      line-height: 1.15;
+-      color: #333;
+-      font-weight: 700;
+-      text-align: left;
+-    }
+-    .pv-inline-tag {
+-      font-size: 7px;
+-      font-weight: 700;
+-      margin-bottom: 2px;
+-      color: #2b2b2b;
+-    }
+-    .pv-ornament { text-align: center; font-size: 8px; color: #333; margin: 4px 0; flex-shrink: 0; }
+-    .pv-footnotes { margin-top: auto; padding-top: 4px; flex-shrink: 0; }
+-    .pv-fn-rule { height: 0.7px; background: #222; margin-bottom: 3px; }
+-    .pv-fn-text { color: #222; line-height: 1.28; }
+-    .pv-footer {
+-      display: flex;
+-      justify-content: space-between;
+-      align-items: center;
+-      font-size: 7.5px;
+-      color: #444;
+-      margin-top: 5px;
+-      min-height: 11px;
+-      flex-shrink: 0;
+-    }
+-    .pv-specs-strip {
+-      margin-top: 10px;
+-      font-size: 12px;
+-      color: var(--muted);
+-      background: var(--surface-soft);
+-      border: 1px solid var(--border);
+-      border-radius: 9px;
+-      padding: 8px 11px;
+-      display: flex;
+-      justify-content: space-between;
+-      flex-wrap: wrap;
+-      gap: 6px;
+-    }
+-    .preview-actions {
+-      margin-top: 12px;
+-      display: flex;
+-      gap: 8px;
+-      flex-wrap: wrap;
+-    }
+-    .preview-actions button { flex: 1; min-width: 110px; }
+-
+-    /* Drop zones & tables */
++    }
++
+     .drop-zone {
+       border: 2px dashed #b7c6bf;
+       border-radius: 12px;
+-      padding: 18px;
++      padding: 20px;
+       text-align: center;
+       background: var(--surface-soft);
+       color: var(--muted);
+-      margin-bottom: 14px;
++      margin-bottom: 16px;
+       cursor: pointer;
+       transition: border-color 0.15s ease, background 0.15s ease;
+     }
+-    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
++    .drop-zone:hover, .drop-zone.dragover {
++      border-color: var(--accent);
++      background: var(--accent-soft);
++      color: var(--ink);
++    }
+ 
+     table { width: 100%; border-collapse: collapse; font-size: 13px; }
+-    th, td { padding: 9px 11px; border-bottom: 1px solid #edf1ef; text-align: right; }
++    th, td { padding: 10px 12px; border-bottom: 1px solid #edf1ef; text-align: right; }
+     th { background: var(--surface-soft); color: var(--primary); font-weight: 700; }
+     tr:hover td { background: #fbfcfa; }
+-    table input { width: 100%; padding: 6px 9px; border: 1px solid #d4ddd8; border-radius: 7px; font-size: 13px; background: #fff; }
++    table input {
++      width: 100%;
++      padding: 6px 9px;
++      border: 1px solid #d4ddd8;
++      border-radius: 7px;
++      font-size: 13px;
++      background: #fff;
++    }
+ 
+     pre#logBox {
+       background: #101614;
+@@ -576,57 +297,12 @@
+     footer.app-footer {
+       background: var(--surface);
+       border-top: 1px solid var(--border);
+-      padding: 11px 28px;
++      padding: 12px 28px;
+       text-align: center;
+       font-size: 12.5px;
+       color: var(--muted);
+     }
+ 
+-    /* Toast */
+-    .toast {
+-      position: fixed;
+-      bottom: 24px;
+-      left: 24px;
+-      background: #14362c;
+-      color: #fff;
+-      border: 1.5px solid var(--accent);
+-      padding: 11px 18px;
+-      border-radius: 11px;
+-      font-size: 13.5px;
+-      font-weight: 600;
+-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+-      opacity: 0;
+-      transform: translateY(12px);
+-      pointer-events: none;
+-      transition: opacity 0.22s ease, transform 0.22s ease;
+-      z-index: 10000;
+-    }
+-    .toast.show { opacity: 1; transform: translateY(0); }
+-
+-    /* Save Profile Modal */
+-    .modal-backdrop {
+-      position: fixed;
+-      inset: 0;
+-      background: rgba(16, 26, 22, 0.5);
+-      backdrop-filter: blur(2px);
+-      display: none;
+-      align-items: center;
+-      justify-content: center;
+-      z-index: 9998;
+-    }
+-    .modal-backdrop.open { display: flex; }
+-    .modal-box {
+-      background: #fff;
+-      border-radius: 15px;
+-      border: 1.5px solid var(--accent);
+-      padding: 22px 24px;
+-      max-width: 430px;
+-      width: 92%;
+-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+-    }
+-    .modal-box h3 { margin: 0 0 12px; color: var(--primary); font-size: 16.5px; }
+-
+-    /* Build Overlay */
+     .build-overlay {
+       position: fixed;
+       inset: 0;
+@@ -637,7 +313,9 @@
+       justify-content: center;
+       z-index: 9999;
+     }
+-    .build-overlay.active { display: flex; }
++    .build-overlay.active {
++      display: flex;
++    }
+     .build-overlay-card {
+       background: #ffffff;
+       border: 2px solid var(--accent);
+@@ -658,112 +336,28 @@
+       border-radius: 50%;
+       animation: spin 0.9s linear infinite;
+     }
+-    @keyframes spin { to { transform: rotate(360deg); } }
+-    .build-overlay-title { font-size: 19px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+-    .build-overlay-sub { font-size: 13.5px; color: var(--muted); }
+-
+-    /* QA Audit & Built-in PDF Viewer */
+-    .qa-kpi-grid {
+-      display: grid;
+-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+-      gap: 10px;
+-      margin-bottom: 16px;
+-    }
+-    .qa-kpi {
+-      background: var(--surface-soft);
+-      border: 1px solid var(--border);
+-      border-radius: 11px;
+-      padding: 11px 13px;
+-      display: flex;
+-      flex-direction: column;
+-      gap: 3px;
+-    }
+-    .qa-kpi-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+-    .qa-kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+-    .qa-kpi.kpi-ok { border-color: #a9dbc1; background: #f2fbf6; }
+-    .qa-kpi.kpi-warn { border-color: #ebcb86; background: #fffbf0; }
+-    .qa-kpi.kpi-err { border-color: #ebb3ae; background: #fff5f4; }
+-    .qa-kpi.kpi-err .qa-kpi-val { color: var(--danger); }
+-    .qa-kpi.kpi-warn .qa-kpi-val { color: #9c6509; }
+-
+-    .qa-split {
+-      display: grid;
+-      grid-template-columns: minmax(0, 1fr) minmax(380px, 1.15fr);
+-      gap: 16px;
+-      align-items: start;
+-    }
+-    @media (max-width: 1020px) {
+-      .qa-split { grid-template-columns: 1fr; }
+-    }
+-    .qa-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+-    .qa-filter-btn {
+-      padding: 6px 11px;
+-      font-size: 12px;
+-      border-radius: 999px;
+-      background: var(--surface-soft);
++    @keyframes spin {
++      to { transform: rotate(360deg); }
++    }
++    .build-overlay-title {
++      font-size: 19px;
++      font-weight: 700;
++      color: var(--primary);
++      margin-bottom: 6px;
++    }
++    .build-overlay-sub {
++      font-size: 13.5px;
+       color: var(--muted);
+-      border: 1px solid var(--border);
+-    }
+-    .qa-filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+-    .qa-list { max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+-    .qa-item {
+-      border: 1px solid var(--border);
+-      border-right: 4px solid var(--primary);
+-      border-radius: 10px;
+-      padding: 10px 12px;
+-      background: #fff;
+-      display: flex;
+-      justify-content: space-between;
+-      align-items: flex-start;
+-      gap: 10px;
+-    }
+-    .qa-item.sev-err { border-right-color: var(--danger); background: #fffafa; }
+-    .qa-item.sev-warn { border-right-color: #d7961e; background: #fffdf7; }
+-    .qa-item.sev-info { border-right-color: #5b8a78; background: var(--surface-soft); }
+-    .qa-item-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+-    .qa-item-sub { font-size: 12px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+-    .pdf-toolbar {
+-      display: flex;
+-      justify-content: space-between;
+-      align-items: center;
+-      gap: 8px;
+-      flex-wrap: wrap;
+-      margin-bottom: 10px;
+-    }
+-    .pdf-frame {
+-      width: 100%;
+-      height: 600px;
+-      border: 1px solid var(--border);
+-      border-radius: 10px;
+-      background: #525659;
+-    }
+-    .tab-badge {
+-      display: inline-block;
+-      margin-right: 5px;
+-      padding: 1px 7px;
+-      border-radius: 999px;
+-      font-size: 11px;
+-      font-weight: 700;
+-      background: #e1f1e8;
+-      color: #11583c;
+-    }
+-    .tab-badge.warn { background: #fff0cf; color: #8a5a0a; }
+-    .tab-badge.err { background: #fde6e4; color: #a9281e; }
+-
+-    @media (max-width: 820px) {
+-      .build-hero { flex-wrap: wrap; }
+-      .build-logo-center img { height: 96px; }
+-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+     }
+   </style>
+ </head>
+ <body>
+   <header>
+     <div class="brand">
+-      <div class="brand-badge"><img src="/logo.png" alt="לוגו המעמד" onerror="this.parentElement.textContent='ע״ת';" /></div>
++      <div class="brand-badge">ע״ת</div>
+       <div>
+         <h1>עימוד תורני — סטודיו להפקת ספרים</h1>
+-        <div class="sub">סטודיו עיצוב מתקדם · תצוגה מקדימה חיה · פרופילים אישיים · הגהה וסיווג חכם</div>
++        <div class="sub">עימוד מקצועי · הערות שוליים · סיווג והגהה חכמה · אריזה והפצה</div>
+       </div>
+     </div>
+     <div class="top-actions">
+@@ -775,16 +369,13 @@
+   <div class="tabs-wrap">
+     <div class="tabs">
+       <button class="tab-btn active" data-tab="build">בנייה ויומן הרצה</button>
+-      <button class="tab-btn" data-tab="design">עיצוב ונראות הספר</button>
+-      <button class="tab-btn" data-tab="qa">בדיקת איכות ותצוגת PDF <span id="qaTabBadge" class="tab-badge" style="display:none;"></span></button>
+       <button class="tab-btn" data-tab="files">קבצי שאלות (<span id="filesCount">0</span>)</button>
+       <button class="tab-btn" data-tab="plan">סיווג ומפתחות</button>
+-      <button class="tab-btn" data-tab="settings">פרטי ספר, גופנים ו-AI</button>
++      <button class="tab-btn" data-tab="settings">הגדרות, הערות ופריסה</button>
+     </div>
+   </div>
+ 
+   <div class="container">
+-    <!-- TAB 1: BUILD -->
+     <div class="tab-panel active" id="tab-build">
+       <div class="card">
+         <div class="build-hero">
+@@ -805,7 +396,6 @@
+         <div id="advancedBuildBar" style="display:none; gap:10px; flex-wrap:wrap; margin-bottom:14px; padding:10px 12px; background:var(--surface-soft); border:1px solid var(--border); border-radius:10px;">
+           <button class="btn-secondary" id="btnRunReclassify">סווג מחדש ובנה</button>
+           <button class="btn-outline" id="btnRunReproofread">הגהה מחדש ובנה</button>
+-          <button class="btn-outline" id="btnRunRenotes">עדכן תיאורי קטעים ובנה</button>
+           <button class="btn-outline" id="btnClearLog">נקה יומן</button>
+           <button class="btn-outline" id="btnRevealPdf">פתח מיקום הקובץ</button>
+         </div>
+@@ -813,660 +403,10 @@
+       </div>
+     </div>
+ 
+-    <!-- TAB 2: DESIGN STUDIO -->
+-    <div class="tab-panel" id="tab-design">
+-      <!-- Personal Profile & Saved Presets Card -->
+-      <div class="card" style="padding-bottom:16px;">
+-        <div class="personal-banner">
+-          <div class="personal-banner-info">
+-            <div class="personal-banner-title">
+-              <span>★ העיצוב האישי שלי — מעט צרי (מוגן ושמור קבוע)</span>
+-              <span id="personalMatchBadge" class="badge-match">פעיל כעת</span>
+-            </div>
+-            <div class="personal-banner-desc">
+-              שומר את כל הגדרות הספר שלך בדיוק כפי שבחרת (B5 · 2 טורים · Livorna 12pt · מרווח 1.36 · חלון · ציוני שוליים · כותרת קלאסית). תוכל תמיד לחזור אליו בלחיצה אחת.
+-            </div>
+-          </div>
+-          <div class="personal-actions">
+-            <button type="button" class="btn-primary btn-sm" id="btnApplyPersonalStyle">★ החל עיצוב אישי (מעט צרי)</button>
+-            <button type="button" class="btn-outline btn-sm" id="btnApplyPersonalFull">שחזר גם פרטי שער אישיים</button>
+-          </div>
+-        </div>
+-
+-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+-          <h2 style="margin:0;">סגנונות עיצוב מוכנים ופרופילים שמורים</h2>
+-          <button type="button" class="btn-soft btn-sm" id="btnOpenSaveProfile">+ שמור עיצוב נוכחי כפרופיל חדש</button>
+-        </div>
+-        <div class="profiles-row" id="profilesGrid"></div>
+-      </div>
+-
+-      <!-- Studio Split: Controls (Right) + Live Preview (Left) -->
+-      <div class="studio-grid">
+-        <div>
+-          <div class="subtabs" id="designSubtabs">
+-            <button type="button" class="subtab-btn active" data-subtab="page">עמוד וטורים</button>
+-            <button type="button" class="subtab-btn" data-subtab="typo">גופן ופסקאות</button>
+-            <button type="button" class="subtab-btn" data-subtab="headers">שער וכותרות</button>
+-            <button type="button" class="subtab-btn" data-subtab="siman">סימנים ועיטורים</button>
+-            <button type="button" class="subtab-btn" data-subtab="notes">הערות, ציונים ומבנה</button>
+-          </div>
+-
+-          <!-- SUBTAB 1: PAGE & COLUMNS -->
+-          <div class="subtab-panel active" id="subtab-page">
+-            <div class="card">
+-              <h2>גודל עמוד ושוליים</h2>
+-              <div class="grid-2">
+-                <div class="field">
+-                  <label>פורמט העמוד</label>
+-                  <select id="cfgPageSize">
+-                    <option value="b5_jis">ספר / קונטרס B5 (18.2×25.7 ס"מ)</option>
+-                    <option value="torah_17x24">ספר תורני סטנדרטי (17×24 ס"מ)</option>
+-                    <option value="a5">קונטרס קלאסי קטן (A5 — 14.8×21 ס"מ)</option>
+-                    <option value="a4">עמוד גדול (A4 — 21×29.7 ס"מ)</option>
+-                    <option value="custom">מידה מותאמת אישית (ס"מ)</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>מסגרת סביב דפי הפנים</label>
+-                  <select id="cfgPageBorderStyle">
+-                    <option value="none">ללא מסגרת (קלאסי נקי)</option>
+-                    <option value="single">מסגרת דקה אחת</option>
+-                    <option value="double">מסגרת תורנית כפולה</option>
+-                  </select>
+-                </div>
+-              </div>
+-
+-              <div id="customPageSizeWrap" class="grid-2" style="display:none;">
+-                <div class="field">
+-                  <label>רוחב עמוד (ס"מ)</label>
+-                  <input type="number" step="0.1" min="10" max="30" id="cfgCustomPageWidthCm" />
+-                </div>
+-                <div class="field">
+-                  <label>גובה עמוד (ס"מ)</label>
+-                  <input type="number" step="0.1" min="14" max="40" id="cfgCustomPageHeightCm" />
+-                </div>
+-              </div>
+-
+-              <label class="checkbox-row">
+-                <input type="checkbox" id="cfgCustomMargins" />
+-                התאם שוליים ידנית (כאשר כבוי — שוליים אוטומטיים מותאמים לגודל העמוד)
+-              </label>
+-              <div id="customMarginsWrap" class="grid-4" style="display:none; margin-top:8px;">
+-                <div class="field">
+-                  <label>פנימי (כריכה)</label>
+-                  <input type="number" step="0.1" min="0.8" max="5" id="cfgMarginInnerCm" />
+-                </div>
+-                <div class="field">
+-                  <label>חיצוני</label>
+-                  <input type="number" step="0.1" min="0.8" max="5" id="cfgMarginOuterCm" />
+-                </div>
+-                <div class="field">
+-                  <label>עליון</label>
+-                  <input type="number" step="0.1" min="0.8" max="5" id="cfgMarginTopCm" />
+-                </div>
+-                <div class="field">
+-                  <label>תחתון</label>
+-                  <input type="number" step="0.1" min="0.8" max="5" id="cfgMarginBottomCm" />
+-                </div>
+-              </div>
+-
+-              <hr class="divider" />
+-              <h2>פריסת טורים</h2>
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>מספר טורים</label>
+-                  <select id="cfgColumns">
+-                    <option value="2">שני טורים (תורני קלאסי)</option>
+-                    <option value="1">טור אחד רציף</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>מרווח בין טורים (ס"מ) <span class="val-badge" id="valColSep">0.65</span></label>
+-                  <input type="range" step="0.05" min="0.3" max="1.4" id="cfgColumnSepCm" />
+-                </div>
+-                <div class="field">
+-                  <label>קו הפרדה אנכי בין טורים</label>
+-                  <select id="cfgColumnRuleWidthPt">
+-                    <option value="0">ללא קו (קלאסי)</option>
+-                    <option value="0.4">קו דק עדין (0.4pt)</option>
+-                    <option value="0.7">קו בינוני מודגש (0.7pt)</option>
+-                  </select>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-
+-          <!-- SUBTAB 2: TYPOGRAPHY & PARAGRAPHS -->
+-          <div class="subtab-panel" id="subtab-typo">
+-            <div class="card">
+-              <h2>גופנים, גדלים וריווח</h2>
+-              <div class="grid-2">
+-                <div class="field">
+-                  <label>גופן ראשי לטקסט הספר</label>
+-                  <input type="text" id="cfgFontName" placeholder="Livorna / Frank Ruhl Libre" />
+-                </div>
+-                <div class="field">
+-                  <label>גופן כותרות (השאר ריק לשימוש בגופן הראשי)</label>
+-                  <input type="text" id="cfgHeadingFontName" placeholder="זהה לגופן הראשי" />
+-                </div>
+-              </div>
+-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+-                <span style="font-size:12px; color:var(--muted); font-weight:600;">בחירה מהירה:</span>
+-                <button type="button" class="btn-outline btn-sm" data-quickfont="Livorna">Livorna</button>
+-                <button type="button" class="btn-outline btn-sm" data-quickfont="Frank Ruhl Libre">Frank Ruhl Libre</button>
+-                <button type="button" class="btn-outline btn-sm" data-quickfont="David Libre">David Libre</button>
+-                <button type="button" class="btn-outline btn-sm" data-quickfont="Miriam Libre">Miriam Libre</button>
+-              </div>
+-
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>גודל גופן בסיסי <span class="val-badge" id="valFontSize">12pt</span></label>
+-                  <input type="range" step="0.5" min="9.5" max="15" id="cfgFontSizeRange" />
+-                  <input type="hidden" id="cfgFontSize" />
+-                </div>
+-                <div class="field">
+-                  <label>מרווח בין שורות <span class="val-badge" id="valLineSpacing">1.36</span></label>
+-                  <input type="range" step="0.01" min="1.14" max="1.76" id="cfgLineSpacingFactor" />
+-                </div>
+-                <div class="field">
+-                  <label>רווח בין פסקאות (em) <span class="val-badge" id="valParGap">0.48</span></label>
+-                  <input type="range" step="0.02" min="0.16" max="1.20" id="cfgParagraphGapEm" />
+-                </div>
+-              </div>
+-
+-              <hr class="divider" />
+-              <h2>עיצוב פסקאות, פתיחת "חלון" וסוגריים</h2>
+-              <div class="grid-2">
+-                <div>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgWindowStyle" />
+-                    פתיחת "חלון" (מילה ראשונה תלויה בתחילת פסקה)
+-                  </label>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgOpenerBold" />
+-                    הדגש (Bold) את מילת הפתיחה של הפסקה
+-                  </label>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgCenterLastLine" />
+-                    מרכז את השורה האחרונה בכל פסקה (סגנון תורני מסורתי)
+-                  </label>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgPreventWidows" />
+-                    מניעת אלמנות מלאה (מונע שורה אחרונה בודדת בראש טור חדש)
+-                  </label>
+-                </div>
+-                <div>
+-                  <div class="field">
+-                    <label>גובה החלון (מספר שורות)</label>
+-                    <select id="cfgWindowLines">
+-                      <option value="2">2 שורות (קלאסי)</option>
+-                      <option value="3">3 שורות (חלון עמוק)</option>
+-                    </select>
+-                  </div>
+-                  <div class="field">
+-                    <label>גודל מילת הפתיחה (יחס לגוף) <span class="val-badge" id="valOpenerScale">1.16×</span></label>
+-                    <input type="range" step="0.02" min="1.0" max="1.45" id="cfgOpenerScale" />
+-                  </div>
+-                  <div class="field">
+-                    <label>גודל טקסט בסוגריים (מראי מקומות) <span class="val-badge" id="valParenScale">85%</span></label>
+-                    <input type="range" step="0.05" min="0.75" max="1.0" id="cfgParenScale" />
+-                  </div>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-
+-          <!-- SUBTAB 3: TITLE PAGE & HEADERS -->
+-          <div class="subtab-panel" id="subtab-headers">
+-            <div class="card">
+-              <h2>עיצוב עמוד השער</h2>
+-              <div class="field">
+-                <label>סגנון עמוד השער</label>
+-                <div class="visual-choices" data-choice-target="cfgTitlePageStyle">
+-                  <div class="v-choice" data-val="classic">
+-                    <div class="v-choice-icon">❖</div>
+-                    <div class="v-choice-label">קלאסי פתוח</div>
+-                    <div class="v-choice-sub">העיצוב המקורי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="double_frame">
+-                    <div class="v-choice-icon">▣</div>
+-                    <div class="v-choice-label">מסגרת כפולה</div>
+-                    <div class="v-choice-sub">מסגרת תורנית</div>
+-                  </div>
+-                  <div class="v-choice" data-val="ornate_frame">
+-                    <div class="v-choice-icon">❖▣❖</div>
+-                    <div class="v-choice-label">שער מהודר</div>
+-                    <div class="v-choice-sub">מסגרת + עיטורים</div>
+-                  </div>
+-                  <div class="v-choice" data-val="minimal">
+-                    <div class="v-choice-icon">―</div>
+-                    <div class="v-choice-label">מודרני נקי</div>
+-                    <div class="v-choice-sub">קווים עדינים</div>
+-                  </div>
+-                </div>
+-                <input type="hidden" id="cfgTitlePageStyle" />
+-              </div>
+-
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>כותרת עליונה בשער</label>
+-                  <input type="text" id="cfgTitleTopLabel" placeholder="שאלות ותשובות" />
+-                </div>
+-                <div class="field">
+-                  <label>משפט פתיחה לפני המחבר</label>
+-                  <input type="text" id="cfgTitleAuthorPrefix" placeholder="בעזר החונן לאדם דעת" />
+-                </div>
+-                <div class="field">
+-                  <label>גודל שם הספר (pt) <span class="val-badge" id="valTitleFontSize">36pt</span></label>
+-                  <input type="range" step="2" min="24" max="48" id="cfgTitleFontSizePt" />
+-                </div>
+-              </div>
+-              <label class="checkbox-row">
+-                <input type="checkbox" id="cfgBlankPageAfterTitle" />
+-                הוסף דף ריק אחרי עמוד השער (לפני תוכן העניינים)
+-              </label>
+-
+-              <hr class="divider" />
+-              <h2>כותרת עליונה רצה ומספור עמודים</h2>
+-              <div class="field">
+-                <label>סגנון כותרת עליונה (Header)</label>
+-                <div class="visual-choices" data-choice-target="cfgHeaderStyle">
+-                  <div class="v-choice" data-val="classic_rule">
+-                    <div class="v-choice-icon">ספר ── א</div>
+-                    <div class="v-choice-label">קלאסי עם קו</div>
+-                    <div class="v-choice-sub">העיצוב המקורי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="underline">
+-                    <div class="v-choice-icon" style="border-bottom:1.5px solid #14362c; padding:0 8px;">ספר</div>
+-                    <div class="v-choice-label">קו תחתון מלא</div>
+-                    <div class="v-choice-sub">רשמי ומאוזן</div>
+-                  </div>
+-                  <div class="v-choice" data-val="centered_simple">
+-                    <div class="v-choice-icon">· ממורכז ·</div>
+-                    <div class="v-choice-label">כותרת במרכז</div>
+-                    <div class="v-choice-sub">ספר / הלכה</div>
+-                  </div>
+-                  <div class="v-choice" data-val="minimal">
+-                    <div class="v-choice-icon" style="color:#666;">ספר · הלכה</div>
+-                    <div class="v-choice-label">מינימליסטי</div>
+-                    <div class="v-choice-sub">ללא קו</div>
+-                  </div>
+-                  <div class="v-choice" data-val="none">
+-                    <div class="v-choice-icon">—</div>
+-                    <div class="v-choice-label">ללא כותרת</div>
+-                    <div class="v-choice-sub">עמוד נקי</div>
+-                  </div>
+-                </div>
+-                <input type="hidden" id="cfgHeaderStyle" />
+-              </div>
+-
+-              <div class="grid-2">
+-                <div class="field">
+-                  <label>מיקום מספר העמוד</label>
+-                  <select id="cfgPageNumberPosition">
+-                    <option value="header">בכותרת העליונה (קלאסי)</option>
+-                    <option value="footer_center">בתחתית העמוד — במרכז</option>
+-                    <option value="footer_outer">בתחתית העמוד — בפינה החיצונית</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>פורמט מספור העמודים</label>
+-                  <select id="cfgPageNumberStyle">
+-                    <option value="hebrew">אותיות ללא גרשיים (א, ב, יב)</option>
+-                    <option value="hebrew_gershayim">אותיות עם גרשיים (א', ב', י"ב)</option>
+-                    <option value="arabic">ספרות רגילות (1, 2, 12)</option>
+-                  </select>
+-                </div>
+-              </div>
+-
+-              <div class="grid-2">
+-                <div class="field">
+-                  <label>הערה קבועה בתחתית כל עמוד (אופציונלי)</label>
+-                  <input type="text" id="cfgPageNote" placeholder="למשל: לעילוי נשמת..." />
+-                </div>
+-                <div style="display:flex; flex-direction:column; justify-content:center; padding-top:8px;">
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgShowPageNote" />
+-                    הצג הערת תחתית עמוד
+-                  </label>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgShowCopyrightFooter" />
+-                    הצג שורת זכויות יוצרים בתחתית כל עמוד
+-                  </label>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-
+-          <!-- SUBTAB 4: SIMAN, QUESTIONS & ORNAMENTS -->
+-          <div class="subtab-panel" id="subtab-siman">
+-            <div class="card">
+-              <h2>עיצוב כותרת הסימן ותיבת השאלה</h2>
+-              <div class="field">
+-                <label>סגנון כותרת הסימן</label>
+-                <div class="visual-choices" data-choice-target="cfgSimanHeaderStyle">
+-                  <div class="v-choice" data-val="classic">
+-                    <div class="v-choice-icon">א'</div>
+-                    <div class="v-choice-label">קלאסי נקי</div>
+-                    <div class="v-choice-sub">העיצוב המקורי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="prefix_siman">
+-                    <div class="v-choice-icon">סימן א'</div>
+-                    <div class="v-choice-label">עם מילת "סימן"</div>
+-                    <div class="v-choice-sub">ברור ומפורש</div>
+-                  </div>
+-                  <div class="v-choice" data-val="decorated">
+-                    <div class="v-choice-icon">— ◆ א' ◆ —</div>
+-                    <div class="v-choice-label">מעוטר בקווים</div>
+-                    <div class="v-choice-sub">חגיגי ותורני</div>
+-                  </div>
+-                  <div class="v-choice" data-val="boxed">
+-                    <div class="v-choice-icon" style="border:1px solid #333; padding:1px 8px; background:#f2f2f2;">סימן א'</div>
+-                    <div class="v-choice-label">מסגרת עדינה</div>
+-                    <div class="v-choice-sub">בולט לעין</div>
+-                  </div>
+-                </div>
+-                <input type="hidden" id="cfgSimanHeaderStyle" />
+-              </div>
+-
+-              <div class="field">
+-                <label>עיצוב בלוק השאלה</label>
+-                <div class="visual-choices" data-choice-target="cfgQuestionBoxStyle">
+-                  <div class="v-choice" data-val="classic">
+-                    <div class="v-choice-icon"><strong>שאלה</strong></div>
+-                    <div class="v-choice-label">קלאסי מודגש</div>
+-                    <div class="v-choice-sub">העיצוב המקורי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="regular">
+-                    <div class="v-choice-icon" style="font-weight:400;">שאלה</div>
+-                    <div class="v-choice-label">משקל רגיל</div>
+-                    <div class="v-choice-sub">קליל יותר</div>
+-                  </div>
+-                  <div class="v-choice" data-val="shaded">
+-                    <div class="v-choice-icon" style="background:#ececec; padding:2px 8px; border-radius:4px;">שאלה</div>
+-                    <div class="v-choice-label">רקע אפור עדין</div>
+-                    <div class="v-choice-sub">מבליט את השאלה</div>
+-                  </div>
+-                  <div class="v-choice" data-val="framed">
+-                    <div class="v-choice-icon" style="border:1px solid #555; padding:1px 8px;">שאלה</div>
+-                    <div class="v-choice-label">מסגרת דקה</div>
+-                    <div class="v-choice-sub">תיבה מוגדרת</div>
+-                  </div>
+-                  <div class="v-choice" data-val="side_bar">
+-                    <div class="v-choice-icon" style="border-right:3px solid #222; padding-right:6px;">שאלה</div>
+-                    <div class="v-choice-label">פס צד ימני</div>
+-                    <div class="v-choice-sub">אלגנטי ומודרני</div>
+-                  </div>
+-                </div>
+-                <input type="hidden" id="cfgQuestionBoxStyle" />
+-              </div>
+-
+-              <div class="grid-2">
+-                <div class="field">
+-                  <label>כיתוב מעל השאלה (השאר ריק להסתרה)</label>
+-                  <input type="text" id="cfgQuestionLabel" placeholder="שאלה:" />
+-                </div>
+-                <div class="field">
+-                  <label>כיתוב מעל התשובה (השאר ריק להסתרה)</label>
+-                  <input type="text" id="cfgAnswerLabel" placeholder="תשובה:" />
+-                </div>
+-              </div>
+-              <label class="checkbox-row">
+-                <input type="checkbox" id="cfgKeepQuestionWithAnswer" />
+-                מנע פיצול שאלה ותשובה בין עמודים (העבר לעמוד הבא אם אין מקום לתחילת התשובה)
+-              </label>
+-
+-              <hr class="divider" />
+-              <h2>עיטורים וכותרות ביניים</h2>
+-              <div class="field">
+-                <label>עיטור מפריד בסוף סימן ובשער</label>
+-                <div class="visual-choices" data-choice-target="cfgOrnamentStyle">
+-                  <div class="v-choice" data-val="diamonds">
+-                    <div class="v-choice-icon">— ◇◆◇ —</div>
+-                    <div class="v-choice-label">מעוינים קלאסי</div>
+-                    <div class="v-choice-sub">העיצוב המקורי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="flourish">
+-                    <div class="v-choice-icon">— •◆• —</div>
+-                    <div class="v-choice-label">עיטור מהודר</div>
+-                    <div class="v-choice-sub">קווים ונקודות</div>
+-                  </div>
+-                  <div class="v-choice" data-val="stars">
+-                    <div class="v-choice-icon">★ ★ ★</div>
+-                    <div class="v-choice-label">שלוש כוכביות</div>
+-                    <div class="v-choice-sub">עדין ומסורתי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="line">
+-                    <div class="v-choice-icon">────</div>
+-                    <div class="v-choice-label">קו אופקי נקי</div>
+-                    <div class="v-choice-sub">מינימליסטי</div>
+-                  </div>
+-                  <div class="v-choice" data-val="none">
+-                    <div class="v-choice-icon">∅</div>
+-                    <div class="v-choice-label">ללא עיטור</div>
+-                    <div class="v-choice-sub">רווח בלבד</div>
+-                  </div>
+-                </div>
+-                <input type="hidden" id="cfgOrnamentStyle" />
+-              </div>
+-
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>גודל כותרת חלק <span class="val-badge" id="valPartPt">19pt</span></label>
+-                  <input type="range" step="0.5" min="14" max="26" id="cfgPartFontSizePt" />
+-                </div>
+-                <div class="field">
+-                  <label>גודל כותרת הלכות <span class="val-badge" id="valHalPt">17.5pt</span></label>
+-                  <input type="range" step="0.5" min="13" max="23" id="cfgHalachaFontSizePt" />
+-                </div>
+-                <div class="field">
+-                  <label>סגנון כותרת ביניים בתוך התשובה</label>
+-                  <select id="cfgSubheadStyle">
+-                    <option value="centered_bold">ממורכזת ומודגשת (מקורי)</option>
+-                    <option value="underlined">ממורכזת עם קו תחתון</option>
+-                    <option value="side_accent">מיושרת לימין עם פס צד</option>
+-                  </select>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-
+-          <!-- SUBTAB 5: FOOTNOTES, SECTION NOTES & STRUCTURE -->
+-          <div class="subtab-panel" id="subtab-notes">
+-            <div class="card">
+-              <h2>הערות שוליים</h2>
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>אופן מספור</label>
+-                  <select id="cfgFootnoteNumbering">
+-                    <option value="running">מספור רץ לאורך כל הספר</option>
+-                    <option value="per_siman">איפוס בכל סימן</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>סגנון אות ההערה</label>
+-                  <select id="cfgFootnoteGershayim">
+-                    <option value="false">ללא גרשיים (א, ב, ג)</option>
+-                    <option value="true">עם גרשיים (א', ב', ג')</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>סימן הערה בגוף הטקסט</label>
+-                  <select id="cfgFootnoteMarkStyle">
+-                    <option value="superscript">אות עילית רגילה (א)</option>
+-                    <option value="parens">אות עילית בסוגריים (א)</option>
+-                  </select>
+-                </div>
+-              </div>
+-              <div class="grid-3">
+-                <div class="field">
+-                  <label>גודל גופן הערות (pt) <span class="val-badge" id="valFnSize">8.5pt</span></label>
+-                  <input type="range" step="0.5" min="6.5" max="11.5" id="cfgFootnoteFontSizePt" />
+-                </div>
+-                <div class="field">
+-                  <label>רוחב קו מפריד (%) <span class="val-badge" id="valFnRule">35%</span></label>
+-                  <input type="range" step="5" min="15" max="100" id="cfgFootnoteRuleWidthPct" />
+-                </div>
+-                <div class="field">
+-                  <label>יישור קו מפריד</label>
+-                  <select id="cfgFootnoteRuleAlign">
+-                    <option value="right">מיושר לימין (קלאסי)</option>
+-                    <option value="center">ממורכז</option>
+-                  </select>
+-                </div>
+-              </div>
+-
+-              <hr class="divider" />
+-              <h2>ציוני קטעים ולשוניות צד</h2>
+-              <div class="grid-2" style="margin-bottom:8px;">
+-                <div class="field">
+-                  <label>מצב ציוני קטעים</label>
+-                  <select id="cfgSectionNotesMode">
+-                    <option value="margin">ציוני שוליים בצדי הדף</option>
+-                    <option value="inline">תווית נושא בתוך הטור</option>
+-                    <option value="none">ללא ציוני קטעים</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>גודל גופן ציון שוליים <span class="val-badge" id="valSecNotePt">7.5pt</span></label>
+-                  <input type="range" step="0.5" min="6" max="10" id="cfgSectionNoteFontSizePt" />
+-                </div>
+-              </div>
+-              <div class="grid-2" style="margin-bottom:8px;">
+-                <div class="field">
+-                  <label>אורך וסגנון ציוני קטעים (AI)</label>
+-                  <select id="cfgSectionNoteLength">
+-                    <option value="short">קצר וממוקד (3–5 מילים — מומלץ לציוני שוליים צרים)</option>
+-                    <option value="detailed">למדני דו-חלקי מלא (חלק 1 - חלק 2, 10–15 מילים — לתוויות בתוך הטור)</option>
+-                  </select>
+-                </div>
+-                <div class="field">
+-                  <label>סגנון תווית בתוך הטור</label>
+-                  <select id="cfgInlineTagStyle">
+-                    <option value="bar">פס אנכי לצד הכותרת (מקורי)</option>
+-                    <option value="pill">תגית עם רקע אפור עדין</option>
+-                    <option value="bold">כותרת מודגשת עם מעוין</option>
+-                  </select>
+-                </div>
+-              </div>
+-              <div class="grid-2" style="align-items:center;">
+-                <label class="checkbox-row">
+-                  <input type="checkbox" id="cfgEdgeTabs" />
+-                  הוסף לשוניות צד אפורות להלכות בשולי הדף (פעיל כשציוני השוליים כבויים)
+-                </label>
+-                <div class="field" style="margin-bottom:0;">
+-                  <label>כהות לשוניות הצד</label>
+-                  <select id="cfgEdgeTabShade">
+-                    <option value="38">אפור בהיר (38%)</option>
+-                    <option value="62">אפור בינוני קלאסי (62%)</option>
+-                    <option value="82">אפור כהה בולט (82%)</option>
+-                  </select>
+-                </div>
+-              </div>
+-
+-              <hr class="divider" />
+-              <h2>מבנה תוכן העניינים והמפתח</h2>
+-              <div class="grid-2">
+-                <div>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgIncludeToc" />
+-                    כלול תוכן עניינים בתחילת הספר
+-                  </label>
+-                  <div class="field">
+-                    <label>טורים בתוכן העניינים</label>
+-                    <select id="cfgTocColumns">
+-                      <option value="1">טור אחד (מקורי)</option>
+-                      <option value="2">שני טורים (חסכוני)</option>
+-                    </select>
+-                  </div>
+-                </div>
+-                <div>
+-                  <label class="checkbox-row">
+-                    <input type="checkbox" id="cfgIncludeIndex" />
+-                    כלול מפתח עניינים אלפביתי בסוף הספר
+-                  </label>
+-                  <div class="field">
+-                    <label>טורים במפתח העניינים</label>
+-                    <select id="cfgIndexColumns">
+-                      <option value="2">שני טורים (מקורי)</option>
+-                      <option value="1">טור אחד</option>
+-                    </select>
+-                  </div>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-        </div>
+-
+-        <!-- LIVE VISUAL PREVIEW (LEFT STICKY PANEL) -->
+-        <div class="preview-sticky">
+-          <div class="card" style="padding:16px 18px;">
+-            <div class="preview-header">
+-              <h2 style="margin:0;">תצוגה מקדימה חיה</h2>
+-              <div class="preview-toggle">
+-                <button type="button" class="active" id="pvModeBody">עמוד פנים</button>
+-                <button type="button" id="pvModeTitle">עמוד שער</button>
+-              </div>
+-            </div>
+-            <div class="preview-stage">
+-              <div class="book-sheet" id="liveBookSheet"></div>
+-            </div>
+-            <div class="pv-specs-strip" id="pvSpecsStrip"></div>
+-            <div class="preview-actions">
+-              <button type="button" class="btn-primary" id="btnSaveDesign">שמור הגדרות</button>
+-              <button type="button" class="btn-secondary" id="btnBuildFromDesign">שמור ובנה ספר</button>
+-            </div>
+-          </div>
+-        </div>
+-      </div>
+-    </div>
+-
+-    <!-- TAB 3: QA AUDIT & BUILT-IN PDF VIEWER -->
+-    <div class="tab-panel" id="tab-qa">
+-      <div class="card">
+-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+-          <h2 style="margin:0;">דוח ביקורת איכות עימוד (QA) ותצוגת PDF חיה</h2>
+-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+-            <span id="qaOverallPill" class="status-pill">טרם הורצה בנייה</span>
+-            <button type="button" class="btn-outline btn-sm" id="btnRefreshQaPdf">רענן דוח ו-PDF</button>
+-          </div>
+-        </div>
+-        <div class="qa-kpi-grid" id="qaKpiGrid"></div>
+-        <div class="qa-split">
+-          <div>
+-            <div class="qa-filters" id="qaFilterBar">
+-              <button type="button" class="qa-filter-btn active" data-qaf="all">הכל</button>
+-              <button type="button" class="qa-filter-btn" data-qaf="missing">תווים חסרים (Tofu)</button>
+-              <button type="button" class="qa-filter-btn" data-qaf="sham">התראות "שם" במעבר עמוד</button>
+-              <button type="button" class="qa-filter-btn" data-qaf="overfull">גלישות שורה</button>
+-              <button type="button" class="qa-filter-btn" data-qaf="parens">סוגריים לא מאוזנים</button>
+-              <button type="button" class="qa-filter-btn" data-qaf="sparse">שורות דלילות</button>
+-            </div>
+-            <div class="qa-list" id="qaFindingsList"></div>
+-          </div>
+-          <div>
+-            <div class="pdf-toolbar">
+-              <div style="display:flex; gap:6px; align-items:center;">
+-                <label for="pdfJumpInput" style="font-size:12.5px; font-weight:700; color:var(--primary);">קפוץ לעמוד:</label>
+-                <input type="text" id="pdfJumpInput" placeholder="מספר או גימטריה (למשל 12 או יב)" style="width:170px; padding:6px 9px; border:1px solid #cfd9d4; border-radius:8px; font-size:12.5px;" />
+-                <button type="button" class="btn-secondary btn-sm" id="btnPdfJump">עבור</button>
+-              </div>
+-              <button type="button" class="btn-outline btn-sm" id="btnOpenPdfFromQa">פתח בתוכנת PDF חיצונית</button>
+-            </div>
+-            <iframe id="pdfViewerFrame" class="pdf-frame" title="תצוגת הספר המעומד"></iframe>
+-          </div>
+-        </div>
+-      </div>
+-    </div>
+-
+-    <!-- TAB 4: FILES -->
+     <div class="tab-panel" id="tab-files">
+       <div class="card">
+-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+-            <h2 style="margin:0;">קבצי המקור של הספר</h2>
+-            <span id="uploadFeedback" style="font-size:12.5px; color:var(--primary); font-weight:600;"></span>
+-          </div>
++        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
++          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"><h2 style="margin:0;">קבצי המקור של הספר</h2><span id="uploadFeedback" style="font-size:12.5px; color:var(--primary); font-weight:600;"></span></div>
+           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+             <button class="btn-primary" id="btnAddFiles">העלה קבצים</button>
+             <button class="btn-outline" id="btnAddFolder">העלה תיקייה</button>
+@@ -1476,7 +416,7 @@
+         <input type="file" id="filePicker" accept=".docx" multiple style="position:fixed; left:-9999px; opacity:0;" />
+         <input type="file" id="folderPicker" accept=".docx" webkitdirectory directory multiple style="position:fixed; left:-9999px; opacity:0;" />
+         <div class="drop-zone" id="dropZone">
+-          גרור לכאן קבצי תמליל (וורד) — שאלות ותשובות, הסכמות, הקדמה או מאמרים (ניתן לקבוע סוג בלשונית סיווג ומפתחות)
++          גרור לכאן קבצי תמליל (וורד) או לחץ לבחירה מהמחשב
+         </div>
+         <table>
+           <thead>
+@@ -1493,7 +433,6 @@
+       </div>
+     </div>
+ 
+-    <!-- TAB 4: PLAN -->
+     <div class="tab-panel" id="tab-plan">
+       <div class="card">
+         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+@@ -1504,7 +443,6 @@
+           <thead>
+             <tr>
+               <th>קובץ</th>
+-              <th>סוג</th>
+               <th>חלק / סדר</th>
+               <th>הלכות / מסכת</th>
+               <th>סימן / דף</th>
+@@ -1516,36 +454,89 @@
+       </div>
+     </div>
+ 
+-    <!-- TAB 5: GENERAL, FONTS & AI -->
+     <div class="tab-panel" id="tab-settings">
+       <div class="card">
+-        <h2>פרטי הספר והשער</h2>
+-        <div class="grid-3">
+-          <div class="field">
+-            <label>שם הספר</label>
+-            <input type="text" id="cfgBookTitle" />
+-          </div>
+-          <div class="field">
+-            <label>שם המחבר</label>
+-            <input type="text" id="cfgAuthor" />
+-          </div>
+-          <div class="field">
+-            <label>מתכונת סיווג</label>
++        <h2>עיצוב ומספור הערות שוליים בספר</h2>
++        <div class="grid-2">
++          <div class="field">
++            <label>אופן מספור הערות השוליים</label>
++            <select id="cfgFootnoteNumbering">
++              <option value="running">מספור רץ לאורך כל הספר</option>
++              <option value="per_siman">איפוס מספור בתחילת כל סימן</option>
++            </select>
++          </div>
++          <div class="field">
++            <label>סגנון אות ההערה</label>
++            <select id="cfgFootnoteGershayim">
++              <option value="false">ללא גרש/גרשיים (א, ב, ג)</option>
++              <option value="true">עם גרש/גרשיים (א', ב', ג')</option>
++            </select>
++          </div>
++        </div>
++        <div class="grid-2">
++          <div class="field">
++            <label>גודל גופן הערות שוליים (בנקודות pt)</label>
++            <input type="number" step="0.5" min="6.5" max="12" id="cfgFootnoteFontSizePt" />
++          </div>
++          <div class="field">
++            <label>רוחב קו מפריד מעל ההערות (% מרוחב העמוד)</label>
++            <input type="number" step="5" min="10" max="100" id="cfgFootnoteRuleWidthPct" />
++          </div>
++        </div>
++      </div>
++
++      <div class="card">
++        <h2>מתכונת הספר ופריסת שורות וטורים</h2>
++        <div class="grid-2">
++          <div class="field">
++            <label>מתכונת ספר מוכנה (מגדירה את סגנון הסיווג והפריסה)</label>
+             <select id="cfgBookPreset">
+               <option value="shut_cm">שאלות ותשובות (שו"ת)</option>
+-              <option value="chidushim_shas">חידושי תורה על הש"ס (מסכתות ודפים)</option>
++              <option value="chidushim_shas">חידושי תורה על הש"ס (מסכתות, פרקים ודפים)</option>
+               <option value="custom">התאמה אישית חופשית</option>
+             </select>
+           </div>
+-        </div>
++          <div class="field">
++            <label>פריסת טורים בגוף הספר</label>
++            <select id="cfgColumns">
++              <option value="2">שני טורים (סגנון ספר תורני קלאסי)</option>
++              <option value="1">טור אחד רציף (מתאים לחידושים ארוכים ופירושים)</option>
++            </select>
++          </div>
++        </div>
++        <div class="hint" id="presetHint">המתכונת הנוכחית שלך נשמרת: שו"ע חושן משפט, שני טורים וריווח קלאסי.</div>
++
+         <div class="field">
+-          <label>כותרת משנה</label>
+-          <input type="text" id="cfgSubtitle" />
+-        </div>
+-        <div class="hint" id="presetHint">המתכונת הנוכחית: שו"ע חושן משפט, שני טורים וריווח קלאסי.</div>
++          <label>גודל עמוד (פורמט הספר / הקונטרס)</label>
++          <select id="cfgPageSize">
++            <option value="b5_jis">קונטרס / ספר 18.2×25.7 ס"מ (כמו מעט צרי ז — מומלץ)</option>
++            <option value="torah_17x24">ספר תורני סטנדרטי (17×24 ס"מ)</option>
++            <option value="a5">קונטרס קלאסי קטן (A5 — 14.8×21 ס"מ)</option>
++          </select>
++        </div>
++
++        <div class="grid-3">
++          <div class="field">
++            <label>גודל גופן בסיסי (למשל 12pt)</label>
++            <input type="text" id="cfgFontSize" />
++          </div>
++          <div class="field">
++            <label>מרווח בין שורות (1.25 צפוף · 1.36 קלאסי · 1.5 מרווח)</label>
++            <input type="number" step="0.02" min="1.1" max="2.0" id="cfgLineSpacingFactor" />
++          </div>
++          <div class="field">
++            <label>מרווח בין טורים (בסנטימטרים)</label>
++            <input type="number" step="0.05" min="0.3" max="1.5" id="cfgColumnSepCm" />
++          </div>
++        </div>
++
+         <label class="checkbox-row">
+           <input type="checkbox" id="cfgCopyPdfToDesktop" />
+           שמור אוטומטית עותק של הספר המוכן (בשם הספר) גם על שולחן העבודה
++        </label>
++        <label class="checkbox-row">
++          <input type="checkbox" id="cfgWindowStyle" />
++          פתיחת "חלון" 2 שורות בתחילת כל פסקה ושורה אחרונה ממורכזת
+         </label>
+       </div>
+ 
+@@ -1554,6 +545,13 @@
+         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+           <button class="btn-primary" id="btnAddFonts">+ העלה קובצי גופן</button>
+           <button class="btn-outline" id="btnOpenFontsFolder">פתח תיקיית גופנים</button>
++        </div>
++        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
++          <span style="font-size:12.5px; color:var(--muted); font-weight:600;">בחירה מהירה של גופנים נפוצים:</span>
++          <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" data-quickfont="David Libre">David Libre</button>
++          <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" data-quickfont="Frank Ruhl Libre">Frank Ruhl Libre</button>
++          <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" data-quickfont="Miriam Libre">Miriam Libre</button>
++          <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" data-quickfont="Livorna">Livorna</button>
+         </div>
+         <input type="file" id="fontPicker" accept=".ttf,.otf" multiple style="display:none" />
+         <div class="drop-zone" id="fontDropZone">
+@@ -1572,7 +570,31 @@
+       </div>
+ 
+       <div class="card">
+-        <h2>הגדרות סיווג, הגהה ומפתח גישה (AI)</h2>
++        <h2>פרטי השער והגופן</h2>
++        <div class="grid-2">
++          <div class="field">
++            <label>שם הספר</label>
++            <input type="text" id="cfgBookTitle" />
++          </div>
++          <div class="field">
++            <label>שם המחבר</label>
++            <input type="text" id="cfgAuthor" />
++          </div>
++        </div>
++        <div class="grid-2">
++          <div class="field">
++            <label>כותרת משנה</label>
++            <input type="text" id="cfgSubtitle" />
++          </div>
++          <div class="field">
++            <label>שם גופן</label>
++            <input type="text" id="cfgFontName" />
++          </div>
++        </div>
++      </div>
++
++      <div class="card">
++        <h2>הגדרות סיווג, הגהה ומפתח גישה</h2>
+         <div class="grid-2">
+           <div class="field">
+             <label>חלק ראשי מועדף בספר</label>
+@@ -1589,23 +611,9 @@
+             <input type="text" id="cfgGeminiModel" />
+           </div>
+         </div>
+-        <div class="grid-2">
+-          <div class="field">
+-            <label>סגנון ניסוח תורני לכותרות וציוני קטעים (AI)</label>
+-            <select id="cfgHeadingAuthorStyle">
+-              <option value="halachic">הלכתי-פסקני (שו"ת, שו"ע, נושאי כלים ומשנ"ב)</option>
+-              <option value="yeshivish">ישיבתי-למדני (חקירות, גברא וחפצא, דקדוקי לשון)</option>
+-              <option value="shas">פרשני על הש"ס (מהלך הסוגיא, רש"י, תוספות ורמב"ם)</option>
+-              <option value="machshava">מחשבה, חסידות ודרוש (מקראות, אגדה ועבודת ה')</option>
+-            </select>
+-          </div>
+-          <div class="field">
+-            <label>מפתח גישה אישי (נשמר מקומית במחשב)</label>
+-            <input type="password" id="cfgGeminiApiKey" placeholder="השאר ריק לעבודה מקומית ללא עיבוד חכם" />
+-          </div>
+-        </div>
+-        <div class="hint">
+-          ניסוח ה-AI מבוסס על כללי עריכה תורנית קלאסית (ללא מילות-מטא עקרות כמו "הצגת/יישום/בחינת", עם שאיבה מילולית מתוך הפסקה). המערכת מזהה אוטומטית גם קובצי Word שכוללים שורות בפורמט <code>כותרת 3 - ...</code> או <code>כותרת 7 - ...</code>.
++        <div class="field">
++          <label>מפתח גישה אישי (נשמר מקומית במחשב)</label>
++          <input type="password" id="cfgGeminiApiKey" placeholder="השאר ריק לעבודה מקומית ללא עיבוד חכם" />
+         </div>
+         <label class="checkbox-row">
+           <input type="checkbox" id="cfgStrictPrimaryPart" />
+@@ -1615,11 +623,7 @@
+           <input type="checkbox" id="cfgAutoProofread" />
+           הגהה ותיקון שגיאות כתיב אוטומטי (שומר על מילים בארמית וציטוטים ללא שינוי)
+         </label>
+-        <label class="checkbox-row">
+-          <input type="checkbox" id="cfgStripEditorialNotes" />
+-          הסר אוטומטית הערות עריכה נסתרות בפורמט <code>##הערה פנימית##</code> לפני העימוד
+-        </label>
+-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
++        <div style="margin-top:14px;">
+           <button class="btn-primary" id="btnSaveConfig">שמור הגדרות</button>
+         </div>
+       </div>
+@@ -1629,25 +633,6 @@
+   <footer class="app-footer" id="footerCopyright">
+     <מוסתר — טקסט זכויות ברירת המחדל של build.js:82>
+   </footer>
+-
+-  <!-- Save Custom Profile Modal -->
+-  <div class="modal-backdrop" id="saveProfileModal">
+-    <div class="modal-box">
+-      <h3>שמירת עיצוב נוכחי כפרופיל חדש</h3>
+-      <div class="field">
+-        <label>שם הפרופיל</label>
+-        <input type="text" id="newProfileName" placeholder="למשל: סגנון חידושים מהודר" />
+-      </div>
+-      <div class="field">
+-        <label>תיאור קצר (אופציונלי)</label>
+-        <input type="text" id="newProfileDesc" placeholder="למשל: B5, שני טורים, מסגרת כפולה..." />
+-      </div>
+-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+-        <button type="button" class="btn-outline" id="btnCancelSaveProfile">ביטול</button>
+-        <button type="button" class="btn-primary" id="btnConfirmSaveProfile">שמור פרופיל</button>
+-      </div>
+-    </div>
+-  </div>
+ 
+   <div class="build-overlay" id="buildOverlay" aria-live="polite">
+     <div class="build-overlay-card">
+@@ -1658,40 +643,10 @@
+     </div>
+   </div>
+ 
+-  <div class="toast" id="toastBox"></div>
+-
+   <script>
+-    let state = { config: {}, files: [], plan: {}, fonts: [], profiles: [], qaReport: null, pdfExists: false };
+-    let previewMode = 'body'; // 'body' | 'title'
+-    let qaActiveFilter = 'all';
+-    let pdfViewerLoaded = false;
++    let state = { config: {}, files: [], plan: {}, fonts: [], pdfExists: false };
+     const logBox = document.getElementById('logBox');
+     const statusPill = document.getElementById('buildStatus');
+-
+-    const STYLE_KEYS = [
+-      'pageSize','customPageWidthCm','customPageHeightCm','customMargins',
+-      'marginInnerCm','marginOuterCm','marginTopCm','marginBottomCm','pageBorderStyle',
+-      'columns','columnSepCm','columnRuleWidthPt','fontName','headingFontName','fontSize',
+-      'lineSpacingFactor','paragraphGapEm','windowStyle','windowLines','openerScale',
+-      'openerBold','centerLastLine','parenScale','titlePageStyle','titleTopLabel',
+-      'titleAuthorPrefix','titleFontSizePt','blankPageAfterTitle','headerStyle',
+-      'pageNumberPosition','pageNumberStyle','simanHeaderStyle','questionBoxStyle',
+-      'questionLabel','answerLabel','keepQuestionWithAnswer','ornamentStyle',
+-      'partFontSizePt','halachaFontSizePt','subheadStyle','footnoteNumbering',
+-      'footnoteGershayim','footnoteFontSizePt','footnoteRuleWidthPct','footnoteRuleAlign',
+-      'footnoteMarkStyle','sectionNotesMode','sectionNoteFontSizePt','sectionNoteLength','inlineTagStyle',
+-      'preventWidows','edgeTabs','edgeTabShade','includeToc','includeIndex','tocColumns','indexColumns',
+-      'pageNote','showPageNote','showCopyrightFooter'
+-    ];
+-
+-    let toastTimer = null;
+-    function showToast(msg) {
+-      const el = document.getElementById('toastBox');
+-      el.textContent = msg;
+-      el.classList.add('show');
+-      if (toastTimer) clearTimeout(toastTimer);
+-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+-    }
+ 
+     function appendLog(txt) {
+       const next = logBox.textContent + txt;
+@@ -1699,691 +654,70 @@
+       logBox.scrollTop = logBox.scrollHeight;
+     }
+ 
+-    function switchMainTab(tabId) {
+-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+-      if (tabId === 'qa' && state.pdfExists && !pdfViewerLoaded) {
+-        loadPdfInViewer(1);
+-      }
+-    }
+-
+     document.querySelectorAll('.tab-btn').forEach(btn => {
+-      btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+-    });
+-
+-    document.querySelectorAll('.subtab-btn').forEach(btn => {
+       btn.addEventListener('click', () => {
+-        document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+-        document.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
++        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
++        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+         btn.classList.add('active');
+-        document.getElementById('subtab-' + btn.dataset.subtab).classList.add('active');
++        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+       });
+     });
+ 
+     function escAttr(s) {
+-      return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+-    }
+-
+-    function syncVisualChoice(hiddenId, value) {
+-      const inp = document.getElementById(hiddenId);
+-      if (inp) inp.value = value;
+-      const group = document.querySelector(`.visual-choices[data-choice-target="${hiddenId}"]`);
+-      if (group) {
+-        group.querySelectorAll('.v-choice').forEach(el => {
+-          el.classList.toggle('selected', el.dataset.val === value);
+-        });
++      return String(s ?? '').replace(/&/g, '&').replace(/"/g, '"').replace(/</g, '<');
++    }
++
++    document.getElementById('cfgBookPreset').addEventListener('change', (e) => {
++      const val = e.target.value;
++      const hint = document.getElementById('presetHint');
++      if (val === 'chidushim_shas') {
++        document.getElementById('cfgColumns').value = '1';
++        document.getElementById('cfgLineSpacingFactor').value = '1.42';
++        document.getElementById('cfgPrimaryPart').value = '';
++        document.getElementById('cfgStrictPrimaryPart').checked = false;
++        hint.textContent = 'מתכונת חידושי תורה על הש"ס: סיווג לפי מסכתות ודפים, טור אחד מרווח לקריאה רציפה.';
++      } else if (val === 'shut_cm') {
++        document.getElementById('cfgColumns').value = '2';
++        document.getElementById('cfgLineSpacingFactor').value = '1.36';
++        document.getElementById('cfgPrimaryPart').value = 'חושן משפט';
++        document.getElementById('cfgStrictPrimaryPart').checked = true;
++        document.getElementById('cfgWindowStyle').checked = true;
++        hint.textContent = 'המתכונת הנוכחית שלך: שו"ע חושן משפט, שני טורים, פתיחת חלון וריווח קלאסי.';
++      } else {
++        hint.textContent = 'התאמה אישית: שנה בחופשיות כל הגדרה ולחץ על "שמור הגדרות".';
+       }
+-    }
+-
+-    document.querySelectorAll('.visual-choices').forEach(group => {
+-      const targetId = group.dataset.choiceTarget;
+-      group.querySelectorAll('.v-choice').forEach(choice => {
+-        choice.addEventListener('click', () => {
+-          syncVisualChoice(targetId, choice.dataset.val);
+-          if (targetId === 'cfgTitlePageStyle') {
+-            setPreviewMode('title');
+-          } else {
+-            setPreviewMode('body');
+-          }
+-          updateLiveUI();
+-        });
+-      });
+     });
+ 
+-    function setPreviewMode(mode) {
+-      previewMode = mode;
+-      document.getElementById('pvModeBody').classList.toggle('active', mode === 'body');
+-      document.getElementById('pvModeTitle').classList.toggle('active', mode === 'title');
+-      renderLivePreview();
+-    }
+-    document.getElementById('pvModeBody').addEventListener('click', () => setPreviewMode('body'));
+-    document.getElementById('pvModeTitle').addEventListener('click', () => setPreviewMode('title'));
+-
+-    function syncEdgeTabsAvailability() {
+-      const mode = document.getElementById('cfgSectionNotesMode').value;
+-      const edgeChk = document.getElementById('cfgEdgeTabs');
+-      if (mode === 'margin') {
+-        edgeChk.checked = false;
+-        edgeChk.disabled = true;
+-      } else {
+-        edgeChk.disabled = false;
+-      }
+-    }
+-
+-    function syncConditionalFields() {
+-      const ps = document.getElementById('cfgPageSize').value;
+-      document.getElementById('customPageSizeWrap').style.display = ps === 'custom' ? 'grid' : 'none';
+-      const cm = document.getElementById('cfgCustomMargins').checked;
+-      document.getElementById('customMarginsWrap').style.display = cm ? 'grid' : 'none';
+-      syncEdgeTabsAvailability();
+-    }
+-
+-    function updateRangeBadges() {
+-      const fs = parseFloat(document.getElementById('cfgFontSizeRange').value) || 12;
+-      document.getElementById('cfgFontSize').value = fs + 'pt';
+-      document.getElementById('valFontSize').textContent = fs + 'pt';
+-      document.getElementById('valLineSpacing').textContent = Number(document.getElementById('cfgLineSpacingFactor').value).toFixed(2);
+-      document.getElementById('valColSep').textContent = Number(document.getElementById('cfgColumnSepCm').value).toFixed(2);
+-      document.getElementById('valParGap').textContent = Number(document.getElementById('cfgParagraphGapEm').value).toFixed(2);
+-      document.getElementById('valOpenerScale').textContent = Number(document.getElementById('cfgOpenerScale').value).toFixed(2) + '×';
+-      document.getElementById('valParenScale').textContent = Math.round(Number(document.getElementById('cfgParenScale').value) * 100) + '%';
+-      document.getElementById('valTitleFontSize').textContent = document.getElementById('cfgTitleFontSizePt').value + 'pt';
+-      document.getElementById('valPartPt').textContent = document.getElementById('cfgPartFontSizePt').value + 'pt';
+-      document.getElementById('valHalPt').textContent = document.getElementById('cfgHalachaFontSizePt').value + 'pt';
+-      document.getElementById('valFnSize').textContent = document.getElementById('cfgFootnoteFontSizePt').value + 'pt';
+-      document.getElementById('valFnRule').textContent = document.getElementById('cfgFootnoteRuleWidthPct').value + '%';
+-      document.getElementById('valSecNotePt').textContent = document.getElementById('cfgSectionNoteFontSizePt').value + 'pt';
+-    }
+-
+-    function collectConfigFromForm() {
+-      const sectionMode = document.getElementById('cfgSectionNotesMode').value || 'none';
+-      const edgeTabsVal = sectionMode === 'margin' ? false : document.getElementById('cfgEdgeTabs').checked;
+-      const fsNum = parseFloat(document.getElementById('cfgFontSizeRange').value) || 12;
+-      return {
+-        ...state.config,
+-        pageSize: document.getElementById('cfgPageSize').value || 'b5_jis',
+-        customPageWidthCm: parseFloat(document.getElementById('cfgCustomPageWidthCm').value) || 18.2,
+-        customPageHeightCm: parseFloat(document.getElementById('cfgCustomPageHeightCm').value) || 25.7,
+-        customMargins: document.getElementById('cfgCustomMargins').checked,
+-        marginInnerCm: parseFloat(document.getElementById('cfgMarginInnerCm').value) || 2.6,
+-        marginOuterCm: parseFloat(document.getElementById('cfgMarginOuterCm').value) || 2.4,
+-        marginTopCm: parseFloat(document.getElementById('cfgMarginTopCm').value) || 2.6,
+-        marginBottomCm: parseFloat(document.getElementById('cfgMarginBottomCm').value) || 2.4,
+-        pageBorderStyle: document.getElementById('cfgPageBorderStyle').value || 'none',
+-        columns: Number(document.getElementById('cfgColumns').value) || 2,
+-        columnSepCm: parseFloat(document.getElementById('cfgColumnSepCm').value) || 0.65,
+-        columnRuleWidthPt: parseFloat(document.getElementById('cfgColumnRuleWidthPt').value) || 0,
+-        fontName: document.getElementById('cfgFontName').value.trim() || 'Livorna',
+-        headingFontName: document.getElementById('cfgHeadingFontName').value.trim(),
+-        fontSize: fsNum + 'pt',
+-        lineSpacingFactor: parseFloat(document.getElementById('cfgLineSpacingFactor').value) || 1.36,
+-        paragraphGapEm: parseFloat(document.getElementById('cfgParagraphGapEm').value) || 0.48,
+-        windowStyle: document.getElementById('cfgWindowStyle').checked,
+-        windowLines: Number(document.getElementById('cfgWindowLines').value) || 2,
+-        openerScale: parseFloat(document.getElementById('cfgOpenerScale').value) || 1.16,
+-        openerBold: document.getElementById('cfgOpenerBold').checked,
+-        centerLastLine: document.getElementById('cfgCenterLastLine').checked,
+-        preventWidows: document.getElementById('cfgPreventWidows').checked,
+-        parenScale: parseFloat(document.getElementById('cfgParenScale').value) || 0.85,
+-        titlePageStyle: document.getElementById('cfgTitlePageStyle').value || 'classic',
+-        titleTopLabel: document.getElementById('cfgTitleTopLabel').value.trim(),
+-        titleAuthorPrefix: document.getElementById('cfgTitleAuthorPrefix').value.trim(),
+-        titleFontSizePt: parseFloat(document.getElementById('cfgTitleFontSizePt').value) || 36,
+-        blankPageAfterTitle: document.getElementById('cfgBlankPageAfterTitle').checked,
+-        headerStyle: document.getElementById('cfgHeaderStyle').value || 'classic_rule',
+-        pageNumberPosition: document.getElementById('cfgPageNumberPosition').value || 'header',
+-        pageNumberStyle: document.getElementById('cfgPageNumberStyle').value || 'hebrew',
+-        pageNote: document.getElementById('cfgPageNote').value.trim(),
+-        showPageNote: document.getElementById('cfgShowPageNote').checked,
+-        showCopyrightFooter: document.getElementById('cfgShowCopyrightFooter').checked,
+-        simanHeaderStyle: document.getElementById('cfgSimanHeaderStyle').value || 'classic',
+-        questionBoxStyle: document.getElementById('cfgQuestionBoxStyle').value || 'classic',
+-        questionLabel: document.getElementById('cfgQuestionLabel').value.trim(),
+-        answerLabel: document.getElementById('cfgAnswerLabel').value.trim(),
+-        keepQuestionWithAnswer: document.getElementById('cfgKeepQuestionWithAnswer').checked,
+-        ornamentStyle: document.getElementById('cfgOrnamentStyle').value || 'diamonds',
+-        partFontSizePt: parseFloat(document.getElementById('cfgPartFontSizePt').value) || 19,
+-        halachaFontSizePt: parseFloat(document.getElementById('cfgHalachaFontSizePt').value) || 17.5,
+-        subheadStyle: document.getElementById('cfgSubheadStyle').value || 'centered_bold',
+-        footnoteNumbering: document.getElementById('cfgFootnoteNumbering').value || 'running',
+-        footnoteGershayim: document.getElementById('cfgFootnoteGershayim').value === 'true',
+-        footnoteFontSizePt: parseFloat(document.getElementById('cfgFootnoteFontSizePt').value) || 8.5,
+-        footnoteRuleWidthPct: parseFloat(document.getElementById('cfgFootnoteRuleWidthPct').value) || 35,
+-        footnoteRuleAlign: document.getElementById('cfgFootnoteRuleAlign').value || 'right',
+-        footnoteMarkStyle: document.getElementById('cfgFootnoteMarkStyle').value || 'superscript',
+-        sectionNotesMode: sectionMode,
+-        sectionNoteFontSizePt: parseFloat(document.getElementById('cfgSectionNoteFontSizePt').value) || 7.5,
+-        sectionNoteLength: document.getElementById('cfgSectionNoteLength').value || 'short',
+-        inlineTagStyle: document.getElementById('cfgInlineTagStyle').value || 'bar',
+-        edgeTabs: edgeTabsVal,
+-        edgeTabShade: Number(document.getElementById('cfgEdgeTabShade').value) || 62,
+-        includeToc: document.getElementById('cfgIncludeToc').checked,
+-        includeIndex: document.getElementById('cfgIncludeIndex').checked,
+-        tocColumns: Number(document.getElementById('cfgTocColumns').value) || 1,
+-        indexColumns: Number(document.getElementById('cfgIndexColumns').value) || 2,
+-        bookPreset: document.getElementById('cfgBookPreset').value,
+-        bookTitle: document.getElementById('cfgBookTitle').value.trim(),
+-        author: document.getElementById('cfgAuthor').value.trim(),
+-        subtitle: document.getElementById('cfgSubtitle').value.trim(),
+-        copyPdfToDesktop: document.getElementById('cfgCopyPdfToDesktop').checked,
+-        primaryPart: document.getElementById('cfgPrimaryPart').value,
+-        headingAuthorStyle: document.getElementById('cfgHeadingAuthorStyle').value || 'halachic',
+-        geminiModel: document.getElementById('cfgGeminiModel').value.trim() || 'gemini-3.5-flash-lite',
+-        geminiApiKey: document.getElementById('cfgGeminiApiKey').value.trim(),
+-        strictPrimaryPart: document.getElementById('cfgStrictPrimaryPart').checked,
+-        autoProofread: document.getElementById('cfgAutoProofread').checked,
+-        stripEditorialNotes: document.getElementById('cfgStripEditorialNotes').checked,
+-      };
+-    }
+-
+-    function extractStyleOnly(cfg) {
+-      const out = {};
+-      for (const k of STYLE_KEYS) {
+-        if (cfg[k] !== undefined) out[k] = cfg[k];
+-      }
+-      return out;
+-    }
+-
+-    function stylesEqual(a, b) {
+-      for (const k of STYLE_KEYS) {
+-        const va = a[k];
+-        const vb = b[k];
+-        if (typeof va === 'number' || typeof vb === 'number') {
+-          if (Math.abs((Number(va) || 0) - (Number(vb) || 0)) > 0.005) return false;
+-        } else if (String(va ?? '') !== String(vb ?? '')) {
+-          return false;
+-        }
+-      }
+-      return true;
+-    }
+-
+-    function applyFormFromConfig(c) {
+-      document.getElementById('cfgPageSize').value = c.pageSize || 'b5_jis';
+-      document.getElementById('cfgCustomPageWidthCm').value = c.customPageWidthCm ?? 18.2;
+-      document.getElementById('cfgCustomPageHeightCm').value = c.customPageHeightCm ?? 25.7;
+-      document.getElementById('cfgCustomMargins').checked = Boolean(c.customMargins);
+-      document.getElementById('cfgMarginInnerCm').value = c.marginInnerCm ?? 2.6;
+-      document.getElementById('cfgMarginOuterCm').value = c.marginOuterCm ?? 2.4;
+-      document.getElementById('cfgMarginTopCm').value = c.marginTopCm ?? 2.6;
+-      document.getElementById('cfgMarginBottomCm').value = c.marginBottomCm ?? 2.4;
+-      document.getElementById('cfgPageBorderStyle').value = c.pageBorderStyle || 'none';
+-
+-      document.getElementById('cfgColumns').value = String(c.columns || 2);
+-      document.getElementById('cfgColumnSepCm').value = c.columnSepCm ?? 0.65;
+-      document.getElementById('cfgColumnRuleWidthPt').value = String(c.columnRuleWidthPt ?? 0);
+-
+-      document.getElementById('cfgFontName').value = c.fontName || 'Livorna';
+-      document.getElementById('cfgHeadingFontName').value = c.headingFontName || '';
+-      const fsNum = parseFloat(c.fontSize || '12') || 12;
+-      document.getElementById('cfgFontSizeRange').value = fsNum;
+-      document.getElementById('cfgFontSize').value = fsNum + 'pt';
+-      document.getElementById('cfgLineSpacingFactor').value = c.lineSpacingFactor ?? 1.36;
+-      document.getElementById('cfgParagraphGapEm').value = c.paragraphGapEm ?? 0.48;
+-      document.getElementById('cfgWindowStyle').checked = c.windowStyle !== false;
+-      document.getElementById('cfgWindowLines').value = String(c.windowLines || 2);
+-      document.getElementById('cfgOpenerScale').value = c.openerScale ?? 1.16;
+-      document.getElementById('cfgOpenerBold').checked = c.openerBold !== false;
+-      document.getElementById('cfgCenterLastLine').checked = c.centerLastLine !== false;
+-      document.getElementById('cfgPreventWidows').checked = c.preventWidows !== false;
+-      document.getElementById('cfgParenScale').value = c.parenScale ?? 0.85;
+-
+-      syncVisualChoice('cfgTitlePageStyle', c.titlePageStyle || 'classic');
+-      document.getElementById('cfgTitleTopLabel').value = c.titleTopLabel ?? 'שאלות ותשובות';
+-      document.getElementById('cfgTitleAuthorPrefix').value = c.titleAuthorPrefix ?? 'בעזר החונן לאדם דעת';
+-      document.getElementById('cfgTitleFontSizePt').value = c.titleFontSizePt ?? 36;
+-      document.getElementById('cfgBlankPageAfterTitle').checked = c.blankPageAfterTitle !== false;
+-
+-      syncVisualChoice('cfgHeaderStyle', c.headerStyle || 'classic_rule');
+-      document.getElementById('cfgPageNumberPosition').value = c.pageNumberPosition || 'header';
+-      document.getElementById('cfgPageNumberStyle').value = c.pageNumberStyle || 'hebrew';
+-      document.getElementById('cfgPageNote').value = c.pageNote || '';
+-      document.getElementById('cfgShowPageNote').checked = c.showPageNote !== false;
+-      document.getElementById('cfgShowCopyrightFooter').checked = Boolean(c.showCopyrightFooter);
+-
+-      syncVisualChoice('cfgSimanHeaderStyle', c.simanHeaderStyle || 'classic');
+-      syncVisualChoice('cfgQuestionBoxStyle', c.questionBoxStyle || 'classic');
+-      document.getElementById('cfgQuestionLabel').value = c.questionLabel ?? 'שאלה:';
+-      document.getElementById('cfgAnswerLabel').value = c.answerLabel ?? 'תשובה:';
+-      document.getElementById('cfgKeepQuestionWithAnswer').checked = c.keepQuestionWithAnswer !== false;
+-      syncVisualChoice('cfgOrnamentStyle', c.ornamentStyle || 'diamonds');
+-      document.getElementById('cfgPartFontSizePt').value = c.partFontSizePt ?? 19;
+-      document.getElementById('cfgHalachaFontSizePt').value = c.halachaFontSizePt ?? 17.5;
+-      document.getElementById('cfgSubheadStyle').value = c.subheadStyle || 'centered_bold';
++    function renderAll() {
++      const c = state.config || {};
++      const cp = c.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>';
++      document.getElementById('footerCopyright').textContent = cp;
+ 
+       document.getElementById('cfgFootnoteNumbering').value = c.footnoteNumbering || 'running';
+       document.getElementById('cfgFootnoteGershayim').value = String(Boolean(c.footnoteGershayim));
+       document.getElementById('cfgFootnoteFontSizePt').value = c.footnoteFontSizePt ?? 8.5;
+       document.getElementById('cfgFootnoteRuleWidthPct').value = c.footnoteRuleWidthPct ?? 35;
+-      document.getElementById('cfgFootnoteRuleAlign').value = c.footnoteRuleAlign || 'right';
+-      document.getElementById('cfgFootnoteMarkStyle').value = c.footnoteMarkStyle || 'superscript';
+-
+-      document.getElementById('cfgSectionNotesMode').value = c.sectionNotesMode || 'margin';
+-      document.getElementById('cfgSectionNoteFontSizePt').value = c.sectionNoteFontSizePt ?? 7.5;
+-      document.getElementById('cfgSectionNoteLength').value = c.sectionNoteLength || 'short';
+-      document.getElementById('cfgInlineTagStyle').value = c.inlineTagStyle || 'bar';
+-      document.getElementById('cfgEdgeTabs').checked = Boolean(c.edgeTabs);
+-      document.getElementById('cfgEdgeTabShade').value = String(c.edgeTabShade ?? 62);
+-
+-      document.getElementById('cfgIncludeToc').checked = c.includeToc !== false;
+-      document.getElementById('cfgIncludeIndex').checked = c.includeIndex !== false;
+-      document.getElementById('cfgTocColumns').value = String(c.tocColumns || 1);
+-      document.getElementById('cfgIndexColumns').value = String(c.indexColumns || 2);
+ 
+       document.getElementById('cfgBookPreset').value = c.bookPreset || 'shut_cm';
++      document.getElementById('cfgColumns').value = String(c.columns || 2);
++      document.getElementById('cfgLineSpacingFactor').value = c.lineSpacingFactor || 1.36;
++      document.getElementById('cfgColumnSepCm').value = c.columnSepCm || 0.65;
++      document.getElementById('cfgCopyPdfToDesktop').checked = c.copyPdfToDesktop !== false;
++      document.getElementById('cfgWindowStyle').checked = c.windowStyle !== false;
++
+       document.getElementById('cfgBookTitle').value = c.bookTitle || '';
+       document.getElementById('cfgAuthor').value = c.author || '';
+       document.getElementById('cfgSubtitle').value = c.subtitle || '';
+-      document.getElementById('cfgCopyPdfToDesktop').checked = c.copyPdfToDesktop !== false;
++      document.getElementById('cfgFontName').value = c.fontName || 'Livorna';
++      document.getElementById('cfgPageSize').value = c.pageSize || 'b5_jis';
++      document.getElementById('cfgFontSize').value = c.fontSize || '12pt';
+       document.getElementById('cfgPrimaryPart').value = c.primaryPart ?? 'חושן משפט';
+-      document.getElementById('cfgHeadingAuthorStyle').value = c.headingAuthorStyle || 'halachic';
+-      document.getElementById('cfgGeminiModel').value = c.geminiModel || 'gemini-3.5-flash-lite';
++      document.getElementById('cfgGeminiModel').value = c.geminiModel || 'gemini-2.5-flash';
+       document.getElementById('cfgGeminiApiKey').value = c.geminiApiKey || '';
+       document.getElementById('cfgStrictPrimaryPart').checked = Boolean(c.strictPrimaryPart);
+       document.getElementById('cfgAutoProofread').checked = Boolean(c.autoProofread);
+-      document.getElementById('cfgStripEditorialNotes').checked = c.stripEditorialNotes !== false;
+-
+-      updateLiveUI();
+-    }
+-
+-    function renderOrnamentHtml(style) {
+-      if (style === 'none') return '';
+-      if (style === 'line') return `<div class="pv-ornament"><span style="display:inline-block;width:62px;height:0.8px;background:#555;vertical-align:middle;"></span></div>`;
+-      if (style === 'stars') return `<div class="pv-ornament">★ &nbsp; ★ &nbsp; ★</div>`;
+-      if (style === 'flourish') return `<div class="pv-ornament">── • ◆ • ──</div>`;
+-      return `<div class="pv-ornament">── ◇ ◆ ◇ ──</div>`;
+-    }
+-
+-    function renderLivePreview() {
+-      const c = collectConfigFromForm();
+-      const sheet = document.getElementById('liveBookSheet');
+-      const specs = document.getElementById('pvSpecsStrip');
+-
+-      const dimsMap = {
+-        b5_jis: { w: 18.2, h: 25.7, label: '18.2×25.7 ס"מ (B5)' },
+-        torah_17x24: { w: 17.0, h: 24.0, label: '17×24 ס"מ' },
+-        a5: { w: 14.8, h: 21.0, label: '14.8×21 ס"מ (A5)' },
+-        a4: { w: 21.0, h: 29.7, label: '21×29.7 ס"מ (A4)' },
+-        custom: { w: c.customPageWidthCm || 18.2, h: c.customPageHeightCm || 25.7, label: `${c.customPageWidthCm}×${c.customPageHeightCm} ס"מ` },
+-      };
+-      const dim = dimsMap[c.pageSize] || dimsMap.b5_jis;
+-      const ratio = dim.w / dim.h;
+-      const sheetH = 420;
+-      const sheetW = Math.round(Math.min(340, Math.max(250, sheetH * ratio)));
+-      sheet.style.width = sheetW + 'px';
+-      sheet.style.height = sheetH + 'px';
+-
+-      const padT = c.customMargins ? Math.round(c.marginTopCm * 10) : 24;
+-      const padB = c.customMargins ? Math.round(c.marginBottomCm * 10) : 22;
+-      const padR = c.customMargins ? Math.round(c.marginInnerCm * 10) : (c.sectionNotesMode === 'margin' ? 32 : 24);
+-      const padL = c.customMargins ? Math.round(c.marginOuterCm * 10) : 22;
+-      sheet.style.padding = `${Math.min(44, Math.max(12, padT))}px ${Math.min(44, Math.max(14, padR))}px ${Math.min(44, Math.max(12, padB))}px ${Math.min(44, Math.max(14, padL))}px`;
+-
+-      sheet.className = 'book-sheet';
+-      if (previewMode === 'body') {
+-        if (c.pageBorderStyle === 'single') sheet.classList.add('book-sheet-border-single');
+-        else if (c.pageBorderStyle === 'double') sheet.classList.add('book-sheet-border-double');
+-      }
+-
+-      const bookTitle = escAttr(c.bookTitle || 'מעט צרי');
+-      const subtitle = escAttr(c.subtitle || 'עיונים וביאורים וברורי דין');
+-      const author = escAttr(c.author || 'שם המחבר');
+-      const pageNumStr = c.pageNumberStyle === 'arabic' ? '12' : c.pageNumberStyle === 'hebrew_gershayim' ? 'י"ב' : 'יב';
+-      const fnMark = c.footnoteGershayim ? "א'" : 'א';
+-      const fnInText = c.footnoteMarkStyle === 'parens' ? `(${fnMark})` : fnMark;
+-
+-      if (previewMode === 'title') {
+-        const tSize = Math.round((c.titleFontSizePt || 36) * 0.62);
+-        const topLbl = c.titleTopLabel ? `<div style="font-size:10px; margin-bottom:6px; color:#333;">${escAttr(c.titleTopLabel)}</div>` : '';
+-        const prefLbl = c.titleAuthorPrefix ? `<div style="font-size:9px; margin-bottom:4px; color:#333;">${escAttr(c.titleAuthorPrefix)}</div>` : '';
+-        let frameStart = '<div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px;">';
+-        let frameEnd = '</div>';
+-        let innerTop = '';
+-        let innerBot = '';
+-        let midOrn = renderOrnamentHtml(c.ornamentStyle);
+-
+-        if (c.titlePageStyle === 'double_frame') {
+-          frameStart = '<div style="flex:1; border:2px solid #222; padding:4px; display:flex;"><div style="flex:1; border:0.7px solid #444; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px;">';
+-          frameEnd = '</div></div>';
+-        } else if (c.titlePageStyle === 'ornate_frame') {
+-          frameStart = '<div style="flex:1; border:2.4px solid #1e1e1e; padding:4px; display:flex;"><div style="flex:1; border:0.8px solid #555; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px;">';
+-          frameEnd = '</div></div>';
+-          innerTop = '<div style="font-size:8px; color:#555; margin-bottom:18px;">──── ◆ ────</div>';
+-          innerBot = '<div style="font-size:8px; color:#555; margin-top:18px;">──── ◆ ────</div>';
+-        } else if (c.titlePageStyle === 'minimal') {
+-          midOrn = '<div style="width:55%; height:0.8px; background:#666; margin:14px auto;"></div>';
+-          innerTop = '<div style="width:55%; height:0.8px; background:#666; margin:0 auto 12px;"></div>';
+-        }
+-
+-        sheet.innerHTML = `${frameStart}
+-          ${innerTop}
+-          ${topLbl}
+-          <div style="font-size:${tSize}px; font-weight:800; line-height:1.15; margin-bottom:8px;">${bookTitle}</div>
+-          <div style="font-size:9.5px; color:#333; margin-bottom:12px;">${subtitle}</div>
+-          ${midOrn}
+-          <div style="margin-top:14px;">
+-            ${prefLbl}
+-            <div style="font-size:11.5px; font-weight:700;">${author}</div>
+-          </div>
+-          ${innerBot}
+-        ${frameEnd}`;
+-      } else {
+-        // BODY PAGE PREVIEW
+-        const numInHead = c.pageNumberPosition === 'header';
+-        let headHtml = '';
+-        if (c.headerStyle === 'classic_rule') {
+-          headHtml = `<div class="pv-running-head">
+-            <span><strong>${bookTitle}</strong> ◆ הלכות אבידה</span>
+-            <span class="pv-head-line"></span>
+-            ${numInHead ? `<strong>${pageNumStr}</strong>` : ''}
+-          </div>`;
+-        } else if (c.headerStyle === 'underline') {
+-          headHtml = `<div class="pv-running-head" style="border-bottom:0.8px solid #333; padding-bottom:3px;">
+-            <span><strong>${bookTitle}</strong> ◆ הלכות אבידה</span>
+-            ${numInHead ? `<strong>${pageNumStr}</strong>` : ''}
+-          </div>`;
+-        } else if (c.headerStyle === 'centered_simple') {
+-          headHtml = `<div class="pv-running-head" style="border-bottom:0.6px solid #555; padding-bottom:3px;">
+-            <span style="min-width:14px;"></span>
+-            <strong>${bookTitle}</strong>
+-            <span style="min-width:14px; text-align:left;">${numInHead ? `<strong>${pageNumStr}</strong>` : ''}</span>
+-          </div>`;
+-        } else if (c.headerStyle === 'minimal') {
+-          headHtml = `<div class="pv-running-head" style="color:#555;">
+-            <span><strong>${bookTitle}</strong> ◆ הלכות אבידה</span>
+-            ${numInHead ? `<strong>${pageNumStr}</strong>` : ''}
+-          </div>`;
+-        } else {
+-          headHtml = numInHead ? `<div class="pv-running-head"><span></span><strong>${pageNumStr}</strong></div>` : '';
+-        }
+-
+-        // Siman title
+-        let simHtml = `<div class="pv-siman" style="font-size:10px;">א'</div>`;
+-        if (c.simanHeaderStyle === 'prefix_siman') {
+-          simHtml = `<div class="pv-siman" style="font-size:10px;">סימן א'</div>`;
+-        } else if (c.simanHeaderStyle === 'decorated') {
+-          simHtml = `<div class="pv-siman" style="font-size:10px;">── ◆ סימן א' ◆ ──</div>`;
+-        } else if (c.simanHeaderStyle === 'boxed') {
+-          simHtml = `<div class="pv-siman"><span style="border:0.8px solid #555; background:#f2f2f2; padding:1px 9px; font-size:9.5px;">סימן א'</span></div>`;
+-        }
+-
+-        // Question box
+-        let qStyleCss = 'font-weight:700;';
+-        if (c.questionBoxStyle === 'regular') qStyleCss = 'font-weight:400;';
+-        else if (c.questionBoxStyle === 'shaded') qStyleCss = 'font-weight:700; background:#efefef; padding:4px 6px; border-radius:2px;';
+-        else if (c.questionBoxStyle === 'framed') qStyleCss = 'font-weight:700; border:0.7px solid #555; padding:4px 6px;';
+-        else if (c.questionBoxStyle === 'side_bar') qStyleCss = 'font-weight:700; border-right:2px solid #333; padding-right:6px;';
+-        if (c.centerLastLine) qStyleCss += ' text-align-last:center;';
+-
+-        const qLbl = c.questionLabel ? `<div style="text-align:center; font-weight:700; font-size:8.5px;">${escAttr(c.questionLabel)}</div>` : '';
+-        const aLbl = c.answerLabel ? `<div class="pv-a-label">${escAttr(c.answerLabel)}</div>` : '';
+-
+-        // Columns & body text
+-        const baseFontPx = Math.max(6.8, (parseFloat(c.fontSize) || 12) * 0.64);
+-        const openerPx = (baseFontPx * (c.openerScale || 1.16)).toFixed(1);
+-        const openerWeight = c.openerBold ? '700' : '400';
+-        const parenPx = (baseFontPx * (c.parenScale || 0.85)).toFixed(1);
+-        const colGapPx = Math.round((c.columnSepCm || 0.65) * 14);
+-        const colRuleCss = (c.columnRuleWidthPt > 0) ? `border-left:${Math.max(0.6, c.columnRuleWidthPt)}px solid rgba(0,0,0,0.32); padding-left:${Math.round(colGapPx / 2)}px;` : '';
+-
+-        const inlineTagHtml = (c.sectionNotesMode === 'inline')
+-          ? (c.inlineTagStyle === 'pill'
+-            ? `<div class="pv-inline-tag"><span style="background:#ebebeb; padding:1px 4px;">מקור הדין בגמרא</span></div>`
+-            : c.inlineTagStyle === 'bold'
+-              ? `<div class="pv-inline-tag">◆ מקור הדין בגמרא</div>`
+-              : `<div class="pv-inline-tag" style="border-right:2px solid #444; padding-right:4px;">מקור הדין בגמרא</div>`)
+-          : '';
+-        const marginNoteHtml = (c.sectionNotesMode === 'margin')
+-          ? `<div class="pv-margin-note">מקור הדין בגמרא</div>`
+-          : '';
+-
+-        const winStyle = c.windowStyle
+-          ? `display:inline-block; font-size:${openerPx}px; font-weight:${openerWeight}; margin-left:3px; line-height:1;`
+-          : `font-size:${openerPx}px; font-weight:${openerWeight}; margin-left:3px;`;
+-
+-        const parCls = c.centerLastLine ? 'pv-par pv-center-last' : 'pv-par';
+-        const parGapPx = Math.round((c.paragraphGapEm || 0.48) * 11);
+-
+-        const col1Html = `
+-          ${inlineTagHtml}
+-          <div class="${parCls}" style="margin-bottom:${parGapPx}px;">
+-            ${marginNoteHtml}
+-            <span style="${winStyle}">הנה</span>
+-            בסוגיא דבבא מציעא <span style="font-size:${parenPx}px;">(דף ל ע"ב)</span> מבואר דמי שמוצא אבידה חייב להשיבה<sup style="font-size:6px;">${fnInText}</sup> ואפילו במקום ביטול תורה יש לדון בזה.
+-          </div>
+-          <div class="${parCls}" style="margin-bottom:${parGapPx}px;">
+-            <span style="${winStyle}">וכתב</span>
+-            הרמב"ם בהלכות גזילה ואבידה דאף בתלמיד חכם יש לחלק בין אבידה מצויה לשאינה מצויה.
+-          </div>`;
+-
+-        const col2Html = `
+-          <div class="${parCls}" style="margin-bottom:${parGapPx}px;">
+-            <span style="${winStyle}">ואולם</span>
+-            בדברי השולחן ערוך <span style="font-size:${parenPx}px;">(חו"מ סי' רסה)</span> משמע דשכר פועל בטל נקבע לפי עסקו ומלאכתו של המשאיל.
+-          </div>
+-          <div class="${parCls}">
+-            <span style="${winStyle}">ולפיכך</span>
+-            בנידון דידן נראה להלכה למעשה דחייב לשלם לו כפועל בטל כמבואר בדברי הפוסקים.
+-          </div>`;
+-
+-        const colsHtml = c.columns === 1
+-          ? `<div class="pv-cols" style="grid-template-columns:1fr; font-size:${baseFontPx.toFixed(1)}px; line-height:${c.lineSpacingFactor};">
+-               <div class="pv-col-text">${col1Html}${col2Html}</div>
+-             </div>`
+-          : `<div class="pv-cols" style="grid-template-columns:1fr 1fr; gap:${colGapPx}px; font-size:${baseFontPx.toFixed(1)}px; line-height:${c.lineSpacingFactor};">
+-               <div class="pv-col-text" style="${colRuleCss}">${col1Html}</div>
+-               <div class="pv-col-text">${col2Html}</div>
+-             </div>`;
+-
+-        // Edge tab
+-        const edgeTabHtml = (c.edgeTabs && c.sectionNotesMode !== 'margin')
+-          ? `<div class="pv-edge-tab" style="background:rgba(0,0,0,${(c.edgeTabShade || 62) / 100});">אבידה<br>ומציאה</div>`
+-          : '';
+-
+-        // Footnote
+-        const fnAlignCss = c.footnoteRuleAlign === 'center' ? 'margin-left:auto; margin-right:auto;' : 'margin-left:auto; margin-right:0;';
+-        const fnPx = Math.max(5.5, (c.footnoteFontSizePt || 8.5) * 0.68).toFixed(1);
+-        const fnMarkFoot = c.footnoteMarkStyle === 'parens' ? `(${fnMark})` : `${fnMark}.`;
+-
+-        // Footer
+-        let footLeft = '';
+-        let footCenter = '';
+-        if (c.pageNumberPosition === 'footer_center') footCenter = `<strong>${pageNumStr}</strong>`;
+-        if (c.pageNumberPosition === 'footer_outer') footLeft = `<strong>${pageNumStr}</strong>`;
+-        if (c.showPageNote && c.pageNote) footCenter += (footCenter ? ' · ' : '') + escAttr(c.pageNote);
+-        if (c.showCopyrightFooter) footCenter += (footCenter ? ' · ' : '') + 'זכויות יוצרים';
+-
+-        const halPx = Math.max(9.5, (c.halachaFontSizePt || 17.5) * 0.65).toFixed(1);
+-
+-        sheet.innerHTML = `
+-          ${edgeTabHtml}
+-          ${headHtml}
+-          <div class="pv-body">
+-            <div class="pv-halacha" style="font-size:${halPx}px;">הלכות אבידה ומציאה</div>
+-            ${simHtml}
+-            ${qLbl}
+-            <div class="pv-q-wrap"><div class="pv-q-box" style="${qStyleCss}">אברך שהשיב אבידה והתבטל מלימודו, האם זכאי לשכר פועל בטל מבעל האבידה?</div></div>
+-            ${aLbl}
+-            ${colsHtml}
+-            ${renderOrnamentHtml(c.ornamentStyle)}
+-            <div class="pv-footnotes">
+-              <div class="pv-fn-rule" style="width:${c.footnoteRuleWidthPct || 35}%; ${fnAlignCss}"></div>
+-              <div class="pv-fn-text" style="font-size:${fnPx}px;"><strong>${fnMarkFoot}</strong> ועיין בשו"ע חו"מ סי' רס"ה סעיף א' ובסמ"ע שם.</div>
+-            </div>
+-          </div>
+-          <div class="pv-footer">
+-            <span></span>
+-            <span>${footCenter}</span>
+-            <span>${footLeft}</span>
+-          </div>`;
+-      }
+-
+-      specs.innerHTML = `
+-        <span><strong>עמוד:</strong> ${dim.label}</span>
+-        <span><strong>טורים:</strong> ${c.columns}</span>
+-        <span><strong>גופן:</strong> ${escAttr(c.fontName)} ${escAttr(c.fontSize)}</span>
+-        <span><strong>שורות:</strong> ${c.lineSpacingFactor}</span>
+-      `;
+-    }
+-
+-    function updatePersonalMatchStatus() {
+-      const personal = (state.profiles || []).find(p => p.id === 'personal_meat_tzori');
+-      const badge = document.getElementById('personalMatchBadge');
+-      const current = collectConfigFromForm();
+-      if (personal && personal.style && stylesEqual(current, personal.style)) {
+-        badge.className = 'badge-match';
+-        badge.textContent = 'פעיל כעת ✓';
+-      } else {
+-        badge.className = 'badge-diff';
+-        badge.textContent = 'מותאם אישית (לחץ לשחזור)';
+-      }
+-
+-      document.querySelectorAll('.profile-card').forEach(card => {
+-        const p = (state.profiles || []).find(x => x.id === card.dataset.pid);
+-        const isMatch = p && p.style && stylesEqual(current, p.style);
+-        card.classList.toggle('active-profile', Boolean(isMatch));
+-      });
+-    }
+-
+-    function updateLiveUI() {
+-      syncConditionalFields();
+-      updateRangeBadges();
+-      renderLivePreview();
+-      updatePersonalMatchStatus();
+-    }
+-
+-    function renderProfilesGrid() {
+-      const grid = document.getElementById('profilesGrid');
+-      grid.innerHTML = '';
+-      for (const p of (state.profiles || [])) {
+-        const card = document.createElement('div');
+-        card.className = 'profile-card' + (p.isPersonal ? ' personal-card' : '');
+-        card.dataset.pid = p.id;
+-        card.innerHTML = `
+-          ${!p.locked ? `<button type="button" class="profile-del-btn" title="מחק פרופיל" data-delprof="${escAttr(p.id)}">×</button>` : ''}
+-          <div class="profile-card-name">${p.isPersonal ? '★ ' : ''}${escAttr(p.name)}</div>
+-          <div class="profile-card-desc">${escAttr(p.description || '')}</div>
+-        `;
+-        card.addEventListener('click', (e) => {
+-          if (e.target.closest('[data-delprof]')) return;
+-          const next = { ...collectConfigFromForm(), ...(p.style || {}) };
+-          applyFormFromConfig(next);
+-          showToast('הוחל סגנון: ' + p.name + ' (לחץ "שמור הגדרות" לשמירה)');
+-        });
+-        grid.appendChild(card);
+-      }
+-
+-      grid.querySelectorAll('[data-delprof]').forEach(btn => {
+-        btn.addEventListener('click', async (e) => {
+-          e.stopPropagation();
+-          if (!confirm('למחוק את פרופיל העיצוב הזה?')) return;
+-          const r = await fetch('/api/profiles/delete', {
+-            method: 'POST',
+-            headers: { 'Content-Type': 'application/json' },
+-            body: JSON.stringify({ id: btn.dataset.delprof }),
+-          });
+-          const d = await r.json();
+-          if (d.ok) {
+-            state.profiles = d.profiles;
+-            renderProfilesGrid();
+-            updatePersonalMatchStatus();
+-            showToast('הפרופיל נמחק.');
+-          } else {
+-            alert(d.error || 'שגיאה במחיקה');
+-          }
+-        });
+-      });
+-      updatePersonalMatchStatus();
+-    }
+-
+-    // Apply personal profile buttons
+-    document.getElementById('btnApplyPersonalStyle').addEventListener('click', async () => {
+-      const personal = (state.profiles || []).find(p => p.id === 'personal_meat_tzori');
+-      if (!personal) return;
+-      const next = { ...collectConfigFromForm(), ...(personal.style || {}) };
+-      applyFormFromConfig(next);
+-      await saveConfigFromForm();
+-      showToast('★ הוחלו ונשמרו הגדרות העיצוב האישיות שלך (מעט צרי)!');
+-    });
+-
+-    document.getElementById('btnApplyPersonalFull').addEventListener('click', async () => {
+-      const personal = (state.profiles || []).find(p => p.id === 'personal_meat_tzori');
+-      if (!personal) return;
+-      const next = { ...collectConfigFromForm(), ...(personal.bookInfo || {}), ...(personal.style || {}) };
+-      applyFormFromConfig(next);
+-      await saveConfigFromForm();
+-      showToast('★ שוחזרו ונשמרו כל הגדרות העיצוב ופרטי השער של "מעט צרי"!');
+-    });
+-
+-    // Save custom profile modal
+-    const saveModal = document.getElementById('saveProfileModal');
+-    document.getElementById('btnOpenSaveProfile').addEventListener('click', () => {
+-      document.getElementById('newProfileName').value = '';
+-      document.getElementById('newProfileDesc').value = '';
+-      saveModal.classList.add('open');
+-      document.getElementById('newProfileName').focus();
+-    });
+-    document.getElementById('btnCancelSaveProfile').addEventListener('click', () => saveModal.classList.remove('open'));
+-    saveModal.addEventListener('click', (e) => { if (e.target === saveModal) saveModal.classList.remove('open'); });
+-    document.getElementById('btnConfirmSaveProfile').addEventListener('click', async () => {
+-      const name = document.getElementById('newProfileName').value.trim();
+-      if (!name) { alert('נא להזין שם לפרופיל.'); return; }
+-      const desc = document.getElementById('newProfileDesc').value.trim();
+-      const style = extractStyleOnly(collectConfigFromForm());
+-      const r = await fetch('/api/profiles/save', {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({ name, description: desc, style }),
+-      });
+-      const d = await r.json();
+-      if (d.ok) {
+-        state.profiles = d.profiles;
+-        saveModal.classList.remove('open');
+-        renderProfilesGrid();
+-        showToast('פרופיל "' + name + '" נשמר בהצלחה ✓');
+-      } else {
+-        alert(d.error || 'שגיאה בשמירת הפרופיל');
+-      }
+-    });
+-
+-    // Wire live preview updates to all design/book inputs
+-    document.querySelectorAll('#tab-design input, #tab-design select, #cfgBookTitle, #cfgSubtitle, #cfgAuthor').forEach(el => {
+-      el.addEventListener('input', updateLiveUI);
+-      el.addEventListener('change', updateLiveUI);
+-    });
+-
+-    // Auto-switch preview to Title Page when editing title page text fields
+-    ['cfgTitleTopLabel', 'cfgTitleAuthorPrefix', 'cfgTitleFontSizePt'].forEach(id => {
+-      const el = document.getElementById(id);
+-      if (el) el.addEventListener('focus', () => setPreviewMode('title'));
+-    });
+-
+-    document.getElementById('cfgBookPreset').addEventListener('change', (e) => {
+-      const val = e.target.value;
+-      const hint = document.getElementById('presetHint');
+-      if (val === 'chidushim_shas') {
+-        document.getElementById('cfgPrimaryPart').value = '';
+-        document.getElementById('cfgStrictPrimaryPart').checked = false;
+-        hint.textContent = 'מתכונת חידושי תורה על הש"ס: סיווג לפי מסכתות ודפים. (אפשר גם לבחור פרופיל עיצוב "חידושי ש"ס" בלשונית העיצוב)';
+-      } else if (val === 'shut_cm') {
+-        document.getElementById('cfgPrimaryPart').value = 'חושן משפט';
+-        document.getElementById('cfgStrictPrimaryPart').checked = true;
+-        hint.textContent = 'מתכונת שאלות ותשובות: סיווג לפי חלקי השולחן ערוך והלכות.';
+-      } else {
+-        hint.textContent = 'התאמה אישית חופשית: שנה כל הגדרה ולחץ על "שמור הגדרות".';
+-      }
+-    });
+-
+-    function renderAll() {
+-      const c = state.config || {};
+-      const cp = c.copyrightText || '<מוסתר — טקסט זכויות ברירת המחדל של build.js:82>';
+-      document.getElementById('footerCopyright').textContent = cp;
+       document.getElementById('filesCount').textContent = state.files.length;
+ 
+-      applyFormFromConfig(c);
+-      renderProfilesGrid();
+-      renderQaPanel();
+-
+-      // Fonts table
+       const fontsBody = document.getElementById('fontsTableBody');
+       fontsBody.innerHTML = '';
+       for (const fn of (state.fonts || [])) {
+@@ -2393,27 +727,20 @@
+           <td><strong>${escAttr(fn.name)}</strong></td>
+           <td>${fn.sizeKb} ק"ב</td>
+           <td style="display:flex; gap:6px; flex-wrap:wrap;">
+-            <button class="btn-outline btn-sm" data-usefont="${escAttr(baseFont)}">החל כגופן ראשי</button>
+-            <button class="btn-soft btn-sm" data-useheadfont="${escAttr(baseFont)}">החל לכותרות</button>
++            <button class="btn-outline" style="padding:6px 10px; font-size:12px;" data-usefont="${escAttr(baseFont)}">החל גופן</button>
+             <button class="btn-danger" data-delfont="${escAttr(fn.name)}">מחק</button>
+           </td>
+         `;
+         fontsBody.appendChild(tr);
+       }
++
+       fontsBody.querySelectorAll('[data-usefont]').forEach(b => {
+         b.addEventListener('click', () => {
+           document.getElementById('cfgFontName').value = b.dataset.usefont;
+-          updateLiveUI();
+-          showToast('גופן ראשי עודכן ל: ' + b.dataset.usefont + ' (לחץ שמור הגדרות)');
++          alert('שם הגופן עודכן בשדה ההגדרות ל: ' + b.dataset.usefont + '. לחץ על "שמור הגדרות" בסוף העמוד כדי לשמור.');
+         });
+       });
+-      fontsBody.querySelectorAll('[data-useheadfont]').forEach(b => {
+-        b.addEventListener('click', () => {
+-          document.getElementById('cfgHeadingFontName').value = b.dataset.useheadfont;
+-          updateLiveUI();
+-          showToast('גופן כותרות עודכן ל: ' + b.dataset.useheadfont + ' (לחץ שמור הגדרות)');
+-        });
+-      });
++
+       fontsBody.querySelectorAll('[data-delfont]').forEach(b => {
+         b.addEventListener('click', async () => {
+           await fetch('/api/delete-font', {
+@@ -2425,7 +752,6 @@
+         });
+       });
+ 
+-      // Files table
+       const filesBody = document.getElementById('filesTableBody');
+       filesBody.innerHTML = '';
+       for (const f of state.files) {
+@@ -2434,12 +760,13 @@
+         tr.innerHTML = `
+           <td><strong>${escAttr(f.name)}</strong></td>
+           <td>${f.sizeKb} ק"ב</td>
+-          <td>${escAttr(m.docType === "haskama" ? "הסכמה (טור אחד)" : m.docType === "hakdama" ? "הקדמה (טור אחד)" : m.docType === "maamar" ? "מאמר (טור אחד)" : (m.halacha || "—"))}</td>
++          <td>${escAttr(m.halacha || '—')}</td>
+           <td>${escAttr(m.tocTitle || '—')}</td>
+           <td><button class="btn-danger" data-del="${escAttr(f.name)}">מחק</button></td>
+         `;
+         filesBody.appendChild(tr);
+       }
++
+       filesBody.querySelectorAll('[data-del]').forEach(b => {
+         b.addEventListener('click', async () => {
+           await fetch('/api/delete-file', {
+@@ -2451,23 +778,13 @@
+         });
+       });
+ 
+-      // Plan table
+       const planBody = document.getElementById('planTableBody');
+       planBody.innerHTML = '';
+       for (const f of state.files) {
+-        const m = state.plan[f.name] || { docType: 'shut', part: 'חושן משפט', halacha: '', saSiman: 999, tocTitle: '' };
+-        const dt = m.docType || (f.name.includes('הסכמ') ? 'haskama' : (f.name.includes('הקדמ') ? 'hakdama' : (f.name.includes('מאמר') ? 'maamar' : 'shut')));
++        const m = state.plan[f.name] || { part: 'חושן משפט', halacha: '', saSiman: 999, tocTitle: '' };
+         const tr = document.createElement('tr');
+         tr.innerHTML = `
+           <td>${escAttr(f.name)}</td>
+-          <td>
+-            <select style="padding:6px 8px; border:1px solid #d4ddd8; border-radius:7px; font-size:13px;" data-f="${escAttr(f.name)}" data-k="docType">
+-              <option value="shut"${dt==='shut'?' selected':''}>שו"ת</option>
+-              <option value="haskama"${dt==='haskama'?' selected':''}>הסכמה</option>
+-              <option value="hakdama"${dt==='hakdama'?' selected':''}>הקדמה</option>
+-              <option value="maamar"${dt==='maamar'?' selected':''}>מאמר</option>
+-            </select>
+-          </td>
+           <td><input data-f="${escAttr(f.name)}" data-k="part" value="${escAttr(m.part || '')}" /></td>
+           <td><input data-f="${escAttr(f.name)}" data-k="halacha" value="${escAttr(m.halacha || '')}" /></td>
+           <td><input style="width:70px" type="number" data-f="${escAttr(f.name)}" data-k="saSiman" value="${m.saSiman ?? 999}" /></td>
+@@ -2498,21 +815,7 @@
+       document.querySelectorAll('button').forEach(b => b.disabled = false);
+     });
+ 
+-    async function saveConfigFromForm() {
+-      const nextCfg = collectConfigFromForm();
+-      await fetch('/api/config', {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify(nextCfg),
+-      });
+-      state.config = nextCfg;
+-      updatePersonalMatchStatus();
+-      return nextCfg;
+-    }
+-
+-    async function triggerBuild(opts = {}) {
+-      try { await saveConfigFromForm(); } catch (_) {}
+-      switchMainTab('build');
++    function triggerBuild(opts = {}) {
+       document.querySelectorAll('button').forEach(b => {
+         if (b.id !== 'btnCloseOverlay') b.disabled = true;
+       });
+@@ -2523,7 +826,6 @@
+       const params = new URLSearchParams();
+       if (opts.reclassify) params.set('reclassify', '1');
+       if (opts.reproofread) params.set('reproofread', '1');
+-      if (opts.renotes) params.set('renotes', '1');
+       params.set('autoOpen', opts.autoOpen === false ? '0' : '1');
+ 
+       let finished = false;
+@@ -2535,15 +837,17 @@
+         setBuildOverlay(false);
+         document.querySelectorAll('button').forEach(b => b.disabled = false);
+         statusPill.textContent = statusText;
+-        try { await refreshState(); } catch (_) {}
++        try {
++          await refreshState();
++        } catch (_) {}
+       };
+ 
+       const es = new EventSource('/api/build?' + params.toString());
+       activeBuildEs = es;
+ 
++      // גיבוי אוטומטי: בודק כל 2.5 שניות מול השרת אם העימוד הסתיים
+       let sawRunning = false;
+       let pollTicks = 0;
+-      let sseClosedFallback = false;
+       activeBuildPoll = setInterval(async () => {
+         pollTicks++;
+         try {
+@@ -2551,17 +855,8 @@
+           const st = await r.json();
+           if (st.isBuilding) {
+             sawRunning = true;
+-            if (sseClosedFallback && typeof st.lastBuildLog === 'string' && st.lastBuildLog.length > 0) {
+-              logBox.textContent = st.lastBuildLog;
+-              logBox.scrollTop = logBox.scrollHeight;
+-            }
+           } else if (sawRunning || pollTicks >= 3) {
+-            if (typeof st.lastBuildLog === 'string' && st.lastBuildLog.length > logBox.textContent.length) {
+-              logBox.textContent = st.lastBuildLog;
+-              logBox.scrollTop = logBox.scrollHeight;
+-            }
+-            const ok = (st.lastBuildCode === 0 || st.lastBuildCode === null) && st.pdfExists;
+-            await finishBuild(ok ? 'הושלם בהצלחה' : 'הופסק / שגיאה');
++            await finishBuild(st.pdfExists ? 'הושלם בהצלחה' : 'הסתיים');
+           }
+         } catch (_) {}
+       }, 2500);
+@@ -2578,20 +873,10 @@
+         try {
+           const r = await fetch('/api/state', { cache: 'no-store' });
+           const st = await r.json();
+-          if (st.isBuilding) {
+-            // הבנייה עדיין רצה ברקע בשרת — סוגרים רק את SSE וממשיכים לעדכן דרך polling
+-            sseClosedFallback = true;
+-            try { es.close(); } catch (_) {}
+-            activeBuildEs = null;
++          if (!st.isBuilding) {
++            await finishBuild(st.pdfExists ? 'הושלם בהצלחה' : 'הופסק');
+             return;
+           }
+-          if (typeof st.lastBuildLog === 'string' && st.lastBuildLog.length > logBox.textContent.length) {
+-            logBox.textContent = st.lastBuildLog;
+-            logBox.scrollTop = logBox.scrollHeight;
+-          }
+-          const ok = (st.lastBuildCode === 0) && st.pdfExists;
+-          await finishBuild(ok ? 'הושלם בהצלחה' : 'הופסק');
+-          return;
+         } catch (_) {}
+         await finishBuild('הופסק');
+       };
+@@ -2600,7 +885,10 @@
+     async function uploadFileList(fileList) {
+       const arr = Array.from(fileList || []);
+       const fb = document.getElementById('uploadFeedback');
+-      if (!arr.length) { if (fb) fb.textContent = 'לא נבחרו קבצים.'; return; }
++      if (!arr.length) {
++        if (fb) fb.textContent = 'לא נבחרו קבצים.';
++        return;
++      }
+       const payload = [];
+       for (const file of arr) {
+         if (!file || !file.name || !file.name.toLowerCase().endsWith('.docx') || file.name.startsWith('~$')) continue;
+@@ -2610,7 +898,10 @@
+         for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+         payload.push({ name: file.name, base64: btoa(bin) });
+       }
+-      if (!payload.length) { if (fb) fb.textContent = 'לא נמצאו קובצי .docx בבחירה.'; return; }
++      if (!payload.length) {
++        if (fb) fb.textContent = 'לא נמצאו קובצי .docx בבחירה.';
++        return;
++      }
+       if (fb) fb.textContent = 'מעלה ' + payload.length + ' קבצים...';
+       const resp = await fetch('/api/upload', {
+         method: 'POST',
+@@ -2619,7 +910,9 @@
+       });
+       const resData = await resp.json().catch(() => ({}));
+       await refreshState();
+-      if (fb) fb.textContent = resData.ok ? ('הועלו ' + (resData.added ? resData.added.length : payload.length) + ' קבצים') : 'שגיאה בהעלאה';
++      if (fb) {
++        fb.textContent = resData.ok ? ('הועלו ' + (resData.added ? resData.added.length : payload.length) + ' קבצים') : 'שגיאה בהעלאה';
++      }
+     }
+ 
+     document.getElementById('btnToggleAdvancedBuild').addEventListener('click', () => {
+@@ -2629,10 +922,8 @@
+ 
+     document.getElementById('btnBuildNow').addEventListener('click', () => triggerBuild({ autoOpen: true }));
+     document.getElementById('btnRunStandard').addEventListener('click', () => triggerBuild({ autoOpen: true }));
+-    document.getElementById('btnBuildFromDesign').addEventListener('click', () => triggerBuild({ autoOpen: true }));
+     document.getElementById('btnRunReclassify').addEventListener('click', () => triggerBuild({ reclassify: true, autoOpen: true }));
+     document.getElementById('btnRunReproofread').addEventListener('click', () => triggerBuild({ reproofread: true, autoOpen: true }));
+-    document.getElementById('btnRunRenotes').addEventListener('click', () => triggerBuild({ renotes: true, autoOpen: true }));
+     document.getElementById('btnClearLog').addEventListener('click', () => { logBox.textContent = ''; });
+ 
+     document.getElementById('btnRevealPdf').addEventListener('click', async () => {
+@@ -2671,12 +962,15 @@
+     async function collectDroppedFiles(dataTransfer) {
+       const items = dataTransfer.items ? Array.from(dataTransfer.items) : [];
+       const collected = [];
++
+       async function traverseEntry(entry) {
+         if (!entry) return;
+         if (entry.isFile) {
+           await new Promise((resolve) => {
+             entry.file((f) => {
+-              if (f && f.name.toLowerCase().endsWith('.docx') && !f.name.startsWith('~$')) collected.push(f);
++              if (f && f.name.toLowerCase().endsWith('.docx') && !f.name.startsWith('~$')) {
++                collected.push(f);
++              }
+               resolve();
+             }, () => resolve());
+           });
+@@ -2688,21 +982,31 @@
+             if (!batch || !batch.length) break;
+             entries = entries.concat(batch);
+           }
+-          for (const child of entries) await traverseEntry(child);
++          for (const child of entries) {
++            await traverseEntry(child);
++          }
+         }
+       }
+-      const entries = items.map(it => (typeof it.webkitGetAsEntry === 'function' ? it.webkitGetAsEntry() : null)).filter(Boolean);
++
++      const entries = items
++        .map(it => (typeof it.webkitGetAsEntry === 'function' ? it.webkitGetAsEntry() : null))
++        .filter(Boolean);
++
+       if (entries.length) {
+         for (const ent of entries) await traverseEntry(ent);
+         return collected;
+       }
+-      return Array.from(dataTransfer.files || []).filter(f => f.name.toLowerCase().endsWith('.docx') && !f.name.startsWith('~$'));
++
++      return Array.from(dataTransfer.files || []).filter(
++        f => f.name.toLowerCase().endsWith('.docx') && !f.name.startsWith('~$')
++      );
+     }
+ 
+     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+     dropZone.addEventListener('drop', async (e) => {
+-      e.preventDefault(); e.stopPropagation();
++      e.preventDefault();
++      e.stopPropagation();
+       dropZone.classList.remove('dragover');
+       const dropped = await collectDroppedFiles(e.dataTransfer);
+       await uploadFileList(dropped);
+@@ -2725,7 +1029,6 @@
+         body: JSON.stringify({ files: payload }),
+       });
+       await refreshState();
+-      showToast('הגופנים הועלו בהצלחה ✓');
+     }
+ 
+     const fontPicker = document.getElementById('fontPicker');
+@@ -2745,20 +1048,47 @@
+     document.querySelectorAll('[data-quickfont]').forEach(btn => {
+       btn.addEventListener('click', () => {
+         document.getElementById('cfgFontName').value = btn.dataset.quickfont;
+-        updateLiveUI();
+-        showToast('הגופן עודכן ל: ' + btn.dataset.quickfont + ' (לחץ שמור הגדרות)');
++        alert('שם הגופן עודכן בשדה ההגדרות ל: ' + btn.dataset.quickfont + '. לחץ על "שמור הגדרות" בסוף העמוד כדי לשמור.');
+       });
+     });
+ 
+-    async function onSaveClick() {
+-      await saveConfigFromForm();
+-      showToast('ההגדרות נשמרו בהצלחה ✓');
+-    }
+-    document.getElementById('btnSaveConfig').addEventListener('click', onSaveClick);
+-    document.getElementById('btnSaveDesign').addEventListener('click', onSaveClick);
++    document.getElementById('btnSaveConfig').addEventListener('click', async () => {
++      const nextCfg = {
++        ...state.config,
++        footnoteNumbering: document.getElementById('cfgFootnoteNumbering').value,
++        footnoteGershayim: document.getElementById('cfgFootnoteGershayim').value === 'true',
++        footnoteFontSizePt: parseFloat(document.getElementById('cfgFootnoteFontSizePt').value) || 8.5,
++        footnoteRuleWidthPct: parseFloat(document.getElementById('cfgFootnoteRuleWidthPct').value) || 35,
++        bookPreset: document.getElementById('cfgBookPreset').value,
++        columns: Number(document.getElementById('cfgColumns').value) || 2,
++        lineSpacingFactor: parseFloat(document.getElementById('cfgLineSpacingFactor').value) || 1.36,
++        columnSepCm: parseFloat(document.getElementById('cfgColumnSepCm').value) || 0.65,
++        copyPdfToDesktop: document.getElementById('cfgCopyPdfToDesktop').checked,
++        windowStyle: document.getElementById('cfgWindowStyle').checked,
++        bookTitle: document.getElementById('cfgBookTitle').value.trim(),
++        author: document.getElementById('cfgAuthor').value.trim(),
++        subtitle: document.getElementById('cfgSubtitle').value.trim(),
++        fontName: document.getElementById('cfgFontName').value.trim() || 'Livorna',
++        pageSize: document.getElementById('cfgPageSize').value || 'b5_jis',
++        fontSize: document.getElementById('cfgFontSize').value.trim() || '12pt',
++        primaryPart: document.getElementById('cfgPrimaryPart').value,
++        geminiModel: document.getElementById('cfgGeminiModel').value.trim() || 'gemini-2.5-flash',
++        geminiApiKey: document.getElementById('cfgGeminiApiKey').value.trim(),
++        strictPrimaryPart: document.getElementById('cfgStrictPrimaryPart').checked,
++        autoProofread: document.getElementById('cfgAutoProofread').checked,
++      };
++      await fetch('/api/config', {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify(nextCfg),
++      });
++      state.config = nextCfg;
++      renderAll();
++      alert('ההגדרות נשמרו בהצלחה.');
++    });
+ 
+     document.getElementById('btnSavePlan').addEventListener('click', async () => {
+-      const inputs = document.querySelectorAll('#planTableBody input, #planTableBody select');
++      const inputs = document.querySelectorAll('#planTableBody input');
+       for (const inp of inputs) {
+         const f = inp.dataset.f;
+         const k = inp.dataset.k;
+@@ -2770,176 +1100,7 @@
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify(state.plan),
+       });
+-      showToast('שינויי הסיווג נשמרו בהצלחה ✓');
+-    });
+-
+-    function parseHebrewOrArabicPage(raw) {
+-      const s = String(raw || '').trim();
+-      if (!s) return 0;
+-      if (/^\d+$/.test(s)) return parseInt(s, 10);
+-      const map = {
+-        'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,
+-        'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,
+-        'ק':100,'ר':200,'ש':300,'ת':400
+-      };
+-      let total = 0;
+-      for (const ch of s) {
+-        if (map[ch]) total += map[ch];
+-      }
+-      return total;
+-    }
+-
+-    function loadPdfInViewer(pageNum) {
+-      const frame = document.getElementById('pdfViewerFrame');
+-      if (!frame || !state.pdfExists) return;
+-      const p = Math.max(1, Number(pageNum) || 1);
+-      pdfViewerLoaded = true;
+-      frame.src = `/api/pdf?t=${Date.now()}#page=${p}`;
+-    }
+-
+-    function renderQaPanel() {
+-      const r = state.qaReport;
+-      const kpiGrid = document.getElementById('qaKpiGrid');
+-      const listEl = document.getElementById('qaFindingsList');
+-      const pill = document.getElementById('qaOverallPill');
+-      const tabBadge = document.getElementById('qaTabBadge');
+-      if (!kpiGrid || !listEl) return;
+-
+-      if (!r) {
+-        pill.textContent = 'טרם הופק דוח — לחץ "בנה ספר"';
+-        tabBadge.style.display = 'none';
+-        kpiGrid.innerHTML = '';
+-        listEl.innerHTML = '<div class="hint">דוח ביקורת העימוד יופק אוטומטית מיד בסיום הבנייה הבאה.</div>';
+-        return;
+-      }
+-
+-      const missingCnt = (r.missingGlyphs || []).length + (r.corruptMetadataCount || 0);
+-      const shamCnt = (r.shamAlerts || []).length;
+-      const overCnt = (r.overfullBoxes || []).length;
+-      const parenCnt = (r.unbalancedParens || []).length;
+-      const warnTotal = shamCnt + overCnt + parenCnt;
+-
+-      if (missingCnt > 0) {
+-        pill.textContent = `נמצאו ${missingCnt} תקלות קריטיות`;
+-        pill.style.background = '#fde6e4'; pill.style.color = '#a9281e';
+-        tabBadge.style.display = 'inline-block'; tabBadge.className = 'tab-badge err'; tabBadge.textContent = missingCnt;
+-      } else if (warnTotal > 0) {
+-        pill.textContent = `עימוד תקין · ${warnTotal} הערות לבדיקה`;
+-        pill.style.background = '#fff1d6'; pill.style.color = '#8a5a0a';
+-        tabBadge.style.display = 'inline-block'; tabBadge.className = 'tab-badge warn'; tabBadge.textContent = warnTotal;
+-      } else {
+-        pill.textContent = 'עימוד נקי ומושלם ✓';
+-        pill.style.background = '#dff2e8'; pill.style.color = '#11583c';
+-        tabBadge.style.display = 'inline-block'; tabBadge.className = 'tab-badge'; tabBadge.textContent = '✓';
+-      }
+-
+-      const cons = r.conservation || {};
+-      kpiGrid.innerHTML = `
+-        <div class="qa-kpi">
+-          <div class="qa-kpi-val">${r.totalPages || 0}</div>
+-          <div class="qa-kpi-lbl">עמודים (${r.totalSimanim || 0} סימנים)</div>
+-        </div>
+-        <div class="qa-kpi kpi-ok">
+-          <div class="qa-kpi-val">${cons.renderedFootnotes ?? 0}</div>
+-          <div class="qa-kpi-lbl">הערות שוליים שמורות (${cons.renderedParagraphs ?? 0} פסקאות)</div>
+-        </div>
+-        <div class="qa-kpi ${missingCnt > 0 ? 'kpi-err' : 'kpi-ok'}">
+-          <div class="qa-kpi-val">${missingCnt}</div>
+-          <div class="qa-kpi-lbl">תווים חסרים / ריבועי Tofu</div>
+-        </div>
+-        <div class="qa-kpi ${shamCnt > 0 ? 'kpi-warn' : 'kpi-ok'}">
+-          <div class="qa-kpi-val">${shamCnt}</div>
+-          <div class="qa-kpi-lbl">התראות "שם" במעבר עמוד</div>
+-        </div>
+-        <div class="qa-kpi ${overCnt > 0 ? 'kpi-warn' : 'kpi-ok'}">
+-          <div class="qa-kpi-val">${overCnt}</div>
+-          <div class="qa-kpi-lbl">גלישות שורה (&gt;2.5pt)</div>
+-        </div>
+-        <div class="qa-kpi ${parenCnt > 0 ? 'kpi-warn' : 'kpi-ok'}">
+-          <div class="qa-kpi-val">${parenCnt}</div>
+-          <div class="qa-kpi-lbl">סוגריים לא מאוזנים במקור</div>
+-        </div>
+-      `;
+-
+-      const items = [];
+-      for (const m of (r.missingGlyphs || [])) {
+-        items.push({ cat: 'missing', sev: 'err', page: m.page, title: `תו חסר בגופן (Tofu □) — עמוד ${m.page}`, sub: m.detail });
+-      }
+-      for (const s of (r.shamAlerts || [])) {
+-        items.push({
+-          cat: 'sham', sev: 'warn', page: s.page,
+-          title: `הפניית "שם" בראש עמוד חדש (סימן ${s.simanGem}, עמ' ${s.page} לעומת הערה קודמת בעמ' ${s.prevPage})`,
+-          sub: `הערה נוכחית: "${s.fnText}" · הערה קודמת: "${s.prevFnText}"`
+-        });
+-      }
+-      for (const o of (r.overfullBoxes || [])) {
+-        items.push({ cat: 'overfull', sev: 'warn', page: o.page, title: `גלישת שורה (${o.overflowPt}pt) — עמוד ${o.page}`, sub: o.snippet || 'שורה שחרגה מרוחב הטור' });
+-      }
+-      for (const p of (r.unbalancedParens || [])) {
+-        items.push({ cat: 'parens', sev: 'warn', page: 0, title: `סוגריים לא מאוזנים בקובץ ${p.file} (${p.opens} פותחים / ${p.closes} סוגרים)`, sub: p.snippet });
+-      }
+-      if (r.strippedPua > 0) {
+-        items.push({ cat: 'missing', sev: 'info', page: 0, title: `נוקו אוטומטית ${r.strippedPua} תווי זבל נסתרים (PUA / U+E000)`, sub: (r.strippedPuaFiles || []).map(x => `${x.file} (${x.count})`).join(', ') });
+-      }
+-      for (const sp of (r.sparseLinesSample || [])) {
+-        items.push({ cat: 'sparse', sev: 'info', page: sp.page, title: `שורה דלילה (Badness 10000) — עמוד ${sp.page}`, sub: sp.snippet });
+-      }
+-
+-      const filtered = qaActiveFilter === 'all' ? items : items.filter(it => it.cat === qaActiveFilter);
+-      if (filtered.length === 0) {
+-        listEl.innerHTML = `<div class="hint" style="background:#eef8f2; border-color:#b8dfc8; color:#11583c;">אין ממצאים בקטגוריה זו — הכל נקי ותקין ✓</div>`;
+-        return;
+-      }
+-
+-      listEl.innerHTML = '';
+-      for (const it of filtered) {
+-        const div = document.createElement('div');
+-        div.className = `qa-item sev-${it.sev}`;
+-        div.innerHTML = `
+-          <div>
+-            <div class="qa-item-title">${escAttr(it.title)}</div>
+-            <div class="qa-item-sub">${escAttr(it.sub)}</div>
+-          </div>
+-          ${it.page > 0 ? `<button type="button" class="btn-outline btn-sm" style="flex-shrink:0;" data-jump="${it.page}">עמ' ${it.page} ↗</button>` : ''}
+-        `;
+-        listEl.appendChild(div);
+-      }
+-
+-      listEl.querySelectorAll('[data-jump]').forEach(btn => {
+-        btn.addEventListener('click', () => {
+-          const p = Number(btn.dataset.jump) || 1;
+-          document.getElementById('pdfJumpInput').value = String(p);
+-          loadPdfInViewer(p);
+-          showToast('קופץ לעמוד ' + p + ' בתצוגת ה-PDF');
+-        });
+-      });
+-    }
+-
+-    document.querySelectorAll('#qaFilterBar .qa-filter-btn').forEach(btn => {
+-      btn.addEventListener('click', () => {
+-        qaActiveFilter = btn.dataset.qaf;
+-        document.querySelectorAll('#qaFilterBar .qa-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+-        renderQaPanel();
+-      });
+-    });
+-
+-    document.getElementById('btnPdfJump').addEventListener('click', () => {
+-      const p = parseHebrewOrArabicPage(document.getElementById('pdfJumpInput').value);
+-      if (!p) { showToast('נא להזין מספר עמוד או אותיות גימטריה'); return; }
+-      loadPdfInViewer(p);
+-    });
+-    document.getElementById('pdfJumpInput').addEventListener('keydown', (e) => {
+-      if (e.key === 'Enter') document.getElementById('btnPdfJump').click();
+-    });
+-    document.getElementById('btnRefreshQaPdf').addEventListener('click', async () => {
+-      await refreshState();
+-      if (state.pdfExists) loadPdfInViewer(1);
+-      showToast('דוח ה-QA ותצוגת ה-PDF רועננו ✓');
+-    });
+-    document.getElementById('btnOpenPdfFromQa').addEventListener('click', async () => {
+-      const r = await fetch('/api/open-pdf', { method: 'POST' });
+-      const data = await r.json();
+-      if (!data.ok) alert(data.error);
++      alert('שינויי הסיווג נשמרו בהצלחה.');
+     });
+ 
+     refreshState();

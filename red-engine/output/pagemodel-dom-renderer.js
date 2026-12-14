@@ -486,6 +486,12 @@ function renderModelDecoration(d, doc, diags) {
         const cx = v.cx - d.x, cy = v.cy - d.y, r = v.r;
         e.setAttribute('points', `${px2(cx)},${px2(cy - r)} ${px2(cx + r)},${px2(cy)} ${px2(cx)},${px2(cy + r)} ${px2(cx - r)},${px2(cy)}`);
         e.setAttribute('fill', rgb(v.color));
+      } else if (v.t === 'poly' && Array.isArray(v.pts) && v.pts.length >= 3) {
+        // **TorahTypeset 2.0.0RED:** מצולע כללי (מעוין גבוה, כוכב, נקודה) — אותן נקודות
+        // שהכותב מצייר ב-PDF (polyOps), במערכת העמוד (y כלפי מטה)
+        e = doc.createElementNS(NS, 'polygon');
+        e.setAttribute('points', v.pts.map(p => `${px2(p[0] - d.x)},${px2(p[1] - d.y)}`).join(' '));
+        e.setAttribute('fill', rgb(v.color));
       }
       if (e) svg.appendChild(e);
     }

@@ -599,6 +599,12 @@ function placeLine(pl, srcLine, where) {
     // **Iteration-001 (legacy parity):** דגל פס-H3 באמצע עמוד — גיאומטריית
     // עמוד (המקרינים מציבים אותו ברמת העמוד, לא בתוך קופסת טור).
     ...(pl.midBand ? { midBand: true } : {}),
+    // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** זהות פס הסימן לעיטור
+    // ההמשך של המתאם (תיבת השאלה, קווי הסימן): שורות השאלה (h2Question) ומספר
+    // הסימן של שורת התווית (simanIndex) עולים מההקרנה אל המודל כשהם קיימים.
+    ...(pl.h2Band ? { h2Band: true } : {}),
+    ...(pl.h2Question ? { h2Question: true } : {}),
+    ...(pl.simanIndex != null ? { simanIndex: pl.simanIndex } : {}),
     // **Iteration-006 (RC-W1):** דגלי פסקת-חלון — שורות 0–1 נמדדו ברוחב
     // מוקטן ושורה 0 נושאת את מילת-החלון; המקרינים (DOM/PDF) והאודיט
     // זקוקים להם כדי לסמן line--window-wrap / w--window (כמו המורשת).

@@ -44,6 +44,21 @@ const registry = [
   K('margin-bottom-px', 'number', 20, P.GRID, 'rng-margin-bottom', ['layout/page-templates'], 'fx:margin-bottom'),
   K('binding-offset-px', 'number', 0, P.GRID, 'rng-binding-offset', ['layout/page-templates'], 'fx:binding', { note: 'שולי תפירה א־סימטריים recto/verso' }),
   K('h2-top-offset', 'number', 229, P.GRID, 'rng-h2-top-offset', ['layout/page-templates'], 'fx:h2-top-offset', { note: 'PT-05: מרחק עליון נפרד H2' }),
+  // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** ברירת המחדל 'new-page'
+  // שומרת את התנהגות המנוע כפי שהיא (PT-05: עמוד חדש תמיד). 'in-flow' = כמו
+  // \needspace של המקור הישן: הפס (שורת הסימן החתומה + שורות הכותרת) נשאר
+  // בעמוד הנוכחי כשיש מקום לפס ול-h2-inflow-follow-lines שורות עוקבות (עד
+  // h2-inflow-max-room-pct אחוז מקיבולת הטור — תקרת 0.85\textheight של המקור);
+  // אחרת — עמוד חדש והפס בראשו. שלושת הפערים ב-px: לפני שורת הסימן, בינה
+  // לשורת הכותרת הראשונה, והזנב אחרי שורת הכותרת האחרונה. מפתחות פנימיים
+  // (בלי פקד בלוח המנוע) — נקבעים על-ידי המתאם (red-renderer) מגיאומטריית
+  // המקור הנמדדת.
+  K('h2-opening-mode', 'enum', 'new-page', P.GRID, null, ['layout/dp-planner', 'layout/structural-stamps', 'core/materialize'], null, { internal: true, enum: ['new-page', 'in-flow'], note: 'פתיחת H2: new-page = עמוד חדש תמיד (ברירת המחדל); in-flow = הפס בזרימה כשיש מקום (\\needspace)' }),
+  K('h2-inflow-gap-before-px', 'number', 16, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 400, note: 'in-flow: הפער (px) מעל שורת הסימן / הכותרת, מתחת לתוכן שלפני הפס' }),
+  K('h2-inflow-gap-label-px', 'number', 4, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 200, note: 'in-flow: הפער (px) בין שורת הסימן לשורת הכותרת הראשונה' }),
+  K('h2-inflow-tail-px', 'number', 8, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 400, note: 'in-flow: הזנב (px) אחרי שורת הכותרת האחרונה, לפני הטקסט העוקב' }),
+  K('h2-inflow-follow-lines', 'number', 6, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 40, note: 'in-flow: מספר שורות הגוף העוקבות שחייבות להיכנס מתחת לפס כדי שיישאר בעמוד' }),
+  K('h2-inflow-max-room-pct', 'number', 85, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 10, max: 100, note: 'in-flow: תקרת המקום הנדרש באחוזים מקיבולת הטור (0.85\\textheight במקור)' }),
   K('column-divider-style', 'enum', 'none', P.GRID, 'sel-col-divider', ['decoration/dividers'], 'fx:col-divider', { enum: ['none', 'thin', 'dashed', 'double'], note: 'גובה = Math.min(שני הטורים) − 8px' }),
   K('page-num-format', 'enum', 'hebrew', P.GRID, 'sel-page-num-format', ['decoration/folio'], 'fx:folio-format', { enum: ['hebrew', 'decimal', 'daf-hebrew', 'gematria'], note: 'F-J2 (30.11, T4.2): גימטריא נוספה ל-enum — ערך קנוני עובד של ערכות IMUD שפעל עד כה דרך ענף ברירת המחדל ב-folio.js (D-108); כעת מוצהר ומאומת בייבוא/ברישום' }),
   // **D-118 (30.11 — הכרעת משתמש #1: "מיספור עמודים\הערות עם\ללא גרשיים, אלו

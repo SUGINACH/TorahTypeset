@@ -1414,6 +1414,117 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     trace.emit(cur.index, 'h3-band-midpage', { token: blk.tokenId, heightPx: Math.round(bandTotal), lines: n, anchor: Math.round(base), leadPx });
   }
 
+  /** **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה, h2-opening-mode='in-flow'):**
+   *  כותרת H2 שאינה פותחת עמוד מוצבת כפס בתוך העמוד — בדיוק כמו \needspace
+   *  של המקור הישן: קודם מאוזנים פלחי-הזנב של התוכן שלפני הפס (resplitTailSegments),
+   *  ואז נבדק המקום: הפס כולו (פער + שורת סימן חתומה + שורות הכותרת + זנב)
+   *  ועוד h2-inflow-follow-lines שורות גוף — עד תקרת h2-inflow-max-room-pct
+   *  מקיבולת הטור (0.85\textheight במקור). יש מקום — הפס נשאר בעמוד; אין —
+   *  העמוד נשטף והפס עולה לראש העמוד הבא (בלי פער-פתיחה — GAP_HEAD_POLICY).
+   *  הרשומות הן רשומות-פס רגילות (h3Band/h3BandShadow/h3BandTail): כל מנגנוני
+   *  המתכנן — איזון, הגנות, הליכה מודעת-פלחים, גבהים תפוסים — עובדים ללא
+   *  מקרים מיוחדים. שורת הסימן היא רשומה סינתטית בלי מילים (h2SimanLabel); המילים
+   *  נחתמות בהטבעה (structural-stamps — stampSimanBands), מונה אחד לשני
+   *  המסלולים (עמוד פתיחה / פס בזרימה).
+   *  @returns {boolean} true — הפס הוצב (באמצע העמוד או בראש עמוד חדש) */
+  function pushH2InflowBand(blk) {
+    const num = (id, dflt) => { const v = Number(settings[id]); return Number.isFinite(v) ? v : dflt; };
+    const gapBefore = Math.max(0, num('h2-inflow-gap-before-px', 16));
+    const gapLabel = Math.max(0, num('h2-inflow-gap-label-px', 4));
+    const tailPx = Math.max(0, num('h2-inflow-tail-px', 8));
+    const followLines = Math.max(0, Math.round(num('h2-inflow-follow-lines', 6)));
+    const maxRoomPct = Math.min(100, Math.max(10, num('h2-inflow-max-room-pct', 85)));
+    const autoSiman = settings['siman-enabled'] !== false && settings['siman-enabled'] !== 'false';
+    const simanSize = Number(settings['siman-size-pt']) > 0 ? Number(settings['siman-size-pt']) : (Number(SZ_CORE.siman) || 20);
+    // גובה תיבת שורת הסימן — אותו חישוב כמו פס הסימן בעמוד פתיחה (stampSimanBands)
+    const labelH = autoSiman ? Math.max(18, Math.round(simanSize * (96 / 72) * 1.35)) : 0;
+    // שורות הפס: [שורת סימן] + שורות הכותרת
+    const rows = [];
+    if (autoSiman) rows.push({ label: true, heightPx: labelH, line: null });
+    for (const ln of blk.lines) rows.push({ label: false, heightPx: ln.heightPx || 0, line: ln });
+    const linesH = rows.reduce((s, r) => s + r.heightPx, 0);
+    const bandTotal = gapBefore + (autoSiman ? gapLabel : 0) + linesH + tailPx;
+    const pushRecords = (lead0) => {
+      const usedAll = cur.columns.map(c => planningUsedHeight(c));
+      const base = Math.max(...usedAll); // blockBottom — התחתית המשותפת של הטורים
+      const seqs = rows.map(() => seqCounter++);
+      rows.forEach((row, i) => {
+        const gapHere = i === 0 ? lead0 + (base - usedAll[0]) : (row.label ? 0 : (autoSiman && i === 1 ? gapLabel : 0));
+        if (row.label) {
+          cur.columns[0].push({
+            h3Band: true, h2SimanLabel: true, h2Band: true,
+            kind: 'h2-siman-row', synthetic: true,
+            words: [], heightPx: row.heightPx, gapBeforePx: gapHere,
+            meta: { tokenId: blk.tokenId, firstOfBlock: i === 0, docPart: blk.part, h3Band: true, h2Band: true },
+            seq: seqs[i]
+          });
+          return;
+        }
+        const lastMode = String(settings['body-last-line-align'] || 'center');
+        cur.columns[0].push({
+          ...row.line,
+          h3Band: true, h2Band: true, h2Question: true,
+          kind: 'heading', level: 2,
+          gapBeforePx: gapHere,
+          // יישוב שורות השאלה כפסקה בתוך תיבת השאלה: פנימיות — לשני הצדדים; האחרונה —
+          // לפי body-last-line-align (center = המקור עם centerLastLine; right = ברירת
+          // המחדל של LaTeX; stretch = יישור מלא גם באחרונה)
+          bandAlign: i === rows.length - 1 ? (lastMode === 'stretch' ? 'justify' : lastMode) : 'justify',
+          meta: { tokenId: blk.tokenId, firstOfBlock: false, docPart: blk.part, h3Band: true, h2Band: true },
+          seq: seqs[i]
+        });
+      });
+      for (let c = 1; c < cur.columns.length; c++) {
+        rows.forEach((row, i) => {
+          cur.columns[c].push({
+            h3BandShadow: true, h2Band: true,
+            kind: 'h3band-shadow', synthetic: true,
+            words: [], heightPx: row.heightPx,
+            gapBeforePx: i === 0 ? lead0 + (base - usedAll[c]) : (autoSiman && i === 1 ? gapLabel : 0),
+            meta: { tokenId: blk.tokenId, h3BandShadow: true, h2Band: true, docPart: blk.part },
+            seq: seqs[i]
+          });
+        });
+      }
+      for (let c = 0; c < cur.columns.length; c++) {
+        cur.columns[c].push({
+          h3BandTail: true, h2Band: true,
+          kind: 'h3band-tail', synthetic: true,
+          words: [], heightPx: tailPx, gapBeforePx: 0,
+          meta: { tokenId: blk.tokenId, h3BandTail: true, h2Band: true, docPart: blk.part }
+        });
+      }
+      flowCol = 0; // הטקסט העוקב נפתח בטור הימני מתחת לפס
+    };
+    const pageHasContent = !!(cur.spanning || cur.columns.some(c => c.length));
+    if (!pageHasContent) {
+      pushRecords(0);
+      eventLog.emit('page-plan', 'h2-inflow-top', { token: blk.tokenId, page: cur.index, heightPx: Math.round(bandTotal), lines: blk.lines.length }, cur.index);
+      trace.emit(cur.index, 'h2-inflow-top', { token: blk.tokenId, heightPx: Math.round(bandTotal) });
+      return true;
+    }
+    // איזון פלחי-הזנב לפני ההחלטה — כמו המקור (S4.12) וכמו פס H3 באמצע עמוד
+    if (cur.columns.length === 2 && !cur.spanning) resolveChapterEndResidual('h2-band');
+    resplitTailSegments(cur, colCapacity(cur.template, cur));
+    const cap = colCapacity(cur.template, cur);
+    const usedMax = Math.max(...cur.columns.map(c => planningUsedHeight(c)));
+    // תקרת המקום הנדרש (0.85\textheight במקור) — אך לא פחות מהפס עצמו + מינימום ליווי
+    const need = Math.max(bandTotal + H3_FOLLOW_MIN_PX, Math.min(bandTotal + followLines * lineH, cap * maxRoomPct / 100));
+    const fits = !cur.spanning && cap - usedMax >= need - CM.CAPACITY_EPS;
+    if (fits) {
+      pushRecords(gapBefore);
+      eventLog.emit('page-plan', 'h2-inflow-midpage', { token: blk.tokenId, page: cur.index, heightPx: Math.round(bandTotal), lines: blk.lines.length, used: Math.round(usedMax), cap: Math.round(cap) }, cur.index);
+      trace.emit(cur.index, 'h2-inflow-midpage', { token: blk.tokenId, heightPx: Math.round(bandTotal), anchor: Math.round(usedMax) });
+      return true;
+    }
+    flushPage();
+    cur = newPage(PAGE_TYPES.REGULAR);
+    pushRecords(0);
+    eventLog.emit('page-plan', 'h2-inflow-top', { token: blk.tokenId, page: cur.index, heightPx: Math.round(bandTotal), lines: blk.lines.length, reason: 'no-room', used: Math.round(usedMax), cap: Math.round(cap) }, cur.index);
+    trace.emit(cur.index, 'h2-inflow-top', { token: blk.tokenId, heightPx: Math.round(bandTotal), reason: 'no-room' });
+    return true;
+  }
+
   /** **S75-port (29.11) — finalizeBodyFirstNotes:** the body-first placement at
    * page close. Semantics (S75 as approved):
    *  - avail = min(fullCap, usableH − actual body bottom); an explicit
@@ -2363,6 +2474,14 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     }
 
     if (blk.kind === 'heading' && blk.level === 2) {
+      // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** במצב 'in-flow'
+      // כותרת ה-H2 היא פס בתוך העמוד (עמוד חדש רק כשאין מקום — \needspace
+      // של המקור), ולא עמוד פתיחה. הדגלים נקבעים ב-applyHeadingModes (fullWidth,
+      // בלי הפסקת-עמוד כפויה). תבנית חד-טורית — נופלת להמשך הענף (עמוד חדש).
+      if (String(settings['h2-opening-mode']) === 'in-flow' && blk.fullWidth && !blk.forcePageBreakBefore
+        && cur.template.columns.length >= 2 && !blk.h2Orn) {
+        if (pushH2InflowBand(blk)) continue;
+      }
       // PT-05: עמוד חדש תמיד + סימון פתיחת סימן (D-36) + בניית תבנית מלאה
       // (בעבר בענף ה־else הוחלף סוג העמוד בלי בניית תבנית SIGN_OPEN —
       // נשארה תבנית REGULAR ללא h2-top-offset; תוקן ב‑S8 עם FWD-1)

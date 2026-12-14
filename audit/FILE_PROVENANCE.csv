@@ -1,0 +1,169 @@
+﻿path,role,branch,present,size_bytes,git_blob_sha,sha256,identical_blob_in_other_branches,first_commit,first_commit_time,last_commit,last_commit_time,last_commit_subject
+build.js,legacy-build-script,main,yes,118383,ea8ef02450d9166182f5bebed6446ef29aabb4d0,f6480965265778038bd81df0cd3d76992372bf8b6ba8d4a5d2926f4d30eab477,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js,legacy-build-script,2,yes,57721,16ab77ed29fba77d3a66ee6cc56bc0c6d9758935,618005077856516f8be7dc3698d1af2bfecb39c761917bab0fcb7c941830ad80,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+build.js,legacy-build-script,2.0.0RED,yes,75998,a839e8d9ddee69cc014cff1351de82124d7d5cfd,286202006f461a47cbdf1e79e2c52667dd10631d4521895018c003ab7a1968a6,,db5403ae6c,2026-12-13T21:19:40+02:00,a0247e401f,2026-12-13T21:25:36Z,2.0.0RED: החלפת MiKTeX/LuaLaTeX במנוע העימוד RED
+build.js,legacy-build-script,gh-pages,no,,,,,,,,,
+build.js.bak,legacy-build-backup,main,yes,57571,2cbe2051027d99a5a6cfc52827b427da08e09336,4f7237097e969b48de2a632768fa71b6f4b464c426bb8953ac04339842a7e0c4,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak,legacy-build-backup,2.0.0RED,yes,57571,2cbe2051027d99a5a6cfc52827b427da08e09336,4f7237097e969b48de2a632768fa71b6f4b464c426bb8953ac04339842a7e0c4,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak,legacy-build-backup,gh-pages,no,,,,,,,,,
+build.js.bak2,legacy-build-backup,main,yes,58473,d95dc256c3f7be1f44d081756e028aa0207b6376,be33e91ad073c8899a99d3133f5f03a1611fdfe9cab69b89a0694343a8ffe03f,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak2,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak2,legacy-build-backup,2.0.0RED,yes,58473,d95dc256c3f7be1f44d081756e028aa0207b6376,be33e91ad073c8899a99d3133f5f03a1611fdfe9cab69b89a0694343a8ffe03f,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak2,legacy-build-backup,gh-pages,no,,,,,,,,,
+build.js.bak3,legacy-build-backup,main,yes,64109,d02d52cdfc5f453f58e1091d8cb5f16e09ac026f,05fc78e06219b42fff9dde4d37143dbcfa79714c959d907976a536b555b9eeb8,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak3,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak3,legacy-build-backup,2.0.0RED,yes,64109,d02d52cdfc5f453f58e1091d8cb5f16e09ac026f,05fc78e06219b42fff9dde4d37143dbcfa79714c959d907976a536b555b9eeb8,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak3,legacy-build-backup,gh-pages,no,,,,,,,,,
+build.js.bak4,legacy-build-backup,main,yes,69996,64ae4d954f6277ac8b6089f188900fa095cfd0ef,cf6e3110a983b6b83174d6853a947800d2dfaed98a027b5e4b09887c9387afee,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak4,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak4,legacy-build-backup,2.0.0RED,yes,69996,64ae4d954f6277ac8b6089f188900fa095cfd0ef,cf6e3110a983b6b83174d6853a947800d2dfaed98a027b5e4b09887c9387afee,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak4,legacy-build-backup,gh-pages,no,,,,,,,,,
+build.js.bak5,legacy-build-backup,main,yes,74290,2bc3e55d6dc950d171bacd1f9c65410bcdd39a0b,d6ebc53a965459b9563c383ffdebcda5cd47bf50aed13622c97f2591f3a6cd0d,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak5,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak5,legacy-build-backup,2.0.0RED,yes,74290,2bc3e55d6dc950d171bacd1f9c65410bcdd39a0b,d6ebc53a965459b9563c383ffdebcda5cd47bf50aed13622c97f2591f3a6cd0d,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak5,legacy-build-backup,gh-pages,no,,,,,,,,,
+build.js.bak6,legacy-build-backup,main,yes,77286,5b2310aae26367b80ae552224c4aa2ca5d4bf9d5,0a6018da8b36c83aa6ade9ce6285ed75ae46fe3b7050f52f639406d48ff2418c,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak6,legacy-build-backup,2,no,,,,,,,,,
+build.js.bak6,legacy-build-backup,2.0.0RED,yes,77286,5b2310aae26367b80ae552224c4aa2ca5d4bf9d5,0a6018da8b36c83aa6ade9ce6285ed75ae46fe3b7050f52f639406d48ff2418c,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+build.js.bak6,legacy-build-backup,gh-pages,no,,,,,,,,,
+config.json,user-config,main,yes,2283,df1754a29f37bd9c6d19c2e4753a79f337cd8e44,4b577f9b209cca44173d1fd377d19e0c538174e648c4d02ec0cc760ea335c6e2,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+config.json,user-config,2,yes,883,18c1efa4002220a35bdcf6950e5fbd5f903cf276,def9f8b95c65c500c2770404d89f676be764bef38c4e988a067dddde50cee6d3,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+config.json,user-config,2.0.0RED,yes,2283,df1754a29f37bd9c6d19c2e4753a79f337cd8e44,4b577f9b209cca44173d1fd377d19e0c538174e648c4d02ec0cc760ea335c6e2,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+config.json,user-config,gh-pages,no,,,,,,,,,
+config.personal.bak.json,user-config,main,yes,1006,85f753b9acc9d5856c5152f1465f2ee4ea62d7b8,d3e08a242b1b7f39433c4c79de64585a1993e42a88534c335c2652fc784a7da4,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+config.personal.bak.json,user-config,2,no,,,,,,,,,
+config.personal.bak.json,user-config,2.0.0RED,yes,1006,85f753b9acc9d5856c5152f1465f2ee4ea62d7b8,d3e08a242b1b7f39433c4c79de64585a1993e42a88534c335c2652fc784a7da4,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+config.personal.bak.json,user-config,gh-pages,no,,,,,,,,,
+index.html,local-ui,main,yes,144981,b3aa7f73349cb8727e2d3251a0d1322e1bf6a770,b4281885e48dfdfbdeb2de087cca690e5942670435b6cb018259fa6fdf511688,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html,local-ui,2,yes,45241,fa2383f792ea80c30977861ea2008573adffc2f2,a191b6f6389c77b6595c25cbd3757632a7975b20649b27a2e2260ea29af0745d,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+index.html,local-ui,2.0.0RED,yes,144981,b3aa7f73349cb8727e2d3251a0d1322e1bf6a770,b4281885e48dfdfbdeb2de087cca690e5942670435b6cb018259fa6fdf511688,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html,local-ui,gh-pages,yes,7559,7a676697c296df20b4bc64d94a814f775cd654da,,,f3e49c5ba2,2026-12-13T21:27:10Z,f3e49c5ba2,2026-12-13T21:27:10Z,"gh-pages: אתר תצוגה לספר 'מעט צרי' כפי שנבנה במנוע RED (2.0.0RED) — צפייה ב-PDF,"
+index.html.bak3,local-ui,main,yes,48395,24283fe3e44a104f1b7d77379e7968e481c12229,3d01af2bf8bf11fac037ffbef552ce43020b162b3de188cb003cb32d7b030381,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html.bak3,local-ui,2,no,,,,,,,,,
+index.html.bak3,local-ui,2.0.0RED,yes,48395,24283fe3e44a104f1b7d77379e7968e481c12229,3d01af2bf8bf11fac037ffbef552ce43020b162b3de188cb003cb32d7b030381,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html.bak3,local-ui,gh-pages,no,,,,,,,,,
+index.html.bak4,local-ui,main,yes,54799,b5b1c569040d70ba5b9198b53912beda14bf5d58,e43320370287a36a879271422fa04780089fb06451353b59f5709adb01bbb93b,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html.bak4,local-ui,2,no,,,,,,,,,
+index.html.bak4,local-ui,2.0.0RED,yes,54799,b5b1c569040d70ba5b9198b53912beda14bf5d58,e43320370287a36a879271422fa04780089fb06451353b59f5709adb01bbb93b,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+index.html.bak4,local-ui,gh-pages,no,,,,,,,,,
+ui-server.js,local-ui-server,main,yes,27370,a1f1699de36511b1b1636d991bc112a7bbfe0ff7,e1f8cc1acfb106bb02d3cd536295c5f87e22d682d6eded4edcdfa9dcad364a86,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+ui-server.js,local-ui-server,2,yes,15407,f0b9bdac78511f6cbad86a0a0972362217047f3a,499090335e1491139b566fc2ebbabb977f4b389dd6d20549b9fe164548578c63,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+ui-server.js,local-ui-server,2.0.0RED,yes,27370,a1f1699de36511b1b1636d991bc112a7bbfe0ff7,e1f8cc1acfb106bb02d3cd536295c5f87e22d682d6eded4edcdfa9dcad364a86,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+ui-server.js,local-ui-server,gh-pages,no,,,,,,,,,
+book.tex,generated-latex,main,yes,1145077,94743739073bde08d426eef8ae18f087faf05c27,623d8b6c7f2fe137a4fdae643dc266a29b96e6e47c4722cc3b61f301108ae44c,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+book.tex,generated-latex,2,yes,54326,9fd125fa45c9576ddfa1ab64bdb94331603b70ee,24f757bd8649baf55a7688acc904ca7dd7dca175e11983580f4f8736341ada4b,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+book.tex,generated-latex,2.0.0RED,no,,,,,,,,,
+book.tex,generated-latex,gh-pages,no,,,,,,,,,
+‏‏book.tex.TXT,other,main,yes,17012,20798cddc507a00cbcfdaf3887b2604c26ff0781,5c203b8300be5a9f0453dec0bf7ae1ce63d2876d2e1013129d302bf786b73ec2,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+‏‏book.tex.TXT,other,2,no,,,,,,,,,
+‏‏book.tex.TXT,other,2.0.0RED,no,,,,,,,,,
+‏‏book.tex.TXT,other,gh-pages,no,,,,,,,,,
+book.pdf,generated-pdf,main,yes,1592065,d0f3615a4e7176da801cfa618f02599b7d08cded,81a6292314a367b51a4be9deaca580d12bcdd6727ddc57399be5492084788421,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+book.pdf,generated-pdf,2,yes,85803,293f20f32e3c91c8d37ae4a1eaa8facfd84ff9b7,161b86e0d3f521004c5834075283ee3ef47cde49f064659cb696d98c5fd525bb,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+book.pdf,generated-pdf,2.0.0RED,yes,18337155,8f07a6c543d62b5fd946a393aab9e00469334e49,06b8ef23a77c556cbbfb55319e9bc078f41d61e8260be8e5176d7d8dd29bc79a,gh-pages,db5403ae6c,2026-12-13T21:19:40+02:00,a0247e401f,2026-12-13T21:25:36Z,2.0.0RED: החלפת MiKTeX/LuaLaTeX במנוע העימוד RED
+book.pdf,generated-pdf,gh-pages,yes,18337155,8f07a6c543d62b5fd946a393aab9e00469334e49,,2.0.0RED,f3e49c5ba2,2026-12-13T21:27:10Z,f3e49c5ba2,2026-12-13T21:27:10Z,"gh-pages: אתר תצוגה לספר 'מעט צרי' כפי שנבנה במנוע RED (2.0.0RED) — צפייה ב-PDF,"
+book-plan.json,book-plan,main,yes,296796,4a1d968342d4ae79e899c13c8106dc9c09129e15,caf0f8dcc73966f2e984843450572d8926c2406899a299c65729dd749f00752b,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+book-plan.json,book-plan,2,yes,51290,7cfaba13ea61fe255cfe2079ed6e1c14d567178c,4e43d25f3a5b418ed4970e3ac925940be42a24cc64c756df8daea10331877548,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+book-plan.json,book-plan,2.0.0RED,yes,296796,4a1d968342d4ae79e899c13c8106dc9c09129e15,caf0f8dcc73966f2e984843450572d8926c2406899a299c65729dd749f00752b,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+book-plan.json,book-plan,gh-pages,no,,,,,,,,,
+proofread-cache.json,cache,main,yes,6098403,24aaf2f0d2c6fb92f338a7366d592103be36f8af,17757c0636bcdf4fe2509e9d550f06001766a17da65258da444074d0d83ac446,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+proofread-cache.json,cache,2,yes,1925027,fd268f4f236eeb23cee76bf18ab94622ec3b5568,04536bf68b262135bfba05bc2722d53224514177a126773184c265e254fef454,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+proofread-cache.json,cache,2.0.0RED,yes,6098403,24aaf2f0d2c6fb92f338a7366d592103be36f8af,17757c0636bcdf4fe2509e9d550f06001766a17da65258da444074d0d83ac446,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+proofread-cache.json,cache,gh-pages,no,,,,,,,,,
+section-notes-cache.json,cache,main,yes,296936,ed40fcb27d251a81c0c9afd8623e8f42f14aa438,876a0e96244d44f04e837143307774b068cb939902adf293138543e4a0a0432b,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+section-notes-cache.json,cache,2,no,,,,,,,,,
+section-notes-cache.json,cache,2.0.0RED,yes,296936,ed40fcb27d251a81c0c9afd8623e8f42f14aa438,876a0e96244d44f04e837143307774b068cb939902adf293138543e4a0a0432b,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+section-notes-cache.json,cache,gh-pages,no,,,,,,,,,
+style-profiles.json,style-profiles,main,yes,2891,65fe1b5b417f5745b62058b70ee09248e7d5065c,be4d5caed2bf34c5fa4c84c3a22d6b4eaf3d81c18d933ec7aff9c0e6f43709a3,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+style-profiles.json,style-profiles,2,no,,,,,,,,,
+style-profiles.json,style-profiles,2.0.0RED,yes,2891,65fe1b5b417f5745b62058b70ee09248e7d5065c,be4d5caed2bf34c5fa4c84c3a22d6b4eaf3d81c18d933ec7aff9c0e6f43709a3,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+style-profiles.json,style-profiles,gh-pages,no,,,,,,,,,
+qa-report.json,qa-report,main,yes,3056,4cc6d28c2f3825c03b19354e09fa36d6d95c54eb,d7c19d695f955cead0e84f1ff8c0771940fd4ae74784ba38e6dd73b47b8f9f3c,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+qa-report.json,qa-report,2,no,,,,,,,,,
+qa-report.json,qa-report,2.0.0RED,yes,728,e4b083ac848e1f3dadc146a47a127d2736839650,eef18e06407cefd9119d1e20ca74019fb261c59ce821cd87e5a26015836f3307,,db5403ae6c,2026-12-13T21:19:40+02:00,aabd0da896,2026-12-13T21:28:51Z,qa-report: חידוש חותמת זמן מהריצה הסופית (פלט ה-PDF זהה — דטרמיניזם מנוע)
+qa-report.json,qa-report,gh-pages,yes,633,835fe6a0e65b8d547bc54bb02fd2c8d205f92f24,,,f3e49c5ba2,2026-12-13T21:27:10Z,f3e49c5ba2,2026-12-13T21:27:10Z,"gh-pages: אתר תצוגה לספר 'מעט צרי' כפי שנבנה במנוע RED (2.0.0RED) — צפייה ב-PDF,"
+package.json,npm-manifest,main,yes,256,53cab6058445579e8031bd80fcf691d353931379,cfbf79bdc14d9526d23a810f54d66f6468aba6b00c33afe753c1f3e17736e91a,,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+package.json,npm-manifest,2,yes,461,7ca5186abc3a7f5ccb1b8b694bcfc4e1550cde39,24bbb1011df3ce805192c1e29a942334a8271f620d4f7f5aca1043019342110c,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+package.json,npm-manifest,2.0.0RED,yes,256,cec09e77a9f7863ea643744756e3c12ee0f4c35a,e8627ba86ff442c3ee56d869dacc579e9ef494dc3d7b9f980816254118a13b01,,db5403ae6c,2026-12-13T21:19:40+02:00,a0247e401f,2026-12-13T21:25:36Z,2.0.0RED: החלפת MiKTeX/LuaLaTeX במנוע העימוד RED
+package.json,npm-manifest,gh-pages,no,,,,,,,,,
+package-lock.json,npm-manifest,main,yes,32198,93b64663c09d853f23da7ec1baf39db7cfb5165e,119a94c514ca151abc7d583ade94232f6183b2d58cad93e572fc50af63ce1360,2;2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+package-lock.json,npm-manifest,2,yes,32198,93b64663c09d853f23da7ec1baf39db7cfb5165e,119a94c514ca151abc7d583ade94232f6183b2d58cad93e572fc50af63ce1360,main;2.0.0RED,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+package-lock.json,npm-manifest,2.0.0RED,yes,32198,93b64663c09d853f23da7ec1baf39db7cfb5165e,119a94c514ca151abc7d583ade94232f6183b2d58cad93e572fc50af63ce1360,main;2,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+package-lock.json,npm-manifest,gh-pages,no,,,,,,,,,
+README.md,readme,main,yes,14,0e2d129275db5fa6c8662320fa09eea1ba664515,acaee76c7a67ec88fbab8ff78abceaea05728f78edd8087aa23b9e3952099916,2,ab463471dc,2026-12-13T20:38:09+02:00,ab463471dc,2026-12-13T20:38:09+02:00,Initial commit
+README.md,readme,2,yes,14,0e2d129275db5fa6c8662320fa09eea1ba664515,acaee76c7a67ec88fbab8ff78abceaea05728f78edd8087aa23b9e3952099916,main,ab463471dc,2026-12-13T20:38:09+02:00,ab463471dc,2026-12-13T20:38:09+02:00,Initial commit
+README.md,readme,2.0.0RED,yes,4080,3639ec7e1b32eedc297473b09f20671afd8adfd2,febca1f6a33f00f53e3ec60e1ba61405353bf47c62ee2baf6a0a6451af182b1f,,ab463471dc,2026-12-13T20:38:09+02:00,a0247e401f,2026-12-13T21:25:36Z,2.0.0RED: החלפת MiKTeX/LuaLaTeX במנוע העימוד RED
+README.md,readme,gh-pages,no,,,,,,,,,
+red-renderer.js,red-adapter,main,no,,,,,,,,,
+red-renderer.js,red-adapter,2,no,,,,,,,,,
+red-renderer.js,red-adapter,2.0.0RED,yes,45313,2e2b9810488d7487882f2cd14fc9d0dc690eb686,569ba98976c6ac24da83429a3fcae5d94f13b1ea6dcb6bb07ada944d59f1654e,,a0247e401f,2026-12-13T21:25:36Z,a0247e401f,2026-12-13T21:25:36Z,2.0.0RED: החלפת MiKTeX/LuaLaTeX במנוע העימוד RED
+red-renderer.js,red-adapter,gh-pages,no,,,,,,,,,
+1.png,asset,main,yes,1457022,db2d954730a7f9ad64224de2b7dde04f6dc0c2bc,64788d4b9c0b224d8c88cc9435c7a1e66ba14b14be3549b0aeb2bf654ffade92,2;2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+1.png,asset,2,yes,1457022,db2d954730a7f9ad64224de2b7dde04f6dc0c2bc,64788d4b9c0b224d8c88cc9435c7a1e66ba14b14be3549b0aeb2bf654ffade92,main;2.0.0RED,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+1.png,asset,2.0.0RED,yes,1457022,db2d954730a7f9ad64224de2b7dde04f6dc0c2bc,64788d4b9c0b224d8c88cc9435c7a1e66ba14b14be3549b0aeb2bf654ffade92,main;2,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+1.png,asset,gh-pages,no,,,,,,,,,
+app.ico,asset,main,yes,90814,21b4970d96e96d201b7fa1eb96996fad657667f5,d1bb71b3ce002199bab38385a63edb41193f506336bb2d8319e46b274050b388,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+app.ico,asset,2,no,,,,,,,,,
+app.ico,asset,2.0.0RED,yes,90814,21b4970d96e96d201b7fa1eb96996fad657667f5,d1bb71b3ce002199bab38385a63edb41193f506336bb2d8319e46b274050b388,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+app.ico,asset,gh-pages,no,,,,,,,,,
+open-app.vbs,launcher,main,yes,183,dbec2c6b3a00b1d1f77a492e7fd275f67d5d8939,f3aa5272c042018a932ec302a50eb411de9276bba6c1e01281621cc428aa83d4,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+open-app.vbs,launcher,2,no,,,,,,,,,
+open-app.vbs,launcher,2.0.0RED,yes,183,dbec2c6b3a00b1d1f77a492e7fd275f67d5d8939,f3aa5272c042018a932ec302a50eb411de9276bba6c1e01281621cc428aa83d4,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+open-app.vbs,launcher,gh-pages,no,,,,,,,,,
+start-silent.vbs,launcher,main,yes,192,22192f2b5a4827c6bc4b5fedccae236ec5091d59,e868ef4a7506b540c974ae467d3d9bcc0f37b3414ad10a4c600c92499cf3f152,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+start-silent.vbs,launcher,2,no,,,,,,,,,
+start-silent.vbs,launcher,2.0.0RED,yes,192,22192f2b5a4827c6bc4b5fedccae236ec5091d59,e868ef4a7506b540c974ae467d3d9bcc0f37b3414ad10a4c600c92499cf3f152,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+start-silent.vbs,launcher,gh-pages,no,,,,,,,,,
+הפעל_תוכנה.bat,launcher,main,yes,87,3151a703b402f66528886dd663c00fe5a08950b5,487d3a161dbdf6be77ba0fe44fdad6bf5dac7e863c6369e8736a8609babc1d9f,2.0.0RED,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+הפעל_תוכנה.bat,launcher,2,yes,102,e35459f1de299cd535eaafe05a8f67e9fd327d38,31baa430de230f47d2ab46bcfa28c4482308dc004025a9efda56ed396dabc309,,a049ee2ca6,2026-12-13T21:14:16+02:00,a049ee2ca6,2026-12-13T21:14:16+02:00,Add files via upload
+הפעל_תוכנה.bat,launcher,2.0.0RED,yes,87,3151a703b402f66528886dd663c00fe5a08950b5,487d3a161dbdf6be77ba0fe44fdad6bf5dac7e863c6369e8736a8609babc1d9f,main,db5403ae6c,2026-12-13T21:19:40+02:00,db5403ae6c,2026-12-13T21:19:40+02:00,Add files via upload
+הפעל_תוכנה.bat,launcher,gh-pages,no,,,,,,,,,
+TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md,plan-document,main,no,,,,,,,,,
+TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md,plan-document,2,no,,,,,,,,,
+TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md,plan-document,2.0.0RED,yes,72741,67c6413ba97fa643e88aaab8161f5283d2144cc7,b4a622015572aee7635885217761e8a3ef3b94494b1b8258e5395332217bb91b,,6a331330bc,2026-12-14T01:01:45+02:00,6a331330bc,2026-12-14T01:01:45+02:00,Add files via upload
+TORAH_TYPESET_2_0_0RED_RECOVERY_PLAN_HE.md,plan-document,gh-pages,no,,,,,,,,,
+fonts/FbwLivorna (1).otf,font,main,yes,109632,05c72cf14cb01546575c474ac39ea47d2bb370f8,ed309df1c804a0659526ca09c3287c0e25a33f175d4f2b1516f98c1f7cab9f49,2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FbwLivorna (1).otf,font,2,no,,,,,,,,,
+fonts/FbwLivorna (1).otf,font,2.0.0RED,yes,109632,05c72cf14cb01546575c474ac39ea47d2bb370f8,ed309df1c804a0659526ca09c3287c0e25a33f175d4f2b1516f98c1f7cab9f49,main,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FbwLivorna (1).otf,font,gh-pages,no,,,,,,,,,
+fonts/FbwLivornaBold (1).otf,font,main,yes,108864,286f326a5915ca3bb1cc6a7c5f2d998f8ad023e5,062983d9ed7b3d064f9c4845a9b37923e3b0d4c1b598b52b876eda40e22817a6,2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FbwLivornaBold (1).otf,font,2,no,,,,,,,,,
+fonts/FbwLivornaBold (1).otf,font,2.0.0RED,yes,108864,286f326a5915ca3bb1cc6a7c5f2d998f8ad023e5,062983d9ed7b3d064f9c4845a9b37923e3b0d4c1b598b52b876eda40e22817a6,main,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FbwLivornaBold (1).otf,font,gh-pages,no,,,,,,,,,
+fonts/FrankRuhlLibre-Bold.ttf,font,main,yes,70904,2460335f1d93f57b697b9de01d79ed7a5cd2ff70,066a05f9d5a7ff789fa43330dc64e166ebe6265c90837516324a4710c022b4bf,2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FrankRuhlLibre-Bold.ttf,font,2,no,,,,,,,,,
+fonts/FrankRuhlLibre-Bold.ttf,font,2.0.0RED,yes,70904,2460335f1d93f57b697b9de01d79ed7a5cd2ff70,066a05f9d5a7ff789fa43330dc64e166ebe6265c90837516324a4710c022b4bf,main,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FrankRuhlLibre-Bold.ttf,font,gh-pages,no,,,,,,,,,
+fonts/FrankRuhlLibre-Regular.ttf,font,main,yes,70828,28612e29a6f0087491337bba54571a7a51e89edf,f9022784f98a64ef7a38f01ea18f8e441913a9a9fda2a178bef2bdc448459f2e,2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FrankRuhlLibre-Regular.ttf,font,2,no,,,,,,,,,
+fonts/FrankRuhlLibre-Regular.ttf,font,2.0.0RED,yes,70828,28612e29a6f0087491337bba54571a7a51e89edf,f9022784f98a64ef7a38f01ea18f8e441913a9a9fda2a178bef2bdc448459f2e,main,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/FrankRuhlLibre-Regular.ttf,font,gh-pages,no,,,,,,,,,
+fonts/LivornaBold.ttf,font,main,yes,38760,2a3c61cb46fb10a93cbaf8f322f06fc6f69aa673,2835ca1e56f9ba4b57506781ef84735bea5d7f76156bc8eb8f3408da84f8669f,2;2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/LivornaBold.ttf,font,2,yes,38760,2a3c61cb46fb10a93cbaf8f322f06fc6f69aa673,2835ca1e56f9ba4b57506781ef84735bea5d7f76156bc8eb8f3408da84f8669f,main;2.0.0RED,99fecd9314,2026-12-13T22:00:53+02:00,99fecd9314,2026-12-13T22:00:53+02:00,00000
+fonts/LivornaBold.ttf,font,2.0.0RED,yes,38760,2a3c61cb46fb10a93cbaf8f322f06fc6f69aa673,2835ca1e56f9ba4b57506781ef84735bea5d7f76156bc8eb8f3408da84f8669f,main;2,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/LivornaBold.ttf,font,gh-pages,no,,,,,,,,,
+fonts/LivornaRegular.ttf,font,main,yes,39224,44bf5922f22d020e1d6be5684fe7ca40894b3363,c2a6e2ad32959fd7b865ed6b6fec490f15cfca9befa34827be6ccdb1590eaa4e,2;2.0.0RED,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/LivornaRegular.ttf,font,2,yes,39224,44bf5922f22d020e1d6be5684fe7ca40894b3363,c2a6e2ad32959fd7b865ed6b6fec490f15cfca9befa34827be6ccdb1590eaa4e,main;2.0.0RED,99fecd9314,2026-12-13T22:00:53+02:00,99fecd9314,2026-12-13T22:00:53+02:00,00000
+fonts/LivornaRegular.ttf,font,2.0.0RED,yes,39224,44bf5922f22d020e1d6be5684fe7ca40894b3363,c2a6e2ad32959fd7b865ed6b6fec490f15cfca9befa34827be6ccdb1590eaa4e,main;2,11bf04b25d,2026-12-13T21:47:05+02:00,11bf04b25d,2026-12-13T21:47:05+02:00,000
+fonts/LivornaRegular.ttf,font,gh-pages,no,,,,,,,,,
+fonts/desktop.ini,font,main,no,,,,,,,,,
+fonts/desktop.ini,font,2,yes,97,1a89829e29b449ec5f5f9ba2401b1e46c3afebb3,961ccc94c650f2d1767afde769801686197e420a4c4fae020fa65308ad4444ba,,99fecd9314,2026-12-13T22:00:53+02:00,99fecd9314,2026-12-13T22:00:53+02:00,00000
+fonts/desktop.ini,font,2.0.0RED,no,,,,,,,,,
+fonts/desktop.ini,font,gh-pages,no,,,,,,,,,
+miktex/,portable-miktex,main,yes,1036131708,(19205 files),(see branch-inventory.csv),,,,,,
+miktex/,portable-miktex,2,no,0,(0 files),(see branch-inventory.csv),,,,,,
+miktex/,portable-miktex,2.0.0RED,no,0,(0 files),(see branch-inventory.csv),,,,,,
+miktex/,portable-miktex,gh-pages,no,0,(0 files),(see branch-inventory.csv),,,,,,
+node_modules/,npm-dependency,main,yes,4016954,(363 files),(see branch-inventory.csv),,,,,,
+node_modules/,npm-dependency,2,yes,5859996,(934 files),(see branch-inventory.csv),,,,,,
+node_modules/,npm-dependency,2.0.0RED,yes,344847,(82 files),(see branch-inventory.csv),,,,,,
+node_modules/,npm-dependency,gh-pages,no,0,(0 files),(see branch-inventory.csv),,,,,,
+red-engine/,red-engine,main,no,0,(0 files),(see branch-inventory.csv),,,,,,
+red-engine/,red-engine,2,no,0,(0 files),(see branch-inventory.csv),,,,,,
+red-engine/,red-engine,2.0.0RED,yes,2507718,(119 files),(see branch-inventory.csv),,,,,,
+red-engine/,red-engine,gh-pages,no,0,(0 files),(see branch-inventory.csv),,,,,,
+input_docx/,source-docx,main,no,0,(0 files),(see branch-inventory.csv),,,,,,
+input_docx/,source-docx,2,no,0,(0 files),(see branch-inventory.csv),,,,,,
+input_docx/,source-docx,2.0.0RED,yes,18750184,(529 files),(see branch-inventory.csv),,,,,,
+input_docx/,source-docx,gh-pages,no,0,(0 files),(see branch-inventory.csv),,,,,,
