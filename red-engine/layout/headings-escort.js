@@ -31,6 +31,14 @@ function applyHeadingModes(blocks, settings) {
     b.forcePageBreakBefore = d.forcePageBreak;
     b.subShaar = d.subShaar;
     b.asSideNote = d.asSideNote;
+    // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** במצב 'in-flow' כותרת
+    // ה-H2 היא פס חוצה-טורים בזרימה — רוחב מלא ובלי הפסקת-עמוד כפויה (העמוד
+    // החדש נקבע במתכנן לפי המקום, כמו \needspace של המקור). מצבי 'sub-shaar'
+    // ו-'side-note' שומרים את משמעותם.
+    if (b.level === 2 && String(settings['h2-opening-mode']) === 'in-flow' && !d.subShaar && !d.asSideNote) {
+      b.fullWidth = true;
+      b.forcePageBreakBefore = false;
+    }
   }
   return blocks;
 }

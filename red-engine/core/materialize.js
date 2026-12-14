@@ -29,6 +29,7 @@ const { buildShaarBlocks, shaarFontOf } = require('../output/shaar-content');
 const { ornamentInk, parseSvgPaint, svgToPdfOps, svgInkBBox } = require('../decoration/ornament-ink'); // **EXT-4:** הדיו — מקור יחיד לכל הנתיבים // **03.11(ד):** תוכן השערים — אותו מודל כמו ה-DOM
 const { assignFootnoteLanes } = require('../layout/footnote-lanes'); // **שלב 5:** מקור-אמת יחיד לחלוקת נתיבי המרזב
 const { createMeasureRegistry } = require('./measure-registry');
+const { SINGLE_W, TITLE_W_PCT } = require('./imud-geometry'); // **TorahTypeset 2.0.0RED (שלב 8):** רוחב תיבת הכותרת לשורות השאלה של פס H2 בזרימה
 
 /** מונה נפילות materialization — מאופס בכל הרצה; לעולם לא שקט (diagnostics בפלט). */
 let materializeFallbacks = null;
@@ -122,10 +123,14 @@ function projectPage(page, settings, apiOrOpts) {
     // בה (x=120.7 w=552.3 — מרכז 396.85px=306.15pt=מרכז העמוד; בייחוס: כל
     // 88 היחידות ב-306.2pt בדיוק).
     const tplW2 = Math.max(...tpl.columns.map(c => c.x + c.w)) - Math.min(...tpl.columns.map(c => c.x));
-    out.lines.push(stampedRowLine({
+    const simanStamp = stampedRowLine({
       x: Math.min(...tpl.columns.map(c => c.x)), y: sb.y, w: tplW2, h: sb.h || 36,
       words: sb.words, spaceW: sb.spaceW, align: 'center'
-    }, sb.sizePt || 20, 'h2-siman', sb.fontKey || null));
+    }, sb.sizePt || 20, 'h2-siman', sb.fontKey || null);
+    // **TorahTypeset 2.0.0RED (שלב 8):** מספרו הסודר של הסימן עולה למודל (מפתח
+    // העמודים לפי סימן במתאם אינו תלוי עוד בספירת עמודי פתיחה בלבד).
+    if (sb.index != null) simanStamp.simanIndex = sb.index;
+    out.lines.push(simanStamp);
   }
 
   // **פרוסה 3 (§2.4 — כיסוי מלא):** עמודים מותאמים — התיבות והתמונות בגיאומטריה
@@ -310,8 +315,36 @@ function projectPage(page, settings, apiOrOpts) {
         if (ln.h3Band) {
           const bLeft = Math.min(...tpl.columns.map(c => c.x));
           const bRight = Math.max(...tpl.columns.map(c => c.x + c.w));
-          const bandProj = projectLine(ln, bLeft, y, bRight - bLeft, settings, measure, lineAlignOf(ln, settings), production, releaseTransient);
+          // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** שורת הסימן
+          // החתומה (מילים מ-stampSimanBands; אין כאן מדידה) — שורה ממורכזת
+          // ברוחב הפס, בגודל ובגופן של החותמת. kind ייעודי ('h2-siman-row') —
+          // הוא שורת-תוכנית בטור (לא חותמת ברמת העמוד) ונשאר במיפוי השורות.
+          if (ln.h2SimanLabel) {
+            const simanSpec = (page._h2SimanRows && ln.seq != null) ? page._h2SimanRows.get(ln.seq) : null;
+            if (simanSpec && simanSpec.words && simanSpec.words.length) {
+              const simanRow = stampedRowLine({
+                x: bLeft, y, w: bRight - bLeft, h: ln.heightPx || 0,
+                words: simanSpec.words, spaceW: simanSpec.spaceW || 0, align: 'center'
+              }, simanSpec.sizePt || 20, 'h2-siman-row', simanSpec.fontKey || null);
+              simanRow.midBand = true;
+              simanRow.h2Band = true;
+              if (simanSpec.index != null) simanRow.simanIndex = simanSpec.index;
+              out.lines.push(simanRow);
+            }
+            y += (ln.heightPx || 0) * (ln.aqStretch || 1);
+            continue;
+          }
+          // **TorahTypeset 2.0.0RED (שלב 8 — שורות השאלה של פס H2 בזרימה):** הן
+          // נמדדו ברוחב תיבת הכותרת (H23_TITLE_W — כמו כל כותרת H2) ולכן מוקרנות
+          // בתיבה ברוחב הזה, ממורכזת בתוך הפס; יישור השורות מוחלט על רשומת-הפס
+          // (bandAlign): שורות פנימיות מיושרות לשני הצדדים והאחרונה לפי
+          // body-last-line-align — כמו פסקה בתוך תיבת השאלה של המקור.
+          const qW = ln.h2Question && Number.isFinite(SINGLE_W) ? SINGLE_W * TITLE_W_PCT : bRight - bLeft;
+          const qX = ln.h2Question ? bLeft + (bRight - bLeft - qW) / 2 : bLeft;
+          const bandAlign = ln.bandAlign || lineAlignOf(ln, settings);
+          const bandProj = projectLine(ln, qX, y, qW, settings, measure, bandAlign, production, releaseTransient);
           bandProj.midBand = true; // **Iteration-001:** גיאומטריית עמוד (רוחב כל הטורים) — מרונדר ברמת העמוד
+          if (ln.h2Question) bandProj.h2Question = true;
           out.lines.push(bandProj);
           y += (ln.heightPx || 0) * (ln.aqStretch || 1);
           continue;

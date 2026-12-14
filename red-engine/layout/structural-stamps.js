@@ -628,36 +628,54 @@ function stampSimanBands(pages, settings, measure, stamped, measureFor) {
   const fontKey = familyFontKeyOf(fam);
   let simanCounter = 0;
   let placed = 0;
-  for (const page of pages) {
-    // איפוס רק בשער של חלק (H1); שער משנה של רמה אחרת (D-07, _gateLevel≥2) אינו מאפס.
-    if (page.type === 'shaar-sub') { if (resetSiman && !(page._gateLevel >= 2)) simanCounter = 0; continue; }
-    if (page.type !== 'sign-open') continue;
-    if (!page.spanning || !page.spanning.lines || !page.spanning.lines.length) continue;
-    const hasH2 = page.spanning.lines.some(ln => ln.kind === 'heading' && ln.level === 2);
-    if (!hasH2) continue;
-    simanCounter++;
+  // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** מילות הסימן לפי המונה —
+  // מקור אחד לשני המסלולים (עמוד פתיחה / רשומת-פס בזרימה)
+  const simanWordsOf = (counter) => {
     // TorahTypeset 2.0.0RED: קידומת פס הסימן וגרשיים לפי הגדרות המשתמש
     // ('torah-siman-prefix' — '' מציג גימטריה בלבד בסגנון classic; ברירת המחדל של המנוע 'סימן ')
     const simanPrefix = String(s['torah-siman-prefix'] != null ? s['torah-siman-prefix'] : 'סימן ');
     let simanNumeral;
     if (String(s['torah-siman-gershayim']) === 'false' || s['torah-siman-gershayim'] === false) {
-      simanNumeral = toBareGematria(simanCounter);
+      simanNumeral = toBareGematria(counter);
     } else {
       const { gematriaWithGeresh } = require('../core/gematria');
-      simanNumeral = gematriaWithGeresh(simanCounter);
+      simanNumeral = gematriaWithGeresh(counter);
     }
     const text = (simanPrefix + simanNumeral).trim();
-    const words = text.split(/\s+/).filter(Boolean).map(word => ({
-      text: scrubPUAText(word),
-      w: famMeasure.measureTextWidth(scrubPUAText(word), simanSize, 0)
-    }));
-    // **G3/RC-3 (i004) — עוגן דואלי כמו המורשת (S4.19):** פתיחה שהמקטע שלה נפתח
-    // בכותרת רוחבית (h3-span — מסומן על-ידי המתכנן ב-_h2SpanExempt) מרימה את
-    // פס הסימן ל-284.9px; פתיחה רגילה — 307.88px. עד כאן עוגן קבוע 307.88 —
-    // נמדד ב-PDF הייחוס: 69/88 פתיחות ב-226.1pt (עם-span) מול 13 ב-243.3 (רגילות).
+    return {
+      words: text.split(/\s+/).filter(Boolean).map(word => ({
+        text: scrubPUAText(word),
+        w: famMeasure.measureTextWidth(scrubPUAText(word), simanSize, 0)
+      })),
+      spaceW: famMeasure.measureTextWidth(' ', simanSize, 0)
+    };
+  };
+  for (const page of pages) {
+    // איפוס רק בשער של חלק (H1); שער משנה של רמה אחרת (D-07, _gateLevel≥2) אינו מאפס.
+    if (page.type === 'shaar-sub') { if (resetSiman && !(page._gateLevel >= 2)) simanCounter = 0; continue; }
+    // **TorahTypeset 2.0.0RED (שלב 8 — פתיחת H2 בזרימה):** רשומות-הפס של הסימן
+    // בתוך הטור הראשון (dp-planner — pushH2InflowBand) מקבלות כאן את מילותיהן
+    // לפי אותו מונה; ההקרנה (materialize) מציגה אותן כשורה חתומה ברוחב הפס.
+    // חוזה העמוד כבר קפוא (plan-model) — החותמת נרשמת ברמת העמוד, מפתח לפי
+    // ה-seq של רשומת-הפס (הרשומה עצמה אינה נוגעת).
+    let rowStamps = page._h2SimanRows || null;
+    for (const ln of ((page.columns && page.columns[0]) || [])) {
+      if (!ln.h2SimanLabel) continue;
+      simanCounter++;
+      const sw = simanWordsOf(simanCounter);
+      if (!rowStamps) rowStamps = page._h2SimanRows = new Map();
+      rowStamps.set(ln.seq, { words: sw.words, spaceW: sw.spaceW, sizePt: simanSize, fontKey, index: simanCounter });
+      placed++;
+    }
+    if (page.type !== 'sign-open') continue;
+    if (!page.spanning || !page.spanning.lines || !page.spanning.lines.length) continue;
+    const hasH2 = page.spanning.lines.some(ln => ln.kind === 'heading' && ln.level === 2);
+    if (!hasH2) continue;
+    simanCounter++;
+    const swTop = simanWordsOf(simanCounter);
     page.simanBand = {
       y: page._h2SpanExempt ? H2_SIMAN_Y_SPAN : H2_SIMAN_Y, h: Math.max(18, Math.round(simanSize * (96 / 72) * 1.35)), sizePt: simanSize, fontKey,
-      words, spaceW: famMeasure.measureTextWidth(' ', simanSize, 0)
+      words: swTop.words, spaceW: swTop.spaceW, index: simanCounter
     };
     // **D-09 / D-152:** עיטור נפרד ל«סימן» — מעל / משני הצדדים / מעל ומתחת. המידות
     // וההזזה ממקור יחיד (simanOrnamentSpec); «מתחת» כבר הוריד את הכותרת ואת הטורים.

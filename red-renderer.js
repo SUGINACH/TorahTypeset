@@ -146,7 +146,8 @@ function configToGeometrySpec(config) {
     hdrSideSlotOffset: r2(pageW * 0.214),
     h0AreaH: r2(74),
     singleW: r2(singleW),
-    titleWPct: 0.82,
+    // רוחב שבירת השאלה כמו במקור: \begin{minipage}{0.82\textwidth} (side_bar: 0.80)
+    titleWPct: (config.questionBoxStyle === 'side_bar') ? 0.80 : 0.82,
     h0LineH: r2(18.5 * 1.34 * PT_TO_PX),
     h0TitleY: r2(flowTop + 14),
     tocTitleBlockH, tocFirstTop: r2(tocFirstTop), tocContTop: r2(tocContTop), tocStretchBottom: r2(tocStretchBottom),
@@ -367,7 +368,10 @@ function configToRedSettings(config, fonts, geoSpec) {
     'body-color': '#000000',
     'paren-font': '',
     'paren-style-scale': clampNum(config.parenScale, 0.7, 1.05, 0.85),
-    'body-last-line-align': config.centerLastLine !== false ? 'center' : 'stretch',
+    // שורה אחרונה בפסקה: centerLastLine ⇒ מרוכזת (במקור: \parfillskip + leftskip/rightskip
+    // של 0.5fil); בלי centerLastLine ⇒ צמודה לימין (ברירת המחדל של פסקת RTL ב-LaTeX),
+    // ולא מתוחה לכל הרוחב ('stretch') כפי שהומר עד עתה (פגם TT-RED).
+    'body-last-line-align': config.centerLastLine !== false ? 'center' : 'right',
 
     // כותרות: 0=פתיחות, 1=חלקים (שער-משנה), 2=סימנים, 3=הלכות, 5=כותרות-משנה, 6=תגיות, 7=ציוני צד
     'heading-0-mode': 'new-page',
@@ -376,8 +380,14 @@ function configToRedSettings(config, fonts, geoSpec) {
     'heading-1-mode': 'sub-shaar',
     'heading-1-font': fonts.headBoldFont,
     'heading-1-size-pt': partPt,
-    'heading-2-mode': 'new-page',
-    'heading-2-font': fonts.headBoldFont,
+    // **פתיחת סימן בזרימה (כמו \simanheader + \needspace במקור):** כותרת ה-H2
+    // היא פס חוצה-טורים שנפתח בעמוד הנוכחי כשיש מקום, ולא עמוד חדש לכל סימן.
+    // המרחקים סביב הפס מחושבים ב-h2InflowGaps לפי המדידה בספר הישן.
+    'heading-2-mode': 'full-width',
+    'h2-opening-mode': 'in-flow',
+    // השאלה בגופן הגוף (כמו \bfseries בתוך המשפחה הראשית במקור — לא \torahheadingfont):
+    // מודגש (shaded/framed/side_bar) או רגיל (questionBoxStyle=regular)
+    'heading-2-font': qStyle === 'regular' ? fonts.bodyFont : fonts.boldFont,
     'heading-2-size-pt': baseSize,
     'heading-3-mode': 'full-width',
     'heading-3-font': fonts.headBoldFont,
@@ -744,6 +754,94 @@ function hebrewNumeral(num) {
 
 // ---------- 7) עיטורי המשך על ה-PageModel (תיבת שאלה, מסגרות, עיטורי סיום) ----------
 function pt(v) { return Math.round(v * 0.75 * 100) / 100; }
+// px (96 לאינץ') ↔ pt/bp (72 לאינץ'; הפרש pt/bp הוא 0.375% ואינו מורגש בעיטורים)
+function ptx(v) { return v * (96 / 72); }
+
+// מדידות בספר הישן (LuaLaTeX/MiKTeX; 136 פתיחות סימן — work/stage6/legacy/siman-layout.csv),
+// חציונים ב-bp בין בסיסים:
+//   שורת גוף אחרונה → תווית הסימן 75.59 | תווית → שאלה ראשונה 28.44 | שאלה אחרונה → תשובה ראשונה 49.48
+//   קו עיטור הסיום = בסיס השורה האחרונה + 35.37 | תיבת השאלה: 17.21 מעל בסיס השאלה הראשונה,
+//   10.1 מתחת לבסיס השאלה האחרונה (בגודל 12pt; לגדלים אחרים — יחס לינארי, הנחה מתועדת)
+const LEGACY_OPEN_BP = { before: 75.59, label: 28.44, tail: 49.48, ornament: 35.37, boxTop: 17.21, boxBottom: 10.1 };
+const PX_PER_BP = 96 / 72;
+function bpx(bp) { return bp * PX_PER_BP; }
+
+/**
+ * מרחקי פס פתיחת הסימן (px) לפי מודל התיבה של המנוע:
+ * baseline = y + max(0, (h − (ascent+descent)·sizePx)/2) + ascent·sizePx (במדידת הטבלה 0.8/0.2).
+ * המרחק בין שני בסיסים = גובה השורה הקודמת + הרווח + (הסטת הבסיס של השורה הבאה − של הקודמת),
+ * ולכן הרווח = מרחק היעד − גובה קודם − הסטה הבאה + הסטה קודמת.
+ */
+function h2InflowGaps(settings, measureApi) {
+  const api = new measureApi.MeasureAPI(settings, 'table');
+  const sizeBody = Number(settings['body-font-size-pt']) || 12;
+  const sizeSiman = Number(settings['siman-size-pt']) || 14;
+  const hBody = api.lineHeightPx(sizeBody);
+  const hSiman = Math.max(18, Math.round(sizeSiman * (96 / 72) * 1.35));
+  const off = (h, sizePt) => { const s = sizePt * (96 / 72); return Math.max(0, (h - s) / 2) + 0.8 * s; };
+  const oBody = off(hBody, sizeBody), oSiman = off(hSiman, sizeSiman);
+  return {
+    'h2-inflow-gap-before-px': r2(bpx(LEGACY_OPEN_BP.before) - hBody - oSiman + oBody),
+    'h2-inflow-gap-label-px': r2(bpx(LEGACY_OPEN_BP.label) - hSiman - oBody + oSiman),
+    'h2-inflow-tail-px': r2(bpx(LEGACY_OPEN_BP.tail) - hBody),
+  };
+}
+
+/** פתיחות סימן בעמוד: לכל שורת תווית — שורות השאלה שלה (בזרימה או בעמוד פתיחה). */
+function simanOpeningsOf(page) {
+  const lines = (page.lines || []).filter(l => l && l.projected !== false &&
+    (l.area === 'column' || l.area === 'spanning' || l.area === 'structural'));
+  const labels = lines.filter(l => l.kind === 'h2-siman-row' || l.kind === 'h2-siman')
+    .sort((a, b) => (a.baselineY || 0) - (b.baselineY || 0));
+  return labels.map((lb, i) => {
+    const yNext = i + 1 < labels.length ? labels[i + 1].baselineY : Infinity;
+    const questions = lines
+      .filter(l => l !== lb && l.kind === 'heading' && l.level === 2 &&
+        (l.baselineY || 0) > (lb.baselineY || 0) && (l.baselineY || 0) < yNext)
+      .sort((a, b) => (a.baselineY || 0) - (b.baselineY || 0));
+    return { label: lb, questions };
+  });
+}
+
+/** מלבן ממולא בפעולות PDF (y מתחתית העמוד) — צבע [r,g,b] בטווח 0–1. */
+function fillRectOps(pageHPx, x, y, w, h, color) {
+  return mkRect(pageHPx, x, y, w, h, color, 'fill');
+}
+/** מלבן מסוגר בפעולות PDF: עובי קו ב-pt, בלי מילוי. */
+function strokeRectOps(pageHPx, x, y, w, h, color, widthPt) {
+  const c = color.map(v => Math.round(v * 1000) / 1000).join(' ');
+  return [`${c} RG ${widthPt} w ${pt(x)} ${pt(pageHPx - (y + h))} ${pt(w)} ${pt(h)} re S`];
+}
+/** מצולע ממולא — נקודות [x,y] במערכת העמוד (y כלפי מטה) — בפעולות PDF. */
+function polyOps(pageHPx, pts, color) {
+  const c = color.map(v => Math.round(v * 1000) / 1000).join(' ');
+  return [`${c} rg ` + pts.map(([x, y], i) => `${pt(x)} ${pt(pageHPx - y)} ${i === 0 ? 'm' : 'l'}`).join(' ') + ' h f'];
+}
+/** עיטור מצולע: אותו צור ב-PDF (polyOps) ובתצוגת ה-DOM (vector/poly — אותו מקור). */
+function polyDeco(pageHPx, pts, color, kind, slot) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, kind, slot, zOrder: 10,
+    ink: { type: 'rect', color }, vector: [{ t: 'poly', pts, color }], pdfOps: polyOps(pageHPx, pts, color) };
+}
+function diamondPts(cx, cy, rx, ry) { return [[cx, cy - ry], [cx + rx, cy], [cx, cy + ry], [cx - rx, cy]]; }
+function starPts(cx, cy, R, r) {
+  const pts = [];
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 5, rad = k % 2 === 0 ? R : r;
+    pts.push([cx + rad * Math.cos(a), cy + rad * Math.sin(a)]);
+  }
+  return pts;
+}
+/** תיבת הבלוק (איחוד הטורים) בעמוד לפי תיבות השורות — לרבות הזחת הכריכה של אותו עמוד. */
+function blockBoxOf(page) {
+  let x0 = Infinity, x1 = -Infinity;
+  for (const l of (page.lines || [])) {
+    if (l.area !== 'column' || l.projected === false || !Number.isFinite(l.x) || !Number.isFinite(l.w)) continue;
+    x0 = Math.min(x0, l.x); x1 = Math.max(x1, l.x + l.w);
+  }
+  return Number.isFinite(x0) && x1 > x0 ? { x0, x1 } : null;
+}
 
 function mkRect(pageHPx, x, y, w, h, color, mode) {
   // mode: 'fill' | 'stroke' — pdfOps בפורמט הכותב (y מתחתית העמוד)
@@ -753,29 +851,6 @@ function mkRect(pageHPx, x, y, w, h, color, mode) {
     return [`${r} ${g} ${b} rg ${pt(x)} ${yTop} ${pt(w)} ${pt(h)} re f`];
   }
   return [`${r} ${g} ${b} RG 1 w ${pt(x)} ${yTop} ${pt(w)} ${pt(h)} re S`];
-}
-
-function lineBBoxOfSpanning(lines) {
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const ln of lines) {
-    minY = Math.min(minY, ln.y);
-    maxY = Math.max(maxY, ln.y + (ln.h || 0));
-    for (const w of (ln.words || [])) {
-      minX = Math.min(minX, w.x);
-      maxX = Math.max(maxX, w.x + (w.w || 0));
-    }
-  }
-  if (!Number.isFinite(minX)) return null;
-  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
-}
-
-function bottomOfContent(page) {
-  let bottom = 0;
-  for (const ln of (page.lines || [])) bottom = Math.max(bottom, ln.y + (ln.h || 0));
-  for (const fn of (page.footnotes || [])) {
-    for (const w of (fn.words || [])) bottom = Math.max(bottom, (w.baselineY || 0) + 4);
-  }
-  return bottom;
 }
 
 /** תיבת השאלה (shaded/framed/side_bar), מסגרות עמוד, עיטורי סיום, מסגרות שער. */
@@ -788,73 +863,161 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
   const titleStyle = config.titlePageStyle || 'classic';
   const pages = pageModel.pages || [];
 
-  const signOpenIdx = [];
-  pages.forEach((p, i) => { if (p.type === 'sign-open') signOpenIdx.push(i); });
-
   const addDeco = (page, deco) => { if (!page.decorations) page.decorations = []; page.decorations.push(deco); };
 
-  // --- תיבת השאלה סביב שורות כותרת ה-H2 בעמודי פתיחת-סימן ---
+  // --- תיבת השאלה סביב שורות השאלה של כל פתיחת סימן (shaded/framed/side_bar) ---
+  // כמו buildQBlock במקור: \fboxsep=8pt סביב מיני-עמודה ברוחב 0.82\textwidth; התיבה
+  // ממורכזת על מרכז הבלוק ומוצללת מתחת לטקסט (zOrder שלילי — לפני המילים בכותב).
   if (qStyle === 'shaded' || qStyle === 'framed' || qStyle === 'side_bar') {
-    const boxW = Math.round((geoSpec.singleW) * (geoSpec.titleWPct));
+    const pad = ptx(8);
     for (const p of pages) {
-      if (p.type !== 'sign-open' || !p.spanning) continue;
-      const spanLines = (p.lines || []).filter(l => l.area === 'spanning');
-      if (!spanLines.length) continue;
-      const bbox = lineBBoxOfSpanning(spanLines);
-      if (!bbox) continue;
-      const pad = 11;
-      const x = Math.round((G.PAGE_W - boxW) / 2);
-      const y = bbox.y - pad;
-      const h = bbox.h + pad * 2;
-      const w = boxW;
-      if (qStyle === 'shaded') {
-        addDeco(p, { x, y, w, h, kind: 'torah-qbox', slot: 'qbox', zOrder: -1,
-          ink: { type: 'rect', color: [0.94, 0.94, 0.94] }, pdfOps: mkRect(pageHPx, x, y, w, h, [0.94, 0.94, 0.94], 'fill') });
-      } else if (qStyle === 'framed') {
-        addDeco(p, { x, y, w, h, kind: 'torah-qbox', slot: 'qbox', zOrder: 10,
-          ink: { type: 'rect', color: [1, 1, 1], stroke: { color: [0.55, 0.55, 0.55], widthPt: 0.55 } },
-          pdfOps: mkRect(pageHPx, x, y, w, h, [0.45, 0.45, 0.45], 'stroke') });
-      } else { // side_bar
-        addDeco(p, { x: x + w - 3, y, w: 3, h, kind: 'torah-qbox', slot: 'qbox-bar', zOrder: 10,
-          ink: { type: 'rect', color: [0.35, 0.35, 0.35] }, pdfOps: mkRect(pageHPx, x + w - 3, y, 3, h, [0.35, 0.35, 0.35], 'fill') });
+      for (const op of simanOpeningsOf(p)) {
+        if (!op.questions.length) continue;
+        const first = op.questions[0], last = op.questions[op.questions.length - 1];
+        const scale = (Number(first.sizePt) || 12) / 12;
+        const x = first.x - pad;
+        const w = first.w + pad * 2;
+        const y = first.baselineY - bpx(LEGACY_OPEN_BP.boxTop) * scale;
+        const bottom = last.baselineY + bpx(LEGACY_OPEN_BP.boxBottom) * scale;
+        if (qStyle === 'shaded') {
+          addDeco(p, { x, y, w, h: bottom - y, kind: 'torah-qbox', slot: 'qbox', zOrder: -1,
+            ink: { type: 'rect', color: [0.94, 0.94, 0.94] }, pdfOps: fillRectOps(pageHPx, x, y, w, bottom - y, [0.94, 0.94, 0.94]) });
+        } else if (qStyle === 'framed') {
+          addDeco(p, { x, y, w, h: bottom - y, kind: 'torah-qbox', slot: 'qbox', zOrder: 10,
+            ink: { type: 'rect', color: [1, 1, 1], stroke: { color: [0.55, 0.55, 0.55], widthPt: 0.55 } },
+            pdfOps: strokeRectOps(pageHPx, x, y, w, bottom - y, [0.55, 0.55, 0.55], 0.55) });
+        } else { // side_bar: \vrule width 2.2pt (black!65) בצד ימין של השאלה
+          const barW = ptx(2.2);
+          addDeco(p, { x: x - barW, y: first.y, w: barW, h: (last.y + (last.h || 0)) - first.y, kind: 'torah-qbox', slot: 'qbox-bar', zOrder: 10,
+            ink: { type: 'rect', color: [0.35, 0.35, 0.35] }, pdfOps: fillRectOps(pageHPx, x - barW, first.y, barW, (last.y + (last.h || 0)) - first.y, [0.35, 0.35, 0.35]) });
+        }
       }
     }
   }
 
-  // --- עיטור סיום-סימן בתחתית התוכן של העמוד שלפני פתיחת סימן (כמו \torahornament) ---
-  if (ornStyle !== 'none') {
-    const ends = new Set();
-    for (const idx of signOpenIdx) { if (idx > 0) ends.add(idx - 1); }
-    // העמוד האחרון של הסימן האחרון — לפני מפתח העניינים/סוף הספר
-    for (let i = pages.length - 1; i >= 0; i--) {
-      if (pages[i].type === 'sign-open' || pages[i].type === 'regular') { ends.add(i === pages.length - 1 ? i : i); break; }
+  // --- קווים ומעויצים סביב תווית הסימן (simanHeaderStyle=decorated) ומסגרת תווית (boxed) ---
+  const simanStyle = config.simanHeaderStyle || 'classic';
+  for (const p of pages) {
+    for (const op of simanOpeningsOf(p)) {
+      const lb = op.label;
+      const words = (lb.words || []).filter(w => w && Number.isFinite(w.x));
+      if (!words.length) continue;
+      const textX0 = Math.min(...words.map(w => w.x));
+      const textX1 = Math.max(...words.map(w => w.x + (w.w || 0)));
+      const bl = lb.baselineY;
+      if (simanStyle === 'decorated' && Number.isFinite(bl)) {
+        // {\rule{1.5cm}{0.5pt}}[6pt][♦ 7pt] סימן ג׳ [7pt ♦][6pt]{\rule{1.5cm}{0.5pt}} — צבע black!55,
+        // הקו מורם 3pt, המעוין (scriptsize \blacklozenge) מורם 1pt
+        const gray = [0.45, 0.45, 0.45], black = [0, 0, 0];
+        const lozW = ptx(5.37), lozH = ptx(6.97), gapText = ptx(7), gapRule = ptx(6);
+        const ruleL = ptx(42.52), ruleT = ptx(0.5);
+        const yRule = bl - ptx(3.5);
+        for (const side of [-1, 1]) {
+          const lozCx = side < 0 ? textX0 - gapText - lozW / 2 : textX1 + gapText + lozW / 2;
+          const ruleX0 = side < 0 ? lozCx - lozW / 2 - gapRule - ruleL : lozCx + lozW / 2 + gapRule;
+          addDeco(p, { x: ruleX0, y: yRule, w: ruleL, h: ruleT, kind: 'torah-siman-orn', slot: side < 0 ? 'siman-rule-l' : 'siman-rule-r', zOrder: 10,
+            ink: { type: 'rect', color: gray }, pdfOps: fillRectOps(pageHPx, ruleX0, yRule, ruleL, ruleT, gray) });
+          addDeco(p, polyDeco(pageHPx, diamondPts(lozCx, bl - ptx(2.49), lozW / 2, lozH / 2), black, 'torah-siman-orn', side < 0 ? 'siman-loz-l' : 'siman-loz-r'));
+        }
+      } else if (simanStyle === 'boxed' && Number.isFinite(bl)) {
+        // \fcolorbox{black!60}{black!3} — fboxsep 5pt, fboxrule 0.6pt, \hspace{10pt} מכל צד
+        const sizePt = Number(lb.sizePt) || 13.5;
+        const padX = ptx(15.6), padTop = ptx(sizePt * 0.72 + 5), padBot = ptx(sizePt * 0.25 + 5);
+        const bx = textX0 - padX, bw = textX1 - textX0 + padX * 2, by = bl - padTop, bh = padTop + padBot;
+        addDeco(p, { x: bx, y: by, w: bw, h: bh, kind: 'torah-siman-orn', slot: 'siman-box', zOrder: -1,
+          ink: { type: 'rect', color: [0.97, 0.97, 0.97], stroke: { color: [0.4, 0.4, 0.4], widthPt: 0.6 } },
+          pdfOps: [...fillRectOps(pageHPx, bx, by, bw, bh, [0.97, 0.97, 0.97])] });
+        addDeco(p, { x: bx, y: by, w: bw, h: bh, kind: 'torah-siman-orn', slot: 'siman-box-frame', zOrder: 10,
+          ink: { type: 'rect', color: [0.6, 0.6, 0.6] },
+          pdfOps: strokeRectOps(pageHPx, bx, by, bw, bh, [0.4, 0.4, 0.4], 0.6) });
+      }
     }
-    for (const i of ends) {
+  }
+
+  // --- עיטור סיום-סימן (\torahornament) בסוף העמוד של השורה האחרונה של הסימן ---
+  // העיטור נשאר צמוד לשורה האחרונה של הסימן שהסתיים (כמו \par\nopagebreak במקור), גם כשפתיחת
+  // הסימן הבא עברה לעמוד חדש — ואינו עולה לראש העמוד הבא מעל הכותרת (פגם בספר הישן).
+  if (ornStyle !== 'none') {
+    const lastBodyBefore = (pageIdx, labelY) => {
+      const p = pages[pageIdx];
+      const bodyOf = (pg, maxY) => (pg.lines || []).filter(l => l.area === 'column' && l.projected !== false &&
+        !(l.kind === 'heading' && l.level === 2) && l.kind !== 'h2-siman-row' &&
+        (maxY == null || (l.baselineY || 0) < maxY)).reduce((m, l) => Math.max(m, l.baselineY || 0), -Infinity);
+      let bl = bodyOf(p, labelY - 1);
+      if (Number.isFinite(bl)) return { page: pageIdx, baselineY: bl };
+      for (let k = pageIdx - 1; k >= 0; k--) {
+        bl = bodyOf(pages[k], null);
+        if (Number.isFinite(bl)) return { page: k, baselineY: bl };
+      }
+      return null;
+    };
+    // הבסיס הנמוך ביותר בספר = גבול התחתון של הבלוק בפועל (לריסון העיטור בתוך הבלוק)
+    let lowBl = -Infinity;
+    for (const p of pages) {
+      for (const l of (p.lines || [])) {
+        if (l.area === 'column' && l.projected !== false) lowBl = Math.max(lowBl, l.baselineY || 0);
+      }
+    }
+    const ends = new Map(); // מפתח: אינדקס עמוד → בסיס אחרון
+    pages.forEach((p, i) => {
+      for (const op of simanOpeningsOf(p)) {
+        const b = lastBodyBefore(i, op.label.baselineY || 0);
+        if (b && !ends.has(b.page)) ends.set(b.page, b.baselineY);
+      }
+    });
+    // סוף הספר: העמוד האחרון שיש בו שורות גוף (הסימן האחרון)
+    for (let i = pages.length - 1; i >= 0; i--) {
+      const bl = (pages[i].lines || []).filter(l => l.area === 'column' && l.projected !== false)
+        .reduce((m, l) => Math.max(m, l.baselineY || 0), -Infinity);
+      if (Number.isFinite(bl)) { ends.set(i, bl); break; }
+    }
+    for (const [i, lastBl] of ends) {
       const p = pages[i];
       if (!p || (p.type !== 'regular' && p.type !== 'sign-open')) continue;
-      const bottom = bottomOfContent(p);
-      const ornY = Math.round(bottom + 14);
-      if (ornY > geoSpec.flowBottom - 20) continue;
-      const cx = G.PAGE_W / 2;
-      const rules = ornStyle === 'line' || ornStyle === 'flourish' || ornStyle === 'diamonds';
+      // בסיס שורת העיטור במקור = בסיס אחרון + 32.95 (הקו מורם 2.2pt ⇒ מרכזו ב-35.37); לא מעבר לתחתית הבלוק
+      let baseY = lastBl + bpx(32.95);
+      const maxY = Math.max(lowBl, lastBl) + bpx(6) - bpx(2.42);
+      if (baseY > maxY) baseY = lastBl + bpx(9);
+      // מרכז הבלוק של אותו עמוד (העיטור ממורכז ב-\begin{center} על רוחב הטקסט)
+      const block = blockBoxOf(p);
+      const cx = block ? (block.x0 + block.x1) / 2 : G.PAGE_W / 2;
+      const gray = [0.35, 0.35, 0.35], dark = [0.25, 0.25, 0.25], black = [0, 0, 0];
+      const ruleDeco = (rx, yTop, len, thick, color) => ({ x: rx, y: yTop, w: len, h: thick, kind: 'torah-orn', slot: 'orn-line', zOrder: 10,
+        ink: { type: 'rect', color }, pdfOps: fillRectOps(pageHPx, rx, yTop, len, thick, color) });
       const decos = [];
-      const gray = [0.45, 0.45, 0.45], dark = [0.25, 0.25, 0.25];
       if (ornStyle === 'line') {
-        decos.push({ x: cx - 56, y: ornY, w: 112, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx - 56, ornY, 112, 1, gray, 'fill') });
+        // \color{black!55}\rule{3.8cm}{0.5pt} — הקו יושב על הבסיס
+        decos.push(ruleDeco(cx - ptx(53.86), baseY - ptx(0.5), ptx(107.72), ptx(0.5), [0.45, 0.45, 0.45]));
+      } else if (ornStyle === 'stars') {
+        // {\color{black!70}\normalsize$\star$\hspace{10pt}$\star$\hspace{10pt}$\star$}
+        const starW = 2 * 4.4 * Math.sin(72 * Math.PI / 180), starH = 4.4 * (1 + Math.cos(36 * Math.PI / 180));
+        for (const k of [-1, 0, 1]) {
+          decos.push(polyDeco(pageHPx, starPts(cx + k * (starW + 10), baseY - (starH - 4.4), 4.4, 0.382 * 4.4), [0.3, 0.3, 0.3], 'torah-orn', 'orn-star'));
+        }
+      } else if (ornStyle === 'flourish') {
+        // \rule{1.6cm}{0.35pt} (black!55, מורם 2.8pt) · 4pt · \bullet (black!75, מורם 1.2pt) · 5pt ·
+        // ריבוע 4.6pt מסובב 45° (מורם 0.2pt) · 5pt · \bullet · 4pt · \rule — מידות הכוכב/הנקודה לפי המקור (לא נמדדו)
+        const ruleL = ptx(45.35), yRule = baseY - ptx(2.8) - ptx(0.35);
+        const bigHalf = ptx(4.6 * Math.SQRT1_2), bulletR = ptx(1.8), bulletDx = bigHalf + ptx(5) + bulletR, ruleDx = bulletDx + bulletR + ptx(4);
+        for (const side of [-1, 1]) {
+          decos.push(ruleDeco(side < 0 ? cx - ruleDx - ruleL : cx + ruleDx, yRule, ruleL, ptx(0.35), [0.45, 0.45, 0.45]));
+          const bc = [cx + side * bulletDx, baseY - ptx(3.8)];
+          decos.push(polyDeco(pageHPx, Array.from({ length: 12 }, (_, k) => {
+            const a = k * Math.PI / 6; return [bc[0] + bulletR * Math.cos(a), bc[1] + bulletR * Math.sin(a)];
+          }), dark, 'torah-orn', 'orn-diamond'));
+        }
+        decos.push(polyDeco(pageHPx, diamondPts(cx, baseY - ptx(2.5), bigHalf, bigHalf), black, 'torah-orn', 'orn-diamond'));
       } else {
-        // diamonds / stars / flourish — קווים + מעויצים (וקטורי)
-        const ruleW = ornStyle === 'flourish' ? 45 : 34;
-        const dd = (dcx, dcy, r) => ({
-          x: dcx - r, y: dcy - r, w: r * 2, h: r * 2, kind: 'torah-orn', slot: 'orn-diamond', zOrder: 10,
-          ink: { type: 'rect', color: dark },
-          vector: [{ t: 'diamond', cx: dcx, cy: dcy, r, color: dark }],
-          pdfOps: [`${dark[0]} ${dark[1]} ${dark[2]} rg ${pt(dcx - r)} ${pt(pageHPx - dcy - r)} m ${pt(dcx)} ${pt(pageHPx - (dcy - r))} l ${pt(dcx + r)} ${pt(pageHPx - dcy - r)} l ${pt(dcx)} ${pt(pageHPx - (dcy + r))} l h f`]
-        });
-        if (rules) decos.push({ x: cx - ruleW - 22, y: ornY + 3, w: ruleW, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx - ruleW - 22, ornY + 3, ruleW, 1, gray, 'fill') });
-        decos.push(dd(cx - 14, ornY + 3, 3));
-        decos.push(dd(cx, ornY + 3, 4.5));
-        decos.push(dd(cx + 14, ornY + 3, 3));
-        if (rules) decos.push({ x: cx + 22, y: ornY + 3, w: ruleW, h: 1, kind: 'torah-orn', slot: 'orn-line', zOrder: 10, ink: { type: 'rect', color: gray }, pdfOps: mkRect(pageHPx, cx + 22, ornY + 3, ruleW, 1, gray, 'fill') });
+        // diamonds (ברירת המחדל): \rule{1.2cm}{0.45pt} (black!65, מורם 2.2pt) · 5pt · ריבוע 2.6pt
+        // מסובב 45° (black!75, מורם 1.2pt) · 5pt · ריבוע 4.6pt (מורם 0.2pt) · 5pt · · · — הכול ממורכז
+        const ruleL = ptx(34.02), yRule = baseY - ptx(2.65);
+        const smallHalf = ptx(2.6 * Math.SQRT1_2), bigHalf = ptx(4.6 * Math.SQRT1_2);
+        const smallDx = bigHalf + ptx(5) + smallHalf, ruleDx = smallDx + smallHalf + ptx(5);
+        for (const side of [-1, 1]) {
+          decos.push(ruleDeco(side < 0 ? cx - ruleDx - ruleL : cx + ruleDx, yRule, ruleL, ptx(0.45), gray));
+          decos.push(polyDeco(pageHPx, diamondPts(cx + side * smallDx, baseY - ptx(2.5), smallHalf, smallHalf), dark, 'torah-orn', 'orn-diamond'));
+        }
+        decos.push(polyDeco(pageHPx, diamondPts(cx, baseY - ptx(2.5), bigHalf, bigHalf), black, 'torah-orn', 'orn-diamond'));
       }
       for (const d of decos) addDeco(p, d);
     }
@@ -903,14 +1066,17 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
 }
 
 // ---------- 8) איסוף מספרי עמודים לפי סימן מה-PageModel ----------
+// מפתח: מספר סימן סודר (1..N) → מספר העמוד המודפס בעמוד שבו נפתח הסימן. הפתיחות מזוהות
+// לפי שורות התווית של המנוע (בזרימה או בעמוד פתיחה), לפי סדר העמודים.
 function collectSimanFolios(pageModel) {
   const map = new Map();
   let i = 0;
   for (const p of (pageModel.pages || [])) {
-    if (p.type !== 'sign-open') continue;
-    i++;
-    const folioText = p.folio && p.folio.text ? String(p.folio.text) : String(i);
-    map.set(i, folioText);
+    for (const op of simanOpeningsOf(p)) {
+      i++;
+      const folioText = p.folio && p.folio.text ? String(p.folio.text) : String(i);
+      map.set(op.label.simanIndex != null ? op.label.simanIndex : i, folioText);
+    }
   }
   return map;
 }
@@ -933,6 +1099,8 @@ async function renderBook(context, opts = {}) {
   const bodyBytes = fs.readFileSync(path.join(FONTS_DIR, pair.body.reg));
 
   const settings = { ...getDefaultSettings(), ...configToRedSettings(config, fonts, geoSpec) };
+  // מרחקי פס פתיחת הסימן לפי המדידה בספר הישן ומודל התיבה של המנוע (לאחר רישום הגופנים)
+  Object.assign(settings, h2InflowGaps(settings, measureApi));
 
   const log = opts.log || (() => {});
 
@@ -975,4 +1143,4 @@ async function renderBook(context, opts = {}) {
   };
 }
 
-module.exports = { configToGeometrySpec, configToShaarSpec, resolveFontPair, registerTorahFonts, latexToRedLine, latexToPlain, configToRedSettings, buildRedSource, decorateTorah, renderBook, collectSimanFolios, hebrewNumeral, sanitizeForRed, FN_OPEN, FN_CLOSE, CM_TO_PX, PT_TO_PX, r2, getActivePageDimensions, clampNum };
+module.exports = { configToGeometrySpec, configToShaarSpec, resolveFontPair, registerTorahFonts, latexToRedLine, latexToPlain, configToRedSettings, h2InflowGaps, simanOpeningsOf, buildRedSource, decorateTorah, renderBook, collectSimanFolios, hebrewNumeral, sanitizeForRed, FN_OPEN, FN_CLOSE, CM_TO_PX, PT_TO_PX, r2, getActivePageDimensions, clampNum, LEGACY_OPEN_BP };
