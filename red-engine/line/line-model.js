@@ -177,12 +177,15 @@ function layoutSequence(sequence, opts = {}) {
       let fillFrom = 0;
       let preCount = 0;
       for (let wLine = 0; wLine < 2; wLine++) {
-        let wAcc = 0, lastBox = -1;
+        let wAcc = 0, shrinkAcc = 0, lastBox = -1;
         for (let j = fillFrom; j < ex.kept.length; j++) {
           const it = ex.kept[j];
-          const add = it.role === 'box' ? it.measuredAdvance : glueWidths(it).width;
-          if (lastBox >= fillFrom && wAcc + add > narrowW - 0.75) break;
+          const glue = it.role === 'glue' ? glueWidths(it, allowTextGlueShrink) : null;
+          const add = it.role === 'box' ? it.measuredAdvance : (glue ? glue.width : 0);
+          const shrink = glue ? glue.shrink : 0;
+          if (lastBox >= fillFrom && wAcc + add - (shrinkAcc + shrink) > narrowW - 0.75) break;
           wAcc += add;
+          shrinkAcc += shrink;
           if (it.role === 'box') lastBox = j;
         }
         if (lastBox < fillFrom) break;
