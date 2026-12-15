@@ -69,3 +69,24 @@ red-singleton-fix,example_overflow,14,px,SMOKE_PASS,50px slack פחות 36px cap
 red-singleton-fix,post_fix_pdf_pages,,pages,NOT_RUN,לא נבנה PDF אחרי commit 194f4a4
 red-singleton-fix,post_fix_singleton_check,,qualitative,NOT_RUN,נדרש PDF חדש וביקורת עמוד 7 אחרי build
 red-singleton-fix,post_fix_gap_distribution,,bp,NOT_RUN,נדרש stage3 metrics על PDF חדש
+uploaded-book-2,uploaded_pdf_page_count,71,pages,USER_PDF_OBSERVED,book(2).pdf; metadata creationDate/creator empty; exact build SHA unknown
+uploaded-book-2,page_width,515.90,pt,USER_PDF_OBSERVED,B5 geometry
+uploaded-book-2,page_height,728.51,pt,USER_PDF_OBSERVED,B5 geometry
+uploaded-book-2,candidate_line_count,3652,rows,GEOMETRIC_SAMPLE,baseline clusters ±0.9pt; split at page midpoint; >=4 words; ink width >=55pt; includes refs/headings/notes
+uploaded-book-2,interword_gap_median,10.083,pt,GEOMETRIC_SAMPLE,median of per-row median gaps across candidate rows
+uploaded-book-2,interword_gap_p90,13.224,pt,GEOMETRIC_SAMPLE,p90 of per-row median gaps
+uploaded-book-2,interword_gap_p95,13.923,pt,GEOMETRIC_SAMPLE,p95 of per-row median gaps
+uploaded-book-2,interword_gap_p99,15.840,pt,GEOMETRIC_SAMPLE,p99 of per-row median gaps
+uploaded-book-2,interword_gap_max,19.320,pt,GEOMETRIC_SAMPLE,maximum per-row median gap
+uploaded-book-2,line_ink_fill_median,0.8859,ratio,GEOMETRIC_SAMPLE,ink bbox width divided by 177.88pt reference column width
+uploaded-book-2,line_ink_fill_p10,0.7091,ratio,GEOMETRIC_SAMPLE,p10 of candidate-row ink fill
+uploaded-book-2,line_ink_fill_p90,0.9724,ratio,GEOMETRIC_SAMPLE,p90 of candidate-row ink fill
+uploaded-book-2,page6_candidate_rows,41,rows,GEOMETRIC_SAMPLE,same filters applied to page6
+uploaded-book-2,page6_interword_gap_median,10.512,pt,GEOMETRIC_SAMPLE,median of per-row median gaps
+uploaded-book-2,page6_line_ink_fill_median,0.8915,ratio,GEOMETRIC_SAMPLE,median ink fill
+red-emergency-two-pass,new_pdf_pages,,pages,NOT_RUN,no build after c34ceb8/293daad/a6c32fb
+red-emergency-two-pass,body_word_gap_median,,bp,NOT_RUN,new PDF and isolated body-only measurement required
+red-emergency-two-pass,body_word_gap_p90,,bp,NOT_RUN,new PDF and isolated body-only measurement required
+red-emergency-two-pass,emergency_pass_paragraphs,,count,NOT_RUN,collect emergency-stretch-pass diagnostics after build
+red-emergency-two-pass,emergency_line_count,,count,NOT_RUN,collect emergencyPass line counts after build
+red-emergency-two-pass,internal_lines_not_justified,,count,NOT_RUN,measure projected internal body lines after build
