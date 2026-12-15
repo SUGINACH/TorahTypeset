@@ -1332,8 +1332,14 @@ function _typesetCore(rawText, settingsIn, env = {}) {
           const explicitHalachaBlock = embeddedInFirstPartGate ? null : halachaBlocks[halachaBlockIndex++];
           const firstSiman = (halacha.simanim || [])[0];
           const firstSimanBlock = firstSiman ? simanBlocks[simanBlockIndex] : null;
-          const halachaPage = (explicitHalachaBlock && firstPageByToken.get(explicitHalachaBlock.tokenId))
-            || (firstSimanBlock && firstPageByToken.get(firstSimanBlock.tokenId));
+          // Legacy build.js places \label{hal:n} immediately after the
+          // halacha heading. For the first halacha, that heading is embedded
+          // in the part/sub-shaar H1 gate, so its page is the part block page,
+          // not the first simanheader page.
+          const halachaPage = embeddedInFirstPartGate
+            ? firstPageByToken.get(partBlock.tokenId)
+            : ((explicitHalachaBlock && firstPageByToken.get(explicitHalachaBlock.tokenId))
+              || (firstSimanBlock && firstPageByToken.get(firstSimanBlock.tokenId)));
           const halachaToken = explicitHalachaBlock
             ? explicitHalachaBlock.tokenId
             : (firstSimanBlock ? firstSimanBlock.tokenId : partBlock.tokenId);
