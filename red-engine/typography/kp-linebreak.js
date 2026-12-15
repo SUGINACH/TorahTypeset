@@ -59,7 +59,21 @@ function badness(ratio) {
   if (ratio < -1) return INF;               // אי־אפשר לכווץ מעל הגבול
   const r = Math.abs(ratio);
   if (r <= 1) return Math.round(Math.pow(r * 100, 3) / 10000); // 0..100
-  return 100 + Math.round(Math.pow((r - 1) * 100, 2) / 100);   // דחיסה/מתיחת יתר
+  return 100 + Math.round(Math.pow((r - 1) * 100, 2) / 100);   // RED legacy behavior
+}
+
+/** TeX glue-set badness: min(10000, 100 * |ratio|^3). */
+function texBadness(ratio) {
+  if (!Number.isFinite(ratio)) return 10000;
+  if (ratio < -1) return INF;
+  return Math.min(10000, Math.round(100 * Math.pow(Math.abs(ratio), 3)));
+}
+
+/** Maximum physical stretch ratio allowed by a TeX tolerance value. */
+function maxStretchRatioForBadness(tolerance) {
+  const t = Number(tolerance);
+  if (!Number.isFinite(t) || t < 0) return 1;
+  return Math.cbrt(Math.min(9999, t) / 100);
 }
 
 /**
@@ -273,19 +287,70 @@ function greedyFallback(items, maxWidthPx, measure, lineHeightPx) {
  */
 function breakItemSequence(items, maxWidthPx, opts = {}) {
   const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
-  const primary = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
-  if (opts.policy === 'greedy' || emergencyStretchPx <= 0 || !primary.fallback) return primary;
+  if (opts.policy === 'greedy') {
+    return breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
+  }
 
-  // TeX's \\emergencystretch is a last-pass line-breaking allowance, not a new
-  // physical glue node. Re-run only when no line-break path exists without it.
-  const emergency = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx });
+  const hasTolerance = opts.tolerance != null
+    && Number.isFinite(Number(opts.tolerance))
+    && Number(opts.tolerance) >= 0;
+  if (!hasTolerance) {
+    const primary = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
+    if (emergencyStretchPx <= 0 || !primary.fallback) return primary;
+
+    const emergency = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx });
+    const diag = {
+      code: emergency.fallback ? 'emergency-stretch-fallback' : 'emergency-stretch-pass',
+      blockId: opts.blockId != null ? opts.blockId : null,
+      emergencyStretchPx: +emergencyStretchPx.toFixed(3),
+      message: emergency.fallback
+        ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
+        : 'נבחר מעבר חירום לשבירת השורות בלבד; התקציב הווירטואלי אינו מתווסף לרווחים המודפסים.'
+    };
+    const lines = emergency.fallback
+      ? emergency.lines
+      : emergency.lines.map(line => ({ ...line, emergencyPass: true }));
+    return { ...emergency, lines, emergencyPass: !emergency.fallback, diagnostics: [...(emergency.diagnostics || []), diag] };
+  }
+
+  // Match the saved LuaTeX source's paragraph passes:
+  // default pretolerance=100, then tolerance=1600, then the last pass adds
+  // virtual emergencystretch. It never creates physical inter-word glue.
+  const rawPretolerance = opts.pretolerance == null ? 100 : Number(opts.pretolerance);
+  const pretolerance = Number.isFinite(rawPretolerance) && rawPretolerance >= 0 ? rawPretolerance : 100;
+  const tolerance = Number(opts.tolerance);
+
+  const pre = breakItemSequencePass(items, maxWidthPx, {
+    ...opts, emergencyStretchPx: 0, tolerance: pretolerance
+  });
+  if (!pre.fallback) return pre;
+
+  const normal = breakItemSequencePass(items, maxWidthPx, {
+    ...opts, emergencyStretchPx: 0, tolerance
+  });
+  if (!normal.fallback) {
+    const diag = {
+      code: 'pretolerance-relaxed',
+      blockId: opts.blockId != null ? opts.blockId : null,
+      pretolerance,
+      tolerance,
+      message: 'לא נמצא פתרון במסגרת pretolerance; נבחר פתרון במסגרת tolerance של מקור ה-TeX.'
+    };
+    return { ...normal, diagnostics: [...(normal.diagnostics || []), diag] };
+  }
+  if (emergencyStretchPx <= 0) return normal;
+
+  const emergency = breakItemSequencePass(items, maxWidthPx, {
+    ...opts, emergencyStretchPx, tolerance
+  });
   const diag = {
     code: emergency.fallback ? 'emergency-stretch-fallback' : 'emergency-stretch-pass',
     blockId: opts.blockId != null ? opts.blockId : null,
     emergencyStretchPx: +emergencyStretchPx.toFixed(3),
+    tolerance,
     message: emergency.fallback
       ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
-      : 'לא נמצא מסלול מלא במתיחת glue טבעית; נבחרו נקודות שבירה במעבר החירום. רק שורות המסומנות emergencyPass מקבלות מתיחה נוספת על גבי ה-glue הקיים.'
+      : 'נבחר מעבר חירום לשבירת השורות בלבד; התקציב הווירטואלי אינו מתווסף לרווחים המודפסים.'
   };
   const lines = emergency.fallback
     ? emergency.lines
@@ -298,6 +363,9 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
   const runts = opts.runts != null ? opts.runts : 50;
   const raggedEnd = opts.raggedEnd !== false;
   const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
+  const tolerance = opts.tolerance != null && Number.isFinite(Number(opts.tolerance))
+    ? Math.max(0, Number(opts.tolerance))
+    : null;
   const lineWidthAt = typeof opts.lineWidthAt === 'function' ? opts.lineWidthAt : null;
   if (!Array.isArray(items) || !items.length) {
     return { lines: [], fallback: false, diagnostics: [{ code: 'empty-sequence', message: 'breakItemSequence: רצף ריק' }] };
@@ -431,7 +499,7 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack > stretch ? emergencyStretchPx : 0;
         const effStretch = stretch + emergency + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
         const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
-        let b = badness(ratio);
+        let b = tolerance == null ? badness(ratio) : texBadness(ratio);
         if (b < INF && w < maxW * (runts / 100)) b += 60; // עונש runt בשורת הסיום
         if (b < INF) {
           const cand = cost[i] + b + LINE_DEMERIT;
@@ -471,10 +539,12 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         // primary path exists; that allowance is for break selection, not packing.
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
         const effStretch2 = stretch + emergency;
-        if (slack2 > effStretch2 + FIT_EPS) continue;
-        const ratio2 = slack2 >= 0 ? (effStretch2 > 0 ? slack2 / effStretch2 : 0) : (shrink > 0 ? slack2 / shrink : -2);
-        const b2 = badness(ratio2);
-        if (b2 >= INF) continue;
+        if (tolerance == null && slack2 > effStretch2 + FIT_EPS) continue;
+        const ratio2 = slack2 >= 0
+          ? (effStretch2 > 0 ? slack2 / effStretch2 : (slack2 > FIT_EPS ? Infinity : 0))
+          : (shrink > 0 ? slack2 / shrink : -2);
+        const b2 = tolerance == null ? badness(ratio2) : texBadness(ratio2);
+        if (b2 >= INF || (tolerance != null && b2 > tolerance)) continue;
         const cand2 = cost[i] + b2 + LINE_DEMERIT + (br.penalty || 0);
         if (cand2 < cost[cut]) { cost[cut] = cand2; parent[cut] = i; cutBad[cut] = b2; cutReason[cut] = 'legal-cut'; lineOf[cut] = lineOf[i] + 1; }
       }
@@ -674,10 +744,12 @@ function glueWidths(glueItem, allowShrink = false) {
     ? glueItem.measured.advance
     : (Number.isFinite(glueItem.measuredAdvance) ? glueItem.measuredAdvance : 0);
   const internal = glueItem.internal === true;
+  const stretch = Number.isFinite(glueItem.stretchPx) ? glueItem.stretchPx : width * STRETCH_RATIO;
+  const shrink = Number.isFinite(glueItem.shrinkPx) ? glueItem.shrinkPx : width * SHRINK_RATIO;
   return {
     width,
-    stretch: internal ? 0 : width * STRETCH_RATIO,
-    shrink: (internal || !allowShrink) ? 0 : width * SHRINK_RATIO
+    stretch: internal ? 0 : stretch,
+    shrink: (internal || !allowShrink) ? 0 : shrink
   };
 }
 
@@ -784,4 +856,4 @@ function leadingGlueMetrics(seq, i, allowShrink = false) {
   return { width: 0, shrink: 0 };
 }
 
-module.exports = { breakLines, badness, breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, LINE_DEMERIT, RAGGED_END_STRETCH_FACTOR, FIT_EPS };
+module.exports = { breakLines, badness, texBadness, maxStretchRatioForBadness, breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, LINE_DEMERIT, RAGGED_END_STRETCH_FACTOR, FIT_EPS };

@@ -21,7 +21,7 @@ const { isImudProfile } = require('../layout/page-templates'); // **C-09 / D-131
  * אין מדידת רוחב כפולה.
  */
 
-const { breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, FIT_EPS } = require('../typography/kp-linebreak');
+const { breakItemSequence, glueWidths, maxStretchRatioForBadness, FIT_EPS } = require('../typography/kp-linebreak');
 // **TYP-SHAPING-01 שלב D:** עיצוב-מחדש שפת-שורה — אופט-אין בלבד (opts.shapingProvider
 // מוזרם מה-pipeline רק תחת measure-impl='shaped'); ברירת המחדל — אפס שינוי.
 const { applyLineShaping } = require('../typography/line-shaping');
@@ -57,6 +57,24 @@ function settingsTorahEmergencyStretchPx(settings, blockKind, policy) {
   const em = Number.isFinite(raw) && raw >= 0 ? raw : 1.8;
   const bodyPt = Number(settings['body-font-size-pt']) || 12;
   return em * bodyPt * (96 / 72);
+}
+
+/** TeX source passes: default pretolerance=100 and explicit tolerance=1600. */
+function settingsTorahPretolerance(settings, blockKind, policy) {
+  if (!settings || settings['torah-spacing-profile'] !== true) return null;
+  if (blockKind !== 'paragraph' && blockKind !== 'note') return null;
+  if (!policy || policy.body !== 'stretch') return null;
+  const raw = settings['torah-justify-pretolerance'] == null
+    ? NaN : Number(settings['torah-justify-pretolerance']);
+  return Number.isFinite(raw) && raw >= 0 ? raw : 100;
+}
+function settingsTorahTolerance(settings, blockKind, policy) {
+  if (!settings || settings['torah-spacing-profile'] !== true) return null;
+  if (blockKind !== 'paragraph' && blockKind !== 'note') return null;
+  if (!policy || policy.body !== 'stretch') return null;
+  const raw = settings['torah-justify-tolerance'] == null
+    ? NaN : Number(settings['torah-justify-tolerance']);
+  return Number.isFinite(raw) && raw >= 0 ? raw : 1600;
 }
 
 function justifyPolicyOf(settings) {
@@ -102,6 +120,8 @@ function layoutSequence(sequence, opts = {}) {
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
   const allowTextGlueShrink = isTextParagraph && policy.body === 'stretch';
   const emergencyStretchPx = settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy);
+  const justifyPretolerance = settingsTorahPretolerance(opts.settings, sequence.blockKind, policy);
+  const justifyTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
 
   // ── תמונות בלוק/ממורכזות (§4.1-7): פריט פריסה בפני עצמו — לפי כלל הפריסה
   // שבאילוצי הפריט, לא הזזה על ידי renderer אחרי השבירה. תמונת inline נשארת
@@ -270,6 +290,8 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
       policy: breakPolicyOf(opts.settings, sequence.blockKind),
       raggedEnd: policy.lastLine !== 'stretch',
       emergencyStretchPx,
+      ...(justifyPretolerance != null ? { pretolerance: justifyPretolerance } : {}),
+      ...(justifyTolerance != null ? { tolerance: justifyTolerance } : {}),
       blockId: sequence.blockId,
       allowShrink: allowTextGlueShrink,
       // **C-06 / D-147:** פיזור בתוך פסקה מיושרת (מספר שורות קבוע) — רק כשהבלוק ביקש
@@ -309,6 +331,8 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
           policy: breakPolicyOf(opts.settings, sequence.blockKind),
           raggedEnd: policy.lastLine !== 'stretch',
           emergencyStretchPx,
+          ...(justifyPretolerance != null ? { pretolerance: justifyPretolerance } : {}),
+          ...(justifyTolerance != null ? { tolerance: justifyTolerance } : {}),
           blockId: sequence.blockId,
           allowShrink: allowTextGlueShrink,
           redistribute: opts.redistribute === true && policy.body === 'stretch'
@@ -445,14 +469,15 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   for (const it of seg) {
     if (it.role === 'box') natural += it.measuredAdvance;
     else if (it.role === 'glue') {
-      const g = it.measured && it.measured.ok ? it.measured.advance : 0;
+      const flex = glueWidths(it, allowTextGlueShrink);
+      const g = flex.width;
       const internal = !!it.internal;
       glue.push({
         itemId: it.itemId, sep: it.sep != null ? it.sep : ' ', gapChars: it.gapChars != null ? it.gapChars : (it.sep != null ? it.sep : ' '), internal, noteRef: it.noteRef || null,
         naturalPx: g,
-        // דבק פנימי (NBSP/יחידה אטומית) אינו רווח בין מילים ואסור למתוח אותו.
-        stretchPx: internal ? 0 : g * STRETCH_RATIO,
-        shrinkPx: internal ? 0 : g * SHRINK_RATIO,
+        // Glue flex is copied from the same LineItem consumed by KP.
+        stretchPx: internal ? 0 : flex.stretch,
+        shrinkPx: internal ? 0 : flex.shrink,
         allocationPx: g // יתעדכן בהקצאה אם מדיניות היישור מותחת שורה זו
       });
       natural += g;
@@ -460,21 +485,15 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-  // The primary pass uses measured word-space stretch only. If KP had to retry
-  // with TeX's emergency allowance, this cut is explicitly marked and may use
-  // the bounded extra packing ratio over the real word spaces; ordinary paragraphs never do.
-  const emergencyBudgetPx = stretchThisLine && cut.emergencyPass === true
-    && opts.settings && opts.settings['torah-spacing-profile'] === true
-    && totalStretch > 0 && slack > totalStretch
-    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
-    : 0;
-  const totalStretchCapacityPx = totalStretch + emergencyBudgetPx;
+  // \emergencystretch is virtual: it affects the last line-breaking pass only.
+  // Physical packing uses actual OpenType fontdimen3 word-space glue and the
+  // same TeX tolerance ceiling that KP used to accept this line.
+  const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
+  const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
+  const totalStretchCapacityPx = totalStretch * maxStretchRatio;
   for (const g of glue) {
-    const share = !g.internal && totalStretch > 0
-      ? emergencyBudgetPx * (g.stretchPx / totalStretch)
-      : 0;
-    g.emergencyStretchPx = share;
-    g.stretchCapacityPx = g.stretchPx + share;
+    g.emergencyStretchPx = 0;
+    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * maxStretchRatio;
   }
   const justificationOverflowPx = stretchThisLine ? Math.max(0, slack - totalStretchCapacityPx) : 0;
   if (stretchThisLine && slack > 0 && glue.length && totalStretchCapacityPx > 0) {
