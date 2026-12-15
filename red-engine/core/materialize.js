@@ -1276,7 +1276,7 @@ function lineAlignOf(ln, settings) {
   // If no valid paragraph-break path exists, LineModel deliberately leaves
   // its fallback gaps natural rather than stretching them to extreme widths.
   // Reflect that explicit fallback in the projection instead of claiming justify.
-  if (ln && ln.lineModel && ln.lineModel.linebreakFallback) return 'right';
+  if (!ln.isLast && ln && ln.lineModel && ln.lineModel.linebreakFallback) return 'right';
   if (!ln.isLast) return 'justify';
   const mode = settings['body-last-line-align'] || 'center';
   return mode === 'stretch' ? 'justify' : mode; // stretch בשורה האחרונה = יישור מלא כמו רגילה
