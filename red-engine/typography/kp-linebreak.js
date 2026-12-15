@@ -501,7 +501,9 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
         let b = tolerance == null ? badness(ratio) : texBadness(ratio);
         if (b < INF && w < maxW * (runts / 100)) b += 60; // עונש runt בשורת הסיום
-        if (b < INF) {
+        // A ragged/centered final line has TeX's infinite parfillskip equivalent.
+        // When the user explicitly asks to stretch the final line too, enforce tolerance.
+        if (b < INF && (tolerance == null || raggedEnd || b <= tolerance)) {
           const cand = cost[i] + b + LINE_DEMERIT;
           if (cand < cost[n]) { cost[n] = cand; parent[n] = i; cutBad[n] = b; cutReason[n] = 'final'; }
         }

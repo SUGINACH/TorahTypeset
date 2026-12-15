@@ -22,7 +22,7 @@ const { stampNote, makeNoteRecord, NOTE_KINDS, repackNoteLane } = require('./not
 const CM = require('./constraint-matrix'); // **שלב 5:** מטריצת האילוצים המאוחדת (חילוץ שורש מ-#16/#17)
 const { createTraceRecorder } = require('./decision-trace'); // **פרוסה 2 (§2.7):** תיעוד החלטות דטרמיניסטי קומפקטי
 const { getDefaultSettings, findKey } = require('../core/settings-registry');
-const { breakLines, FIT_EPS, STRETCH_RATIO, SHRINK_RATIO } = require('../typography/kp-linebreak');
+const { breakLines, FIT_EPS, STRETCH_RATIO, SHRINK_RATIO, maxStretchRatioForBadness } = require('../typography/kp-linebreak');
 
 /**
  * LineBreaker class — wraps breakLines for backward compatibility with tests.
@@ -884,8 +884,8 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
    * **D-162 / D-174 (שלב 2) — עימוד מחדש של פסקה (+1 שורה) בריווח מילים בגבולות האיכות:**
    * לוקח רצף שורות של פסקה שלמה בטור (מה-LineModel הקיים — בלי מדידה חוזרת ובלי
    * עיצוב מחדש; שומר על fragments, flow, glue, shaped.words ו-spans 1:1) ומפזר את
-   * המילים ל-L+1 שורות ב-DP הממזער את יחס הרווח המקסימלי, בכפוף לתקרת איכות
-   * (maxSpaceRatio ≤ 1.75 כדי לא ליצור שורות דלילות) ולפחות 2 מילים בשורת הסיום.
+   * המילים ל-L+1 שורות ב-DP הממזער את יחס הרווח המקסימלי, בכפוף לתקרת
+   * הרווח המפורשת ולגבול המתיחה שמותר לפי tolerance=1600 במקור ה-TeX.
    * @returns {{lines:Array, maxRatio:number}|null}
    */
   const CHAPTER_END_WORD_RATIO_MAX = 1.75;
@@ -1025,21 +1025,16 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     // source separator. A missing separator is a reason not to rewrap, not a
     // reason to invent a space or silently lose source text.
     for (let wi = 0; wi < W - 1; wi++) if (!units[wi].separatorAfter) return null;
-    // תקרת איכות רווח-מילים תואמת שורות מיושרות בטור דו-טורי צר (269px):
-    // מחשבים את ממוצע הרווחים המיושרים של הפסקה עצמה (בלי שורת הסיום), ומתירים
-    // עד max(2.5×spaceW, 1.45×origAvgGap) בתקרה קשיחה של 3.5×spaceW (כדי לא ליצור שורות דלילות).
-    let origGapSum = 0, origGapCnt = 0, origMaxGap = 0;
-    for (let li = 0; li < L - 1; li++) {
-      const ln = workRun[li];
-      const nW = (ln.words || []).length;
-      if (nW >= 2 && ln.widthPx > 0) {
-        const sumWordsW = ln.widthPx - (nW - 1) * spaceW;
-        const g = (colW - sumWordsW) / (nW - 1);
-        if (g > 0) { origGapSum += g; origGapCnt++; if (g > origMaxGap) origMaxGap = g; }
-      }
-    }
-    const origAvgGap = origGapCnt > 0 ? origGapSum / origGapCnt : spaceW * 1.5;
-    const maxGapPx = Math.min(Math.max(spaceW * 4.5, origMaxGap * 1.35), Math.max(spaceW * 2.5, origAvgGap * 1.45, origMaxGap * 1.25));
+    // The rewrap pass may not allocate more than the source TeX glue can
+    // physically stretch at its explicit tolerance. Retain the chapter-end
+    // quality cap (1.75× natural word-space) as an additional, stricter bound.
+    const tolerance = 1600;
+    const maxGlueSetRatio = maxStretchRatioForBadness(tolerance);
+    const sourceMaxGapPx = spaceW + spaceStretchPx * maxGlueSetRatio;
+    const qualityGapRatio = Number.isFinite(maxRatioLimit) && maxRatioLimit >= 1
+      ? maxRatioLimit
+      : CHAPTER_END_WORD_RATIO_MAX;
+    const maxGapPx = Math.min(spaceW * qualityGapRatio, sourceMaxGapPx);
     // DP ב-O(W * targetL * k): חלוקת W מילים ל-targetL שורות במזעור יחס הרווח המקסימלי
     const prefW = new Float64Array(W + 1);
     for (let i = 0; i < W; i++) prefW[i + 1] = prefW[i] + units[i].widthPx;
