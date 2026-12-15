@@ -506,7 +506,14 @@ function stampShaarLayout(page, settings, measure, measureFor) {
     let minY = Infinity, maxBottom = -Infinity;
     for (const bl of blocks) {
       const gap = Number.isFinite(bl.followGap) ? bl.followGap : 0;
-      const yTop = Math.max(Number.isFinite(bl.yTop) ? bl.yTop : boxY, prevBottom + gap);
+      // A measured TorahTypeset main-cover baseline is authoritative. The
+      // generic collision clamp may shift unanchored blocks, but must not move
+      // a baseline that was measured from the legacy PDF.
+      const hasMeasuredBaseline = Number.isFinite(bl.baselinePx);
+      const naturalTop = Number.isFinite(bl.yTop) ? bl.yTop : boxY;
+      const yTop = hasMeasuredBaseline
+        ? naturalTop
+        : Math.max(naturalTop, prevBottom + gap);
       placed.push({ ...bl, yTop });
       prevBottom = yTop + bl.h;
       if (yTop < minY) minY = yTop;
