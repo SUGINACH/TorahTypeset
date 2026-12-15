@@ -622,7 +622,7 @@ function projectPage(page, settings, apiOrOpts) {
       const sx = out.width / (515.91 * (96 / 72)), sy = out.height / (728.5 * (96 / 72));
       const bpX = v => v * (96 / 72) * sx, bpY = v => v * (96 / 72) * sy;
       const gray = [89 / 255, 89 / 255, 89 / 255], black = [0, 0, 0];
-      const x0 = side === 'recto' ? folio.x + folio.w + bpX(14.12) : halacha.x + halacha.w + bpX(27.65);
+      const x0 = side === 'recto' ? folio.x + folio.w + bpX(16.51) : halacha.x + halacha.w + bpX(27.65);
       const x1 = side === 'recto' ? halacha.x - bpX(27.64) : folio.x - bpX(16.18);
       const yCenter = bpY(55.69), ruleH = 0.95 * (96 / 72) * sy;
       if (x1 > x0 + 2) {
