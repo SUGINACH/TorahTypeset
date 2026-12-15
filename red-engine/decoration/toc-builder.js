@@ -37,7 +37,7 @@ const {
 
 const TOC_MAX_ROWS = 20000;     // תקציב שורות כולל (general+detail)
 const TOC_MAX_PAGES = 500;      // תקציב עמודי TOC כולל
-const TOC_MAX_TITLE_LINES = 2;  // כותרת ארוכה: עטיפה עד 2 שורות; מעבר ⇒ קטיעה + ממצא
+const TOC_MAX_TITLE_LINES = Infinity; // תאימות לייצוא הישן; כותרת אינה נקטעת לפי מספר שורות
 const DOTS_MIN_PX = 24;         // שטח מינימלי לנקודות מובילות
 const LABEL_RESERVE_PX = 48;    // שמורת רוחב לתווית גיליון (נפתרת אחרי המספור)
 const ROW_GAP_PX = 4;
@@ -100,27 +100,27 @@ function levelIndentPx(level) {
 /** עטיפת כותרת: שורות מילים עד ‏2; מעבר ⇒ קטיעה בסימון '…'. מילה בודדת רחבה
  *  מהשורה אינה ניתנת לעטיפה — מסומנת truncated (הממצא נרשם ב‑rowHeightOf). */
 function wrapTitle(text, availPx, sizePt, measure) {
-  const words = String(text).split(/\s+/).filter(Boolean);
+  const words = String(text).split(/\\s+/).filter(Boolean);
   const lines = [];
+  const overwideWords = [];
   let cur = [], curW = 0;
-  let truncated = false;
-  for (let wi = 0; wi < words.length; wi++) {
-    const w = words[wi];
-    const addW = measure(w, sizePt) + (cur.length ? measure(' ', sizePt) : 0);
+  for (const word of words) {
+    const wordW = measure(word, sizePt);
+    if (wordW > availPx + 0.5) overwideWords.push(word);
+    const addW = wordW + (cur.length ? measure(' ', sizePt) : 0);
     if (cur.length && curW + addW > availPx) {
       lines.push(cur.join(' '));
-      cur = [w]; curW = measure(w, sizePt);
-      if (lines.length >= TOC_MAX_TITLE_LINES) { truncated = true; break; } // שאר המילים נקצצות
-    } else { cur.push(w); curW += addW; }
+      cur = [word];
+      curW = wordW;
+    } else {
+      cur.push(word);
+      curW += addW;
+    }
   }
-  if (lines.length < TOC_MAX_TITLE_LINES && cur.length) lines.push(cur.join(' '));
-  else if (cur.length) truncated = true; // נותרו מילים שלא נכנסו לתקציב השורות
-  // מילה בודדת רחבה מהשורה — אינה עטיפה אפשרית:
-  if (!truncated && lines.some(l => measure(l, sizePt) > availPx + 0.5)) truncated = true;
-  if (truncated && lines.length) {
-    lines[lines.length - 1] = lines[lines.length - 1] + ' …';
-  }
-  return { lines, truncated, full: !truncated };
+  if (cur.length) lines.push(cur.join(' '));
+  // Preserve every source word. A single word wider than the row cannot be
+  // split safely; retain it intact and surface a diagnostic to the caller.
+  return { lines, truncated: false, overwideWords, full: true };
 }
 
 /** הרכבת טקסט פריט זרם: «כותרת - עמוד» (בלי תווית ⇒ הכותרת לבדה). */
@@ -330,8 +330,13 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
       r.wrapped = wrapped.lines;
       r.sizePt = size;
       if (family) r.fontFamily = family;
-      if (wrapped.truncated) {
-        overflowFindings.push({ why: 'title-truncated', text: String(text).slice(0, 40), level });
+      if (wrapped.overwideWords.length) {
+        overflowFindings.push({
+          why: 'title-word-wider-than-row',
+          text: String(text).slice(0, 40),
+          level,
+          words: wrapped.overwideWords.slice(0, 4)
+        });
       }
       // **D-117:** תיבת ההורה לפי הרמה (H1=70/H2=60, כולל המרווח עד הזרם) +
       // שורות עטיפה; זרם — 21px לשורה + מרווח בלוק (49px) אחרי השורה האחרונה.
@@ -367,9 +372,14 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
     const wrapped = wrapTitle(text, Math.max(60, tplW - classicIndentPx - LABEL_RESERVE_PX - DOTS_MIN_PX), size, measure);
     r.wrapped = wrapped.lines;
     r.sizePt = size;
-    if (wrapped.truncated) {
-      overflowFindings.push({ why: 'title-truncated', text: String(text).slice(0, 40), level });
-    }
+    if (wrapped.overwideWords.length) {
+        overflowFindings.push({
+          why: 'title-word-wider-than-row',
+          text: String(text).slice(0, 40),
+          level,
+          words: wrapped.overwideWords.slice(0, 4)
+        });
+      }
     const classicPitch = 24.07;
     const h = classicSimple
       ? (level === 1 ? 45.69 : classicPitch)
