@@ -553,8 +553,8 @@ function stampShaarLayout(page, settings, measure, measureFor) {
 }
 
 /**
- * הטבעת רוחבי סלוטי הכותרת העליונה — מדידה אחת ב-9pt בגופן הסלוט; ה-x נגזר
- * מה-pos (טהור). נשמר ב-page.headerSlotGeo.
+ * הטבעת רוחבי סלוטי הכותרת העליונה — מדידה בגודל s.sizePt של כל סלוט
+ * ובגופן שלו; ה-x נגזר מה-pos (טהור). נשמר ב-page.headerSlotGeo.
  */
 function stampHeaderSlots(page, settings, measure, measureFor) {
   if (!page.header || !page.header.slots) return false;
@@ -582,8 +582,8 @@ function stampHeaderSlots(page, settings, measure, measureFor) {
     const sMeasure = (sKey && sKey !== 'heading' && sKey !== 'fnbody' && sKey !== 'margin' && sKey !== 'window')
       ? measureOfFamily(measure, s.font, settings, measureFor) : measure;
     // **Iteration-003 (legacy parity):** מדידה ורישום בגודל האמיתי של הסלוט
-    // מההגדרות (15pt צדדים / 11pt מרכז — כמו הייחוס) — עד כאן 9pt קבוע
-    // גם לרינדור, והכותרת הודפסה זעירה.
+    // TorahTypeset מעביר 11.5pt לסלוטים הצדדיים ו-10.5pt למרכז, לפי המפרט הישן.
+    // ברירות המחדל הגנריות של RED (15/11pt) נשארות לפרופיל RED העצמאי.
     const slotSize = Number(s.sizePt) > 0 ? Number(s.sizePt) : 9;
     const w = Math.max(1, Math.round(sMeasure.measureTextWidth(t, slotSize)));
     // **D-120 (30.11 — הכרעת משתמש #3: 4 מצבי יישור לכותרות העליונות):**
@@ -596,10 +596,10 @@ function stampHeaderSlots(page, settings, measure, measureFor) {
       ? (s.pos === 'right' ? 'left' : s.pos === 'left' ? 'right' : 'center')
       : (s.align === 'right' || s.align === 'left' ? s.align : 'center');
     // **RC-HDR2-20261127 (היפוך RC-HDR):** הכותרת העליונה חייבת להיות **מעל**
-    // קו המפריד (hdr-rule ב-y=82.67 — decoration/gate-design) כמו בייחוס
-    // (old-engine: פס גליפים 42.56–57.56pt ⇒ בסיס 71.9px = GEO.HEADER_BASELINE).
-    // RC-HDR הקודם טעה והוריד את הכותרת מתחת לקו "כדי להתאים ל-DOM" — ה-DOM
-    // הוא שהיה שגוי (ספאנים בטופ 89.2px), והתיקון חל עליו (pagemodel-dom-renderer).
+    // קו המפריד נוצר ב-materialize ב-y=55.69bp; baseline הייחוס הוא 56.17bp.
+    // ב-B5 ובשול העליון הישן (2.6cm), baseline זה הוא GEO.HEADER_BASELINE.
+    // RC-HDR הקודם טעה והוריד את הכותרת מתחת לקו; ה-DOM היה שגוי ותוקן
+    // ב-pagemodel-dom-renderer כך שיצרוך את baseline המשותף של PageModel.
     // ascentEm נשמר פר-סלוט — ה-DOM זקוק לו לחישוב top=baseline−ascent×size.
     const sizePx = slotSize * (96 / 72);
     let ascentEm = 0.75;
