@@ -87,7 +87,7 @@ HEAD עדכני: `fbe73fd22513cb07f45dd514e6cdce934911fa16`
 
 - Legacy main PDF: 251 עמודים; B5 JIS 515.91×728.50bp; body word gaps median2.82bp, p90 4.29bp, p99 5.71bp, max11.50bp, 0% מעל1em.
 - RED saved comparison (pre-fix): 1,076 עמודים; word-gap median14.17bp, p90 19.97bp, p99 25.61bp, max145.67bp; median page share מעל1em 71.43%. אלה נתונים מתוצר שמור לפני commits אלה, לא מדדי after.
-- Build command לפי README: `node build.js --from-caches`. סביבת הריצה המקומית אינה כוללת checkout או Node; ניסיון `git ls-remote` נכשל ב-DNS. GitHub connector זמין לקריאת/כתיבת טקסט, לא להרצת פקודת Node או הורדת archive בינארי.
+- Build command לפי README: `node build.js --from-caches`. סביבת הריצה כוללת Node v22.16.0 אך אינה כוללת checkout מקומי. ניסיון `git ls-remote` נכשל ב-`Could not resolve host: github.com`; הורדת archive בינארי לא הצליחה. GitHub connector זמין לקריאה/כתיבה טקסטואלית, אך אינו מספק כאן working tree להרצת פקודת Node.
 - `book.pdf` הקיים בריפו קודם ל-commits מ-15 בדצמבר, ולכן אינו משמש אימות.
 - אין PDF חדש, אין PNG renders, אין overlay, אין metrics after; ראה `FOCUSED_TYPOGRAPHY_PDF_REVIEW_HE.md` ו-`FOCUSED_TYPOGRAPHY_METRICS.csv`.
 

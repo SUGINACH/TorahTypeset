@@ -165,7 +165,7 @@ H3 band משתמש באותו top/tail בחישוב הגובה, הקיבולת, 
 - שער: קידומת המחבר הועברה לגופן רגיל לפי אטלס; נדרש render חדש.
 - Header: geometry ו-PageModel המשותף נבדקו בקוד; אין שינוי offset ללא ראיה; נדרש render חדש.
 
-**חסם build:** סביבת הריצה בשיחה אינה מכילה checkout מקומי או Node; ניסיון git ל-GitHub נכשל ב-DNS. ה-PDF השמור בריפו קודם ל-commits אלה ואינו אימות.
+**חסם build:** סביבת הריצה כוללת Node v22.16.0, אך אין בה checkout מקומי של הענף. ניסיון `git ls-remote` נכשל ב-`Could not resolve host: github.com`, ולכן לא ניתן למשוך working tree. חיבור GitHub מאפשר קריאה/כתיבה של קובצי repository, אך אינו מספק כאן סביבת checkout להרצת `node build.js`. ה-PDF השמור בריפו קודם ל-commits אלה ואינו אימות.
 ## הבהרה סיבתית — vspace אחרי subhead
 
 במקור `torahsubhead` (centered_bold הפעיל) מסיים ב-`vspace(0.25em)`, אך הפסקה הבאה נוצרת על ידי `formatAnswerParagraph()` כ-`torahpar` או `torahshortpar`, וכל אחת מתחילה ב-`addvspace(paragraphGapEm)`. `addvspace` מחליף את ה-skip הקודם כאשר החדש גדול ממנו. לכן gap הגוף הסופי הוא 0.48em; אם הבלוק הבא הוא subhead, ה-0.85em pre-gap שלו מחליף את ה-0.25em. ה-DP משתמש ב-gap של הבלוק הבא ולכן אינו דורש מפתח subhead-follow נפרד. לא נוספה גיאומטריה כפולה. מצב זה תואם ל-`subheadStyle=centered_bold` בקובץ config הפעיל.

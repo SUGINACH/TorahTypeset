@@ -30,7 +30,7 @@ HEAD: `fbe73fd22513cb07f45dd514e6cdce934911fa16`
 
 ## סביבת הריצה והחסם
 
-ה-repository מכיל את `proofread-cache.json`, `section-notes-cache.json`, `book-plan.json`, קובצי fonts ו-`input_docx/`. אולם סביבת ההרצה המקומית הזמינה בשיחה אינה מכילה checkout של הענף או Node. ניסיון `git ls-remote` נכשל ב-`Could not resolve host: github.com`; הורדת archive בינארי לא הצליחה. GitHub connector מספק פעולות קריאה/כתיבה לקובצי טקסט, אך אינו מספק כאן הרצת `node build.js` על working tree.
+ה-repository מכיל את `proofread-cache.json`, `section-notes-cache.json`, `book-plan.json`, קובצי fonts ו-`input_docx/`. סביבת הריצה כוללת Node v22.16.0 אך אינה מכילה checkout של הענף. ניסיון `git ls-remote` נכשל ב-`Could not resolve host: github.com`; הורדת archive בינארי לא הצליחה. GitHub connector מספק פעולות קריאה/כתיבה לקובצי טקסט, אך אינו מספק כאן checkout להרצת `node build.js`.
 
 לא נוצרו מדדי after מלאכותיים. פירוט המספרים ההיסטוריים מול התוצרים השמורים נמצא ב-`FOCUSED_TYPOGRAPHY_METRICS.csv`.
 
