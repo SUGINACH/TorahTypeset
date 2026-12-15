@@ -314,12 +314,18 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
     const items = r.kind === 'entry' ? (r.inlineItems || []) : (r.items || []);
     if (imudToc) {
       const famMeasure = (family && io.measureOfFamily && io.measureOfFamily(family)) || measure;
-      const rightEdge = GEO.TOC_TITLE_X1 - (level - 1) * GEO.TOC_STAIR;
-      const avail = Math.max(60, Math.min(tplW - levelIndentPx(level) - LABEL_RESERVE_PX - DOTS_MIN_PX,
-          (rightEdge - GEO.TOC_NUM_X - 64) * 0.92));
       const text = r.kind === 'group'
         ? r.items.map(it => it.text).join(' | ')
         : r.text;
+      const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
+      const classicIndentPx = classicSimple ? (level === 2 ? size * (96 / 72) : 0) : levelIndentPx(level);
+      const rightEdge = GEO.TOC_TITLE_X1 - (level - 1) * GEO.TOC_STAIR;
+      const avail = classicSimple
+        ? Math.max(60, level === 1
+          ? tplW
+          : tplW - classicIndentPx - LABEL_RESERVE_PX - DOTS_MIN_PX)
+        : Math.max(60, Math.min(tplW - levelIndentPx(level) - LABEL_RESERVE_PX - DOTS_MIN_PX,
+            (rightEdge - GEO.TOC_NUM_X - 64) * 0.92));
       const wrapped = wrapTitle(text, avail, size, famMeasure);
       r.wrapped = wrapped.lines;
       r.sizePt = size;
@@ -330,7 +336,6 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
       // **D-117:** תיבת ההורה לפי הרמה (H1=70/H2=60, כולל המרווח עד הזרם) +
       // שורות עטיפה; זרם — 21px לשורה + מרווח בלוק (49px) אחרי השורה האחרונה.
       // הערכת השורות שמרנית (שמורת תווית 'תתת') — העטיפה האמיתית בהטבעה.
-      const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
       const baseH = classicSimple ? (level === 1 ? 45.69 : 24.07)
         : (TOC_STREAM_ROW_H[level] != null ? TOC_STREAM_ROW_H[level] : size * (96 / 72) * 1.3 + 8);
       const titlePitch = classicSimple ? 24.07 : TOC_STREAM_TITLE_PITCH;
@@ -365,7 +370,6 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
     if (wrapped.truncated) {
       overflowFindings.push({ why: 'title-truncated', text: String(text).slice(0, 40), level });
     }
-    const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
     const classicPitch = 24.07;
     const h = classicSimple
       ? (level === 1 ? 45.69 : classicPitch)
