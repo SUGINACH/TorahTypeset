@@ -2,7 +2,7 @@
 
 תאריך: 15 בדצמבר 2026  
 ענף: `2.0.0RED`  
-HEAD: `60fc6b1285cde646fd7aab0cb490ecb850b5abb6`
+HEAD: `fbe73fd22513cb07f45dd514e6cdce934911fa16`
 
 ## החלטה
 
@@ -51,3 +51,12 @@ HEAD: `60fc6b1285cde646fd7aab0cb490ecb850b5abb6`
 ## קריטריון סגירה
 
 הדוח יוכל להשתנות ל-PASS רק לאחר יצירת PDF חדש מאותו snapshot של caches/config/fonts, הפקת `stage3_legacy_metrics.py` לאותו PDF, בדיקת טקסט/גופנים/עמודים, רינדור PNG והשוואה חזותית ל-atlas. עד אז מצב המוקדים הוא **CODE CHANGES PUSHED / PDF REVIEW BLOCKED**.
+
+## בדיקת קוד סופית לאחר commit fbe73fd
+
+- תחביר עבר ל-10 קובצי JS שנקראו מה-HEAD: line-items, materialize, toc-builder, structural-stamps, dp-planner, pipeline, settings-registry, red-renderer, shaar-content, page-model.
+- TOC smoke: כותרת 15 מילים נשמרה ונעטפה ל-10 שורות; מילה ארוכה מדי נשמרה ודווחה; כותרת קצרה שורה אחת.
+- Vertical mapper: ב-12pt H3 top/tail=8/6px; body .48em=8px; H5 .85em=14px. ב-14pt 9/7/9/16px. אחרי H3, gap כולל עד body/subhead תואם .48/.85em.
+- paragraphGapEm=0 נשמר כ-0 גם בגוף וגם אחרי inline tag.
+- כאשר פרופיל TorahTypeset כבוי, RED נשאר ב-4px generic gap ב-leading שנבדק, ו-H3 נשאר 8px+4px+4px.
+- כל אלה בדיקות תחביר ופונקציות ממוקדות בלבד; build/PDF/PNG/metrics-after נשארים NOT_RUN.

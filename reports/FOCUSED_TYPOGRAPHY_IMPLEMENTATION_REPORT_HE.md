@@ -2,7 +2,7 @@
 
 תאריך עדכון: 15 בדצמבר 2026  
 ענף כתיבה: `2.0.0RED` בלבד  
-HEAD עדכני: `e772db7a4e8c38d02dca2bf528d81996589a8886`
+HEAD עדכני: `fbe73fd22513cb07f45dd514e6cdce934911fa16`
 
 ## 1. סיכום
 
@@ -77,9 +77,9 @@ HEAD עדכני: `e772db7a4e8c38d02dca2bf528d81996589a8886`
 
 ## 4. בדיקות שבוצעו לאחר הדחיפה
 
-- תחביר `new Function()` עבר לכל שמונת הקבצים: `line-items.js`, `materialize.js`, `toc-builder.js`, `structural-stamps.js`, `dp-planner.js`, `core/pipeline.js`, `settings-registry.js`, `shaar-content.js`.
+- תחביר `new Function()` עבר לעשרת הקבצים: `line-items.js`, `materialize.js`, `toc-builder.js`, `structural-stamps.js`, `dp-planner.js`, `core/pipeline.js`, `settings-registry.js`, `red-renderer.js`, `shaar-content.js`, `page-model.js`.
 - TOC wrap smoke: 15 מילים נשמרו ונעטפו ל-10 שורות בדוגמת מדידה; מילה בודדת רחבה נשמרה ודווחה; כותרת קצרה נותרה בשורה.
-- Vertical gap mapper smoke: 12pt ו-14pt, כולל H3 tail/residual, החזיר ערכים צפויים.
+- Vertical gap mapper smoke: 12pt ו-14pt, כולל H3 top/tail, after-H3 body/subhead, החזיר ערכים צפויים; paragraphGapEm=0 נשמר כ-0; standalone RED נשאר 4px generic gap ו-H3 8+4+4.
 - `package.json` אינו מגדיר test scripts. לא נמצאו GitHub Actions workflows קיימים.
 - לא הורצו suite, CI, layout audit או build מלא.
 

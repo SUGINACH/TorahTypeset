@@ -157,7 +157,7 @@ H3 band משתמש באותו top/tail בחישוב הגובה, הקיבולת, 
 
 מקור LaTeX שנקרא: `ltspace.dtx`, `\\@xaddvskip` והגדרת `\\addvspace`; ראה גם <https://latex-project.org/help/documentation/source2e.pdf>.
 בדיקת תחביר ובדיקות mapper ל-12pt/14pt יבוצעו לאחר הדחיפה.
-## מצב עדכני לאחר commit e772db7
+## מצב עדכני לאחר commit fbe73fd
 
 - רווחים אופקיים: תיקון source-empty glue ואבחון fallback נמצאים בענף; אין מדידת PDF חדשה.
 - רווחים אנכיים: מיפוי per-role ותיקון inline-tag/H3 נדחפו; תחביר ו-mapper smoke עברו; PDF חסר.
