@@ -488,19 +488,12 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-  // \emergencystretch is virtual: it affects the last line-breaking pass only.
-  // Physical packing uses actual OpenType fontdimen3 word-space glue and the
-  // same TeX tolerance ceiling that KP used to accept this line.
-  // \\emergencystretch is virtual during breakpoint selection; it is not
-  // inserted as physical glue. After an emergency-pass break is selected,
-  // TeX still packs the line to hsize using the real fontdimen word-space glue.
-  // Therefore only emergency-pass lines may exceed ordinary tolerance while
-  // packing; all normal pass lines remain bounded by the source tolerance.
-  // TeX's emergency stretch participates in the line-break calculation,
-  // but is not a physical glue node. On the emergency pass, the glue-set ratio
-  // is computed against (real word-space stretch + virtual emergency stretch).
-  // The hpack pass does not receive the virtual dimension; real word spaces
-  // therefore absorb the remaining width on an emergency-pass line.
+  // TeX's \\emergencystretch participates only in breakpoint selection.
+  // During post-line-break hpack, TeX packs each selected line to hsize using
+  // the actual fontdimen3 word-space glue; the virtual dimension is not a glue
+  // node and does not remain as underfull space. Thus the normal pass is capped
+  // by tolerance, while an emergency-pass line can require a larger physical
+  // glue-set ratio to fill the line, exactly as the source engine does.
   const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
   const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
   const emergencyPassLine = stretchThisLine && cut.emergencyPass === true;
@@ -524,13 +517,16 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     ? Math.max(0, slack - allocatableSlack)
     : 0;
   for (const g of glue) {
-    g.emergencyStretchPx = 0; // virtual stretch is never materialized
-    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * maxStretchRatio;
+    g.emergencyStretchPx = 0; // virtual stretch is never a physical glue node
+    // Record the capacity actually available to the selected line. On the
+    // emergency pass this is the post-line-break hpack ratio; on normal lines
+    // it remains the explicit tolerance cap.
+    const lineGlueCapacityRatio = emergencyPassLine ? glueSetRatio : maxStretchRatio;
+    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * lineGlueCapacityRatio;
     g.glueSetRatio = g.internal ? 0 : glueSetRatio;
   }
   if (stretchThisLine && slack > 0 && glue.length && totalStretch > 0 && allocatableSlack > 0) {
-    // Distribute the physical share only; the virtual emergency dimension does
-    // not receive a glyph-space allocation and is retained as underfull width.
+    // Distribute the physical hpack expansion across external word spaces.
     const exact = glue.map(g => g.internal ? 0 : g.stretchPx * glueSetRatio);
     for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
       glue[i].allocationPx = round3(glue[i].naturalPx + exact[i]);
