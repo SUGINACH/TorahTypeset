@@ -1025,16 +1025,36 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     // source separator. A missing separator is a reason not to rewrap, not a
     // reason to invent a space or silently lose source text.
     for (let wi = 0; wi < W - 1; wi++) if (!units[wi].separatorAfter) return null;
-    // The rewrap pass may not allocate more than the source TeX glue can
-    // physically stretch at its explicit tolerance. Retain the chapter-end
-    // quality cap (1.75× natural word-space) as an additional, stricter bound.
-    const tolerance = 1600;
-    const maxGlueSetRatio = maxStretchRatioForBadness(tolerance);
-    const sourceMaxGapPx = spaceW + spaceStretchPx * maxGlueSetRatio;
     const qualityGapRatio = Number.isFinite(maxRatioLimit) && maxRatioLimit >= 1
       ? maxRatioLimit
       : CHAPTER_END_WORD_RATIO_MAX;
-    const maxGapPx = Math.min(spaceW * qualityGapRatio, sourceMaxGapPx);
+    let maxGapPx;
+    if (settings && settings['torah-spacing-profile'] === true) {
+      // TorahTypeset: obey the actual source OpenType glue and the explicit
+      // TeX tolerance; retain the chapter-end quality ceiling as a stricter cap.
+      const rawTolerance = Number(settings['torah-justify-tolerance']);
+      const tolerance = Number.isFinite(rawTolerance) && rawTolerance >= 0 ? rawTolerance : 1600;
+      const maxGlueSetRatio = maxStretchRatioForBadness(tolerance);
+      const sourceMaxGapPx = spaceW + spaceStretchPx * maxGlueSetRatio;
+      maxGapPx = Math.min(spaceW * qualityGapRatio, sourceMaxGapPx);
+    } else {
+      // Standalone RED keeps its previous paragraph-rewrap ceiling unchanged.
+      let origGapSum = 0, origGapCnt = 0, origMaxGap = 0;
+      for (let li = 0; li < L - 1; li++) {
+        const ln = workRun[li];
+        const nW = (ln.words || []).length;
+        if (nW >= 2 && ln.widthPx > 0) {
+          const sumWordsW = ln.widthPx - (nW - 1) * spaceW;
+          const gap = (colW - sumWordsW) / (nW - 1);
+          if (gap > 0) { origGapSum += gap; origGapCnt++; if (gap > origMaxGap) origMaxGap = gap; }
+        }
+      }
+      const origAvgGap = origGapCnt > 0 ? origGapSum / origGapCnt : spaceW * 1.5;
+      maxGapPx = Math.min(
+        Math.max(spaceW * 4.5, origMaxGap * 1.35),
+        Math.max(spaceW * 2.5, origAvgGap * 1.45, origMaxGap * 1.25)
+      );
+    }
     // DP ב-O(W * targetL * k): חלוקת W מילים ל-targetL שורות במזעור יחס הרווח המקסימלי
     const prefW = new Float64Array(W + 1);
     for (let i = 0; i < W; i++) prefW[i + 1] = prefW[i] + units[i].widthPx;
