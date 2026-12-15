@@ -75,11 +75,21 @@ HEAD קוד שנבדק: `fbe73fd22513cb07f45dd514e6cdce934911fa16`
 
 ה-baseline 56.17bp, קו 55.69bp ועובי0.95pt, ו-slot geometry משותף ל-DOM/PDF נבדקו בקוד ובמפרט. תוקנו הערות ישנות בלבד. אין שינוי offset או geometry כי לא נמצאה ראיה לפגם. נדרשת בדיקת עמודי recto/verso בפלט חדש.
 
+### 3.6 יישור דו-צדדי של גוף הטקסט
+
+ה-PDF שהעלה המשתמש (173 עמודים) הראה בעמוד 7 שש שורות פנימיות בפסקה בטור השמאלי ברוחב 147.5–165.6pt מתוך 178pt (ממוצע 89.1%). השורה שאחריה היא סוף הפסקה וממורכזת.
+
+**סיבת השורש:** גוף הפסקאות השתמש במילוי greedy; ההקרנה סימנה justify, אבל ההקצאה נקטעה ב-`0.6×natural space` והשאירה שול שמאלי פתוח. בנוסף, תוספת ragged-end של KP נכללה גם בחישוב חיתוכים פנימיים.
+
+**תיקון commit `c627db5…`:** פסקאות/הערות בפרופיל TorahTypeset עוברות ל-Knuth–Plass; ragged-end נשמר רק לשורה האחרונה; נוסף תקציב חירום פנימי `1.8em` (המקור: `\\emergencystretch=1.8em`); כל יתרת הרוחב של שורה פנימית מחולקת בין glue חיצוני. כותרות שומרות על מדיניות השבירה והיישור שלהן. RED העצמאי שומר על תקרת המתיחה הקודמת.
+
+**שמירת סוף פסקה:** `LineModel.isLast` נקבע לפי השורה האחרונה של בלוק הפסקה, לא לפי שורה תחתונה בטור/עמוד. `lineAlignOf` ממשיכה למרכז את שורת הסיום לפי `centerLastLine=true`.
+
 ## 4. בדיקות שבוצעו לאחר הדחיפה
 
-- תחביר `new Function()` עבר לעשרת הקבצים: `line-items.js`, `materialize.js`, `toc-builder.js`, `structural-stamps.js`, `dp-planner.js`, `core/pipeline.js`, `settings-registry.js`, `red-renderer.js`, `shaar-content.js`, `page-model.js`.
+- תחביר `new Function()` עבר לעשרת הקבצים שנבדקו קודם; לאחר מכן ארבעת הקבצים ששונו ליישור גוף הטקסט (`line-model.js`, `kp-linebreak.js`, `settings-registry.js`, `red-renderer.js`) עברו תחביר בנפרד.
 - TOC wrap smoke: 15 מילים נשמרו ונעטפו ל-10 שורות בדוגמת מדידה; מילה בודדת רחבה נשמרה ודווחה; כותרת קצרה נותרה בשורה.
-- Vertical gap mapper smoke: 12pt ו-14pt, כולל H3 top/tail, after-H3 body/subhead, החזיר ערכים צפויים; paragraphGapEm=0 נשמר כ-0; standalone RED נשאר 4px generic gap ו-H3 8+4+4.
+- Vertical gap mapper smoke: 12pt ו-14pt, כולל H3 top/tail ו-after-H3 body/subhead; paragraphGapEm=0 נשמר; RED standalone נשמר. Body justification smoke: KP שימר 24/24 מילים וחילק אותן לחמש שורות; רק האחרונה final; הקצאת glue מילאה את רוחב הטור בפרופיל TorahTypeset ולא שינתה את תקרת RED כאשר הפרופיל כבוי.
 - `package.json` אינו מגדיר test scripts. לא נמצאו GitHub Actions workflows קיימים.
 - לא הורצו suite, CI, layout audit או build מלא.
 
