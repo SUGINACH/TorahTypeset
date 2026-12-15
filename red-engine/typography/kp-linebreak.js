@@ -444,9 +444,13 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         // Previously stretch=0 became ratio=0/badness=0 and made singleton
         // words (e.g. "שימצא") artificially cheap intermediate lines.
         if (slack2 > FIT_EPS && stretch <= 0) continue;
-        // Interior lines are scored against measured stretch plus bounded emergency stretch.
+        // The LineModel later allocates no more than measured stretch plus this
+        // bounded emergency budget. Reject cuts that need more: accepting them
+        // here would make the PDF projector stop at capacity and leave the line
+        // ragged, despite lineAlignOf() requesting full justification.
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
         const effStretch2 = stretch + emergency;
+        if (slack2 > effStretch2 + FIT_EPS) continue;
         const ratio2 = slack2 >= 0 ? (effStretch2 > 0 ? slack2 / effStretch2 : 0) : (shrink > 0 ? slack2 / shrink : -2);
         const b2 = badness(ratio2);
         if (b2 >= INF) continue;
