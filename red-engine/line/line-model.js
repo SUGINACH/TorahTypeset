@@ -88,6 +88,8 @@ function layoutSequence(sequence, opts = {}) {
   const policy = opts.justify != null
     ? { body: opts.justify === 'stretch' ? 'stretch' : 'ragged', lastLine: opts.justify === 'stretch' ? 'stretch' : 'ragged', source: 'opts.justify (מפורש)' }
     : justifyPolicyOf(opts.settings);
+  const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
+  const allowTextGlueShrink = isTextParagraph && policy.body === 'stretch';
 
   // ── תמונות בלוק/ממורכזות (§4.1-7): פריט פריסה בפני עצמו — לפי כלל הפריסה
   // שבאילוצי הפריט, לא הזזה על ידי renderer אחרי השבירה. תמונת inline נשארת
@@ -251,6 +253,7 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
       raggedEnd: opts.raggedEnd,
       lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
       policy: breakPolicyOf(opts.settings), // **RC-A2:** גרידי לפרופיל המקור (IMUD), KP לברירת המחדל
+      allowShrink: allowTextGlueShrink,
       // **C-06 / D-147:** פיזור בתוך פסקה מיושרת (מספר שורות קבוע) — רק כשהבלוק ביקש
       redistribute: opts.redistribute === true && policy.body === 'stretch'
     });
@@ -282,6 +285,7 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
           raggedEnd: opts.raggedEnd,
           lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
           policy: breakPolicyOf(opts.settings),
+          allowShrink: allowTextGlueShrink,
           redistribute: opts.redistribute === true && policy.body === 'stretch'
         });
         for (const d of res2.diagnostics) diagnostics.push(d);
@@ -400,9 +404,8 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // text in the legacy TeX output. RED stores note bodies as blockKind='note',
   // so keep their inter-word justification while excluding structural blocks.
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
-  const stretchThisLine = isTextParagraph
-    && policy.body === 'stretch'
-    && (!isLastLine || policy.lastLine === 'stretch');
+  const shrinkThisLine = isTextParagraph && policy.body === 'stretch';
+  const stretchThisLine = shrinkThisLine && (!isLastLine || policy.lastLine === 'stretch');
   const glue = [];
   let natural = 0;
   for (const it of seg) {
@@ -436,6 +439,23 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
       for (let k = 0; rem > 0 && k < order.length; k++, rem--) base[order[k]] += 1;
       for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
         glue[i].allocationPx = glue[i].naturalPx + base[i];
+      }
+    }
+  }
+  if (shrinkThisLine && slack < 0 && glue.length) {
+    // Contract measured external word spaces only. Internal glue (NBSP and
+    // anchored units) remains rigid; total contraction cannot exceed SHRINK_RATIO.
+    const totalShrink = glue.reduce((sum, g) => sum + (g.internal ? 0 : g.shrinkPx), 0);
+    if (totalShrink > 0) {
+      const allocatableShrink = Math.min(-slack, totalShrink);
+      const exact = glue.map(g => g.internal ? 0 : (g.shrinkPx / totalShrink) * allocatableShrink);
+      const base = exact.map(x => Math.floor(x));
+      let rem = Math.round(allocatableShrink - base.reduce((sum, x) => sum + x, 0));
+      const order = glue.map((g, i) => i).filter(i => !glue[i].internal && glue[i].shrinkPx > 0)
+        .sort((a, b) => (exact[b] - exact[a]) || (a - b));
+      for (let k = 0; rem > 0 && k < order.length; k++, rem--) base[order[k]] += 1;
+      for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
+        glue[i].allocationPx = Math.max(0, glue[i].naturalPx - base[i]);
       }
     }
   }

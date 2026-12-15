@@ -272,6 +272,7 @@ function greedyFallback(items, maxWidthPx, measure, lineHeightPx) {
  * @returns {{lines:Array<{from:number,to:number,badness:number,reason:string}>, fallback:boolean, diagnostics:Array}}
  */
 function breakItemSequence(items, maxWidthPx, opts = {}) {
+  const allowShrink = opts.allowShrink === true;
   const runts = opts.runts != null ? opts.runts : 50;
   const raggedEnd = opts.raggedEnd !== false;
   const lineWidthAt = typeof opts.lineWidthAt === 'function' ? opts.lineWidthAt : null;
@@ -293,7 +294,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
       while (from < seqG.length && seqG[from].role === 'glue' && !seqG[from].internal) from++;
       if (from >= seqG.length || seqG[from].role === 'penalty') break;
       const maxW = lineMax(lineWidthAt, lineIdx, maxWidthPx);
-      let w = 0, lastLegalCut = -1, lastBoxIdx = -1, sawBox = false, reachedFinal = false;
+      let w = 0, shrink = 0, lastLegalCut = -1, lastBoxIdx = -1, sawBox = false, reachedFinal = false;
       for (let j = from; j < seqG.length; j++) {
         const it = seqG[j];
         if (it.role === 'box') {
@@ -308,13 +309,14 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
             // האופטימלית בלבד. הצמדות מבניות (joined/atomic) נשמרות כאן כמו שם.
             const br = breakBetweenItems(it, seqG[j + 2], { joined: false });
             if (br.allowed) {
-              if (w <= maxW - FIT_EPS) { lastLegalCut = j + 1; lastBoxIdx = j; }
+              if (w - shrink <= maxW - FIT_EPS) { lastLegalCut = j + 1; lastBoxIdx = j; }
             }
           }
-          if (w > maxW - FIT_EPS) break; // המילה הבאה אינה נכנסת — עצור (כמו המקור)
+          if (w - shrink > maxW - FIT_EPS) break; // even maximum permitted external-glue shrink cannot fit
         } else if (it.role === 'glue') {
-          const g = glueWidths(it);
+          const g = glueWidths(it, allowShrink);
           w += g.width;
+          shrink += g.shrink;
         } else if (it.role === 'penalty') {
           if (it.penaltyType === 'final') { reachedFinal = true; break; }
           continue; // forbidden בתוך יחידה צמודה — ההצברה נמשכת
@@ -357,7 +359,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
     // **C-06 / D-147 (L-5):** פיזור מחדש בתוך הפסקה — אותו מספר שורות, השוואת
     // הרווחים בבחירת נקודות השבירה בלבד (בלי כיווץ ובלי מתיחה נוספת).
     if (opts.redistribute === true) {
-      const red = redistributeGreedyLines(seqG, linesG, lineWidthAt, maxWidthPx);
+      const red = redistributeGreedyLines(seqG, linesG, lineWidthAt, maxWidthPx, allowShrink);
       if (red) { linesG.length = 0; for (const l of red) linesG.push(l); }
     }
     // סינון שורות ריקות (כמו ה-DP)
@@ -396,7 +398,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
       const cur = seq[j];
       if (cur.role === 'box') w += cur.measuredAdvance;
       else if (cur.role === 'glue') {
-        const g = glueWidths(cur);
+        const g = glueWidths(cur, allowShrink);
         w += g.width; stretch += g.stretch; shrink += g.shrink;
       } else if (cur.role === 'penalty') {
         if (cur.penaltyType === 'forbidden') continue; // בתוך יחידה צמודה — אין חיתוך; ההצברה נמשכת
@@ -416,7 +418,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
       // מבחן רוחב טבעי שמרני (S5.2 תיקון 3 — כמו breakLines; מילה רחבה מהטור תטופל
       // בערוץ ה-overflow המפורש של ה-fallback הדטרמיניסטי, עם אבחון — לא בשקט)
       const maxW = lineMax(lineWidthAt, lineOf[i], maxWidthPx);
-      if (w > maxW - FIT_EPS) break;
+      if (w - shrink > maxW - FIT_EPS) break;
 
       if (cur.role === 'box') {
         // חיתוך חוקי: אחרי תיבה, כשאחריה glue לא-פנימי ואחריו תיבה (אותו כלל
@@ -435,7 +437,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         const curText = boxEdgeText(cur, 'last');
         if (curText != null && !canEndLineWith(curText)) continue;
         const slack2 = maxW - w;
-        if (slack2 < -FIT_EPS) continue; // כיווץ בלתי-אפשרי — INF מתועד
+        if (slack2 < -shrink - FIT_EPS) continue; // required contraction exceeds measured external-glue shrink
         const effStretch2 = stretch + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
         const ratio2 = slack2 >= 0 ? (effStretch2 > 0 ? slack2 / effStretch2 : 0) : (shrink > 0 ? slack2 / shrink : -2);
         const b2 = badness(ratio2);
@@ -467,15 +469,19 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
     real.forEach((c, li) => {
       let from = c.from;
       while (from < c.to && seq[from].role === 'glue' && !seq[from].internal) from++; // גלישת glue פותח — אינה ברוחב השורה
-      let w = 0;
+      let w = 0, shrinkCapacity = 0;
       for (let k = from; k < c.to; k++) {
         const it = seq[k];
         if (it.role === 'box') w += it.measuredAdvance;
-        else if (it.role === 'glue') w += glueWidths(it).width;
+        else if (it.role === 'glue') {
+          const g = glueWidths(it, allowShrink);
+          w += g.width;
+          shrinkCapacity += g.shrink;
+        }
       }
       const maxW = lineMax(lineWidthAt, li, maxWidthPx);
-      if (w > maxW + 0.01) {
-        diagnostics.push({ code: 'wrap-width-mismatch', lineIndex: li, naturalWidthPx: +w.toFixed(3), maxWidthPx: +maxW.toFixed(3), message: `שורה ${li}: רוחב טבעי ${w.toFixed(2)} חורג מהרוחב האפקטיבי ${maxW.toFixed(2)} לפי מספר השורה האמיתי` });
+      if (w - shrinkCapacity > maxW + 0.01) {
+        diagnostics.push({ code: 'wrap-width-mismatch', lineIndex: li, naturalWidthPx: +w.toFixed(3), shrinkCapacityPx: +shrinkCapacity.toFixed(3), maxWidthPx: +maxW.toFixed(3), message: `הרוחב לאחר כיווץ מותר ${(w - shrinkCapacity).toFixed(2)} חורג מהרוחב האפקטיבי ${maxW.toFixed(2)} בשורה ${li}` });
       }
     });
   }
@@ -508,7 +514,7 @@ function boxEdgeText(box, edge) {
  * - `null` = להשאיר את הגרידי (פחות מ-3 שורות, שורה שאינה נכנסת, שורה בלי
  *   תיבה, או שאין שיפור).
  */
-function redistributeGreedyLines(seqG, linesG, lineWidthAt, maxWidthPx) {
+function redistributeGreedyLines(seqG, linesG, lineWidthAt, maxWidthPx, allowShrink = false) {
   const n = linesG.length;
   const N = seqG.length;
   if (n < 3) return null;
@@ -516,17 +522,25 @@ function redistributeGreedyLines(seqG, linesG, lineWidthAt, maxWidthPx) {
   if (!(E === N - 1 && seqG[E] && seqG[E].role === 'penalty')) return null;
   const W = new Float64Array(N + 1);
   const G = new Int32Array(N + 1);
+  const S = new Float64Array(N + 1);
   for (let i = 0; i < N; i++) {
     const it = seqG[i];
-    let w = 0, g = 0;
+    let w = 0, g = 0, s = 0;
     if (it.role === 'box') w = Number(it.measuredAdvance) || 0;
-    else if (it.role === 'glue') { w = glueWidths(it).width; if (!it.internal) g = 1; }
+    else if (it.role === 'glue') {
+      const flex = glueWidths(it, allowShrink);
+      w = flex.width;
+      s = flex.shrink;
+      if (!it.internal) g = 1;
+    }
     W[i + 1] = W[i] + w;
     G[i + 1] = G[i] + g;
+    S[i + 1] = S[i] + s;
   }
   const startOf = (c) => { let s = c; while (s < N && seqG[s].role === 'glue' && !seqG[s].internal) s++; return s; };
   const widthOf = (a, b) => W[b] - W[startOf(a)];
-  const fits = (k, a, b) => widthOf(a, b) <= lineMax(lineWidthAt, k, maxWidthPx) - FIT_EPS;
+  const shrinkOf = (a, b) => S[b] - S[startOf(a)];
+  const fits = (k, a, b) => widthOf(a, b) - shrinkOf(a, b) <= lineMax(lineWidthAt, k, maxWidthPx) - FIT_EPS;
   const costOf = (k, a, b) => {
     const slack = lineMax(lineWidthAt, k, maxWidthPx) - widthOf(a, b);
     const per = slack / Math.max(1, G[b] - G[startOf(a)]);
@@ -621,12 +635,17 @@ function lineMax(lineWidthAt, lineIdx, maxWidthPx) {
 }
 
 /** רוחבי glue של פריט — מהמדידה שלו (sep נמדד דרך measureItem; מתיחות לפי הקבועים המרוכזים). */
-function glueWidths(glueItem) {
-  // פלובק ל-measuredAdvance לקריאות גולמיות של המנוע; הבנאי הרצף הקנוני מספקיים את הקישור המלא.
+function glueWidths(glueItem, allowShrink = false) {
+  // Internal glue belongs to an atomic word/unit and must never be flexible.
   const width = glueItem.measured && glueItem.measured.ok
     ? glueItem.measured.advance
     : (Number.isFinite(glueItem.measuredAdvance) ? glueItem.measuredAdvance : 0);
-  return { width, stretch: width * STRETCH_RATIO, shrink: width * SHRINK_RATIO };
+  const internal = glueItem.internal === true;
+  return {
+    width,
+    stretch: internal ? 0 : width * STRETCH_RATIO,
+    shrink: (internal || !allowShrink) ? 0 : width * SHRINK_RATIO
+  };
 }
 
 /**
@@ -639,10 +658,11 @@ function glueWidths(glueItem) {
  */
 function itemGreedyFallback(seq, maxWidthPx, opts = {}) {
   const lineWidthAt = typeof opts.lineWidthAt === 'function' ? opts.lineWidthAt : null;
+  const allowShrink = opts.allowShrink === true;
   const lines = [];
   const diagnostics = [];
   let cur = [];             // אינדקסים של השורה הנוכחית
-  let w = 0;
+  let w = 0, shrink = 0;
   let lineIdx = 0;
   // סריקה מקדימה: גבולות יחידות צמודות — [תיבה][glue פנימי][penalty אסור][תיבה]
   const unitEnd = new Array(seq.length).fill(-1);
@@ -657,7 +677,7 @@ function itemGreedyFallback(seq, maxWidthPx, opts = {}) {
   const flush = (reason) => {
     if (!cur.length) return;
     lines.push({ from: cur[0], to: cur[cur.length - 1] + 1, badness: 0, reason: reason || 'overflow-own-line' });
-    cur = []; w = 0; lineIdx++;
+    cur = []; w = 0; shrink = 0; lineIdx++;
   };
   for (let i = 0; i < seq.length; i++) {
     const it = seq[i];
@@ -667,13 +687,13 @@ function itemGreedyFallback(seq, maxWidthPx, opts = {}) {
       continue;
     }
     if (it.role === 'glue') {
-      if (it.internal && cur.length) { w += glueWidths(it).width; } // רווח פנימי בתוך היחידה
+      if (it.internal && cur.length) { w += glueWidths(it, allowShrink).width; } // internal glue remains rigid
       continue; // glue רגיל נכנס בעת פתיחת התיבה הבאה
     }
     const maxW = lineWidthAt ? lineWidthAt(lineIdx) : maxWidthPx;
     // ── יחידה צמודה שלמה — מעבר אטומי אחד ──
     if (unitEnd[i] > i) {
-      const unitW = seq[i].measuredAdvance + glueWidths(seq[i + 1]).width + seq[i + 3].measuredAdvance;
+      const unitW = seq[i].measuredAdvance + glueWidths(seq[i + 1], allowShrink).width + seq[i + 3].measuredAdvance;
       const noteRef = seq[i + 3].noteRef || seq[i].noteRef || null; // קישור לפי זהות העוגן
       if (unitW > maxW - FIT_EPS) {
         diagnostics.push({
@@ -686,9 +706,12 @@ function itemGreedyFallback(seq, maxWidthPx, opts = {}) {
         flush('overflow-wrap');
         cur = [i, i + 1, i + 2, i + 3]; w = unitW; flush('overflow-joined-unit');
       } else {
-        const addW = (cur.length ? leadingGlueWidth(seq, i) + unitW : unitW);
-        if (cur.length && w + addW > maxW - FIT_EPS) flush('overflow-wrap');
-        if (cur.length) w += leadingGlueWidth(seq, i);
+        let gap = cur.length ? leadingGlueMetrics(seq, i, allowShrink) : { width: 0, shrink: 0 };
+        if (cur.length && w + gap.width + unitW - (shrink + gap.shrink) > maxW - FIT_EPS) {
+          flush('overflow-wrap');
+          gap = { width: 0, shrink: 0 };
+        }
+        if (cur.length) { w += gap.width; shrink += gap.shrink; }
         cur.push(i, i + 1, i + 2, i + 3); w += unitW;
       }
       i = unitEnd[i]; // שאר היחידה טופל — הלולאה ממשיכה מהפריט שאחריה
@@ -702,24 +725,30 @@ function itemGreedyFallback(seq, maxWidthPx, opts = {}) {
       cur = [i]; w = bw; flush('overflow-own-line');
       continue;
     }
-    const addW = (cur.length ? leadingGlueWidth(seq, i) + bw : bw);
-    if (cur.length && w + addW > maxW - FIT_EPS) flush('overflow-wrap');
-    if (cur.length) w += leadingGlueWidth(seq, i);
+    let gap = cur.length ? leadingGlueMetrics(seq, i, allowShrink) : { width: 0, shrink: 0 };
+    if (cur.length && w + gap.width + bw - (shrink + gap.shrink) > maxW - FIT_EPS) {
+      flush('overflow-wrap');
+      gap = { width: 0, shrink: 0 };
+    }
+    if (cur.length) { w += gap.width; shrink += gap.shrink; }
     cur.push(i); w += bw;
   }
   flush('overflow-final');
   return { lines, diagnostics };
 }
 
-/** רוחב ה-glue הרגיל שלפני תיבה i (הראשון שאינו פנימי/penalty משמאל). */
-function leadingGlueWidth(seq, i) {
+/** Natural width and bounded shrink of the external glue immediately before box i. */
+function leadingGlueMetrics(seq, i, allowShrink = false) {
   for (let k = i - 1; k >= 0; k--) {
     const it = seq[k];
     if (it.role === 'penalty') continue;
-    if (it.role === 'glue' && !it.internal) return glueWidths(it).width;
-    if (it.role === 'box') return 0; // אין glue מיד לפני — יחידה צמודה מטופלת ב-penalty
+    if (it.role === 'glue' && !it.internal) {
+      const g = glueWidths(it, allowShrink);
+      return { width: g.width, shrink: g.shrink };
+    }
+    if (it.role === 'box') return { width: 0, shrink: 0 };
   }
-  return 0;
+  return { width: 0, shrink: 0 };
 }
 
 module.exports = { breakLines, badness, breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, LINE_DEMERIT, RAGGED_END_STRETCH_FACTOR, FIT_EPS };
