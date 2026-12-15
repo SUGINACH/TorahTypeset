@@ -200,7 +200,7 @@ function configToShaarSpec(config) {
       baselinePxTopLabel, baselinePxTitle, baselinePxSubtitle,
       baselinePxPrefix, baselinePxAuthor,
       titleFont: 'TorahBold', labelFont: 'TorahBody', subtitleFont: 'TorahBody',
-      authorFont: 'TorahBold',
+      prefixFont: 'TorahBody', authorFont: 'TorahBold',
     },
     part: {
       titleSizePt: partPt, titleY: r2(pageH * 0.38),
