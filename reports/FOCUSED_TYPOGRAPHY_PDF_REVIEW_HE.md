@@ -2,7 +2,7 @@
 
 תאריך: 15 בדצמבר 2026  
 ענף: `2.0.0RED`  
-HEAD: `e772db7a4e8c38d02dca2bf528d81996589a8886`
+HEAD: `60fc6b1285cde646fd7aab0cb490ecb850b5abb6`
 
 ## החלטה
 

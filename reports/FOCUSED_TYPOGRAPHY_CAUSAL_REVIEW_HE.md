@@ -169,3 +169,7 @@ H3 band משתמש באותו top/tail בחישוב הגובה, הקיבולת, 
 ## הבהרה סיבתית — vspace אחרי subhead
 
 במקור `torahsubhead` (centered_bold הפעיל) מסיים ב-`vspace(0.25em)`, אך הפסקה הבאה נוצרת על ידי `formatAnswerParagraph()` כ-`torahpar` או `torahshortpar`, וכל אחת מתחילה ב-`addvspace(paragraphGapEm)`. `addvspace` מחליף את ה-skip הקודם כאשר החדש גדול ממנו. לכן gap הגוף הסופי הוא 0.48em; אם הבלוק הבא הוא subhead, ה-0.85em pre-gap שלו מחליף את ה-0.25em. ה-DP משתמש ב-gap של הבלוק הבא ולכן אינו דורש מפתח subhead-follow נפרד. לא נוספה גיאומטריה כפולה. מצב זה תואם ל-`subheadStyle=centered_bold` בקובץ config הפעיל.
+
+## תיקון קצה — שמירת paragraphGapEm=0
+
+במתאם TorahTypeset הוסר clamp תחתון מלאכותי של 0.1em משני המיפויים של paragraphGapEm (רווח גוף ורווח אחרי inline tag). כעת 0 נשמר כפי שהוגדר ב-config, בהתאם לטווח המפתח הפנימי (min:0). לא שונה הערך ברירת המחדל 0.48em. הערת registry של H3 עודכנה: פרופיל TorahTypeset משתמש ב-top pad דינמי .5em לפי גודל הגוף; חוזה RED העצמאי נשאר 8px.
