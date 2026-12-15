@@ -499,19 +499,25 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // TeX's emergency stretch participates in the line-break calculation,
   // but is not a physical glue node. On the emergency pass, the glue-set ratio
   // is computed against (real word-space stretch + virtual emergency stretch).
-  // The actual word spaces therefore expand only by the real glue times that
-  // ratio; the virtual part remains underfull space, as in TeX itself.
+  // The hpack pass does not receive the virtual dimension; real word spaces
+  // therefore absorb the remaining width on an emergency-pass line.
   const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
   const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
   const emergencyPassLine = stretchThisLine && cut.emergencyPass === true;
   const emergencyVirtualStretchPx = emergencyPassLine && totalStretch > 0 && slack > totalStretch
     ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
     : 0;
-  const glueSetDenominatorPx = totalStretch + emergencyVirtualStretchPx;
-  const rawGlueSetRatio = slack > 0 && glueSetDenominatorPx > 0
-    ? slack / glueSetDenominatorPx
+  // TeX uses \\emergencystretch only while choosing breakpoints. The selected
+  // line is then hpacked to hsize without that virtual dimension, so the real
+  // word-space glue absorbs the full remaining width. Only the ordinary pass
+  // is capped by tolerance; emergency-pass packing can produce a loose line,
+  // just as the source TeX does.
+  const rawGlueSetRatio = slack > 0 && totalStretch > 0
+    ? slack / totalStretch
     : 0;
-  const glueSetRatio = Math.min(rawGlueSetRatio, maxStretchRatio);
+  const glueSetRatio = emergencyPassLine
+    ? rawGlueSetRatio
+    : Math.min(rawGlueSetRatio, maxStretchRatio);
   const physicalGlueExpansionPx = totalStretch * glueSetRatio;
   const allocatableSlack = stretchThisLine ? Math.min(Math.max(0, slack), physicalGlueExpansionPx) : 0;
   const justificationOverflowPx = stretchThisLine
