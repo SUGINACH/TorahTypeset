@@ -53,7 +53,7 @@ const registry = [
   K('torah-h3-gap-em', 'number', 0.5, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy H3 pre-gap, em; TorahTypeset bands use a body-size-scaled .5em top pad, while standalone RED keeps 8px.' }),
   K('torah-justify-pretolerance', 'number', 100, P.TYPO, null, ['line/line-model', 'typography/kp-linebreak'], null, { internal: true, min: 0, max: 10000, note: 'TeX default pretolerance; first paragraph pass.' }),
   K('torah-justify-tolerance', 'number', 1600, P.TYPO, null, ['line/line-model', 'typography/kp-linebreak'], null, { internal: true, min: 0, max: 9999, note: 'Saved generated book.tex: tolerance=1600.' }),
-  K('torah-justify-emergency-stretch-em', 'number', 1.8, P.TYPO, null, ['line/line-model', 'typography/kp-linebreak'], null, { internal: true, min: 0, max: 3, note: 'Saved generated book.tex: emergencystretch=1.8em; virtual last-pass line-breaking allowance, not physical glue.' }),
+  K('torah-justify-emergency-stretch-pt', 'number', 18, P.TYPO, null, ['line/line-model', 'typography/kp-linebreak'], null, { internal: true, min: 0, max: 60, note: 'Saved book.tex assigns 1.8em before the 12pt body font is selected (10pt document class), so TeX freezes this as 18pt; virtual last-pass allowance only.' }),
   K('margin-top-px', 'number', 20, P.GRID, 'rng-margin-top', ['layout/page-templates'], 'fx:margin-top'),
   K('margin-bottom-px', 'number', 20, P.GRID, 'rng-margin-bottom', ['layout/page-templates'], 'fx:margin-bottom'),
   K('binding-offset-px', 'number', 0, P.GRID, 'rng-binding-offset', ['layout/page-templates'], 'fx:binding', { note: 'שולי תפירה א־סימטריים recto/verso' }),

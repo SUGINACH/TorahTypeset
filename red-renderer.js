@@ -379,7 +379,7 @@ function configToRedSettings(config, fonts, geoSpec) {
     'torah-h3-follow-gap-em': 0.35,
     'torah-justify-pretolerance': 100,
     'torah-justify-tolerance': 1600,
-    'torah-justify-emergency-stretch-em': 1.8,
+    'torah-justify-emergency-stretch-pt': 18,
     'body-color': '#000000',
     'paren-font': '',
     'paren-style-scale': clampNum(config.parenScale, 0.7, 1.05, 0.85),

@@ -587,9 +587,9 @@ function sepRangeAbs(range, owner) {
 
 /** TeX/Luaotfload OpenType word-space glue for the saved TorahTypeset source.
  * The generated legacy book.tex loads an OpenType Hebrew font through
- * Renderer=HarfBuzz and does not set syncspace/spaceskip. Luaotfload's OTF
- * defaults are therefore space_stretch=0.5em and space_shrink=1/3em.
- * These are physical fontdimen glue values, not ratios of the space glyph width.
+ * Renderer=HarfBuzz and leaves Luaotfload's default syncspace=true active.
+ * The resulting fontdimen3/4 are half/third of the natural OpenType space
+ * advance at the current font size; they are not fixed fractions of an em.
  * RED's independent path continues to use KP's original relative constants.
  */
 function torahOpenTypeSpaceFlex(settings, naturalSpacePx) {

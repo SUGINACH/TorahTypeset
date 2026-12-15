@@ -53,10 +53,13 @@ function settingsTorahEmergencyStretchPx(settings, blockKind, policy) {
   if (!settings || settings['torah-spacing-profile'] !== true) return 0;
   if (blockKind !== 'paragraph' && blockKind !== 'note') return 0;
   if (!policy || policy.body !== 'stretch') return 0;
-  const raw = Number(settings['torah-justify-emergency-stretch-em']);
-  const em = Number.isFinite(raw) && raw >= 0 ? raw : 1.8;
-  const bodyPt = Number(settings['body-font-size-pt']) || 12;
-  return em * bodyPt * (96 / 72);
+  // The saved source assigns \\emergencystretch=1.8em in the preamble while
+  // documentclass is still 10pt; TeX freezes that dimension at assignment.
+  // The later 12pt body-font switch does not enlarge this register.
+  const rawPt = settings['torah-justify-emergency-stretch-pt'] == null
+    ? NaN : Number(settings['torah-justify-emergency-stretch-pt']);
+  const stretchPt = Number.isFinite(rawPt) && rawPt >= 0 ? rawPt : 18;
+  return stretchPt * (96 / 72);
 }
 
 /** TeX source passes: default pretolerance=100 and explicit tolerance=1600. */
