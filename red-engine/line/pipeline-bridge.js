@@ -518,9 +518,17 @@ function compactLineModelsForPipeline(lines) {
       for (let i = 0; i < fl.length; i++) {
         const s = fl[i];
         if (s.type === 'glue') {
-          out[i] = s.internal
-            ? { type: 'glue', internal: true }
-            : (s.breakGlue ? { type: 'glue', breakGlue: true } : { type: 'glue' });
+          // Keep the compact source separator identity: PagePlanner may rewrap
+          // a whole paragraph and must rebuild exact per-word glue boundaries.
+          out[i] = {
+            type: 'glue',
+            itemId: s.itemId,
+            ...(s.sep != null ? { sep: s.sep } : {}),
+            ...(s.gapChars != null ? { gapChars: s.gapChars } : {}),
+            ...(s.noteRef ? { noteRef: s.noteRef } : {}),
+            ...(s.internal ? { internal: true } : {}),
+            ...(s.breakGlue ? { breakGlue: true } : {})
+          };
         } else {
           out[i] = { type: 'box', itemId: s.itemId };
         }
@@ -530,9 +538,17 @@ function compactLineModelsForPipeline(lines) {
     if (Array.isArray(lm.glue)) {
       // שמירת כל רשומות ה-glue עם ההקצאה לכל רווח — materialize צורך gapWidths מ-allocationPx.
       lm.glue = lm.glue.length
-        ? lm.glue.map((g) => (g.internal
-          ? { naturalPx: g.naturalPx, allocationPx: g.allocationPx, internal: true }
-          : { naturalPx: g.naturalPx, allocationPx: g.allocationPx }))
+        ? lm.glue.map((g) => ({
+            itemId: g.itemId,
+            ...(g.sep != null ? { sep: g.sep } : {}),
+            ...(g.gapChars != null ? { gapChars: g.gapChars } : {}),
+            ...(g.noteRef ? { noteRef: g.noteRef } : {}),
+            ...(g.internal ? { internal: true } : {}),
+            naturalPx: g.naturalPx,
+            allocationPx: g.allocationPx,
+            ...(Number.isFinite(g.stretchPx) ? { stretchPx: g.stretchPx } : {}),
+            ...(Number.isFinite(g.shrinkPx) ? { shrinkPx: g.shrinkPx } : {})
+          }))
         : EMPTY_COMPACT_ARR;
     }
     if (lm.shaped) {
