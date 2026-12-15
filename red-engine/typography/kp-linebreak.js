@@ -499,7 +499,13 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack > stretch ? emergencyStretchPx : 0;
         const effStretch = stretch + emergency + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
         const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
-        const lineBadness = tolerance == null ? badness(ratio) : texBadness(ratio);
+        // TeX's final ragged line has infinite-order \\parfillskip.
+        // Any underfull final line therefore has zero glue badness; it must not
+        // bias paragraph break selection by a finite RED approximation.
+        // Keep legacy RED's finite ragged-end cost when no TeX tolerance is used.
+        const lineBadness = tolerance == null
+          ? badness(ratio)
+          : (raggedEnd && slack >= 0 ? 0 : texBadness(ratio));
         const runtPenalty = lineBadness < INF && w < maxW * (runts / 100) ? 60 : 0;
         const lineCost = lineBadness + runtPenalty;
         // Tolerance compares only TeX's line badness. RED's runt penalty is a
