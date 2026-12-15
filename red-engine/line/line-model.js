@@ -21,7 +21,7 @@ const { isImudProfile } = require('../layout/page-templates'); // **C-09 / D-131
  * אין מדידת רוחב כפולה.
  */
 
-const { breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO } = require('../typography/kp-linebreak');
+const { breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, FIT_EPS } = require('../typography/kp-linebreak');
 // **TYP-SHAPING-01 שלב D:** עיצוב-מחדש שפת-שורה — אופט-אין בלבד (opts.shapingProvider
 // מוזרם מה-pipeline רק תחת measure-impl='shaped'); ברירת המחדל — אפס שינוי.
 const { applyLineShaping } = require('../typography/line-shaping');
