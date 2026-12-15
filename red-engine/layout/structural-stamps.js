@@ -155,16 +155,21 @@ function stampTocLayout(page, settings, measure, measureFor) {
           const spaceW = rm.measureTextWidth(' ', sizePt, 0);
           if (level !== 1 && li === lineTexts.length - 1 && String(row.label || '').trim()) {
             const labelWords = makeWords(String(row.label), sizePt, family).words;
-            const dotW = Math.max(0.5, rm.measureTextWidth('.', sizePt, 0));
+            // The legacy \dotfill uses separated period leaders. For halacha rows
+            // the leader is in the normal body face, while the heading/page label
+            // remain bold; siman rows already use the normal face.
+            const leaderFamily = level === 3 ? (familyOfLevel(2, null) || family) : family;
+            const leaderMeasure = leaderFamily ? measureOf(leaderFamily) : rm;
+            const dotGlyphW = Math.max(0.5, leaderMeasure.measureTextWidth('.', sizePt, 0));
             const fixedWords = [...simanWords, ...titleWords, ...labelWords];
-            const fixedW = widthOf(fixedWords) + fixedWords.length * spaceW;
-            const dotCount = Math.max(0, Math.min(180, Math.floor((rowW - fixedW) / dotW)));
-            const dots = '.'.repeat(dotCount);
-            words = dots
-              ? [...simanWords, ...titleWords,
-                  { text: dots, w: rm.measureTextWidth(dots, sizePt, 0), ...(family ? { fontKey: familyFontKeyOf(family) } : {}) },
-                  ...labelWords]
-              : [...simanWords, ...titleWords, ...labelWords];
+            const fixedW = widthOf(fixedWords) + Math.max(0, fixedWords.length - 1) * spaceW;
+            const available = Math.max(0, rowW - fixedW);
+            const dotCount = Math.max(0, Math.min(180, Math.floor(available / (dotGlyphW + spaceW))));
+            const leaderFontKey = leaderFamily ? familyFontKeyOf(leaderFamily) : null;
+            const dotWords = Array.from({ length: dotCount }, () => ({
+              text: '.', w: dotGlyphW, ...(leaderFontKey ? { fontKey: leaderFontKey } : {})
+            }));
+            words = [...simanWords, ...titleWords, ...dotWords, ...labelWords];
           }
           layout.push({ x, y: baselinePx - baselineOffsetOf(rm, sizePt, lineH), w: rowW, h: lineH,
             words, spaceW, align: level === 1 ? 'center' : 'right',
