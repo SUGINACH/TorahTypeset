@@ -144,7 +144,9 @@ function configToGeometrySpec(config) {
     h2TitleY: r2(h2TitleY),
     h2TitleYSpan: r2(h2TitleY - h2SpanDelta),
     h2TitlePitch: r2(h2TitlePitch),
-    hdrSideSlotOffset: r2(pageW * 0.214),
+    // Legacy-measured side-slot centers are 170.2px from the B5 page center.
+    // Store as a width ratio so the anchor scales with other configured page sizes.
+    hdrSideSlotOffset: r2(pageW * (170.2 / (515.91 * PT_TO_PX))),
     h0AreaH: r2(74),
     singleW: r2(singleW),
     // רוחב שבירת השאלה כמו במקור: \begin{minipage}{0.82\textwidth} (side_bar: 0.80)

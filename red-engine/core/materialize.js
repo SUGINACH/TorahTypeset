@@ -459,6 +459,8 @@ function projectPage(page, settings, apiOrOpts) {
   // תואם את הייחוס גם כך. ה-x הוא שפת המילה (שמאל) — הסלוט נצייר כמילה
   // אחת ב-PDF וה-DOM ממורכז בתיבת רוחב-הטקסט.
   const imudHdr = isImudProfile(settings);
+  const torahHdr = typeof global !== 'undefined' && !!global.__TORAH_GEOMETRY_SPEC;
+  const anchoredHdr = imudHdr || torahHdr;
   if (page.header && page.header.slots) {
     if (page.headerSlotGeo && page.headerSlotGeo.slots) {
       out.header = {
@@ -482,7 +484,7 @@ function projectPage(page, settings, apiOrOpts) {
           if (align === 'center') {
             // ברירת המחדל — הנוסחאות הקודמות בדיוק (פרופיל IMUD = עוגני RC-F1;
             // פרופיל DP = קצוות/מרכז העמוד)
-            if (imudHdr && s.pos !== 'center') {
+            if (anchoredHdr && s.pos !== 'center') {
               const { HDR_SIDE_SLOT_CENTER_OFFSET_PX } = require('../core/imud-geometry');
               const c = tpl.width / 2 + (s.pos === 'right' ? HDR_SIDE_SLOT_CENTER_OFFSET_PX : -HDR_SIDE_SLOT_CENTER_OFFSET_PX);
               x = Math.round(c - s.w / 2);
@@ -496,7 +498,7 @@ function projectPage(page, settings, apiOrOpts) {
             const pct = Number.isFinite(pctRaw) && pctRaw >= 5 && pctRaw <= 90 ? pctRaw : 33;
             const zoneW = Math.max((pct / 100) * tpl.width, s.w || 0);
             let anchor;
-            if (imudHdr && s.pos !== 'center') {
+            if (anchoredHdr && s.pos !== 'center') {
               const { HDR_SIDE_SLOT_CENTER_OFFSET_PX } = require('../core/imud-geometry');
               anchor = tpl.width / 2 + (s.pos === 'right' ? HDR_SIDE_SLOT_CENTER_OFFSET_PX : -HDR_SIDE_SLOT_CENTER_OFFSET_PX);
             } else if (s.pos === 'center') {
