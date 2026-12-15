@@ -900,16 +900,40 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     if (L < 2) return null;
     const colW = Number(workRun[0].measureW) || 0;
     if (!(colW > 20)) return null;
-    // חילוץ יחידות-מילה אטומיות מכל שורה ב-workRun (זהה ל-lineWidthsFromModel ב-materialize)
+    // חילוץ יחידות-מילה אטומיות מכל שורה ב-workRun, כולל מפריד המקור
+    // שאחרי כל מילה ומטריקות ה-glue שלה. מפריד בסוף שורה נשמר כ-breakGlue
+    // כדי שפסקה שנעטפה מחדש תשמר גם את טקסט המקור וגם את מספר ההקצאות.
     const units = [];
-    let spaceW = 0;
+    let spaceW = 0, spaceStretchPx = 0, spaceShrinkPx = 0;
+    let spaceTemplate = null;
     let hasShaped = false;
     for (let li = 0; li < L; li++) {
       const ln = workRun[li];
       const lm = ln && ln.lineModel;
       if (!lm || !Array.isArray(lm.flow) || !Array.isArray(lm.fragments)) return null;
       if (ln.window || (lm.floatBox != null) || (lm.floatAreas && lm.floatAreas.length)) return null;
-      if (Array.isArray(lm.glue) && lm.glue.length && lm.glue[0].naturalPx > 0) spaceW = lm.glue[0].naturalPx;
+      const glueById = new Map((lm.glue || []).filter(g => g && g.itemId != null).map(g => [String(g.itemId), g]));
+      for (const g of (lm.glue || [])) {
+        if (!g || g.internal) continue;
+        const natural = Number(g.naturalPx);
+        if (!(natural > 0)) return null;
+        const stretch = Number.isFinite(Number(g.stretchPx)) ? Number(g.stretchPx) : natural * STRETCH_RATIO;
+        const shrink = Number.isFinite(Number(g.shrinkPx)) ? Number(g.shrinkPx) : natural * SHRINK_RATIO;
+        if (!spaceTemplate) {
+          spaceW = natural;
+          spaceStretchPx = stretch;
+          spaceShrinkPx = shrink;
+          spaceTemplate = { ...g, naturalPx: natural, stretchPx: stretch, shrinkPx: shrink, internal: false };
+        } else if (
+          Math.abs(natural - spaceW) > 0.01 ||
+          Math.abs(stretch - spaceStretchPx) > 0.01 ||
+          Math.abs(shrink - spaceShrinkPx) > 0.01
+        ) {
+          // The +1-line DP uses one uniform space metric. Do not rebuild a
+          // mixed-font / mixed-size paragraph with a guessed common glue.
+          return null;
+        }
+      }
       const fragById = new Map(lm.fragments.map(f => [f.itemId, f]));
       const shapedById = (lm.shaped && Array.isArray(lm.shaped.words))
         ? new Map(lm.shaped.words.filter(Boolean).map(w => [w.itemId, w])) : null;
@@ -918,31 +942,69 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
       const customByWi = ln.customSpans ? new Map(ln.customSpans.map(c => [c.wi, c.styleId])) : null;
       const inlineByWi = ln.inlineStyleSpans ? new Map(ln.inlineStyleSpans.map(s => [s.wi, s])) : null;
       const lineUnits = [];
-      let curSteps = null, curFrags = null, curShaped = null, curW = 0;
+      let curSteps = null, curFrags = null, curShaped = null, curInternalGlues = null, curW = 0;
+      let badGlueMapping = false;
+      const attachSeparatorAfterCurrentWord = (step, isBreakGlue) => {
+        flushU();
+        const last = lineUnits.length ? lineUnits[lineUnits.length - 1] : null;
+        if (!last || last.separatorAfter || step.itemId == null) { badGlueMapping = true; return; }
+        const sourceGlue = glueById.get(String(step.itemId)) || null;
+        if (!isBreakGlue && (!sourceGlue || sourceGlue.internal)) { badGlueMapping = true; return; }
+        const model = sourceGlue || spaceTemplate;
+        if (!model || !(Number(model.naturalPx) > 0)) { badGlueMapping = true; return; }
+        const sep = step.sep != null ? step.sep : (model.sep != null ? model.sep : ' ');
+        const gapChars = step.gapChars != null ? step.gapChars : sep;
+        if (!String(sep).length || !String(gapChars).length) { badGlueMapping = true; return; }
+        last.separatorAfter = {
+          itemId: step.itemId,
+          sep,
+          gapChars,
+          noteRef: step.noteRef || model.noteRef || null,
+          naturalPx: Number(model.naturalPx),
+          stretchPx: Number.isFinite(Number(model.stretchPx)) ? Number(model.stretchPx) : spaceStretchPx,
+          shrinkPx: Number.isFinite(Number(model.shrinkPx)) ? Number(model.shrinkPx) : spaceShrinkPx,
+          model: sourceGlue ? { ...sourceGlue } : { ...spaceTemplate }
+        };
+      };
       const flushU = () => {
         if (!curSteps || !curSteps.length) return;
         const wi = lineUnits.length;
         const text = (ln.words || [])[wi];
-        if (text == null) { curSteps = null; return; }
+        if (text == null) {
+          curSteps = null; curFrags = null; curShaped = null; curInternalGlues = null; curW = 0;
+          return;
+        }
         const inl = inlineByWi && inlineByWi.get(wi);
         lineUnits.push({
           text, flowSteps: curSteps, fragments: curFrags, shapedWords: curShaped, widthPx: curW,
+          internalGlueModels: curInternalGlues,
+          separatorAfter: null,
           paren: !!(parenSet && parenSet.has(wi)),
           customStyleId: customByWi ? (customByWi.get(wi) || null) : null,
           inlineStyle: inl ? (() => { const c = { ...inl }; delete c.wi; return c; })() : null
         });
-        curSteps = null; curFrags = null; curShaped = null; curW = 0;
+        curSteps = null; curFrags = null; curShaped = null; curInternalGlues = null; curW = 0;
       };
       for (const step of lm.flow) {
         if (step.type === 'glue') {
-          if (step.internal) { if (curSteps) curSteps.push(step); continue; }
-          if (step.breakGlue) continue;
-          flushU();
+          if (step.internal) {
+            if (curSteps) {
+              const internalModel = glueById.get(String(step.itemId));
+              if (!internalModel || !internalModel.internal) { badGlueMapping = true; break; }
+              curSteps.push(step);
+              curInternalGlues.set(String(step.itemId), { ...internalModel });
+            }
+            continue;
+          }
+          attachSeparatorAfterCurrentWord(step, step.breakGlue === true);
+          if (badGlueMapping) break;
           continue;
         }
         const f = fragById.get(step.itemId);
         if (!f) continue; // תיבת סיום בלוק סינתטית (#end) שאינה ב-fragments — כמו lineWidthsFromModel
-        if (!curSteps) { curSteps = []; curFrags = []; curShaped = []; curW = 0; }
+        if (!curSteps) {
+          curSteps = []; curFrags = []; curShaped = []; curInternalGlues = new Map(); curW = 0;
+        }
         curSteps.push(step);
         curFrags.push(f);
         if (shapedById) {
@@ -952,12 +1014,17 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
         curW += Number(f.measuredAdvance) || 0;
       }
       flushU();
-      if (lineUnits.length !== (ln.words || []).length) return null;
+      if (badGlueMapping || lineUnits.length !== (ln.words || []).length) return null;
+      if (li < L - 1 && lineUnits.length && !lineUnits[lineUnits.length - 1].separatorAfter) return null;
       for (const u of lineUnits) units.push(u);
     }
     const W = units.length;
     const targetL = L + 1;
-    if (!(spaceW > 0) || W < targetL * 2) return null;
+    if (!(spaceW > 0) || !spaceTemplate || W < targetL * 2) return null;
+    // Every pair of words in the original paragraph must have a recoverable
+    // source separator. A missing separator is a reason not to rewrap, not a
+    // reason to invent a space or silently lose source text.
+    for (let wi = 0; wi < W - 1; wi++) if (!units[wi].separatorAfter) return null;
     // תקרת איכות רווח-מילים תואמת שורות מיושרות בטור דו-טורי צר (269px):
     // מחשבים את ממוצע הרווחים המיושרים של הפסקה עצמה (בלי שורת הסיום), ומתירים
     // עד max(2.5×spaceW, 1.45×origAvgGap) בתקרה קשיחה של 3.5×spaceW (כדי לא ליצור שורות דלילות).
@@ -1027,14 +1094,42 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     const tpl = workRun[0];
     const newLines = ranges.map(([a, b], li) => {
       const seg = units.slice(a, b);
-      const words = [], flow = [], fragments = [], shapedWords = [];
+      const words = [], flow = [], fragments = [], shapedWords = [], glueModels = [];
       const parenSpans = [], customSpans = [], inlineStyleSpans = [];
       let sumW = 0;
+      const isLastRow = li === targetL - 1;
+      const allocatedGapPx = isLastRow || seg.length < 2
+        ? spaceW
+        : (colW - (seg.reduce((sum, u) => sum + u.widthPx, 0))) / (seg.length - 1);
+
       for (let wi = 0; wi < seg.length; wi++) {
         const u = seg[wi];
-        if (wi > 0) flow.push({ type: 'glue' });
+        if (wi > 0) {
+          const gap = seg[wi - 1].separatorAfter;
+          if (!gap) throw new Error('paragraph-rewrap-missing-source-separator');
+          const allocated = isLastRow ? gap.naturalPx : allocatedGapPx;
+          flow.push({
+            type: 'glue', itemId: gap.itemId, sep: gap.sep,
+            gapChars: gap.gapChars, internal: false,
+            ...(gap.noteRef ? { noteRef: gap.noteRef } : {})
+          });
+          glueModels.push({
+            ...gap.model,
+            itemId: gap.itemId, sep: gap.sep, gapChars: gap.gapChars,
+            internal: false, noteRef: gap.noteRef || null,
+            naturalPx: gap.naturalPx, stretchPx: gap.stretchPx, shrinkPx: gap.shrinkPx,
+            allocationPx: allocated
+          });
+        }
         words.push(u.text);
-        for (const st of u.flowSteps) flow.push(st);
+        for (const st of u.flowSteps) {
+          flow.push(st);
+          if (st.type === 'glue' && st.internal) {
+            const internal = u.internalGlueModels && u.internalGlueModels.get(String(st.itemId));
+            if (!internal) throw new Error('paragraph-rewrap-missing-internal-glue');
+            glueModels.push({ ...internal, allocationPx: Number(internal.naturalPx) || 0 });
+          }
+        }
         for (const fr of u.fragments) fragments.push(fr);
         if (hasShaped && u.shapedWords) for (const sw of u.shapedWords) shapedWords.push(sw);
         sumW += u.widthPx;
@@ -1042,21 +1137,34 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
         if (u.customStyleId) customSpans.push({ wi, styleId: u.customStyleId });
         if (u.inlineStyle) inlineStyleSpans.push({ wi, ...u.inlineStyle });
       }
+
+      // Preserve the exact source separator at the new paragraph-line boundary.
+      // It is content reconstruction glue, not a visible/allocated in-line gap.
+      if (!isLastRow) {
+        const trailing = seg[seg.length - 1].separatorAfter;
+        if (!trailing) throw new Error('paragraph-rewrap-missing-break-separator');
+        flow.push({
+          type: 'glue', itemId: trailing.itemId, sep: trailing.sep,
+          gapChars: trailing.gapChars, internal: false, breakGlue: true,
+          ...(trailing.noteRef ? { noteRef: trailing.noteRef } : {})
+        });
+      }
+
       const natW = sumW + Math.max(0, seg.length - 1) * spaceW;
       const newLm = {
         ...tpl.lineModel,
         fragments,
         flow,
-        glue: seg.length > 1 ? [{ naturalPx: spaceW }] : [],
+        glue: glueModels,
         naturalWidthPx: natW,
-        isLast: li === targetL - 1,
+        isLast: isLastRow,
         ...(hasShaped ? { shaped: { words: shapedWords } } : {})
       };
       const out = {
         ...tpl,
         words,
         widthPx: natW,
-        isLast: li === targetL - 1,
+        isLast: isLastRow,
         lineModel: newLm,
         gapBeforePx: (li === 0 && !prefixLines.length) ? (tpl.gapBeforePx || 0) : 0,
         seq: Math.round((baseSeq + (li / targetL) * seqSpan) * 10000) / 10000
