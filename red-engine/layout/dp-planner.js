@@ -22,7 +22,7 @@ const { stampNote, makeNoteRecord, NOTE_KINDS, repackNoteLane } = require('./not
 const CM = require('./constraint-matrix'); // **שלב 5:** מטריצת האילוצים המאוחדת (חילוץ שורש מ-#16/#17)
 const { createTraceRecorder } = require('./decision-trace'); // **פרוסה 2 (§2.7):** תיעוד החלטות דטרמיניסטי קומפקטי
 const { getDefaultSettings, findKey } = require('../core/settings-registry');
-const { breakLines, FIT_EPS, STRETCH_RATIO, SHRINK_RATIO, maxStretchRatioForBadness } = require('../typography/kp-linebreak');
+const { breakLines, FIT_EPS, STRETCH_RATIO, SHRINK_RATIO } = require('../typography/kp-linebreak');
 
 /**
  * LineBreaker class — wraps breakLines for backward compatibility with tests.
@@ -1030,12 +1030,9 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
       : CHAPTER_END_WORD_RATIO_MAX;
     let maxGapPx;
     if (settings && settings['torah-spacing-profile'] === true) {
-      // TorahTypeset: obey the actual source OpenType glue and the explicit
-      // TeX tolerance; retain the chapter-end quality ceiling as a stricter cap.
-      const rawTolerance = Number(settings['torah-justify-tolerance']);
-      const tolerance = Number.isFinite(rawTolerance) && rawTolerance >= 0 ? rawTolerance : 1600;
-      const maxGlueSetRatio = maxStretchRatioForBadness(tolerance);
-      const sourceMaxGapPx = spaceW + spaceStretchPx * maxGlueSetRatio;
+      // A rewrapped paragraph must stay inside the new engine's measured
+      // per-space flexibility; do not invent a second spacing policy here.
+      const sourceMaxGapPx = spaceW + spaceStretchPx;
       maxGapPx = Math.min(spaceW * qualityGapRatio, sourceMaxGapPx);
     } else {
       // Standalone RED keeps its previous paragraph-rewrap ceiling unchanged.

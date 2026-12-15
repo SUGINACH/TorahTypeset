@@ -21,13 +21,13 @@ const { isImudProfile } = require('../layout/page-templates'); // **C-09 / D-131
  * אין מדידת רוחב כפולה.
  */
 
-const { breakItemSequence, glueWidths, maxStretchRatioForBadness, texBadness, FIT_EPS } = require('../typography/kp-linebreak');
+const { breakItemSequence, glueWidths, badness, FIT_EPS } = require('../typography/kp-linebreak');
 // **TYP-SHAPING-01 שלב D:** עיצוב-מחדש שפת-שורה — אופט-אין בלבד (opts.shapingProvider
 // מוזרם מה-pipeline רק תחת measure-impl='shaped'); ברירת המחדל — אפס שינוי.
 const { applyLineShaping } = require('../typography/line-shaping');
 
 /** גרסת חוזה מודל השורה. */
-const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars+tex-emergency-pack)';
+const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars+physical-gap-search)';
 
 /**
  * מדיניות יישור מופקת מהגדרות המסמך — מקור יחיד להחלטה (§3.7 בהוראה).
@@ -47,37 +47,6 @@ function breakPolicyOf(settings, blockKind) {
   if (s['torah-spacing-profile'] === true && isTextParagraph) return 'optimal';
   const isImud = isImudProfile(s);
   return isImud ? 'greedy' : 'optimal';
-}
-
-function settingsTorahEmergencyStretchPx(settings, blockKind, policy) {
-  if (!settings || settings['torah-spacing-profile'] !== true) return 0;
-  if (blockKind !== 'paragraph' && blockKind !== 'note') return 0;
-  if (!policy || policy.body !== 'stretch') return 0;
-  // The saved source assigns \\emergencystretch=1.8em in the preamble while
-  // documentclass is still 10pt; TeX freezes that dimension at assignment.
-  // The later 12pt body-font switch does not enlarge this register.
-  const rawPt = settings['torah-justify-emergency-stretch-pt'] == null
-    ? NaN : Number(settings['torah-justify-emergency-stretch-pt']);
-  const stretchPt = Number.isFinite(rawPt) && rawPt >= 0 ? rawPt : 18;
-  return stretchPt * (96 / 72);
-}
-
-/** TeX source passes: default pretolerance=100 and explicit tolerance=1600. */
-function settingsTorahPretolerance(settings, blockKind, policy) {
-  if (!settings || settings['torah-spacing-profile'] !== true) return null;
-  if (blockKind !== 'paragraph' && blockKind !== 'note') return null;
-  if (!policy || policy.body !== 'stretch') return null;
-  const raw = settings['torah-justify-pretolerance'] == null
-    ? NaN : Number(settings['torah-justify-pretolerance']);
-  return Number.isFinite(raw) && raw >= 0 ? raw : 100;
-}
-function settingsTorahTolerance(settings, blockKind, policy) {
-  if (!settings || settings['torah-spacing-profile'] !== true) return null;
-  if (blockKind !== 'paragraph' && blockKind !== 'note') return null;
-  if (!policy || policy.body !== 'stretch') return null;
-  const raw = settings['torah-justify-tolerance'] == null
-    ? NaN : Number(settings['torah-justify-tolerance']);
-  return Number.isFinite(raw) && raw >= 0 ? raw : 1600;
 }
 
 function justifyPolicyOf(settings) {
@@ -122,9 +91,14 @@ function layoutSequence(sequence, opts = {}) {
     : justifyPolicyOf(opts.settings);
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
   const allowTextGlueShrink = isTextParagraph && policy.body === 'stretch';
-  const emergencyStretchPx = settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy);
-  const justifyPretolerance = settingsTorahPretolerance(opts.settings, sequence.blockKind, policy);
-  const justifyTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
+  // Expand the candidate search only for justified body paragraphs. The
+  // allowance is based on the available line width; it is never added to the
+  // physical glue or used to discount the actual gap ratio in KP.
+  const searchAllowanceMaxPx = opts.settings
+    && opts.settings['torah-spacing-profile'] === true
+    && isTextParagraph && policy.body === 'stretch'
+    ? maxWidthPx
+    : 0;
 
   // ── תמונות בלוק/ממורכזות (§4.1-7): פריט פריסה בפני עצמו — לפי כלל הפריסה
   // שבאילוצי הפריט, לא הזזה על ידי renderer אחרי השבירה. תמונת inline נשארת
@@ -292,9 +266,7 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
       lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
       policy: breakPolicyOf(opts.settings, sequence.blockKind),
       raggedEnd: policy.lastLine !== 'stretch',
-      emergencyStretchPx,
-      ...(justifyPretolerance != null ? { pretolerance: justifyPretolerance } : {}),
-      ...(justifyTolerance != null ? { tolerance: justifyTolerance } : {}),
+      searchAllowanceMaxPx,
       blockId: sequence.blockId,
       allowShrink: allowTextGlueShrink,
       // **C-06 / D-147:** פיזור בתוך פסקה מיושרת (מספר שורות קבוע) — רק כשהבלוק ביקש
@@ -333,9 +305,7 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
           lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
           policy: breakPolicyOf(opts.settings, sequence.blockKind),
           raggedEnd: policy.lastLine !== 'stretch',
-          emergencyStretchPx,
-          ...(justifyPretolerance != null ? { pretolerance: justifyPretolerance } : {}),
-          ...(justifyTolerance != null ? { tolerance: justifyTolerance } : {}),
+          searchAllowanceMaxPx,
           blockId: sequence.blockId,
           allowShrink: allowTextGlueShrink,
           redistribute: opts.redistribute === true && policy.body === 'stretch'
@@ -488,45 +458,22 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-  // TeX's \\emergencystretch participates only in breakpoint selection.
-  // During post-line-break hpack, TeX packs each selected line to hsize using
-  // the actual fontdimen3 word-space glue; the virtual dimension is not a glue
-  // node and does not remain as underfull space. Thus the normal pass is capped
-  // by tolerance, while an emergency-pass line can require a larger physical
-  // glue-set ratio to fill the line, exactly as the source engine does.
-  const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
-  const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
-  const emergencyPassLine = stretchThisLine && cut.emergencyPass === true;
-  const emergencyVirtualStretchPx = emergencyPassLine && totalStretch > 0 && slack > totalStretch
-    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
-    : 0;
-  // TeX uses \\emergencystretch only while choosing breakpoints. The selected
-  // line is then hpacked to hsize without that virtual dimension, so the real
-  // word-space glue absorbs the full remaining width. Only the ordinary pass
-  // is capped by tolerance; emergency-pass packing can produce a loose line,
-  // just as the source TeX does.
-  const rawGlueSetRatio = slack > 0 && totalStretch > 0
-    ? slack / totalStretch
-    : 0;
-  const glueSetRatio = emergencyPassLine
-    ? rawGlueSetRatio
-    : Math.min(rawGlueSetRatio, maxStretchRatio);
+  // One physical ratio is used in both places: KP scores each candidate by
+  // slack / real external-glue stretch, and this projector-stage allocation
+  // uses that same ratio. Search expansion never becomes extra word spacing.
+  const glueSetRatio = slack > 0 && totalStretch > 0 ? slack / totalStretch : 0;
   const physicalGlueExpansionPx = totalStretch * glueSetRatio;
-  const allocatableSlack = stretchThisLine ? Math.min(Math.max(0, slack), physicalGlueExpansionPx) : 0;
+  const allocatableSlack = stretchThisLine
+    ? Math.min(Math.max(0, slack), physicalGlueExpansionPx)
+    : 0;
   const justificationOverflowPx = stretchThisLine
     ? Math.max(0, slack - allocatableSlack)
     : 0;
   for (const g of glue) {
-    g.emergencyStretchPx = 0; // virtual stretch is never a physical glue node
-    // Record the capacity actually available to the selected line. On the
-    // emergency pass this is the post-line-break hpack ratio; on normal lines
-    // it remains the explicit tolerance cap.
-    const lineGlueCapacityRatio = emergencyPassLine ? glueSetRatio : maxStretchRatio;
-    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * lineGlueCapacityRatio;
+    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * glueSetRatio;
     g.glueSetRatio = g.internal ? 0 : glueSetRatio;
   }
   if (stretchThisLine && slack > 0 && glue.length && totalStretch > 0 && allocatableSlack > 0) {
-    // Distribute the physical hpack expansion across external word spaces.
     const exact = glue.map(g => g.internal ? 0 : g.stretchPx * glueSetRatio);
     for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
       glue[i].allocationPx = round3(glue[i].naturalPx + exact[i]);
@@ -641,13 +588,12 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     naturalWidthPx: round3(natural),
     effectiveMaxWidthPx: round3(effMax),
     justificationOverflowPx: round3(justificationOverflowPx),
-    ...(cut.emergencyPass === true ? {
-      emergencyPass: true,
-      virtualEmergencyStretchPx: round3(emergencyVirtualStretchPx),
+    ...(cut.extendedSearch === true ? {
+      extendedSearch: true,
+      searchAllowancePx: round3(cut.searchAllowancePx || 0),
       physicalGlueSetRatio: round3(glueSetRatio),
-      physicalStretchBadness: round3(texBadness(glueSetRatio)),
-      physicalGlueExpansionPx: round3(physicalGlueExpansionPx),
-      emergencyUnderfullPx: round3(justificationOverflowPx)
+      physicalGlueBadness: round3(badness(glueSetRatio)),
+      physicalGlueExpansionPx: round3(physicalGlueExpansionPx)
     } : {}),
     floatAreas,
     ...(floatBox ? { floatBox } : {}),

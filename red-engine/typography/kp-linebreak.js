@@ -55,25 +55,13 @@ function buildItems(words, measure) {
 }
 
 function badness(ratio) {
-  if (!isFinite(ratio)) return 0;
+  // A non-finite glue-set ratio means that the line cannot be justified:
+  // either it has no flexible glue or its measurements are invalid.
+  if (!Number.isFinite(ratio)) return INF;
   if (ratio < -1) return INF;               // אי־אפשר לכווץ מעל הגבול
   const r = Math.abs(ratio);
   if (r <= 1) return Math.round(Math.pow(r * 100, 3) / 10000); // 0..100
-  return 100 + Math.round(Math.pow((r - 1) * 100, 2) / 100);   // RED legacy behavior
-}
-
-/** TeX glue-set badness: min(10000, 100 * |ratio|^3). */
-function texBadness(ratio) {
-  if (!Number.isFinite(ratio)) return 10000;
-  if (ratio < -1) return INF;
-  return Math.min(10000, Math.round(100 * Math.pow(Math.abs(ratio), 3)));
-}
-
-/** Maximum physical stretch ratio allowed by a TeX tolerance value. */
-function maxStretchRatioForBadness(tolerance) {
-  const t = Number(tolerance);
-  if (!Number.isFinite(t) || t < 0) return 1;
-  return Math.cbrt(Math.min(9999, t) / 100);
+  return 100 + Math.round(Math.pow((r - 1) * 100, 2) / 100);   // RED's physical-gap cost
 }
 
 /**
@@ -286,86 +274,55 @@ function greedyFallback(items, maxWidthPx, measure, lineHeightPx) {
  * @returns {{lines:Array<{from:number,to:number,badness:number,reason:string}>, fallback:boolean, diagnostics:Array}}
  */
 function breakItemSequence(items, maxWidthPx, opts = {}) {
-  const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
+  const searchAllowanceMaxPx = Math.max(0, Number(opts.searchAllowanceMaxPx) || 0);
   if (opts.policy === 'greedy') {
-    return breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
+    return breakItemSequencePass(items, maxWidthPx, { ...opts, searchAllowancePx: 0 });
   }
 
-  const hasTolerance = opts.tolerance != null
-    && Number.isFinite(Number(opts.tolerance))
-    && Number(opts.tolerance) >= 0;
-  if (!hasTolerance) {
-    const primary = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
-    if (emergencyStretchPx <= 0 || !primary.fallback) return primary;
+  const primary = breakItemSequencePass(items, maxWidthPx, { ...opts, searchAllowancePx: 0 });
+  if (!primary.fallback || searchAllowanceMaxPx <= 0) return primary;
 
-    const emergency = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx });
+  // Extended search is a feasibility expansion only. Its allowance never
+  // enters the line cost: every candidate is scored by slack / real glue
+  // stretch, the same ratio that assembleLine later applies to the printed gaps.
+  const extended = breakItemSequencePass(items, maxWidthPx, {
+    ...opts, searchAllowancePx: searchAllowanceMaxPx
+  });
+  if (extended.fallback) {
     const diag = {
-      code: emergency.fallback ? 'emergency-stretch-fallback' : 'emergency-stretch-pass',
+      code: 'extended-search-exhausted',
       blockId: opts.blockId != null ? opts.blockId : null,
-      emergencyStretchPx: +emergencyStretchPx.toFixed(3),
-      message: emergency.fallback
-        ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
-        : 'נבחר מעבר חירום לשבירת השורות בלבד; התקציב הווירטואלי אינו מתווסף לרווחים המודפסים.'
+      searchAllowanceMaxPx: +searchAllowanceMaxPx.toFixed(3),
+      message: 'לא נמצא מסלול מלא גם לאחר הרחבת מרחב החיפוש; נשמר fallback מפורש.'
     };
-    const lines = emergency.fallback
-      ? emergency.lines
-      : emergency.lines.map(line => ({ ...line, emergencyPass: true }));
-    return { ...emergency, lines, emergencyPass: !emergency.fallback, diagnostics: [...(emergency.diagnostics || []), diag] };
+    return { ...extended, diagnostics: [...(extended.diagnostics || []), diag] };
   }
 
-  // Match the saved LuaTeX source's paragraph passes:
-  // default pretolerance=100, then tolerance=1600, then the last pass adds
-  // virtual emergencystretch. It never creates physical inter-word glue.
-  const rawPretolerance = opts.pretolerance == null ? 100 : Number(opts.pretolerance);
-  const pretolerance = Number.isFinite(rawPretolerance) && rawPretolerance >= 0 ? rawPretolerance : 100;
-  const tolerance = Number(opts.tolerance);
-
-  const pre = breakItemSequencePass(items, maxWidthPx, {
-    ...opts, emergencyStretchPx: 0, tolerance: pretolerance
-  });
-  if (!pre.fallback) return pre;
-
-  const normal = breakItemSequencePass(items, maxWidthPx, {
-    ...opts, emergencyStretchPx: 0, tolerance
-  });
-  if (!normal.fallback) {
-    const diag = {
-      code: 'pretolerance-relaxed',
-      blockId: opts.blockId != null ? opts.blockId : null,
-      pretolerance,
-      tolerance,
-      message: 'לא נמצא פתרון במסגרת pretolerance; נבחר פתרון במסגרת tolerance של מקור ה-TeX.'
-    };
-    return { ...normal, diagnostics: [...(normal.diagnostics || []), diag] };
-  }
-  if (emergencyStretchPx <= 0) return normal;
-
-  const emergency = breakItemSequencePass(items, maxWidthPx, {
-    ...opts, emergencyStretchPx, tolerance
-  });
+  const lines = extended.lines.map(line => ({
+    ...line,
+    ...(line.reason !== 'final' && line.reason !== 'overflow-final'
+      ? { extendedSearch: true, searchAllowancePx: +searchAllowanceMaxPx.toFixed(3) }
+      : {})
+  }));
   const diag = {
-    code: emergency.fallback ? 'emergency-stretch-fallback' : 'emergency-stretch-pass',
+    code: 'extended-search-used',
     blockId: opts.blockId != null ? opts.blockId : null,
-    emergencyStretchPx: +emergencyStretchPx.toFixed(3),
-    tolerance,
-    message: emergency.fallback
-      ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
-      : 'נבחר מעבר חירום לשבירת השורות בלבד; התקציב הווירטואלי אינו מתווסף לרווחים המודפסים.'
+    searchAllowanceMaxPx: +searchAllowanceMaxPx.toFixed(3),
+    message: 'נבחר מסלול במרחב חיפוש מורחב; בחירת השורות עדיין ממזערת את יחס המתיחה הפיזי של רווחי המילים.'
   };
-  const lines = emergency.fallback
-    ? emergency.lines
-    : emergency.lines.map(line => ({ ...line, emergencyPass: true }));
-  return { ...emergency, lines, emergencyPass: !emergency.fallback, diagnostics: [...(emergency.diagnostics || []), diag] };
+  return {
+    ...extended,
+    lines,
+    extendedSearch: true,
+    diagnostics: [...(extended.diagnostics || []), diag]
+  };
 }
 
 function breakItemSequencePass(items, maxWidthPx, opts = {}) {
   const allowShrink = opts.allowShrink === true;
   const runts = opts.runts != null ? opts.runts : 50;
   const raggedEnd = opts.raggedEnd !== false;
-  const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
-  const tolerance = opts.tolerance != null && Number.isFinite(Number(opts.tolerance))
-    ? Math.max(0, Number(opts.tolerance))
-    : null;
+  const searchAllowancePx = Math.max(0, Number(opts.searchAllowancePx) || 0);
   const lineWidthAt = typeof opts.lineWidthAt === 'function' ? opts.lineWidthAt : null;
   if (!Array.isArray(items) || !items.length) {
     return { lines: [], fallback: false, diagnostics: [{ code: 'empty-sequence', message: 'breakItemSequence: רצף ריק' }] };
@@ -496,23 +453,14 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         // final — סוף הרצף: צומת n (אותו תיקון שורש של breakLines — לא אינדקס הפריט)
         const maxW = lineMax(lineWidthAt, lineOf[i], maxWidthPx);
         const slack = maxW - w;
-        const emergency = emergencyStretchPx > 0 && stretch > 0 && slack > stretch ? emergencyStretchPx : 0;
-        const effStretch = stretch + emergency + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
-        const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
-        // TeX's final ragged line has infinite-order \\parfillskip.
-        // Any underfull final line therefore has zero glue badness; it must not
-        // bias paragraph break selection by a finite RED approximation.
-        // Keep legacy RED's finite ragged-end cost when no TeX tolerance is used.
-        const lineBadness = tolerance == null
-          ? badness(ratio)
-          : (raggedEnd && slack >= 0 ? 0 : texBadness(ratio));
+        const effStretch = stretch + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
+        const ratio = slack >= 0
+          ? (effStretch > 0 ? slack / effStretch : (slack > FIT_EPS ? Infinity : 0))
+          : (shrink > 0 ? slack / shrink : -2);
+        const lineBadness = badness(ratio);
         const runtPenalty = lineBadness < INF && w < maxW * (runts / 100) ? 60 : 0;
-        const lineCost = lineBadness + runtPenalty;
-        // Tolerance compares only TeX's line badness. RED's runt penalty is a
-        // separate demerit and must not reject a line that TeX accepts.
-        // A ragged/centered final line has TeX's infinite parfillskip equivalent.
-        if (lineBadness < INF && (tolerance == null || raggedEnd || lineBadness <= tolerance)) {
-          const cand = cost[i] + lineCost + LINE_DEMERIT;
+        if (lineBadness < INF) {
+          const cand = cost[i] + lineBadness + runtPenalty + LINE_DEMERIT;
           if (cand < cost[n]) { cost[n] = cand; parent[n] = i; cutBad[n] = lineBadness; cutReason[n] = 'final'; }
         }
         break;
@@ -544,17 +492,14 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         // Previously stretch=0 became ratio=0/badness=0 and made singleton
         // words (e.g. "שימצא") artificially cheap intermediate lines.
         if (slack2 > FIT_EPS && stretch <= 0) continue;
-        // The primary pass permits only measured glue stretch. The wrapper above
-        // retries the whole paragraph with emergency stretch only if no complete
-        // primary path exists; that allowance is for break selection, not packing.
-        const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
-        const effStretch2 = stretch + emergency;
-        if (tolerance == null && slack2 > effStretch2 + FIT_EPS) continue;
-        const ratio2 = slack2 >= 0
-          ? (effStretch2 > 0 ? slack2 / effStretch2 : (slack2 > FIT_EPS ? Infinity : 0))
+        // Search allowance only makes an otherwise unreachable cut eligible.
+        // The cost remains the physical gap ratio; never divide by the search allowance.
+        if (slack2 > stretch + searchAllowancePx + FIT_EPS) continue;
+        const physicalRatio = slack2 >= 0
+          ? (stretch > 0 ? slack2 / stretch : (slack2 > FIT_EPS ? Infinity : 0))
           : (shrink > 0 ? slack2 / shrink : -2);
-        const b2 = tolerance == null ? badness(ratio2) : texBadness(ratio2);
-        if (b2 >= INF || (tolerance != null && b2 > tolerance)) continue;
+        const b2 = badness(physicalRatio);
+        if (b2 >= INF) continue;
         const cand2 = cost[i] + b2 + LINE_DEMERIT + (br.penalty || 0);
         if (cand2 < cost[cut]) { cost[cut] = cand2; parent[cut] = i; cutBad[cut] = b2; cutReason[cut] = 'legal-cut'; lineOf[cut] = lineOf[i] + 1; }
       }
@@ -866,4 +811,4 @@ function leadingGlueMetrics(seq, i, allowShrink = false) {
   return { width: 0, shrink: 0 };
 }
 
-module.exports = { breakLines, badness, texBadness, maxStretchRatioForBadness, breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, LINE_DEMERIT, RAGGED_END_STRETCH_FACTOR, FIT_EPS };
+module.exports = { breakLines, badness, breakItemSequence, glueWidths, STRETCH_RATIO, SHRINK_RATIO, LINE_DEMERIT, RAGGED_END_STRETCH_FACTOR, FIT_EPS };

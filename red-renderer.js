@@ -410,9 +410,6 @@ function configToRedSettings(config, fonts, geoSpec) {
     'torah-inline-tag-follow-gap-em': clampNum(config.paragraphGapEm, 0, 2, 0.48),
     'torah-h3-gap-em': 0.5,
     'torah-h3-follow-gap-em': 0.35,
-    'torah-justify-pretolerance': 100,
-    'torah-justify-tolerance': 1600,
-    'torah-justify-emergency-stretch-pt': 18,
     'body-color': '#000000',
     'paren-font': '',
     'paren-style-scale': clampNum(config.parenScale, 0.7, 1.05, 0.85),
@@ -573,7 +570,7 @@ function configToRedSettings(config, fonts, geoSpec) {
     'toc-general-level-1-size-pt': 13.5,
     // Archived book.tex: \\tocsiman has no local fontsize and inherits
     // the active body font selected by \\settorahfont; only its gematria prefix is bold.
-    'toc-general-level-2-size-pt': baseSize,
+    'toc-general-level-2-size-pt': 12,
     'toc-general-level-3-size-pt': 11.5,
     'toc-general-level-0-font': fonts.headBoldFont,
     'toc-general-level-1-font': fonts.headBoldFont,
