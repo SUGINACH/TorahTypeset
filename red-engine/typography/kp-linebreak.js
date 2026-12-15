@@ -499,13 +499,15 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack > stretch ? emergencyStretchPx : 0;
         const effStretch = stretch + emergency + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
         const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
-        let b = tolerance == null ? badness(ratio) : texBadness(ratio);
-        if (b < INF && w < maxW * (runts / 100)) b += 60; // עונש runt בשורת הסיום
+        const lineBadness = tolerance == null ? badness(ratio) : texBadness(ratio);
+        const runtPenalty = lineBadness < INF && w < maxW * (runts / 100) ? 60 : 0;
+        const lineCost = lineBadness + runtPenalty;
+        // Tolerance compares only TeX's line badness. RED's runt penalty is a
+        // separate demerit and must not reject a line that TeX accepts.
         // A ragged/centered final line has TeX's infinite parfillskip equivalent.
-        // When the user explicitly asks to stretch the final line too, enforce tolerance.
-        if (b < INF && (tolerance == null || raggedEnd || b <= tolerance)) {
-          const cand = cost[i] + b + LINE_DEMERIT;
-          if (cand < cost[n]) { cost[n] = cand; parent[n] = i; cutBad[n] = b; cutReason[n] = 'final'; }
+        if (lineBadness < INF && (tolerance == null || raggedEnd || lineBadness <= tolerance)) {
+          const cand = cost[i] + lineCost + LINE_DEMERIT;
+          if (cand < cost[n]) { cost[n] = cand; parent[n] = i; cutBad[n] = lineBadness; cutReason[n] = 'final'; }
         }
         break;
       }
