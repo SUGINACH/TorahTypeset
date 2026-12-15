@@ -596,7 +596,9 @@ function glueItemFor(prevBox, nextBox, env) {
   const { sep, range, owner } = separatorOf(prevBox, nextBox);
   const abs = sepRangeAbs(range, owner);
   const glueItemId = `${owner.id}#g@${abs.start}-${abs.end}`;
-  const m = measuredVia({ id: glueItemId, kind: 'glue', payload: { text: ' ' } }, style, env);
+  // A boundary between adjacent source ranges may have no source separator at all.
+  // Keep the legal break opportunity, but its measured/allocated width must remain zero.
+  const m = measuredVia({ id: glueItemId, kind: 'glue', payload: { text: sep.length ? ' ' : '' } }, style, env);
   return lineItemOf({
     role: 'glue', kind: 'glue', itemId: glueItemId, sourceItemId: owner.id,
     sep, gapChars: sep,

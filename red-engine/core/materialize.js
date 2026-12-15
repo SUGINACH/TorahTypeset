@@ -106,7 +106,8 @@ function projectPage(page, settings, apiOrOpts) {
       // (נמדד: אסימטריה 170–222px ממרכז הפס) בניגוד לחוזה המרכוז של המורשת
       // ושל המקרן הישן. כותרת ⇒ center; שורת callout שאינה-אחרונה ⇒ justify —
       // בדיוק כמו renderLine הישן שרינדר את שורות הפס באותה החלטה.
-      band.lines.push(projectLine(ln, band.x, y, band.w, settings, measure, lineAlignOf(ln, settings), production, releaseTransient));
+      band.lines.push(projectLine(ln, band.x, y, band.w, settings, measure, lineAlignOf(ln, settings), production, releaseTransient,
+        { pageIndex: page.index, pageType: page.type, columnIndex: null, section: 'spanning' }));
       y += ln.heightPx || 0;
     }
     out.spanning = band;
@@ -344,7 +345,8 @@ function projectPage(page, settings, apiOrOpts) {
           const qW = ln.h2Question && Number.isFinite(SINGLE_W) ? SINGLE_W * TITLE_W_PCT : bRight - bLeft;
           const qX = ln.h2Question ? bLeft + (bRight - bLeft - qW) / 2 : bLeft;
           const bandAlign = ln.bandAlign || lineAlignOf(ln, settings);
-          const bandProj = projectLine(ln, qX, y, qW, settings, measure, bandAlign, production, releaseTransient);
+          const bandProj = projectLine(ln, qX, y, qW, settings, measure, bandAlign, production, releaseTransient,
+            { pageIndex: page.index, pageType: page.type, columnIndex: ci, section: 'mid-band' });
           bandProj.midBand = true; // **Iteration-001:** גיאומטריית עמוד (רוחב כל הטורים) — מרונדר ברמת העמוד
           if (ln.h2Question) bandProj.h2Question = true;
           out.lines.push(bandProj);
@@ -367,7 +369,8 @@ function projectPage(page, settings, apiOrOpts) {
         const fReduceW = fBox && fBox.side !== 'band' ? fBox.imgW : 0;
         // **RTL:** השפה הימנית של תיבת השורה זזה שמאלה מעבר לחלון (כמו
         // right=windowW ב-DOM) — השפה השמאלית נשארת בשפת הטור.
-        const lnProj = projectLine(ln, col.x + fShiftX, y, col.w - winShift - fReduceW, settings, measure, lineAlignOf(ln, settings), production, releaseTransient);
+        const lnProj = projectLine(ln, col.x + fShiftX, y, col.w - winShift - fReduceW, settings, measure, lineAlignOf(ln, settings), production, releaseTransient,
+          { pageIndex: page.index, pageType: page.type, columnIndex: ci, section: 'column' });
         // **Iteration-006 (RC-W1 — דגלי חלון בהקרנה):** הפרופיל המאוחד מצר את
         // שתי השורות הראשונות של פסקת-חלון וממקם את מילת-החלון מחוץ לתיבה —
         // אך הדגלים (window/windowW/windowWords) נשארו על שורת התוכנית ולא
@@ -1373,7 +1376,7 @@ function lineWidthsFromModel(ln) {
   return { widths, spaceW, wordFrags, gapWidths };
 }
 
-function projectLine(ln, colX, y, colW, settings, measure, align, production, releaseTransient) {
+function projectLine(ln, colX, y, colW, settings, measure, align, production, releaseTransient, projectionContext = null) {
   const sizePt = lineFontSizePt(ln, settings);
   // **פרוסה 2 (§4.2):** שורת תמונת בלוק/ממורכזת — יישור מרכז לפי האילוץ שבמודל
   // (lm.constraints.align; breakReason 'image-block'). שורות רגילות אינן מושפעות.
@@ -1531,8 +1534,27 @@ function projectLine(ln, colX, y, colW, settings, measure, align, production, re
     gapMappingValid = valid && gi === modelGaps.length;
   }
   if (!gapMappingValid && gapWidths.length) {
-    // Augmented word lists (e.g. floating markers) use the natural measured
-    // space as a safe fallback; they are never stretched to fill the column.
+    // Keep the existing bounded, natural-space recovery for augmented word lists,
+    // but never leave a LineModel allocation mismatch invisible to the caller.
+    if (lm) {
+      const bandBoundaryCount = fbBand && bandSub > 0 && bandSub < words.length ? 1 : 0;
+      if (!materializeFallbacks) materializeFallbacks = [];
+      materializeFallbacks.push({
+        kind: 'materialize-fallback-gap-mapping',
+        pageIndex: projectionContext && Number.isFinite(projectionContext.pageIndex) ? projectionContext.pageIndex : null,
+        pageType: projectionContext && projectionContext.pageType ? projectionContext.pageType : null,
+        columnIndex: projectionContext && Number.isFinite(projectionContext.columnIndex) ? projectionContext.columnIndex : null,
+        section: projectionContext && projectionContext.section ? projectionContext.section : 'unknown',
+        tokenId: ln.tokenId != null ? ln.tokenId : (ln.meta && ln.meta.tokenId) || null,
+        lineKind: ln.kind || null,
+        wordCount: words.length,
+        floatWordCount: nFloatWords,
+        expectedModelGapCount: gapWidths.length - bandBoundaryCount,
+        modelGapCount: modelGaps ? modelGaps.length : null,
+        bandBoundaryCount,
+        reason: !modelGaps ? 'model-gap-allocations-missing' : 'model-gap-count-mismatch'
+      });
+    }
     for (let i = 0; i < gapWidths.length; i++) gapWidths[i] = spaceW;
     if (fbBand && bandSub > 0 && bandSub < words.length) gapWidths[bandSub - 1] = 0;
   }
