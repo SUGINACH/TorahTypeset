@@ -3232,7 +3232,8 @@ function h3BandTailPx(settings) {
   if (settings && settings['torah-spacing-profile'] === true) {
     const bodyPt = Number(settings['body-font-size-pt']) || 12;
     const em = Number(settings['torah-h3-follow-gap-em']);
-    return Math.max(0, Math.round((Number.isFinite(em) ? em : 0.35) * bodyPt * (96 / 72)));
+    const px = (Number.isFinite(em) ? em : 0.35) * bodyPt * (96 / 72);
+    return Math.max(0, Math.round(px * 1000) / 1000);
   }
   return H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
 }
@@ -3257,7 +3258,8 @@ function blockGapPxFor(block, settings, lineH) {
   }
   if (em == null || !Number.isFinite(Number(em))) return blockGapPx(settings, lineH);
   const bodyPt = Number(settings['body-font-size-pt']) || 12;
-  return Math.max(0, Math.round(Number(em) * bodyPt * (96 / 72)));
+  const px = Number(em) * bodyPt * (96 / 72);
+  return Math.max(0, Math.round(px * 1000) / 1000);
 }
 
 /** Gap-head policy plus the profile-aware H3 band tail: add only the
