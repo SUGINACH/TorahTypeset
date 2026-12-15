@@ -439,10 +439,12 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         const curText = boxEdgeText(cur, 'last');
         if (curText != null && !canEndLineWith(curText)) continue;
         const slack2 = maxW - w;
-        if (slack2 < -shrink - FIT_EPS) continue; // required contraction exceeds measured external-glue shrink
-        // Interior cuts are justified: ragged-end stretch belongs only to the
-        // actual paragraph end. Add bounded TeX emergency stretch only when
-        // ordinary measured word-space stretch cannot fill the interior line.
+        if (slack2 < -shrink - FIT_EPS) continue;
+        // An interior cut with no external word-space glue is not justified.
+        // Previously stretch=0 became ratio=0/badness=0 and made singleton
+        // words (e.g. "שימצא") artificially cheap intermediate lines.
+        if (slack2 > FIT_EPS && stretch <= 0) continue;
+        // Interior lines are scored against measured stretch plus bounded emergency stretch.
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
         const effStretch2 = stretch + emergency;
         const ratio2 = slack2 >= 0 ? (effStretch2 > 0 ? slack2 / effStretch2 : 0) : (shrink > 0 ? slack2 / shrink : -2);

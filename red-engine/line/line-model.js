@@ -330,6 +330,11 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
   for (let i = 0; i < lines.length; i++) {
     lines[i].index = i;
     lines[i].isLast = i === lines.length - 1;
+    if (!lines[i].isLast && Number(lines[i].justificationOverflowPx) > FIT_EPS) diagnostics.push({
+      code: 'justify-capacity-exhausted', blockId: sequence.blockId, lineIndex: i,
+      overflowPx: round3(lines[i].justificationOverflowPx),
+      message: `שורה פנימית חרגה מקיבולת ה-glue ב-${lines[i].justificationOverflowPx.toFixed(2)}px; המתיחה נעצרה בקיבולת המוצהרת`
+    });
     // **Iteration-003 (מילת-חלון):** שורה 0 נושאת את מילות החלון ורוחבן;
     // שורות 0–1 מסומנות window (נמדדו ברוחב מוקטן — הרינדרר מזיז את תיבת
     // השורה מעבר לחלון, כמו line--window-wrap ב-DOM וכמו limitOf במורשת).
@@ -444,25 +449,25 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     }
   }
   const slack = effMax - natural;
-  if (stretchThisLine && slack > 0 && glue.length) {
-    // TorahTypeset: every non-final paragraph line must reach both column edges.
-    // Keep the measured per-gap proportions, but consume the full remaining slack.
-    // KP uses the bounded 1.8em emergency budget to choose balanced line breaks.
-    // Preserve the prior cap when the TorahTypeset profile is disabled.
-    const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-    if (totalStretch > 0) {
-      const allocatableSlack = opts.settings && opts.settings['torah-spacing-profile'] === true
-        ? slack
-        : Math.min(slack, totalStretch);
-      const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
-      const base = exact.map(x => Math.floor(x));
-      let rem = Math.round(allocatableSlack - base.reduce((s, x) => s + x, 0));
-      const order = glue.map((g, i) => i).filter(i => !glue[i].internal && glue[i].stretchPx > 0)
-        .sort((a, b) => (exact[b] - exact[a]) || (a - b));
-      for (let k = 0; rem > 0 && k < order.length; k++, rem--) base[order[k]] += 1;
-      for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
-        glue[i].allocationPx = glue[i].naturalPx + base[i];
-      }
+  const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
+  // The source's 1.8em emergency stretch is a bounded extra line capacity,
+  // shared proportionally across external glues—not arbitrary remaining width.
+  const emergencyBudgetPx = stretchThisLine && opts.settings && opts.settings['torah-spacing-profile'] === true
+    && totalStretch > 0 && slack > totalStretch
+    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
+    : 0;
+  const totalStretchCapacityPx = totalStretch + emergencyBudgetPx;
+  for (const g of glue) {
+    const share = !g.internal && totalStretch > 0 ? emergencyBudgetPx * (g.stretchPx / totalStretch) : 0;
+    g.emergencyStretchPx = share;
+    g.stretchCapacityPx = g.stretchPx + share;
+  }
+  const justificationOverflowPx = stretchThisLine ? Math.max(0, slack - totalStretchCapacityPx) : 0;
+  if (stretchThisLine && slack > 0 && glue.length && totalStretchCapacityPx > 0) {
+    const allocatableSlack = Math.min(slack, totalStretchCapacityPx);
+    const exact = glue.map(g => g.internal ? 0 : (g.stretchCapacityPx / totalStretchCapacityPx) * allocatableSlack);
+    for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
+      glue[i].allocationPx = round3(glue[i].naturalPx + exact[i]);
     }
   }
   if (shrinkThisLine && slack < 0 && glue.length) {
@@ -573,6 +578,7 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     flow,
     naturalWidthPx: round3(natural),
     effectiveMaxWidthPx: round3(effMax),
+    justificationOverflowPx: round3(justificationOverflowPx),
     floatAreas,
     ...(floatBox ? { floatBox } : {}),
     assets,
