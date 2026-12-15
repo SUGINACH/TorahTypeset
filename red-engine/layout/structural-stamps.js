@@ -539,11 +539,16 @@ function stampHeaderSlots(page, settings, measure, measureFor) {
     .filter(s => s && s.text);
   if (!slots.length) return false;
   const geo = headerGeometry(page);
-  // **RC-HDR2-20261127:** עוגן הבסיס בפרופיל IMUD — GEO.HEADER_BASELINE (71.9px),
-  // מעל קו המפריד (82.67px) כמו בייחוס. משוחזר לאחר ש-RC-HDR הקודם הסירו בטעות.
+  // TorahTypeset installs __TORAH_GEOMETRY_SPEC before loading the engine.
+  // In that mode every TorahTypeset header must use the measured legacy
+  // baseline, not only pages using RED's standalone IMUD profile.
+  // A standalone RED consumer without that spec retains the original
+  // IMUD-only anchor behavior.
   const imudHdr = isImudProfile(settings);
+  const hasTorahGeometry = typeof global !== 'undefined'
+    && !!global.__TORAH_GEOMETRY_SPEC;
   let hdrAnchor = null;
-  if (imudHdr) {
+  if (imudHdr || hasTorahGeometry) {
     const { GEO } = require('../core/imud-geometry');
     hdrAnchor = GEO.HEADER_BASELINE;
   }
@@ -584,10 +589,9 @@ function stampHeaderSlots(page, settings, measure, measureFor) {
       ...(hdrAnchor != null ? { baselineY: hdrAnchor } : {}),
       ...(sKey ? { fontKey: sKey } : {}), ...(s.color ? { color: s.color } : {}) };
   });
-  // **RC-HDR2-20261127:** בסיס הכותרת בפרופיל IMUD = GEO.HEADER_BASELINE (71.9px —
-  // מעל קו המפריד ב-82.67px, כמו הייחוס) — גם פר-סלוט (מקור יחיד ל-DOM ול-PDF)
-  // וגם ברמת ה-header (לנפילת materialize/pdf-writer — כמו שהיה טרום RC-HDR).
-  // בפרופיל DP אין עוגן — הנוסחאות הגנריות נשארות נפילה בלבד (התנהגות טרום-RC-HDR).
+  // The measured baseline is stamped per slot and on the header container,
+  // so DOM and PDF use one shared anchor. Standalone RED without a Torah
+  // geometry spec retains the generic non-IMUD fallback.
   page.headerSlotGeo = { schema: 'header-slots-v1', y: geo.y,
     ...(hdrAnchor != null ? { baselineY: hdrAnchor } : {}), slots: stamped };
   return true;
