@@ -899,7 +899,7 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
             ink: { type: 'rect', color: [0.94, 0.94, 0.94] }, pdfOps: fillRectOps(pageHPx, x, y, w, bottom - y, [0.94, 0.94, 0.94]) });
         } else if (qStyle === 'framed') {
           addDeco(p, { x, y, w, h: bottom - y, kind: 'torah-qbox', slot: 'qbox', zOrder: 10,
-            ink: { type: 'rect', color: [1, 1, 1], stroke: { color: [0.55, 0.55, 0.55], widthPt: 0.55 } },
+            ink: { type: 'rect', stroke: { color: [0.55, 0.55, 0.55], widthPt: 0.55 } },
             pdfOps: strokeRectOps(pageHPx, x, y, w, bottom - y, [0.55, 0.55, 0.55], 0.55) });
         } else { // side_bar: \vrule width 2.2pt (black!65) בצד ימין של השאלה
           const barW = ptx(2.2);
@@ -940,10 +940,10 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
         const padX = ptx(15.6), padTop = ptx(sizePt * 0.72 + 5), padBot = ptx(sizePt * 0.25 + 5);
         const bx = textX0 - padX, bw = textX1 - textX0 + padX * 2, by = bl - padTop, bh = padTop + padBot;
         addDeco(p, { x: bx, y: by, w: bw, h: bh, kind: 'torah-siman-orn', slot: 'siman-box', zOrder: -1,
-          ink: { type: 'rect', color: [0.97, 0.97, 0.97], stroke: { color: [0.4, 0.4, 0.4], widthPt: 0.6 } },
+          ink: { type: 'rect', color: [0.97, 0.97, 0.97] },
           pdfOps: [...fillRectOps(pageHPx, bx, by, bw, bh, [0.97, 0.97, 0.97])] });
         addDeco(p, { x: bx, y: by, w: bw, h: bh, kind: 'torah-siman-orn', slot: 'siman-box-frame', zOrder: 10,
-          ink: { type: 'rect', color: [0.6, 0.6, 0.6] },
+          ink: { type: 'rect', stroke: { color: [0.4, 0.4, 0.4], widthPt: 0.6 } },
           pdfOps: strokeRectOps(pageHPx, bx, by, bw, bh, [0.4, 0.4, 0.4], 0.6) });
       }
     }
@@ -1044,10 +1044,10 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
     for (const p of pages) {
       if (p.type === 'shaar-main' || p.type === 'blank') continue;
       const c1 = borderStyle === 'double' ? [0.55, 0.55, 0.55] : [0.45, 0.45, 0.45];
-      addDeco(p, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-border', slot: 'border-1', zOrder: 10, ink: { type: 'rect', color: c1 }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, c1, 'stroke') });
+      addDeco(p, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-border', slot: 'border-1', zOrder: 10, ink: { type: 'rect', stroke: { color: c1, widthPt: 1 } }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, c1, 'stroke') });
       if (borderStyle === 'double') {
         const m2 = 24 * PT_TO_PX;
-        addDeco(p, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-border', slot: 'border-2', zOrder: 10, ink: { type: 'rect', color: [0.6, 0.6, 0.6] }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.6, 0.6, 0.6], 'stroke') });
+        addDeco(p, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-border', slot: 'border-2', zOrder: 10, ink: { type: 'rect', stroke: { color: [0.6, 0.6, 0.6], widthPt: 1 } }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.6, 0.6, 0.6], 'stroke') });
       }
     }
   }
@@ -1057,8 +1057,8 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
   if (titlePage) {
     if (titleStyle === 'double_frame') {
       const m1 = 0.3 * CM_TO_PX, m2 = m1 + 0.55 * CM_TO_PX;
-      addDeco(titlePage, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-title-frame', slot: 'tf1', zOrder: 10, ink: { type: 'rect', color: [0.15, 0.15, 0.15] }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, [0.15, 0.15, 0.15], 'stroke') });
-      addDeco(titlePage, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-title-frame', slot: 'tf2', zOrder: 10, ink: { type: 'rect', color: [0.55, 0.55, 0.55] }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.55, 0.55, 0.55], 'stroke') });
+      addDeco(titlePage, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-title-frame', slot: 'tf1', zOrder: 10, ink: { type: 'rect', stroke: { color: [0.15, 0.15, 0.15], widthPt: 1 } }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, [0.15, 0.15, 0.15], 'stroke') });
+      addDeco(titlePage, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-title-frame', slot: 'tf2', zOrder: 10, ink: { type: 'rect', stroke: { color: [0.55, 0.55, 0.55], widthPt: 1 } }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.55, 0.55, 0.55], 'stroke') });
     }
     if (titleStyle === 'ornate_frame') {
       const sx = G.PAGE_W / (515.91 * PT_TO_PX), sy = G.PAGE_H / (728.5 * PT_TO_PX);
