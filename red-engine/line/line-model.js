@@ -451,7 +451,7 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     // Preserve the prior cap when the TorahTypeset profile is disabled.
     const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
     if (totalStretch > 0) {
-      const allocatableSlack = settings && settings['torah-spacing-profile'] === true
+      const allocatableSlack = opts.settings && opts.settings['torah-spacing-profile'] === true
         ? slack
         : Math.min(slack, totalStretch);
       const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
