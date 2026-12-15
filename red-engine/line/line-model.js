@@ -496,24 +496,36 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // TeX still packs the line to hsize using the real fontdimen word-space glue.
   // Therefore only emergency-pass lines may exceed ordinary tolerance while
   // packing; all normal pass lines remain bounded by the source tolerance.
+  // TeX's emergency stretch participates in the line-break calculation,
+  // but is not a physical glue node. On the emergency pass, the glue-set ratio
+  // is computed against (real word-space stretch + virtual emergency stretch).
+  // The actual word spaces therefore expand only by the real glue times that
+  // ratio; the virtual part remains underfull space, as in TeX itself.
   const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
   const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
-  const totalStretchCapacityPx = totalStretch * maxStretchRatio;
-  const emergencyPhysicalPack = stretchThisLine && cut.emergencyPass === true && totalStretch > 0;
-  for (const g of glue) {
-    g.emergencyStretchPx = 0; // virtual 18pt budget is never materialized as glue
-    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * maxStretchRatio;
-  }
-  const allocatableSlack = stretchThisLine && slack > 0
-    ? (emergencyPhysicalPack ? slack : Math.min(slack, totalStretchCapacityPx))
+  const emergencyPassLine = stretchThisLine && cut.emergencyPass === true;
+  const emergencyVirtualStretchPx = emergencyPassLine && totalStretch > 0 && slack > totalStretch
+    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
     : 0;
+  const glueSetDenominatorPx = totalStretch + emergencyVirtualStretchPx;
+  const rawGlueSetRatio = slack > 0 && glueSetDenominatorPx > 0
+    ? slack / glueSetDenominatorPx
+    : 0;
+  const glueSetRatio = Math.min(rawGlueSetRatio, maxStretchRatio);
+  const physicalGlueExpansionPx = totalStretch * glueSetRatio;
+  const allocatableSlack = stretchThisLine ? Math.min(Math.max(0, slack), physicalGlueExpansionPx) : 0;
   const justificationOverflowPx = stretchThisLine
-    ? (totalStretch > 0 ? Math.max(0, slack - allocatableSlack) : Math.max(0, slack))
+    ? Math.max(0, slack - allocatableSlack)
     : 0;
+  for (const g of glue) {
+    g.emergencyStretchPx = 0; // virtual stretch is never materialized
+    g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * maxStretchRatio;
+    g.glueSetRatio = g.internal ? 0 : glueSetRatio;
+  }
   if (stretchThisLine && slack > 0 && glue.length && totalStretch > 0 && allocatableSlack > 0) {
-    // hpack distributes the full line excess across the actual glue nodes.
-    // This is the sole path where an emergency-selected cut can exceed tolerance.
-    const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
+    // Distribute the physical share only; the virtual emergency dimension does
+    // not receive a glyph-space allocation and is retained as underfull width.
+    const exact = glue.map(g => g.internal ? 0 : g.stretchPx * glueSetRatio);
     for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
       glue[i].allocationPx = round3(glue[i].naturalPx + exact[i]);
     }
@@ -629,9 +641,11 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     justificationOverflowPx: round3(justificationOverflowPx),
     ...(cut.emergencyPass === true ? {
       emergencyPass: true,
-      physicalStretchRatio: totalStretch > 0 && slack > 0 ? round3(slack / totalStretch) : 0,
-      physicalStretchBadness: totalStretch > 0 && slack > 0 ? texBadness(slack / totalStretch) : 0,
-      emergencyPhysicalPack: emergencyPhysicalPack === true
+      virtualEmergencyStretchPx: round3(emergencyVirtualStretchPx),
+      physicalGlueSetRatio: round3(glueSetRatio),
+      physicalStretchBadness: round3(texBadness(glueSetRatio)),
+      physicalGlueExpansionPx: round3(physicalGlueExpansionPx),
+      emergencyUnderfullPx: round3(justificationOverflowPx)
     } : {}),
     floatAreas,
     ...(floatBox ? { floatBox } : {}),
