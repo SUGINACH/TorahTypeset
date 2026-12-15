@@ -437,7 +437,8 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // engine. Note bodies use blockKind='note'; structural blocks are excluded.
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
   const shrinkThisLine = isTextParagraph && policy.body === 'stretch';
-  const stretchThisLine = shrinkThisLine && (!isLastLine || policy.lastLine === 'stretch');
+  const stretchThisLine = shrinkThisLine && cut.fallback !== true
+    && (!isLastLine || policy.lastLine === 'stretch');
   const glue = [];
   let natural = 0;
   for (const it of seg) {
@@ -595,6 +596,10 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
       physicalGlueSetRatio: round3(glueSetRatio),
       physicalGlueBadness: round3(badness(glueSetRatio)),
       physicalGlueExpansionPx: round3(physicalGlueExpansionPx)
+    } : {}),
+    ...(cut.fallback === true ? {
+      linebreakFallback: true,
+      justificationSkipped: true
     } : {}),
     floatAreas,
     ...(floatBox ? { floatBox } : {}),

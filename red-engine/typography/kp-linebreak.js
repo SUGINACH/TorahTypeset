@@ -493,8 +493,9 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
         // words (e.g. "שימצא") artificially cheap intermediate lines.
         if (slack2 > FIT_EPS && stretch <= 0) continue;
         // Search allowance only makes an otherwise unreachable cut eligible.
-        // The cost remains the physical gap ratio; never divide by the search allowance.
-        if (slack2 > stretch + searchAllowancePx + FIT_EPS) continue;
+        // It is capped by this line's effective width and never enters its cost.
+        const lineSearchAllowancePx = Math.min(searchAllowancePx, Math.max(0, maxW));
+        if (slack2 > stretch + lineSearchAllowancePx + FIT_EPS) continue;
         const physicalRatio = slack2 >= 0
           ? (stretch > 0 ? slack2 / stretch : (slack2 > FIT_EPS ? Infinity : 0))
           : (shrink > 0 ? slack2 / shrink : -2);
@@ -508,7 +509,13 @@ function breakItemSequencePass(items, maxWidthPx, opts = {}) {
 
   if (cost[n] === INF) {
     const fb = itemGreedyFallback(seq, maxWidthPx, opts);
-    return { lines: fb.lines, fallback: true, diagnostics: fb.diagnostics };
+    // Explicitly tag fallback cuts so LineModel does not spread their glue
+    // beyond a justified candidate's physical ratio merely to fill the column.
+    return {
+      lines: fb.lines.map(line => ({ ...line, fallback: true })),
+      fallback: true,
+      diagnostics: fb.diagnostics
+    };
   }
   const cuts = [];
   let p = n;
