@@ -444,7 +444,7 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   for (const it of seg) {
     if (it.role === 'box') natural += it.measuredAdvance;
     else if (it.role === 'glue') {
-      const flex = glueWidths(it, allowTextGlueShrink);
+      const flex = glueWidths(it, shrinkThisLine);
       const g = flex.width;
       const internal = !!it.internal;
       glue.push({
