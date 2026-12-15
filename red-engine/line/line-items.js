@@ -592,15 +592,12 @@ function sepRangeAbs(range, owner) {
  * These are physical fontdimen glue values, not ratios of the space glyph width.
  * RED's independent path continues to use KP's original relative constants.
  */
-function torahOpenTypeSpaceFlex(style, env) {
-  const settings = env && env.ctx && env.ctx.settings;
+function torahOpenTypeSpaceFlex(settings, naturalSpacePx) {
   if (!settings || settings['torah-spacing-profile'] !== true) return null;
-  const sizePt = style && Number.isFinite(style.sizePt)
-    ? style.sizePt
-    : (env && env.base && Number.isFinite(env.base.bodySize) ? env.base.bodySize : 12);
-  if (!(sizePt > 0)) return null;
-  const emPx = sizePt * (96 / 72);
-  return { stretchPx: emPx * 0.5, shrinkPx: emPx / 3 };
+  if (!(Number.isFinite(naturalSpacePx) && naturalSpacePx > 0)) return null;
+  // Luaotfload's default syncspace=true maps fontdimen3/4 to half/third
+  // of the actual OpenType space glyph advance, not half/third of an em.
+  return { stretchPx: naturalSpacePx * 0.5, shrinkPx: naturalSpacePx / 3 };
 }
 
 /** glue בין שתי תיבות — המפריד המקורי המדויק נשמר (sep + gapChars) לשחזור מלא.
@@ -617,7 +614,9 @@ function glueItemFor(prevBox, nextBox, env) {
   // A boundary between adjacent source ranges may have no source separator at all.
   // Keep the legal break opportunity, but its measured/allocated width must remain zero.
   const m = measuredVia({ id: glueItemId, kind: 'glue', payload: { text: sep.length ? ' ' : '' } }, style, env);
-  const texFlex = sep.length ? torahOpenTypeSpaceFlex(style, env) : null;
+  const texFlex = (sep.length && m && m.ok)
+    ? torahOpenTypeSpaceFlex(env && env.ctx && env.ctx.settings, m.advance)
+    : null;
   return lineItemOf({
     role: 'glue', kind: 'glue', itemId: glueItemId, sourceItemId: owner.id,
     sep, gapChars: sep,
