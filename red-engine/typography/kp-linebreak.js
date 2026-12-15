@@ -285,7 +285,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
     emergencyStretchPx: +emergencyStretchPx.toFixed(3),
     message: emergency.fallback
       ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
-      : 'לא נמצא מסלול מלא במתיחת glue טבעית; נבחרו נקודות שבירה במעבר החירום. אין להוסיף את תקציב החירום לרווחי המילים.'
+      : 'לא נמצא מסלול מלא במתיחת glue טבעית; נבחרו נקודות שבירה במעבר החירום. רק שורות המסומנות emergencyPass מקבלות מתיחה נוספת על גבי ה-glue הקיים.'
   };
   const lines = emergency.fallback
     ? emergency.lines
