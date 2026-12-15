@@ -21,13 +21,13 @@ const { isImudProfile } = require('../layout/page-templates'); // **C-09 / D-131
  * אין מדידת רוחב כפולה.
  */
 
-const { breakItemSequence, glueWidths, maxStretchRatioForBadness, FIT_EPS } = require('../typography/kp-linebreak');
+const { breakItemSequence, glueWidths, maxStretchRatioForBadness, texBadness, FIT_EPS } = require('../typography/kp-linebreak');
 // **TYP-SHAPING-01 שלב D:** עיצוב-מחדש שפת-שורה — אופט-אין בלבד (opts.shapingProvider
 // מוזרם מה-pipeline רק תחת measure-impl='shaped'); ברירת המחדל — אפס שינוי.
 const { applyLineShaping } = require('../typography/line-shaping');
 
 /** גרסת חוזה מודל השורה. */
-const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars)';
+const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars+tex-emergency-pack)';
 
 /**
  * מדיניות יישור מופקת מהגדרות המסמך — מקור יחיד להחלטה (§3.7 בהוראה).
@@ -491,17 +491,29 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // \emergencystretch is virtual: it affects the last line-breaking pass only.
   // Physical packing uses actual OpenType fontdimen3 word-space glue and the
   // same TeX tolerance ceiling that KP used to accept this line.
+  // \\emergencystretch is virtual during breakpoint selection; it is not
+  // inserted as physical glue. After an emergency-pass break is selected,
+  // TeX still packs the line to hsize using the real fontdimen word-space glue.
+  // Therefore only emergency-pass lines may exceed ordinary tolerance while
+  // packing; all normal pass lines remain bounded by the source tolerance.
   const lineTolerance = settingsTorahTolerance(opts.settings, sequence.blockKind, policy);
   const maxStretchRatio = lineTolerance == null ? 1 : maxStretchRatioForBadness(lineTolerance);
   const totalStretchCapacityPx = totalStretch * maxStretchRatio;
+  const emergencyPhysicalPack = stretchThisLine && cut.emergencyPass === true && totalStretch > 0;
   for (const g of glue) {
-    g.emergencyStretchPx = 0;
+    g.emergencyStretchPx = 0; // virtual 18pt budget is never materialized as glue
     g.stretchCapacityPx = g.internal ? 0 : g.stretchPx * maxStretchRatio;
   }
-  const justificationOverflowPx = stretchThisLine ? Math.max(0, slack - totalStretchCapacityPx) : 0;
-  if (stretchThisLine && slack > 0 && glue.length && totalStretchCapacityPx > 0) {
-    const allocatableSlack = Math.min(slack, totalStretchCapacityPx);
-    const exact = glue.map(g => g.internal ? 0 : (g.stretchCapacityPx / totalStretchCapacityPx) * allocatableSlack);
+  const allocatableSlack = stretchThisLine && slack > 0
+    ? (emergencyPhysicalPack ? slack : Math.min(slack, totalStretchCapacityPx))
+    : 0;
+  const justificationOverflowPx = stretchThisLine
+    ? (totalStretch > 0 ? Math.max(0, slack - allocatableSlack) : Math.max(0, slack))
+    : 0;
+  if (stretchThisLine && slack > 0 && glue.length && totalStretch > 0 && allocatableSlack > 0) {
+    // hpack distributes the full line excess across the actual glue nodes.
+    // This is the sole path where an emergency-selected cut can exceed tolerance.
+    const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
     for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
       glue[i].allocationPx = round3(glue[i].naturalPx + exact[i]);
     }
@@ -615,6 +627,12 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     naturalWidthPx: round3(natural),
     effectiveMaxWidthPx: round3(effMax),
     justificationOverflowPx: round3(justificationOverflowPx),
+    ...(cut.emergencyPass === true ? {
+      emergencyPass: true,
+      physicalStretchRatio: totalStretch > 0 && slack > 0 ? round3(slack / totalStretch) : 0,
+      physicalStretchBadness: totalStretch > 0 && slack > 0 ? texBadness(slack / totalStretch) : 0,
+      emergencyPhysicalPack: emergencyPhysicalPack === true
+    } : {}),
     floatAreas,
     ...(floatBox ? { floatBox } : {}),
     assets,
