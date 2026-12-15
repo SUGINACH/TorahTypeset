@@ -100,7 +100,7 @@ function levelIndentPx(level) {
 /** עטיפת כותרת: שורות מילים עד ‏2; מעבר ⇒ קטיעה בסימון '…'. מילה בודדת רחבה
  *  מהשורה אינה ניתנת לעטיפה — מסומנת truncated (הממצא נרשם ב‑rowHeightOf). */
 function wrapTitle(text, availPx, sizePt, measure) {
-  const words = String(text).split(/\\s+/).filter(Boolean);
+  const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
   const overwideWords = [];
   let cur = [], curW = 0;
