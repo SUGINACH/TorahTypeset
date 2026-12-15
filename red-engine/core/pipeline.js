@@ -1597,9 +1597,8 @@ function _typesetCore(rawText, settingsIn, env = {}) {
         // TorahTypeset 2.0.0RED: כותרת רצה לפי מיפוי TorahTypeset —
         // H1 = חלק (רץ ב-H1), H0 = פתיחה (רץ ב-H2), H3 = הלכה (מעדכן את ה-H2 הרץ),
         // H2 = סימן (אינו מעדכן — הכותרת העליונה מציגה את ההלכה, כמו ב-MiKTeX).
-        if (lvl <= 1) { runningH1 = full; }
-        else if (lvl === 0) { runningH2 = stripSimanPrefix(full); }
-        else if (lvl === 3) { runningH2 = stripSimanPrefix(full); }
+        if (lvl === 1) { runningH1 = full; }
+        else if (lvl === 0 || lvl === 3) { runningH2 = stripSimanPrefix(full); }
       }
       // **D-07:** כותרת H2 שנצרכה לשער משנה (sub-shaar) — ההקשר הרץ מתעדכן מהשער.
       if (pg.type === 'shaar-sub' && pg._gateLevel === 2 && pg.shaarInfo && pg.shaarInfo.title) {
