@@ -1080,7 +1080,7 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
       bar('tf-right',433.69,94.06,1.79,525.79);
       const ix=X(81.53), iy=Y(100.19), iw=X(347.18), ih=Y(513.53);
       addDeco(titlePage,{x:ix,y:iy,w:iw,h:ih,kind:'torah-title-frame',slot:'tf-inner',zOrder:10,
-        ink:{type:'rect',color:[1,1,1],stroke:{color:light,widthPt:0.498}},
+        ink:{type:'rect',stroke:{color:light,widthPt:0.498}},
         pdfOps:strokeRectOps(pageHPx,ix,iy,iw,ih,light,0.498)});
       for (const [label,y] of [['top',188.37],['bottom',530.00]]) {
         rule(label+'-left',125.72,245.15,y,0.498,gray);
