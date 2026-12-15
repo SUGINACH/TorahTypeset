@@ -51,6 +51,7 @@ const registry = [
   K('torah-inline-tag-follow-gap-em', 'number', 0.48, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'torahpar/torahshortpar addvspace following an inline tag; addvspace replaces the preceding negative vspace, em.' }),
   K('torah-h3-follow-gap-em', 'number', 0.35, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy torahhalacha post-heading vspace, em.' }),
   K('torah-h3-gap-em', 'number', 0.5, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy H3 pre-gap, em; TorahTypeset bands use a body-size-scaled .5em top pad, while standalone RED keeps 8px.' }),
+  K('torah-justify-emergency-stretch-em', 'number', 1.8, P.TYPO, null, ['line/line-model', 'typography/kp-linebreak'], null, { internal: true, min: 0, max: 3, note: 'Source build.js: emergencystretch=1.8em; line-breaking budget for justified body paragraphs only.' }),
   K('margin-top-px', 'number', 20, P.GRID, 'rng-margin-top', ['layout/page-templates'], 'fx:margin-top'),
   K('margin-bottom-px', 'number', 20, P.GRID, 'rng-margin-bottom', ['layout/page-templates'], 'fx:margin-bottom'),
   K('binding-offset-px', 'number', 0, P.GRID, 'rng-binding-offset', ['layout/page-templates'], 'fx:binding', { note: 'שולי תפירה א־סימטריים recto/verso' }),

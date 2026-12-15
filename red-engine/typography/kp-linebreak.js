@@ -275,6 +275,7 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
   const allowShrink = opts.allowShrink === true;
   const runts = opts.runts != null ? opts.runts : 50;
   const raggedEnd = opts.raggedEnd !== false;
+  const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
   const lineWidthAt = typeof opts.lineWidthAt === 'function' ? opts.lineWidthAt : null;
   if (!Array.isArray(items) || !items.length) {
     return { lines: [], fallback: false, diagnostics: [{ code: 'empty-sequence', message: 'breakItemSequence: רצף ריק' }] };
@@ -405,7 +406,8 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         // final — סוף הרצף: צומת n (אותו תיקון שורש של breakLines — לא אינדקס הפריט)
         const maxW = lineMax(lineWidthAt, lineOf[i], maxWidthPx);
         const slack = maxW - w;
-        const effStretch = stretch + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
+        const emergency = emergencyStretchPx > 0 && stretch > 0 && slack > stretch ? emergencyStretchPx : 0;
+        const effStretch = stretch + emergency + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
         const ratio = slack >= 0 ? (effStretch > 0 ? slack / effStretch : 0) : (shrink > 0 ? slack / shrink : -2);
         let b = badness(ratio);
         if (b < INF && w < maxW * (runts / 100)) b += 60; // עונש runt בשורת הסיום
@@ -438,7 +440,11 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         if (curText != null && !canEndLineWith(curText)) continue;
         const slack2 = maxW - w;
         if (slack2 < -shrink - FIT_EPS) continue; // required contraction exceeds measured external-glue shrink
-        const effStretch2 = stretch + (raggedEnd ? maxW * RAGGED_END_STRETCH_FACTOR : 0);
+        // Interior cuts are justified: ragged-end stretch belongs only to the
+        // actual paragraph end. Add bounded TeX emergency stretch only when
+        // ordinary measured word-space stretch cannot fill the interior line.
+        const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
+        const effStretch2 = stretch + emergency;
         const ratio2 = slack2 >= 0 ? (effStretch2 > 0 ? slack2 / effStretch2 : 0) : (shrink > 0 ? slack2 / shrink : -2);
         const b2 = badness(ratio2);
         if (b2 >= INF) continue;

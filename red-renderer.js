@@ -377,6 +377,7 @@ function configToRedSettings(config, fonts, geoSpec) {
     'torah-inline-tag-follow-gap-em': clampNum(config.paragraphGapEm, 0, 2, 0.48),
     'torah-h3-gap-em': 0.5,
     'torah-h3-follow-gap-em': 0.35,
+    'torah-justify-emergency-stretch-em': 1.8,
     'body-color': '#000000',
     'paren-font': '',
     'paren-style-scale': clampNum(config.parenScale, 0.7, 1.05, 0.85),

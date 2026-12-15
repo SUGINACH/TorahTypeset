@@ -38,14 +38,25 @@ const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars)';
  * center — בלי מתיחה). המנוע מקבל את המדיניות **במפורש מהגדרות המסמך** —
  * אין הנחת ragged; ההקצאה נעשית פעם אחת כאן וה-renderer צורך ואינו מותח.
  */
-/** **RC-A2 (i006 — חוזה שבירת השורות של המקור):** פרופיל IMUD (הייחוס) שובר
- *  שורות במילוי גרידי מקסימלי — breakPara של המקור (§660). ה-DP האופטימלי
- *  (ברירת המחדל של RED — REQ-LB-02/03) נותר למסמכי ברירת המחדל. מדיניות אחת
- *  לכל מסמך, מאותו מקור הגדרות — לא ענף לפי עמוד/טקסט. */
-function breakPolicyOf(settings) {
+/** RC-A2 remains the line-breaking policy for structural blocks. TorahTypeset
+ * body paragraphs use KP so all interior lines can be justified and line breaks
+ * are balanced using the source's emergency-stretch budget. */
+function breakPolicyOf(settings, blockKind) {
   const s = settings || {};
+  const isTextParagraph = blockKind === 'paragraph' || blockKind === 'note';
+  if (s['torah-spacing-profile'] === true && isTextParagraph) return 'optimal';
   const isImud = isImudProfile(s);
   return isImud ? 'greedy' : 'optimal';
+}
+
+function settingsTorahEmergencyStretchPx(settings, blockKind, policy) {
+  if (!settings || settings['torah-spacing-profile'] !== true) return 0;
+  if (blockKind !== 'paragraph' && blockKind !== 'note') return 0;
+  if (!policy || policy.body !== 'stretch') return 0;
+  const raw = Number(settings['torah-justify-emergency-stretch-em']);
+  const em = Number.isFinite(raw) && raw >= 0 ? raw : 1.8;
+  const bodyPt = Number(settings['body-font-size-pt']) || 12;
+  return em * bodyPt * (96 / 72);
 }
 
 function justifyPolicyOf(settings) {
@@ -90,6 +101,7 @@ function layoutSequence(sequence, opts = {}) {
     : justifyPolicyOf(opts.settings);
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
   const allowTextGlueShrink = isTextParagraph && policy.body === 'stretch';
+  const emergencyStretchPx = settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy);
 
   // ── תמונות בלוק/ממורכזות (§4.1-7): פריט פריסה בפני עצמו — לפי כלל הפריסה
   // שבאילוצי הפריט, לא הזזה על ידי renderer אחרי השבירה. תמונת inline נשארת
@@ -255,7 +267,9 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
       runts: opts.runts,
       raggedEnd: opts.raggedEnd,
       lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
-      policy: breakPolicyOf(opts.settings), // **RC-A2:** גרידי לפרופיל המקור (IMUD), KP לברירת המחדל
+      policy: breakPolicyOf(opts.settings, sequence.blockKind),
+      raggedEnd: policy.lastLine !== 'stretch',
+      emergencyStretchPx,
       allowShrink: allowTextGlueShrink,
       // **C-06 / D-147:** פיזור בתוך פסקה מיושרת (מספר שורות קבוע) — רק כשהבלוק ביקש
       redistribute: opts.redistribute === true && policy.body === 'stretch'
@@ -287,7 +301,9 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
           runts: opts.runts,
           raggedEnd: opts.raggedEnd,
           lineWidthAt: wrap ? (li) => wrap.widthAt(li) : null,
-          policy: breakPolicyOf(opts.settings),
+          policy: breakPolicyOf(opts.settings, sequence.blockKind),
+          raggedEnd: policy.lastLine !== 'stretch',
+          emergencyStretchPx,
           allowShrink: allowTextGlueShrink,
           redistribute: opts.redistribute === true && policy.body === 'stretch'
         });
@@ -429,11 +445,15 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   if (stretchThisLine && slack > 0 && glue.length) {
-    // TORAH RED: limit expansion to the sum of measured stretch capacities.
-    // Remaining slack stays ragged instead of becoming abnormally wide gaps.
+    // TorahTypeset: every non-final paragraph line must reach both column edges.
+    // Keep the measured per-gap proportions, but consume the full remaining slack.
+    // KP uses the bounded 1.8em emergency budget to choose balanced line breaks.
+    // Preserve the prior cap when the TorahTypeset profile is disabled.
     const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
     if (totalStretch > 0) {
-      const allocatableSlack = Math.min(slack, totalStretch);
+      const allocatableSlack = settings && settings['torah-spacing-profile'] === true
+        ? slack
+        : Math.min(slack, totalStretch);
       const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
       const base = exact.map(x => Math.floor(x));
       let rem = Math.round(allocatableSlack - base.reduce((s, x) => s + x, 0));
