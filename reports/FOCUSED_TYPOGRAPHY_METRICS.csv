@@ -35,18 +35,18 @@ red-post-fix,cover_frame_alignment,,qualitative,NOT_RUN,נדרשת השוואת 
 red-post-fix,author_prefix_font,,qualitative,NOT_RUN,נדרש אימות FontbitLivorna רגיל בפלט
 red-post-fix,header_recto_verso_alignment,,qualitative,NOT_RUN,נדרשת השוואת PNG לעמודי האטלס
 red-post-fix,dom_pdf_geometry_parity,,qualitative,NOT_RUN,נדרשת השוואת אותו PageModel
-uploaded-user-pdf,document_pages,173,pages,OBSERVED,קובץ book.pdf שהעלה המשתמש; הועלה לפני commit c627db5
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_1,147.5,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_2,154.0,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_3,162.9,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_4,159.3,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_5,162.4,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_line_6,165.6,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
-uploaded-user-pdf,p7_left_paragraph_intermediate_mean_fill,89.11,percent,OBSERVED,שש שורות ביניים; הקצה הימני/שמאלי לפי word bboxes
-uploaded-user-pdf,p7_left_paragraph_intermediate_min_fill,82.87,percent,OBSERVED,שש שורות ביניים; הקצה הימני/שמאלי לפי word bboxes
-uploaded-user-pdf,p7_left_paragraph_last_line,160.3,pt,OBSERVED,שורת סיום ממורכזת; centerLastLine=true
-uploaded-user-pdf,p7_sample_line_midword_gap_mean_1,9.6,pt,OBSERVED,קירוב לפי מרחקי word bboxes; לא raw glue allocation
-uploaded-user-pdf,p7_sample_line_midword_gap_mean_2,12.7,pt,OBSERVED,קירוב לפי מרחקי word bboxes; לא raw glue allocation
+uploaded-user-pdf-173,document_pages,173,pages,OBSERVED,קובץ book.pdf שהעלה המשתמש; הועלה לפני commit c627db5
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_1,147.5,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_2,154.0,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_3,162.9,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_4,159.3,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_5,162.4,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_line_6,165.6,pt,OBSERVED,תיבת מילים מול רוחב טור 178pt; PyMuPDF bbox
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_mean_fill,89.11,percent,OBSERVED,שש שורות ביניים; הקצה הימני/שמאלי לפי word bboxes
+uploaded-user-pdf-173,p7_left_paragraph_intermediate_min_fill,82.87,percent,OBSERVED,שש שורות ביניים; הקצה הימני/שמאלי לפי word bboxes
+uploaded-user-pdf-173,p7_left_paragraph_last_line,160.3,pt,OBSERVED,שורת סיום ממורכזת; centerLastLine=true
+uploaded-user-pdf-173,p7_sample_line_midword_gap_mean_1,9.6,pt,OBSERVED,קירוב לפי מרחקי word bboxes; לא raw glue allocation
+uploaded-user-pdf-173,p7_sample_line_midword_gap_mean_2,12.7,pt,OBSERVED,קירוב לפי מרחקי word bboxes; לא raw glue allocation
 red-justification-fix,kp_smoke_words_preserved,24,words,SMOKE_PASS,דוגמת KP סינתטית; ללא fallback
 red-justification-fix,kp_smoke_lines,5,lines,SMOKE_PASS,חלוקת מילים 5/5/5/5/4; רק השורה האחרונה final
 red-justification-fix,emergency_stretch_body_12pt,28.8,px,SMOKE_PASS,1.8em×12pt×96/72
@@ -54,3 +54,18 @@ red-justification-fix,post_fix_pdf_pages,,pages,NOT_RUN,לא הורץ build מל
 red-justification-fix,post_fix_body_alignment,,qualitative,NOT_RUN,נדרש PDF חדש וביקורת חזותית לאחר build
 red-justification-fix,post_fix_interword_gap_distribution,,bp,NOT_RUN,נדרש stage3 metrics על PDF חדש
 red-justification-fix,post_fix_heading_alignment,,qualitative,NOT_RUN,כותרות לא שונו בקוד; נדרש אימות PDF
+uploaded-user-pdf-75,pages,75,pages,OBSERVED,הקובץ האחרון שהועלה; לא לערבב עם upload קודם בן 173 עמודים
+uploaded-user-pdf-75,p7_singleton_word_width,26.7,pt,OBSERVED,המילה שימצא בשורת ביניים; PyMuPDF word bbox
+uploaded-user-pdf-75,p7_column_width,177.88,pt,OBSERVED,רוחב טור ייחוס B5 JIS
+uploaded-user-pdf-75,p7_singleton_fill,15.0,percent,OBSERVED,26.7/177.88; השורה אינה סוף פסקה לפי רצף המשפט וה-pitch
+uploaded-user-pdf-75,p7_line_above_width,170.7,pt,OBSERVED,שורת יעשו עול להקטנים וזהו דבר רחוק; bbox
+uploaded-user-pdf-75,p7_line_below_width,167.7,pt,OBSERVED,שורת בכאלה אם לא במיעוטא דמיעוטא; bbox
+red-singleton-fix,kp_words_preserved,25,words,SMOKE_PASS,רוחבי מילים שנמדדו מעמוד 7; glue הוזן כמדידה בקירוב
+red-singleton-fix,kp_line_word_counts,7/7/7/4,words_per_line,SMOKE_PASS,ללא fallback; אין שורה פנימית חד-מילית
+red-singleton-fix,kp_final_singleton_allowed,1,word,SMOKE_PASS,נבדקה שורת final אמיתית בת מילה אחת
+red-singleton-fix,emergency_stretch_body_12pt,28.8,px,SMOKE_PASS,1.8em×12pt×96/72
+red-singleton-fix,example_total_glue_capacity,36,px,SMOKE_PASS,שלושה gaps: 7.2px measured stretch + 28.8px emergency budget
+red-singleton-fix,example_overflow,14,px,SMOKE_PASS,50px slack פחות 36px capacity; overflow surfaced, not stretched
+red-singleton-fix,post_fix_pdf_pages,,pages,NOT_RUN,לא נבנה PDF אחרי commit 194f4a4
+red-singleton-fix,post_fix_singleton_check,,qualitative,NOT_RUN,נדרש PDF חדש וביקורת עמוד 7 אחרי build
+red-singleton-fix,post_fix_gap_distribution,,bp,NOT_RUN,נדרש stage3 metrics על PDF חדש
