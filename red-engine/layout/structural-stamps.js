@@ -110,6 +110,66 @@ function stampTocLayout(page, settings, measure, measureFor) {
       return { words, spaceW: m.measureTextWidth(' ', sizePt, 0), fontKey };
     };
 
+
+    // TorahTypeset classic TOC: compact hierarchy, dotted leaders and measured baselines.
+    const classicSimpleRows = rows.every(r => r.kind === 'entry' &&
+      !(Array.isArray(r.inlineItems) && r.inlineItems.length) && r.level >= 1 && r.level <= 3);
+    if (classicSimpleRows) {
+      const col = (tpl.columns && tpl.columns[0]) || { x: GEO.COL_L_X, w: tpl.width - 2 * GEO.COL_L_X };
+      const x = Number(col.x) || GEO.COL_L_X, w = Number(col.w) || Math.max(40, tpl.width - 2 * x);
+      const PX_PER_PT = 96 / 72;
+      const baselineOffsetOf = (measurer, sizePt, lineH) => {
+        const a = typeof measurer.ascentEm === 'function' ? measurer.ascentEm() : Number(measurer.ascentEm);
+        const d = typeof measurer.descentEm === 'function' ? measurer.descentEm() : Number(measurer.descentEm);
+        const sizePx = sizePt * PX_PER_PT;
+        return Math.max(0, (lineH - ((a + d) * sizePx)) / 2) + a * sizePx;
+      };
+      const widthOf = words => (words || []).reduce((sum, word) => sum + (Number(word.w) || 0), 0);
+      const titleStyle = tocTitleStyle(settings, SZ_CORE.tocTitle);
+      let title = null;
+      if (first && String(page.toc.title || '').trim()) {
+        const tm = measureOf(titleStyle.family), sizePt = titleStyle.sizePt;
+        const lineH = Math.max(12, Math.round(sizePt * PX_PER_PT * 1.3));
+        const measured = makeWords(page.toc.title, sizePt, titleStyle.family);
+        title = { x, y: 83.66 * PX_PER_PT - baselineOffsetOf(tm, sizePt, lineH), w, h: lineH,
+          words: measured.words, spaceW: measured.spaceW, align: 'center',
+          sizePt, fontKey: measured.fontKey || null, bold: titleStyle.bold === true, kind: 'toc-title' };
+      }
+      let baselinePx = (first ? 135.33 : 83.66) * PX_PER_PT;
+      for (const row of rows) {
+        const level = row.level, sizePt = sizeOfLevel(level), family = familyOfLevel(level, row);
+        const rm = measureOf(family), lineH = Math.max(12, Math.round(sizePt * PX_PER_PT * 1.3));
+        const linePitch = 24.07;
+        const lineTexts = Array.isArray(row.wrapped) && row.wrapped.length ? row.wrapped : [row.text || ''];
+        const rowAdvance = Number.isFinite(row.heightPx) ? row.heightPx
+          : (level === 1 ? 45.69 : 24.07) + Math.max(0, lineTexts.length - 1) * linePitch;
+        for (let li = 0; li < lineTexts.length; li++) {
+          const titleWords = makeWords(lineTexts[li], sizePt, family).words;
+          let words = titleWords.slice();
+          const spaceW = rm.measureTextWidth(' ', sizePt, 0);
+          if (level !== 1 && li === lineTexts.length - 1 && String(row.label || '').trim()) {
+            const labelWords = makeWords(String(row.label), sizePt, family).words;
+            const dotW = Math.max(0.5, rm.measureTextWidth('.', sizePt, 0));
+            const fixedW = widthOf(titleWords) + widthOf(labelWords) + (titleWords.length + labelWords.length) * spaceW;
+            const dotCount = Math.max(0, Math.min(180, Math.floor((w - fixedW) / dotW)));
+            const dots = '.'.repeat(dotCount);
+            words = dots
+              ? [...titleWords, { text: dots, w: rm.measureTextWidth(dots, sizePt, 0), ...(family ? { fontKey: familyFontKeyOf(family) } : {}) }, ...labelWords]
+              : [...titleWords, ...labelWords];
+          }
+          layout.push({ x, y: baselinePx - baselineOffsetOf(rm, sizePt, lineH), w, h: lineH,
+            words, spaceW, align: level === 1 ? 'center' : 'right',
+            kind: 'toc-row', sizePt, fontKey: family ? familyFontKeyOf(family) : null,
+            targetPage: row.targetPage != null ? row.targetPage : null });
+          baselinePx += linePitch;
+        }
+        baselinePx += Math.max(0, rowAdvance - lineTexts.length * linePitch);
+      }
+      page.tocLayout = { schema: 'torah-toc-classic-v1', rows: layout, title,
+        firstTop: TOC_FIRST_TOP, stretchBottom: TOC_STRETCH_BOTTOM, pageWidth: tpl.width };
+      return true;
+    }
+
     // **D-117 — בניית שורות הזרם עם התוויות האמיתיות:** כל פריט «כותרת – עמוד»
     // בגודל/גופן הרמה שלו, מופרד במקצוע '|' ב-9pt; עטיפה בגבולות מילים על רוחב
     // הזרם. לכל שורה — מילים עם גודל/גופן פר-מילה + תיבות קישור פר-פריט
@@ -418,7 +478,13 @@ function stampShaarLayout(page, settings, measure, measureFor) {
     }
     if (cur.length) lines.push(cur);
     const lh = Math.max(12, Math.round((bl.sizePt * (96 / 72)) * 1.3));
-    return { ...bl, lines, spaceW, h: lines.length * lh, fontKey: shaarKeyOf(blFam), color: shaarColorOf(bl.cls), sizePt: bl.sizePt };
+    const ascentEm = typeof blMeasure.ascentEm === 'function' ? blMeasure.ascentEm() : Number(blMeasure.ascentEm);
+    const descentEm = typeof blMeasure.descentEm === 'function' ? blMeasure.descentEm() : Number(blMeasure.descentEm);
+    const sizePx = bl.sizePt * (96 / 72);
+    const baselineOffset = Math.max(0, (lh - ((ascentEm + descentEm) * sizePx)) / 2) + ascentEm * sizePx;
+    const anchoredY = Number.isFinite(bl.baselinePx) ? bl.baselinePx - baselineOffset : bl.yTop;
+    return { ...bl, lines, spaceW, h: lines.length * lh, lineHeightPx: lh, yTop: anchoredY,
+      fontKey: shaarKeyOf(blFam), color: shaarColorOf(bl.cls), sizePt: bl.sizePt };
   });
   const placed = [];
   let y;

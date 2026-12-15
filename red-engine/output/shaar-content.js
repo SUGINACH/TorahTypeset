@@ -113,11 +113,11 @@ function buildShaarBlocks(page, settings, metadata) {
     if (page.type === 'shaar-main') {
       const m = torahSpec.main || {};
       const fam = (k, dflt) => (m[k] != null && String(m[k]) !== '' ? String(m[k]) : dflt);
-      if (m.topLabel) B.push({ cls: 'torah-top-label', text: String(m.topLabel), sizePt: num(m.topLabelSizePt || 15), bold: false, yTop: num(m.yTopLabel), fontFamily: fam('labelFont', null) });
-      B.push({ cls: 'book-title-main', text: String(m.title || ''), sizePt: num(m.titleSizePt || 36), bold: true, yTop: num(m.yTitle), fontFamily: fam('titleFont', null) });
-      if (m.subtitle) B.push({ cls: 'book-subtitle', text: String(m.subtitle), sizePt: num(m.subtitleSizePt || 15), bold: false, yTop: num(m.ySubtitle), followGap: 20, fontFamily: fam('subtitleFont', null) });
-      if (m.prefix) B.push({ cls: 'torah-author-prefix', text: String(m.prefix), sizePt: num(m.prefixSizePt || 13), bold: false, yTop: num(m.yPrefix), fontFamily: fam('authorFont', null) });
-      B.push({ cls: 'author-block', text: String(m.author || ''), sizePt: num(m.authorSizePt || 16), bold: true, yTop: num(m.yAuthor), fontFamily: fam('authorFont', null) });
+      if (m.topLabel) B.push({ cls: 'torah-top-label', text: String(m.topLabel), sizePt: num(m.topLabelSizePt || 15), bold: false, baselinePx: num(m.baselinePxTopLabel), fontFamily: fam('labelFont', null) });
+      B.push({ cls: 'book-title-main', text: String(m.title || ''), sizePt: num(m.titleSizePt || 36), bold: true, baselinePx: num(m.baselinePxTitle), fontFamily: fam('titleFont', null) });
+      if (m.subtitle) B.push({ cls: 'book-subtitle', text: String(m.subtitle), sizePt: num(m.subtitleSizePt || 15), bold: false, baselinePx: num(m.baselinePxSubtitle), fontFamily: fam('subtitleFont', null) });
+      if (m.prefix) B.push({ cls: 'torah-author-prefix', text: String(m.prefix), sizePt: num(m.prefixSizePt || 13), bold: false, baselinePx: num(m.baselinePxPrefix), fontFamily: fam('authorFont', null) });
+      B.push({ cls: 'author-block', text: String(m.author || ''), sizePt: num(m.authorSizePt || 16), bold: true, baselinePx: num(m.baselinePxAuthor), fontFamily: fam('authorFont', null) });
     } else if (page.type === 'shaar-sub') {
       const p = torahSpec.part || {};
       const { titleMain, titleSub } = splitPartTitle(page.shaarInfo && page.shaarInfo.title);

@@ -959,12 +959,10 @@ function renderModelPage(mp, settings, doc, opts = {}) {
       const span = doc.createElement('span');
       span.className = `rh rh--${s.pos}`;
       span.style.position = 'absolute';
-      // **RC-HDR2-20261127 (התיקון ב-DOM — כהוראת המשתמש):** עד כאן הספאן
-      // ישב בטופ המיכל (mp.header.y=89.2px) — **מתחת** לקו המפריד (hdr-rule
-      // ב-y=82.67px), בסתירה לייחוס (פס גליפים 42.56–57.56pt ⇒ בסיס 71.9px,
-      // **מעל** הקו). כעת: top פר-סלוט = baselineY − ascent×sizePx (ביחס למיכל),
-      // בדיוק הנוסחה של ה-PDF — הכותרת עולה מעל הקו ומתיישרת עם הייצוא.
-      // נפילה להתנהגות הישנה רק בלי בסיס/עלייה מהחותמת (פרופיל DP).
+      // Legacy TorahTypeset baseline: 56.17bp from page top (74.89px on B5).
+      // The inline segment rule is at 55.69bp (74.25px), just above the glyph baseline.
+      // Per-slot top = baselineY − ascent×sizePx, shared with PDF projection.
+      // Generic fallback remains only when the DP profile provides no baseline stamp.
       if (s.baselineY != null && s.ascentEm != null && s.sizePt != null) {
         const spanTop = s.baselineY - s.ascentEm * (s.sizePt * PT_TO_PX) - mp.header.y;
         span.style.top = `${px2(spanTop)}px`;

@@ -68,6 +68,7 @@ function configToGeometrySpec(config) {
 
   const flowTop = top + 4;
   const flowBottom = pageH - bottom;
+  const headerBaseline = 56.17 * PT_TO_PX + (top - 2.6 * CM_TO_PX);
   const flowH = flowBottom - flowTop;
 
   const numCols = Number(config.columns) === 1 ? 1 : 2;
@@ -111,10 +112,10 @@ function configToGeometrySpec(config) {
   const h2SpanDelta = Math.round(simanBandH * 0.4);
 
   const tocBodyPt = 11.5;
-  const tocTitleBlockH = 74;
+  const tocTitleBlockH = 60;
   const tocFirstTop = flowTop + tocTitleBlockH;
-  const tocContTop = flowTop + 2;
-  const tocStretchBottom = flowBottom - 10;
+  const tocContTop = flowTop - 3;
+  const tocStretchBottom = flowBottom;
 
   return {
     geo: {
@@ -126,7 +127,7 @@ function configToGeometrySpec(config) {
       FLOW_H: r2(flowH),
       LINE_H: r2(lineH),
       H2_SPACER: 0,
-      HEADER_BASELINE: r2(flowTop - 24),
+      HEADER_BASELINE: r2(headerBaseline),
       FOLIO_BASELINE: r2(pageH - Math.max(30, bottom * 0.45)),
       FN_AREA_TOP: r2(flowBottom - 60),
       FN_PITCH: r2(fnPitch),
@@ -181,13 +182,12 @@ function configToShaarSpec(config) {
   const topLabel = String(config.titleTopLabel != null ? config.titleTopLabel : '').trim();
   const authorPrefix = String(config.titleAuthorPrefix != null ? config.titleAuthorPrefix : '').trim();
   const subtitle = String(config.subtitle || '').trim();
-  // פריסה אנכית מוכוונת-עמוד (כמו ה-LaTeX המקורי, ביחס לגובה)
-  const hasTop = Boolean(topLabel);
-  const yTopLabel = pageH * (hasTop ? 0.115 : 0.115);
-  const yTitle = pageH * (hasTop ? 0.175 : 0.145);
-  const ySubtitle = pageH * (subtitle ? 0.255 : 0.245);
-  const yPrefix = pageH * 0.52;
-  const yAuthor = pageH * 0.565;
+  const pageScaleY = pageH / 728.5;
+  const baselinePxTopLabel = r2(241.73 * pageScaleY);
+  const baselinePxTitle = r2(276.60 * pageScaleY);
+  const baselinePxSubtitle = r2(307.03 * pageScaleY);
+  const baselinePxPrefix = r2(448.12 * pageScaleY);
+  const baselinePxAuthor = r2(474.30 * pageScaleY);
   const partPt = clampNum(config.partFontSizePt, 13, 28, 19);
   return {
     main: {
@@ -195,8 +195,8 @@ function configToShaarSpec(config) {
       subtitle, subtitleSizePt: 15,
       prefix: authorPrefix, prefixSizePt: 13,
       author: String(config.author || '').trim(), authorSizePt: 16,
-      yTopLabel: r2(yTopLabel), yTitle: r2(yTitle), ySubtitle: r2(ySubtitle),
-      yPrefix: r2(yPrefix), yAuthor: r2(yAuthor),
+      baselinePxTopLabel, baselinePxTitle, baselinePxSubtitle,
+      baselinePxPrefix, baselinePxAuthor,
       titleFont: 'TorahBold', labelFont: 'TorahBody', subtitleFont: 'TorahBody',
       authorFont: 'TorahBold',
     },
@@ -489,6 +489,19 @@ function configToRedSettings(config, fonts, geoSpec) {
     'header-verso-right-font': fonts.headBoldFont,
     'header-verso-center-font': fonts.bodyFont,
     'header-verso-left-font': fonts.headBoldFont,
+    'header-recto-right-width-pct': 22,
+    'header-recto-center-width-pct': 53,
+    'header-recto-left-width-pct': 24,
+    'header-verso-right-width-pct': 24,
+    'header-verso-center-width-pct': 53,
+    'header-verso-left-width-pct': 22,
+    'header-recto-right-align': 'right',
+    'header-recto-center-align': 'right',
+    'header-recto-left-align': 'left',
+    'header-verso-right-align': 'right',
+    'header-verso-center-align': 'left',
+    'header-verso-left-align': 'left',
+    'torah-classic-running-head': headerStyle === 'classic_rule',
     'header-separator-line': (headerStyle === 'underline' || headerStyle === 'centered_simple') ? 'black' : 'none',
     'header-opening-dedicated': false,
 
@@ -1040,19 +1053,48 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
   // --- מסגרות ועיטורי עמוד השער (כמו buildTitlePageLatex) ---
   const titlePage = pages.find(p => p.type === 'shaar-main');
   if (titlePage) {
-    if (titleStyle === 'double_frame' || titleStyle === 'ornate_frame') {
+    if (titleStyle === 'double_frame') {
       const m1 = 0.3 * CM_TO_PX, m2 = m1 + 0.55 * CM_TO_PX;
       addDeco(titlePage, { x: m1, y: m1, w: G.PAGE_W - 2 * m1, h: G.PAGE_H - 2 * m1, kind: 'torah-title-frame', slot: 'tf1', zOrder: 10, ink: { type: 'rect', color: [0.15, 0.15, 0.15] }, pdfOps: mkRect(pageHPx, m1, m1, G.PAGE_W - 2 * m1, G.PAGE_H - 2 * m1, [0.15, 0.15, 0.15], 'stroke') });
       addDeco(titlePage, { x: m2, y: m2, w: G.PAGE_W - 2 * m2, h: G.PAGE_H - 2 * m2, kind: 'torah-title-frame', slot: 'tf2', zOrder: 10, ink: { type: 'rect', color: [0.55, 0.55, 0.55] }, pdfOps: mkRect(pageHPx, m2, m2, G.PAGE_W - 2 * m2, G.PAGE_H - 2 * m2, [0.55, 0.55, 0.55], 'stroke') });
     }
     if (titleStyle === 'ornate_frame') {
-      // שורת חוטים ומעויצים מעל ומתחת לשער — כמו הגרסה המקורית
-      const yRule1 = G.PAGE_H * 0.095, yRule2 = G.PAGE_H * 0.93;
-      const rw = G.PAGE_W * 0.38;
-      for (const [label, yr] of [['tfo-1', yRule1], ['tfo-2', yRule2]]) {
-        const cy = yr + 3;
-        addDeco(titlePage, { x: G.PAGE_W / 2 - rw - 26, y: cy, w: rw, h: 1, kind: 'torah-title-orn', slot: label + 'l', zOrder: 10, ink: { type: 'rect', color: [0.65, 0.65, 0.65] }, pdfOps: mkRect(pageHPx, G.PAGE_W / 2 - rw - 26, cy, rw, 1, [0.65, 0.65, 0.65], 'fill') });
-        addDeco(titlePage, { x: G.PAGE_W / 2 + 26, y: cy, w: rw, h: 1, kind: 'torah-title-orn', slot: label + 'r', zOrder: 10, ink: { type: 'rect', color: [0.65, 0.65, 0.65] }, pdfOps: mkRect(pageHPx, G.PAGE_W / 2 + 26, cy, rw, 1, [0.65, 0.65, 0.65], 'fill') });
+      const sx = G.PAGE_W / (515.91 * PT_TO_PX), sy = G.PAGE_H / (728.5 * PT_TO_PX);
+      const X = v => v * PT_TO_PX * sx, Y = v => v * PT_TO_PX * sy;
+      const dark = [38 / 255, 38 / 255, 38 / 255], gray = [89 / 255, 89 / 255, 89 / 255], light = [115 / 255, 115 / 255, 115 / 255];
+      const bar = (slot,x,y,w,h) => {
+        const px=X(x), py=Y(y), pw=X(w), ph=Y(h);
+        addDeco(titlePage,{x:px,y:py,w:pw,h:ph,kind:'torah-title-frame',slot,zOrder:10,
+          ink:{type:'rect',color:dark},pdfOps:fillRectOps(pageHPx,px,py,pw,ph,dark)});
+      };
+      const rule = (slot,x0,x1,y,widthBp,color) => {
+        const h=widthBp*PT_TO_PX*sy, px=X(x0), py=Y(y)-h/2, pw=X(x1-x0);
+        addDeco(titlePage,{x:px,y:py,w:pw,h,kind:'torah-title-orn',slot,zOrder:10,
+          ink:{type:'rect',color},pdfOps:fillRectOps(pageHPx,px,py,pw,h,color)});
+      };
+      bar('tf-top',74.75,93.16,360.73,1.79);
+      bar('tf-bottom',74.75,618.95,360.73,1.79);
+      bar('tf-left',74.75,94.06,1.79,525.79);
+      bar('tf-right',433.69,94.06,1.79,525.79);
+      const ix=X(81.53), iy=Y(100.19), iw=X(347.18), ih=Y(513.53);
+      addDeco(titlePage,{x:ix,y:iy,w:iw,h:ih,kind:'torah-title-frame',slot:'tf-inner',zOrder:10,
+        ink:{type:'rect',color:[1,1,1],stroke:{color:light,widthPt:0.498}},
+        pdfOps:strokeRectOps(pageHPx,ix,iy,iw,ih,light,0.498)});
+      for (const [label,y] of [['top',188.37],['bottom',530.00]]) {
+        rule(label+'-left',125.72,245.15,y,0.498,gray);
+        rule(label+'-right',265.08,384.52,y,0.498,gray);
+      }
+      rule('middle-left',204.24,238.25,379.94,0.448,gray);
+      rule('middle-right',271.98,306.00,379.94,0.448,gray);
+      addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(243.23),Y(381.155),X(1.83),Y(1.83)),
+        [64/255,64/255,64/255],'torah-title-orn','middle-diamond-left'));
+      addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(255.12),Y(382.15),X(3.24),Y(3.24)),
+        [0,0,0],'torah-title-orn','middle-diamond-center'));
+      addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(263.34),Y(381.155),X(1.83),Y(1.83)),
+        [64/255,64/255,64/255],'torah-title-orn','middle-diamond-right'));
+      for (const [slot,y] of [['top-center',189.62],['bottom-center',531.24]]) {
+        addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(255.12),Y(y),X(3.99),Y(3.99)),
+          [0,0,0],'torah-title-orn',slot));
       }
     }
     if (titleStyle === 'minimal') {

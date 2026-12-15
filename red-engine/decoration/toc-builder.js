@@ -330,9 +330,11 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
       // **D-117:** תיבת ההורה לפי הרמה (H1=70/H2=60, כולל המרווח עד הזרם) +
       // שורות עטיפה; זרם — 21px לשורה + מרווח בלוק (49px) אחרי השורה האחרונה.
       // הערכת השורות שמרנית (שמורת תווית 'תתת') — העטיפה האמיתית בהטבעה.
-      const baseH = (TOC_STREAM_ROW_H[level] != null ? TOC_STREAM_ROW_H[level]
-        : size * (96 / 72) * 1.3 + 8);
-      const titleH = baseH + Math.max(0, wrapped.lines.length - 1) * TOC_STREAM_TITLE_PITCH;
+      const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
+      const baseH = classicSimple ? (level === 1 ? 45.69 : 24.07)
+        : (TOC_STREAM_ROW_H[level] != null ? TOC_STREAM_ROW_H[level] : size * (96 / 72) * 1.3 + 8);
+      const titlePitch = classicSimple ? 24.07 : TOC_STREAM_TITLE_PITCH;
+      const titleH = baseH + Math.max(0, wrapped.lines.length - 1) * titlePitch;
       if (items.length) {
         const streamAvail = Math.max(60, TOC_STREAM_X1 - GEO.TOC_NUM_X);
         const est = wrapStreamItems(items, streamAvail,
@@ -347,7 +349,7 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
       }
       r.estStreamLines = 0;
       r.estStreamSplit = [];
-      r.lineHeightPx = TOC_STREAM_PITCH;
+      r.lineHeightPx = classicSimple ? 24.07 : TOC_STREAM_PITCH;
       r.heightPx = titleH;
       return { h: titleH, lines: wrapped.lines.length, size, family, streamLines: 0 };
     }

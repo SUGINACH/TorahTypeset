@@ -204,7 +204,9 @@ function projectPage(page, settings, apiOrOpts) {
       if (!bl.lines || !bl.lines.length) continue;
       const lh = bl.h / bl.lines.length;
       bl.lines.forEach((words, li) => {
-        const lineH = Math.max(12, Math.round((bl.sizePt * (96 / 72)) * 1.25));
+        const lineH = Number.isFinite(bl.lineHeightPx) && bl.lineHeightPx > 0
+          ? bl.lineHeightPx
+          : Math.max(12, Math.round((bl.sizePt * (96 / 72)) * 1.3));
         void lh;
         // **פרוסה 3 (§2.2):** מאפייני העיצוב של הבלוק (מחלקה/משקל/ריווח-אותיות)
         // עוברים בשלמותם להקרנה — המקרין של ה-PageModel קורא ואינו גוזר מההגדרות.
@@ -603,6 +605,47 @@ function projectPage(page, settings, apiOrOpts) {
         ...(d.cssClass ? { cssClass: d.cssClass } : {})
       };
     })];
+  }
+
+  // TorahTypeset classic running head: inline rule and diamond between the
+  // title, running heading and folio. Slot x/w are already final here, so DOM
+  // and PDF consume the same geometry.
+  if (settings['torah-classic-running-head'] === true && out.header && Array.isArray(out.header.slots)) {
+    const slots = Object.fromEntries(out.header.slots.map(slot => [slot.pos, slot]));
+    const side = page.isRecto ? 'recto' : 'verso';
+    const book = side === 'recto' ? slots.right : slots.left;
+    const folio = side === 'recto' ? slots.left : slots.right;
+    const halacha = slots.center;
+    if ([book, folio, halacha].every(s => s && s.text && Number.isFinite(s.x) && Number.isFinite(s.w))) {
+      const sx = out.width / (515.91 * (96 / 72)), sy = out.height / (728.5 * (96 / 72));
+      const bpX = v => v * (96 / 72) * sx, bpY = v => v * (96 / 72) * sy;
+      const gray = [89 / 255, 89 / 255, 89 / 255], black = [0, 0, 0];
+      const x0 = side === 'recto' ? folio.x + folio.w + bpX(14.12) : halacha.x + halacha.w + bpX(27.65);
+      const x1 = side === 'recto' ? halacha.x - bpX(27.64) : folio.x - bpX(16.18);
+      const yCenter = bpY(55.69), ruleH = 0.95 * (96 / 72) * sy;
+      if (x1 > x0 + 2) {
+        const y = yCenter - ruleH / 2, pt = 72 / 96;
+        const yPdf = out.height * pt - (y + ruleH) * pt;
+        out.decorations = out.decorations || [];
+        out.decorations.push({
+          x: x0, y, w: x1 - x0, h: ruleH, kind: 'torah-running-head-rule',
+          slot: 'header-inline-rule', zOrder: 10, ink: { type: 'rect', color: gray },
+          pdfOps: [`${gray[0]} ${gray[1]} ${gray[2]} rg ${x0 * pt} ${yPdf} ${(x1 - x0) * pt} ${ruleH * pt} re f`]
+        });
+      }
+      const diamondX = side === 'recto' ? (book.x + halacha.x + halacha.w) / 2 : (book.x + book.w + halacha.x) / 2;
+      const diamondY = bpY(55.41), rx = bpX(2.685), ry = bpY(2.685);
+      const pts = [[diamondX, diamondY - ry], [diamondX + rx, diamondY], [diamondX, diamondY + ry], [diamondX - rx, diamondY]];
+      const pt = 72 / 96, hPt = out.height * pt;
+      const path = pts.map(([x, y], i) => `${x * pt} ${hPt - y * pt} ${i === 0 ? 'm' : 'l'}`).join(' ');
+      out.decorations = out.decorations || [];
+      out.decorations.push({
+        x: diamondX - rx, y: diamondY - ry, w: rx * 2, h: ry * 2,
+        kind: 'torah-running-head-diamond', slot: 'header-inline-diamond', zOrder: 10,
+        ink: { type: 'rect', color: black }, vector: [{ t: 'poly', pts, color: black }],
+        pdfOps: [`0 0 0 rg ${path} h f`]
+      });
+    }
   }
 
   // **S12 (parity):** בסיסי שורות/מרזב/גיליון/כותרת — מודל תיבת שורה אחיד
@@ -1858,7 +1901,7 @@ function stampedRowLine(row, pt, kind, fontKey) {
     });
     cursor -= (row.spaceW || 0);
   }
-  return { x: row.x, y: row.y, w: row.w, h: row.h, words: wordPos, align, kind: kind || 'toc-row', level: null, isLast: false, sizePt: pt, bold: row.bold === true, baselineY: null, tokenId: null };
+  return { x: row.x, y: row.y, w: row.w, h: row.h, words: wordPos, align, kind: kind || 'toc-row', level: null, isLast: false, sizePt: pt, bold: row.bold === true, baselineY: null, tokenId: null, targetPage: row.targetPage != null ? row.targetPage : null };
 }
 
 /**
