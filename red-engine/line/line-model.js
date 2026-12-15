@@ -460,14 +460,21 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-  // TeX's \\emergencystretch is used only by the last line-breaking pass.
-  // It is not a physical glue node and must never be distributed among words.
-  // The emitted line may therefore report residual underfill if the emergency
-  // pass was required; the diagnostic is retained instead of widening spaces.
-  const totalStretchCapacityPx = totalStretch;
+  // The primary pass uses measured word-space stretch only. If KP had to retry
+  // with TeX's emergency allowance, this cut is explicitly marked and may use
+  // the bounded extra packing ratio over the real word spaces; ordinary paragraphs never do.
+  const emergencyBudgetPx = stretchThisLine && cut.emergencyPass === true
+    && opts.settings && opts.settings['torah-spacing-profile'] === true
+    && totalStretch > 0 && slack > totalStretch
+    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
+    : 0;
+  const totalStretchCapacityPx = totalStretch + emergencyBudgetPx;
   for (const g of glue) {
-    g.emergencyStretchPx = 0;
-    g.stretchCapacityPx = g.stretchPx;
+    const share = !g.internal && totalStretch > 0
+      ? emergencyBudgetPx * (g.stretchPx / totalStretch)
+      : 0;
+    g.emergencyStretchPx = share;
+    g.stretchCapacityPx = g.stretchPx + share;
   }
   const justificationOverflowPx = stretchThisLine ? Math.max(0, slack - totalStretchCapacityPx) : 0;
   if (stretchThisLine && slack > 0 && glue.length && totalStretchCapacityPx > 0) {

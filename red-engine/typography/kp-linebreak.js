@@ -287,7 +287,10 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
       ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
       : 'לא נמצא מסלול מלא במתיחת glue טבעית; נבחרו נקודות שבירה במעבר החירום. אין להוסיף את תקציב החירום לרווחי המילים.'
   };
-  return { ...emergency, emergencyPass: true, diagnostics: [...(emergency.diagnostics || []), diag] };
+  const lines = emergency.fallback
+    ? emergency.lines
+    : emergency.lines.map(line => ({ ...line, emergencyPass: true }));
+  return { ...emergency, lines, emergencyPass: !emergency.fallback, diagnostics: [...(emergency.diagnostics || []), diag] };
 }
 
 function breakItemSequencePass(items, maxWidthPx, opts = {}) {
