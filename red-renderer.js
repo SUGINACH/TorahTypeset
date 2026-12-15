@@ -267,7 +267,11 @@ function registerTorahFonts(engine, pair) {
   const fams = {};
   const load = (name, file) => {
     const bytes = fs.readFileSync(path.join(FONTS_DIR, file));
-    const res = registerFont(name, bytes);
+    // Register through font-resolver (which also feeds measure-api): measureItem resolves
+    // families by alias via font-resolver; registering only in measure-api made every word
+    // fall back to the coarse table approximation (~40% too wide), inflating line widths.
+    const fontResolver = require('./red-engine/typography/font-resolver');
+    const res = fontResolver.registerFont(name, bytes, { face: name, source: file });
     if (!res.ok) throw new Error(`רישום גופן נכשל (${name}/${file}): ${res.error}`);
     fams[name] = file;
     return file;
