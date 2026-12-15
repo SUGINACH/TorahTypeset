@@ -211,10 +211,43 @@ function configToShaarSpec(config) {
 }
 
 // ---------- 3) רישום גופנים ----------
+/**
+ * The PDF subsetter requires TrueType outlines (glyf/loca). Accept .ttf and
+ * TrueType-flavoured .otf files, but never route CFF/CFF2-only OTFs into it.
+ * This lets the archived Fontbit Livorna OTF pair be used as the exact source
+ * font while retaining TTF fallback for families without compatible OTFs.
+ */
+function hasTrueTypeOutlines(file) {
+  let bytes;
+  try { bytes = fs.readFileSync(path.join(FONTS_DIR, file)); } catch (_) { return false; }
+  if (!bytes || bytes.length < 12) return false;
+  const sfntVersion = bytes.readUInt32BE(0);
+  if (sfntVersion !== 0x00010000 && sfntVersion !== 0x4F54544F) return false;
+  const count = bytes.readUInt16BE(4);
+  if (!count || count > 256 || 12 + count * 16 > bytes.length) return false;
+  let hasGlyf = false, hasLoca = false;
+  for (let i = 0; i < count; i++) {
+    const p = 12 + i * 16;
+    const tag = bytes.toString('ascii', p, p + 4);
+    if (tag === 'glyf') hasGlyf = true;
+    else if (tag === 'loca') hasLoca = true;
+  }
+  return hasGlyf && hasLoca;
+}
+
 function resolveFontPair(config) {
   const mainName = String(config.fontName || 'Livorna').trim() || 'Livorna';
   const headName = String(config.headingFontName || '').trim();
-  const files = fs.readdirSync(FONTS_DIR).filter(f => /\.(ttf)$/i.test(f));
+  // Prefer compatible OpenType files over reduced TTF copies when both match.
+  // Stable sorting avoids OS/filesystem enumeration order changing font choice.
+  const files = fs.readdirSync(FONTS_DIR)
+    .filter(f => /\.(?:ttf|otf)$/i.test(f) && hasTrueTypeOutlines(f))
+    .sort((a, b) => {
+      const extA = /\.otf$/i.test(a) ? 0 : 1;
+      const extB = /\.otf$/i.test(b) ? 0 : 1;
+      if (extA !== extB) return extA - extB;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
   const pickPair = (base) => {
     const baseClean = base.replace(/(regular|bold|light|black)$/i, '').trim() || base;
     let matching = files.filter(f => f.toLowerCase().includes(baseClean.toLowerCase()));
