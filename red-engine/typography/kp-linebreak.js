@@ -272,6 +272,25 @@ function greedyFallback(items, maxWidthPx, measure, lineHeightPx) {
  * @returns {{lines:Array<{from:number,to:number,badness:number,reason:string}>, fallback:boolean, diagnostics:Array}}
  */
 function breakItemSequence(items, maxWidthPx, opts = {}) {
+  const emergencyStretchPx = Math.max(0, Number(opts.emergencyStretchPx) || 0);
+  const primary = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx: 0 });
+  if (opts.policy === 'greedy' || emergencyStretchPx <= 0 || !primary.fallback) return primary;
+
+  // TeX's \\emergencystretch is a last-pass line-breaking allowance, not a new
+  // physical glue node. Re-run only when no line-break path exists without it.
+  const emergency = breakItemSequencePass(items, maxWidthPx, { ...opts, emergencyStretchPx });
+  const diag = {
+    code: emergency.fallback ? 'emergency-stretch-fallback' : 'emergency-stretch-pass',
+    blockId: opts.blockId != null ? opts.blockId : null,
+    emergencyStretchPx: +emergencyStretchPx.toFixed(3),
+    message: emergency.fallback
+      ? 'לא נמצא מסלול שבירה מלא גם במעבר החירום; הופעל fallback מפורש.'
+      : 'לא נמצא מסלול מלא במתיחת glue טבעית; נבחרו נקודות שבירה במעבר החירום. אין להוסיף את תקציב החירום לרווחי המילים.'
+  };
+  return { ...emergency, emergencyPass: true, diagnostics: [...(emergency.diagnostics || []), diag] };
+}
+
+function breakItemSequencePass(items, maxWidthPx, opts = {}) {
   const allowShrink = opts.allowShrink === true;
   const runts = opts.runts != null ? opts.runts : 50;
   const raggedEnd = opts.raggedEnd !== false;
@@ -444,10 +463,9 @@ function breakItemSequence(items, maxWidthPx, opts = {}) {
         // Previously stretch=0 became ratio=0/badness=0 and made singleton
         // words (e.g. "שימצא") artificially cheap intermediate lines.
         if (slack2 > FIT_EPS && stretch <= 0) continue;
-        // The LineModel later allocates no more than measured stretch plus this
-        // bounded emergency budget. Reject cuts that need more: accepting them
-        // here would make the PDF projector stop at capacity and leave the line
-        // ragged, despite lineAlignOf() requesting full justification.
+        // The primary pass permits only measured glue stretch. The wrapper above
+        // retries the whole paragraph with emergency stretch only if no complete
+        // primary path exists; that allowance is for break selection, not packing.
         const emergency = emergencyStretchPx > 0 && stretch > 0 && slack2 > stretch ? emergencyStretchPx : 0;
         const effStretch2 = stretch + emergency;
         if (slack2 > effStretch2 + FIT_EPS) continue;

@@ -270,11 +270,16 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
       policy: breakPolicyOf(opts.settings, sequence.blockKind),
       raggedEnd: policy.lastLine !== 'stretch',
       emergencyStretchPx,
+      blockId: sequence.blockId,
       allowShrink: allowTextGlueShrink,
       // **C-06 / D-147:** פיזור בתוך פסקה מיושרת (מספר שורות קבוע) — רק כשהבלוק ביקש
       redistribute: opts.redistribute === true && policy.body === 'stretch'
     });
-    for (const d of res.diagnostics) diagnostics.push(d);
+    for (const d of res.diagnostics || []) diagnostics.push(d);
+    if (res.fallback) diagnostics.push({
+      code: 'linebreak-fallback-used', blockId: sequence.blockId, blockKind: sequence.blockKind,
+      message: 'מנוע השורות לא מצא מסלול DP והשתמש ב-fallback; יש לבדוק יישור של השורות הפנימיות בבלוק.'
+    });
     if (wrap && wrap.band && wrap.degenerate) {
       diagnostics.push({
         code: 'band-degenerate',
@@ -304,10 +309,15 @@ const res = breakItemSequence(ex.kept, maxWidthPx, {
           policy: breakPolicyOf(opts.settings, sequence.blockKind),
           raggedEnd: policy.lastLine !== 'stretch',
           emergencyStretchPx,
+          blockId: sequence.blockId,
           allowShrink: allowTextGlueShrink,
           redistribute: opts.redistribute === true && policy.body === 'stretch'
         });
-        for (const d of res2.diagnostics) diagnostics.push(d);
+        for (const d of res2.diagnostics || []) diagnostics.push(d);
+        if (res2.fallback) diagnostics.push({
+          code: 'linebreak-reshaped-fallback-used', blockId: sequence.blockId, blockKind: sequence.blockKind,
+          message: 'לא נמצא מסלול DP גם לאחר shaping; הופעל fallback לאחר שבירה מחדש.'
+        });
         const keptWindow = segLines.slice(0, windowPreCountSeg);
         const reLines = assembleCuts(res2.lines);
         segLines.length = 0;
@@ -450,17 +460,14 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
-  // The source's 1.8em emergency stretch is a bounded extra line capacity,
-  // shared proportionally across external glues—not arbitrary remaining width.
-  const emergencyBudgetPx = stretchThisLine && opts.settings && opts.settings['torah-spacing-profile'] === true
-    && totalStretch > 0 && slack > totalStretch
-    ? settingsTorahEmergencyStretchPx(opts.settings, sequence.blockKind, policy)
-    : 0;
-  const totalStretchCapacityPx = totalStretch + emergencyBudgetPx;
+  // TeX's \\emergencystretch is used only by the last line-breaking pass.
+  // It is not a physical glue node and must never be distributed among words.
+  // The emitted line may therefore report residual underfill if the emergency
+  // pass was required; the diagnostic is retained instead of widening spaces.
+  const totalStretchCapacityPx = totalStretch;
   for (const g of glue) {
-    const share = !g.internal && totalStretch > 0 ? emergencyBudgetPx * (g.stretchPx / totalStretch) : 0;
-    g.emergencyStretchPx = share;
-    g.stretchCapacityPx = g.stretchPx + share;
+    g.emergencyStretchPx = 0;
+    g.stretchCapacityPx = g.stretchPx;
   }
   const justificationOverflowPx = stretchThisLine ? Math.max(0, slack - totalStretchCapacityPx) : 0;
   if (stretchThisLine && slack > 0 && glue.length && totalStretchCapacityPx > 0) {
