@@ -144,3 +144,13 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 - **תיקון:** הוסף `prefixFont: 'TorahBody'` למפרט השער, והשתמש בו לקידומת; `authorFont: 'TorahBold'` נשאר לשם המחבר. לא שונו baseline (448.12bp/474.30bp), גדלים (13pt/16pt), סדר הבלוקים, המסגרת או העיטורים.
 
 **סטטוס:** תיקון קוד ממוקד. נדרשת בניית PDF ורינדור עמוד 1 כדי לוודא את משקל הגופן בפועל; אין עדיין אישור חזותי.
+
+## תיקון המשך לשלב 4.1 — סמנטיקת `\\addvspace` והזנב של H3
+
+בדיקה של מימוש LaTeX `ltspace.dtx` מראה ש-`\\addvspace` אינו מצטבר עם ה-skip הקודם: כשה-skip החדש גדול, המימוש מסיר את ה-skip הקודם ומציב את החדש. לכן:
+- אחרי inline tag, `\\vspace{-0.2em}` (או `-0.15em` ב-pill) ואחריו `torahpar/torahshortpar` עם `\\addvspace{\\paragraphGapEm}` נותנים את רווח הפסקה המלא, לא 0.28/0.33em. המפתח `torah-inline-tag-follow-gap-em` שונה ל-`config.paragraphGapEm` (ברירת מחדל 0.48em).
+- `torahhalacha` מוסיף `\\vspace{0.35em}` לאחר הכותרת; ה-band של TorahTypeset משתמש בזנב 0.35em, ואילו פסקת הגוף הבאה מעלה את סך הרווח ל-`paragraphGapEm` באמצעות ההפרש בלבד. top pad של H3 מחושב מ-0.5em לפי גודל הגוף, במקום ערך קבוע 8px.
+- `bandTotal`, סף הקיבולת, רשומת הזנב וה-titleTopPad של H3 משתמשים באותה גיאומטריה settings-aware. כאשר הפרופיל כבוי נשאר חוזה RED 8px+4px+4px ללא שינוי.
+
+מקור LaTeX שנקרא: `ltspace.dtx`, `\\@xaddvskip` והגדרת `\\addvspace`; ראה גם <https://latex-project.org/help/documentation/source2e.pdf>.
+בדיקת תחביר ובדיקות mapper ל-12pt/14pt יבוצעו לאחר הדחיפה.

@@ -5,7 +5,7 @@ const { sha256OfJsonArrayElements } = require('../core/canonical-hash');
 const { gematriaBare } = require('../core/gematria'); // **D-122/GEM-1 (30.11):** מקור יחיד לגימטריה — תיקון שורש (ראה למטה ליד toGematria)
 // **חוזה H3 (D-S2H3/CSS parity):** ריפודי פס כותרת 3 ממקור יחיד —
 // אותו חוזה כמו מדידת ה-pipeline.
-const { H3_TOP_PAD_PX, H3_BOTTOM_PAD_PX, H3_MARGIN_BOTTOM_PX, H3_FOLLOW_MIN_PX, h3BandHeightPx, h3BandRoomThresholdPx } = require('../core/h3-contract');
+const { H3_TOP_PAD_PX, H3_BOTTOM_PAD_PX, H3_MARGIN_BOTTOM_PX, H3_FOLLOW_MIN_PX, h3BandRoomThresholdPx } = require('../core/h3-contract');
 const { PAGE_TYPES, buildPageTemplate, isImudProfile } = require('./page-templates');
 const { H0_TITLE_Y, H2_SIMAN_Y, H2_SIMAN_Y_SPAN, H2_TITLE_Y, H2_TITLE_Y_SPAN, H2_TITLE_LINE_PITCH_PX, GEO, FLOW_BOTTOM, SINGLE_W, SZ_CORE, simanOrnamentSpec } = require('../core/imud-geometry'); // **G3/RC-3 (i004):** עוגני פתיחת-הסימן — מקור יחיד (S4.19)
 const { Ledger } = require('../core/ledger');
@@ -1367,12 +1367,12 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
    *  שורת גוף c1.52 ב-316.68). עוגן-max + מרווח-עד-העוגן סוגרים את השורש. */
   function pushH3BandRecords(blk, bandTotal) {
     const n = blk.lines.length;
-    const tailPx = H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
-    // H3's measured legacy .5em pre-gap is already represented by H3_TOP_PAD_PX=8.
-    // Do not add the generic block gap a second time.
+    const tailPx = h3BandTailPx(settings);
+    // TorahTypeset: the source macro uses .5em before and .35em after a halacha.
+    // The RED standalone H3 contract (8px top + 4px + 4px tail) remains unchanged.
     const usedAll = cur.columns.map(c => planningUsedHeight(c));
     const base = Math.max(...usedAll); // blockBottom של המקור
-    const leadPx = H3_TOP_PAD_PX;
+    const leadPx = h3BandTopPadPx(settings);
     const seqs = blk.lines.map(() => seqCounter++);
     for (let i = 0; i < n; i++) {
       const ln = blk.lines[i];
@@ -2368,7 +2368,7 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     // (הנתיב הקיים, ללא שינוי לעמודים ריקים).
     if (blk.kind === 'heading' && blk.level >= 3 && blk.level <= 6 && blk.fullWidth) {
       const bandH3 = blk.lines.reduce((s, ln) => s + (ln.heightPx || 0), 0);
-      const bandTotal = h3BandHeightPx(bandH3);
+      const bandTotal = h3BandHeightForSettings(bandH3, settings);
       const roomNeeded = h3BandRoomThresholdPx(bandTotal);
       // **D-162 (שלב 1) — טור ריק מעל כותרת באמצע עמוד:** כשבראש העמוד, מעל הפס,
       // נשארו רק 1–3 שורות (זנב פסקה מהעמוד הקודם), חלוקתן לשני טורים הייתה
@@ -2387,8 +2387,7 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
         resplitTailSegments(cur, colCapacity(cur.template, cur));
         const cap = colCapacity(cur.template, cur);
         const usedMax = Math.max(...cur.columns.map(c => usedHeight(c, cur)));
-        // H3's 8px top pad already realizes its legacy .5em pre-gap.
-        // Admission and placement must use the same value, without another generic gap.
+        // H3's dynamic .5em top pad realizes the legacy pre-gap; no second block gap.
         const bandGap = 0;
         // **D-174 (WIDOW-ORPHAN-01 / EMPTY-COL-RULE-01 שלב 2):** פס H3 באמצע עמוד דו-טורי
         // חייב להותיר מתחתיו מקום ל-2 שורות לפחות בכל טור (2+2, בלי יתומות ובלי פלח ריק),
@@ -2412,7 +2411,7 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
                 if (!isSide2 && c2.lines && c2.lines.length) { nextBody = c2; break; }
               }
               const hStackRaw = CM.escortStackHeightPx(follower, nextBody, (b) => blockGapPxFor(b, settings, lineH));
-              const h3Tail = H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
+              const h3Tail = h3BandTailPx(settings);
               const followerGap = blockGapPxFor(follower, settings, lineH);
               const hStack = Math.max(0, hStackRaw - Math.min(h3Tail, followerGap));
               followMinPx = Math.max(followMinPx, hStack);
@@ -2464,14 +2463,13 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
           cur = newPage(PAGE_TYPES.REGULAR);
         }
         if (!cur.spanning && cur.template.columns.length >= 2) {
-          // **חוזה H3 (D-S2H3/CSS parity):** הפס נושא ריפוד עליון 8px פעם אחת,
-          // ריפוד תחתון 4px + שוליים 4px פעם אחת אחרי השורה האחרונה — כמו
-          // .block-h3-span ב-CSS המקורי. ה-line-height עצמו (1.22) נקבע במדידה
-          // (core/pipeline.js). מקור יחיד: core/h3-contract.js.
+          // RED standalone uses 8px top + 4px pad + 4px margin.
+          // TorahTypeset replaces these with its measured .5em/.35em source gaps;
+          // the same settings-aware bandTotal was used for admission above.
           cur.spanning = {
             lines: blk.lines.map((ln, i) => ({ ...ln, meta: { tokenId: blk.tokenId, firstOfBlock: i === 0, docPart: blk.part }, seq: seqCounter++ })),
             heightPx: bandTotal,
-            titleTopPadPx: H3_TOP_PAD_PX,
+            titleTopPadPx: h3BandTopPadPx(settings),
             orn: null
           };
           eventLog.emit('page-plan', 'h3-spanning', { token: blk.tokenId, level: blk.level, heightPx: cur.spanning.heightPx }, cur.index);
@@ -3100,6 +3098,26 @@ function balancePageSafe(page, settings, ledger) {
  * טור ריק או מיד אחרי פס H3). מחליף את סכום-הנוזל הרציף שגרם לפער רפאים אחרי
  * פסים ולעקיפת `findSplit` כששורה אחרונה אחת גלשה לעמוד הבא.
  */
+function h3BandTopPadPx(settings) {
+  if (settings && settings['torah-spacing-profile'] === true) {
+    return blockGapPxFor({ kind: 'heading', level: 3 }, settings, 0);
+  }
+  return H3_TOP_PAD_PX;
+}
+
+function h3BandTailPx(settings) {
+  if (settings && settings['torah-spacing-profile'] === true) {
+    const bodyPt = Number(settings['body-font-size-pt']) || 12;
+    const em = Number(settings['torah-h3-follow-gap-em']);
+    return Math.max(0, Math.round((Number.isFinite(em) ? em : 0.35) * bodyPt * (96 / 72)));
+  }
+  return H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
+}
+
+function h3BandHeightForSettings(linesHeightPx, settings) {
+  return h3BandTopPadPx(settings) + Math.max(0, Number(linesHeightPx) || 0) + h3BandTailPx(settings);
+}
+
 function blockGapPxFor(block, settings, lineH) {
   if (!settings || settings['torah-spacing-profile'] !== true) return blockGapPx(settings, lineH);
   if (block && typeof block.gapPx === 'number' && Number.isFinite(block.gapPx)) return Math.max(0, block.gapPx);
