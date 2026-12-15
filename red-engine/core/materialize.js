@@ -1269,7 +1269,7 @@ function lineWidthsFromModel(ln) {
   // measuredAdvance של הפרגמנט (רוחב התצוגה של התמונה) — נתון מודל, לא מדידה.
   if (!Array.isArray(lm.flow) && Array.isArray(lm.fragments) && lm.fragments.length) {
     const widths = lm.fragments.map(f => Number(f.measuredAdvance) || 0);
-    return { widths, spaceW: 0 };
+    return { widths, spaceW: 0, wordFrags: [], gapWidths: [] };
   }
   if (!Array.isArray(lm.flow) || !Array.isArray(lm.fragments)) return null;
   const fragById = new Map((lm.fragments || []).map(f => [f.itemId, f]));
@@ -1309,12 +1309,17 @@ function lineWidthsFromModel(ln) {
     curW = curW === null ? adv : curW + adv;
   }
   flushWord();
-  // רוחב הרווח — מה-glue החיצוני הראשון של השורה (naturalPx: הרווח שנמדד
-  // בזמן השבירה, לא כאן)
-  if (Array.isArray(lm.glue) && lm.glue.length && lm.glue[0].naturalPx != null) {
-    spaceW = lm.glue[0].naturalPx;
-  }
-  return { widths, spaceW, wordFrags };
+  // Preserve the measured base space and every external boundary allocation.
+  // Internal glue belongs inside an atomic word and must not become a visible gap.
+  const externalGlues = Array.isArray(lm.glue)
+    ? lm.glue.filter(g => g && !g.internal && Number.isFinite(Number(g.naturalPx)))
+    : [];
+  const gapWidths = externalGlues.map(g => {
+    const allocated = Number(g.allocationPx);
+    return Number.isFinite(allocated) && allocated >= 0 ? allocated : (Number(g.naturalPx) || 0);
+  });
+  if (externalGlues.length) spaceW = Number(externalGlues[0].naturalPx) || 0;
+  return { widths, spaceW, wordFrags, gapWidths };
 }
 
 function projectLine(ln, colX, y, colW, settings, measure, align, production, releaseTransient) {
@@ -1454,41 +1459,46 @@ function projectLine(ln, colX, y, colW, settings, measure, align, production, re
   }
   const liveGaps = gapDead.reduce((s, d) => s + (d ? 0 : 1), 0);
   const sumW = widths.reduce((s, w) => s + w, 0);
-  const gaps = liveGaps;
 
-  // רוחב רווחים: שורת יישור מלאה מפרשת לרוחב הטור (לפחות רווח בסיס);
-  // שורה אחרונה — רווח בסיס.
-  // **EXT-20:** ה-AQ כבר אינו מוחל כאן — מקדם המתיחה הוא אנכי (גובה שורה)
-  // ומיושם בלולאת ה-y של הטור; כאן רווחים גיאוגטריים בלבד.
-  // **T2.5 (30.11 — band):** שורת-band = שתי תיבות (ימנית/שמאלית סביב
-  // תמונה ממורכזת). המילים [0,subSplit) ממוקמות בתיבה הימנית (יישור
-  // עצמאי בתוכה) והשאר בשמאלית (השמאלית — שורת-הסיום כשהשורה אחרונה).
-  // הקרנה טהורה: הגיאומטריה מה-LineModel (floatBox) בלבד.
+  // TORAH RED: consume the per-boundary allocation made by LineModel.
+  // Never recompute an unlimited (columnWidth - textWidth) / gapCount here:
+  // that silently undid the line breaker's stretch budget.
   const fbBand = ln && ln.lineModel && ln.lineModel.floatBox && ln.lineModel.floatBox.side === 'band'
     && Number.isFinite(ln.lineModel.floatBox.subSplit) ? ln.lineModel.floatBox : null;
   const bandSub = fbBand ? Math.max(0, Math.min(words.length, fbBand.subSplit)) : words.length;
   const sumOf = (from, to) => { let s = 0; for (let i = from; i < to; i++) s += widths[i]; return s; };
-  const liveGapsOf = (from, to) => { let s = 0; for (let i = from; i < to; i++) if (i < words.length - 1 && !gapDead[i]) s++; return s; };
-  let gapW = spaceW;
-  if (align === 'justify' && gaps > 0 && sumW + gaps * spaceW < colW) {
-    gapW = (colW - sumW) / gaps;
+  const gapWidths = new Array(Math.max(0, words.length - 1)).fill(spaceW);
+  const modelGaps = lm && Array.isArray(lm.gapWidths) ? lm.gapWidths : null;
+  let gapMappingValid = false;
+  if (modelGaps) {
+    let gi = 0, valid = true;
+    for (let i = 0; i < gapWidths.length; i++) {
+      if (fbBand && i === bandSub - 1) { gapWidths[i] = 0; continue; }
+      if (gi >= modelGaps.length) { valid = false; break; }
+      gapWidths[i] = modelGaps[gi++];
+    }
+    gapMappingValid = valid && gi === modelGaps.length;
   }
-  // **T2.5:** רווחי-המתיחה וקצה-העט של כל תיבה נקבעים בנפרד (justify בתוך
-  // התיבה; מרכוז p-end בתיבה השמאלית בלבד כשהשורה אחרונה). המעבר בין
-  // תתי-השורות הוא שבירת-שורה וירטואלית — הרווח שבה מת (לא נמתח/לא מצויר).
-  let rightBox = null, leftBox = null, gapL = spaceW;
+  if (!gapMappingValid && gapWidths.length) {
+    // Augmented word lists (e.g. floating markers) use the natural measured
+    // space as a safe fallback; they are never stretched to fill the column.
+    for (let i = 0; i < gapWidths.length; i++) gapWidths[i] = spaceW;
+    if (fbBand && bandSub > 0 && bandSub < words.length) gapWidths[bandSub - 1] = 0;
+  }
+  const gapSumOf = (from, to) => {
+    let s = 0;
+    for (let i = from; i < to && i < gapWidths.length; i++) if (!gapDead[i]) s += gapWidths[i];
+    return s;
+  };
+  const liveGapSum = gapSumOf(0, words.length - 1);
+
+  let rightBox = null, leftBox = null;
   if (fbBand) {
-    if (bandSub > 0 && bandSub < words.length) gapDead[bandSub - 1] = true; // הרווח שבין התתי-שורות
+    if (bandSub > 0 && bandSub < words.length) gapDead[bandSub - 1] = true;
     rightBox = { x: colX + fbBand.right.x, w: fbBand.right.w };
     leftBox = { x: colX + fbBand.left.x, w: fbBand.left.w };
-    const rGaps = liveGapsOf(0, bandSub);
-    const lGaps = liveGapsOf(bandSub, words.length);
-    const rSum = sumOf(0, bandSub), lSum = sumOf(bandSub, words.length);
-    if (align === 'justify' && rGaps > 0 && rSum + rGaps * spaceW < rightBox.w) gapW = (rightBox.w - rSum) / rGaps;
-    if (align === 'justify' && lGaps > 0 && lSum + lGaps * spaceW < leftBox.w) gapL = (leftBox.w - lSum) / lGaps;
   }
-
-  const lineW = sumW + gaps * gapW;
+  const lineW = sumW + liveGapSum;
   let xRight; // הקצה הימני של השורה
   if (fbBand) {
     // שורת-band: המילים הראשונות מצמידות לשפת התיבה הימנית; העט "מתחיל מחדש"
@@ -1505,7 +1515,7 @@ function projectLine(ln, colX, y, colW, settings, measure, align, production, re
   const bandJumpAt = fbBand ? bandSub : -1;
   const bandLeftRight = fbBand
     ? (align === 'center'
-      ? leftBox.x + (leftBox.w + sumOf(bandSub, words.length) + liveGapsOf(bandSub, words.length) * gapL) / 2
+      ? leftBox.x + (leftBox.w + sumOf(bandSub, words.length) + gapSumOf(bandSub, words.length - 1)) / 2
       : leftBox.x + leftBox.w)
     : 0;
   // **פרוסה 3 (סמן מודבק — פיצול בסמכות ההקרנה):** מילה שטוחה "מילה+סמן הערה"
@@ -1649,7 +1659,7 @@ function projectLine(ln, colX, y, colW, settings, measure, align, production, re
     // של החלטת השבירה (זוג תתי-שורות בשורת-פלט אחת).
     if (i === bandJumpAt) {
       cursor = bandLeftRight;
-      gapW = gapL;
+      // Each following word consumes its own precomputed gap allocation.
     }
     const eff = effSizeOf(i);
     const frags = (lm && lm.wordFrags && lm.wordFrags[i]) || null;
@@ -1731,7 +1741,7 @@ function projectLine(ln, colX, y, colW, settings, measure, align, production, re
       }
     }
     // **U-16:** רווח חי רק בין מילים ששתיהן גלויות (מילת-כיוון נבלעה בשכנה)
-    if (i < words.length - 1 && !gapDead[i]) cursor -= gapW;
+    if (i < words.length - 1 && !gapDead[i]) cursor -= gapWidths[i];
   }
 
   // **D-144 (B-06 RSS):** רשומות הגליפים הועברו למילות ה-PageModel — משחררים את

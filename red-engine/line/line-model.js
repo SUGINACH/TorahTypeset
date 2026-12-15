@@ -403,9 +403,13 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
     if (it.role === 'box') natural += it.measuredAdvance;
     else if (it.role === 'glue') {
       const g = it.measured && it.measured.ok ? it.measured.advance : 0;
+      const internal = !!it.internal;
       glue.push({
-        itemId: it.itemId, sep: it.sep != null ? it.sep : ' ', gapChars: it.gapChars != null ? it.gapChars : (it.sep != null ? it.sep : ' '), internal: !!it.internal, noteRef: it.noteRef || null,
-        naturalPx: g, stretchPx: g * STRETCH_RATIO, shrinkPx: g * SHRINK_RATIO,
+        itemId: it.itemId, sep: it.sep != null ? it.sep : ' ', gapChars: it.gapChars != null ? it.gapChars : (it.sep != null ? it.sep : ' '), internal, noteRef: it.noteRef || null,
+        naturalPx: g,
+        // דבק פנימי (NBSP/יחידה אטומית) אינו רווח בין מילים ואסור למתוח אותו.
+        stretchPx: internal ? 0 : g * STRETCH_RATIO,
+        shrinkPx: internal ? 0 : g * SHRINK_RATIO,
         allocationPx: g // יתעדכן בהקצאה אם מדיניות היישור מותחת שורה זו
       });
       natural += g;
@@ -413,15 +417,20 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   }
   const slack = effMax - natural;
   if (stretchThisLine && slack > 0 && glue.length) {
-    // חלוקה דטרמיניסטית לפי משקלי מתיחה + השלמת שארית הגדולה (אין סחיפה)
-    const totalStretch = glue.reduce((s, g) => s + g.stretchPx, 0);
+    // TORAH RED: limit expansion to the sum of measured stretch capacities.
+    // Remaining slack stays ragged instead of becoming abnormally wide gaps.
+    const totalStretch = glue.reduce((s, g) => s + (g.internal ? 0 : g.stretchPx), 0);
     if (totalStretch > 0) {
-      const exact = glue.map((g) => (g.stretchPx / totalStretch) * slack);
-      const base = exact.map((x) => Math.floor(x));
-      let rem = Math.round(slack - base.reduce((s, x) => s + x, 0));
-      const order = glue.map((g, i) => i).sort((a, b) => (exact[b] - exact[a]) || (a - b));
+      const allocatableSlack = Math.min(slack, totalStretch);
+      const exact = glue.map(g => g.internal ? 0 : (g.stretchPx / totalStretch) * allocatableSlack);
+      const base = exact.map(x => Math.floor(x));
+      let rem = Math.round(allocatableSlack - base.reduce((s, x) => s + x, 0));
+      const order = glue.map((g, i) => i).filter(i => !glue[i].internal && glue[i].stretchPx > 0)
+        .sort((a, b) => (exact[b] - exact[a]) || (a - b));
       for (let k = 0; rem > 0 && k < order.length; k++, rem--) base[order[k]] += 1;
-      for (let i = 0; i < glue.length; i++) glue[i].allocationPx = glue[i].naturalPx + base[i];
+      for (let i = 0; i < glue.length; i++) if (!glue[i].internal) {
+        glue[i].allocationPx = glue[i].naturalPx + base[i];
+      }
     }
   }
 
