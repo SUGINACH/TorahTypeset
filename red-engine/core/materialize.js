@@ -1334,7 +1334,13 @@ function lineWidthsFromModel(ln) {
   for (const step of lm.flow) {
     if (step.type === 'glue') {
       if (step.internal) continue; // יחידה צמודה — אין גבול מילה
-      if (step.breakGlue) continue; // דבק נקודת-החיתוך — מחוץ לרוחב השורה
+      if (step.breakGlue) {
+        // A band joins two independently broken sub-lines into one visual line.
+        // breakGlue contributes no visible width, but it MUST still terminate
+        // the word on its right side before the left sub-line's first word.
+        flushWord();
+        continue;
+      }
       flushWord();
       continue;
     }
