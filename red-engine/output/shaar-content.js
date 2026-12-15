@@ -54,14 +54,21 @@ function parseSavedShaarPositions(raw) {
 
 /** תיבת השער לפי הסוג — מיקומי המקור (מ"מ → פיקסלים); **D-03:** מיקום שנערך
  * בגרירה (shaar-box-positions, לפי מזהה שער פרטני) גובר על ברירת המחדל.
- * ‏`shiftY` — הפרש הגרירה האנכית מברירת המחדל: במצב fixed (פרופיל IMUD)
- * הבלוקים נעוצים במיקומים מכוילים אבסולוטיים, ולכן ההיסט מוחל עליהם בחותמת
- * (ב-between/center התיבה עצמה מנחה את הפריסה — אין היסט). ריק/ברירת מחדל ⇒
- * ‏shiftY=0 והפלט זהה-ביטים להיום. */
+ * ‏`shiftY` — הפרש הגרירה האנכית מברירת המחדל: במצב fixed (פרופיל IMUD
+ * או שער ראשי עם עוגני TorahTypeset מדודים) הבלוקים נעוצים במיקומים
+ * אבסולוטיים, ולכן ההיסט מוחל עליהם בחותמת. במצב between/center התיבה
+ * מנחה את הפריסה. ריק/ברירת מחדל ⇒ shiftY=0. */
 function shaarBoxOf(pageOrType, settings) {
   const type = typeof pageOrType === 'string' ? pageOrType : (pageOrType && pageOrType.type);
   const imudProf = isImudProfile(settings);
-  const mode = imudProf ? 'fixed' : null;
+  // The TorahTypeset main-cover spec is installed by renderBook before the
+  // engine modules are required. Its measured baselines must not be replaced
+  // by the generic "between" distribution used by non-IMUD RED profiles.
+  const torahSpec = typeof global !== 'undefined' ? global.__TORAH_SHAAR_SPEC : null;
+  const torahMainAnchors = type === 'shaar-main'
+    && torahSpec && torahSpec.main
+    && Number.isFinite(Number(torahSpec.main.baselinePxTitle));
+  const mode = (imudProf || torahMainAnchors) ? 'fixed' : null;
   const mm = (v) => Math.round(v * MM_TO_PX);
   let dflt;
   if (type === 'shaar-main') dflt = { top: mm(20), bottom: mm(16), right: mm(15), left: mm(15), mode: mode || 'between' };
