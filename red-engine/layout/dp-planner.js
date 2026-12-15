@@ -3137,8 +3137,8 @@ function blockGapPxFor(block, settings, lineH) {
   return Math.max(0, Math.round(Number(em) * bodyPt * (96 / 72)));
 }
 
-/** Gap-head policy plus H3's embedded tail: only add the part not already
- * represented by the 8px H3 bottom pad/margin in TorahTypeset mode. */
+/** Gap-head policy plus the profile-aware H3 band tail: add only the
+ * remainder required by the following block after the existing tail. */
 function gapContributionPx(block, settings, lineH, lastRec) {
   if (!lastRec) return 0;
   const desired = blockGapPxFor(block, settings, lineH);

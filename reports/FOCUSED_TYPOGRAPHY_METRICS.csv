@@ -1,0 +1,37 @@
+snapshot,metric,value,unit,status,notes
+legacy-main-reference,page_count,251,pages,LEGACY_BASELINE,PDF שמור ב-main; לא הוכח build MiKTeX חדש
+legacy-main-reference,page_width,515.91,bp,LEGACY_BASELINE,B5 JIS
+legacy-main-reference,page_height,728.50,bp,LEGACY_BASELINE,B5 JIS
+legacy-main-reference,body_word_gap_median,2.82,bp,LEGACY_BASELINE,מדידה היסטורית מהדו״ח הקנוני
+legacy-main-reference,body_word_gap_p90,4.29,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,body_word_gap_p99,5.71,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,body_word_gap_max,11.50,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,body_word_gap_over_1em,0,percent,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,body_line_pitch,16.26,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,text_block_width,374.18,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,column_width,177.88,bp,LEGACY_BASELINE,מדידה היסטורית
+legacy-main-reference,gutter,18.41,bp,LEGACY_BASELINE,מדידה היסטורית
+red-saved-pre-fix,page_count,1076,pages,PRE_FIX_REFERENCE,תוצר שמור קודם לתיקוני 15 בדצמבר; 1 title + 1075 body
+red-saved-pre-fix,body_word_gap_median,14.17,bp,PRE_FIX_REFERENCE,לא מדד after
+red-saved-pre-fix,body_word_gap_p90,19.97,bp,PRE_FIX_REFERENCE,לא מדד after
+red-saved-pre-fix,body_word_gap_p99,25.61,bp,PRE_FIX_REFERENCE,לא מדד after
+red-saved-pre-fix,body_word_gap_max,145.67,bp,PRE_FIX_REFERENCE,לא מדד after
+red-saved-pre-fix,body_word_gap_over_1em_median,71.43,percent,PRE_FIX_REFERENCE,חציון אחוז השורות בעמודים שמעל 1em
+red-post-fix,current_pdf_pages,,pages,NOT_RUN,לא נבנה PDF מ-HEAD e772db7
+red-post-fix,body_word_gap_median,,bp,NOT_RUN,נדרשת הפקת PDF חדש ומדידת stage3
+red-post-fix,body_word_gap_p90,,bp,NOT_RUN,נדרשת הפקת PDF חדש ומדידת stage3
+red-post-fix,body_word_gap_p99,,bp,NOT_RUN,נדרשת הפקת PDF חדש ומדידת stage3
+red-post-fix,body_word_gap_max,,bp,NOT_RUN,נדרשת הפקת PDF חדש ומדידת stage3
+red-post-fix,body_word_gap_over_1em_median,,percent,NOT_RUN,נדרשת הפקת PDF חדש ומדידת stage3
+red-post-fix,horizontal_gap_fallback_count,,rows,NOT_RUN,נדרש build וניתוח diagnostics מתוך PageModel
+red-post-fix,body_paragraph_vertical_gap,,px,NOT_RUN,נדרש PDF חדש; mapper smoke אינו מדידת PDF
+red-post-fix,inline_tag_follow_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,h3_pre_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,h3_post_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,subhead_pre_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,subhead_post_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,toc_page_count,,pages,NOT_RUN,נדרשת בנייה ורינדור TOC
+red-post-fix,cover_frame_alignment,,qualitative,NOT_RUN,נדרשת השוואת PNG לעמוד 1 באטלס
+red-post-fix,author_prefix_font,,qualitative,NOT_RUN,נדרש אימות FontbitLivorna רגיל בפלט
+red-post-fix,header_recto_verso_alignment,,qualitative,NOT_RUN,נדרשת השוואת PNG לעמודי האטלס
+red-post-fix,dom_pdf_geometry_parity,,qualitative,NOT_RUN,נדרשת השוואת אותו PageModel

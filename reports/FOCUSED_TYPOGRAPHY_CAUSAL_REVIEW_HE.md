@@ -1,7 +1,7 @@
 # ביקורת סיבתית ממוקדת — TorahTypeset 2.0.0RED
 תאריך: 15 בדצמבר 2026
 ענף: `2.0.0RED`
-HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
+HEAD שנבדק: `e772db7a4e8c38d02dca2bf528d81996589a8886`
 נקודת ייחוס קודמת: `4f028848d90509a0cb1695599207d4014d572ca8`
 
 ## היקף ומגבלות הביקורת
@@ -30,17 +30,18 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 
 ### V-01 — מיפוי רווחים אנכיים לפי תפקיד בלוק
 
-**חומרה:** גבוהה; אי-התאמת מיפוי מוכחת בקוד הישן/חדש ותיקון קוד ממוקד הוטמע.
+**חומרה:** גבוהה; אי-התאמת מיפוי מוכחת ותיקון per-role נדחף.
 
-- המקור הישן מגדיר `torahpar`/`torahshortpar` לפי `config.paragraphGapEm` (0.48em), `torahfrontpar` 0.52em ו-`torahprosepar` 0.5em. `torahsubhead` מוסיף 0.85em לפניו ו-0.25em אחריו; `torahinlinetag` מוסיף 0.55em לפניו ו-`vspace` שלילי של 0.2em אחרי (0.15em בסגנון pill); `torahhalacha` מוסיף 0.5em לפניו ו-0.35em אחריו.
-- לפני התיקון, `configToRedSettings()` לא העבירה את `paragraphGapEm`; מנוע RED השתמש ב-`grid-block-gap-pct=2`, כלומר כ-0.272em בקו-בסיס 1.36em. אותו ערך כללי שימש גם לפני כותרות משנה ותגיות.
-- **תיקון קוד:** נוספו מפתחות פנימיים (ללא פקדי UI) בפרופיל TorahTypeset בלבד: body paragraph, front paragraph, prose paragraph, subhead, inline tag, inline-tag-following paragraph ו-H3. המתאם מעביר את `config.paragraphGapEm` הקיים ומצמיד את ערכי המקור הקבועים. כאשר `torah-spacing-profile` כבוי, RED ממשיך להשתמש בערכי ברירת המחדל שלו.
-- `pipeline.js` מתייג פסקאות רגילות לפי ההקשר: גוף, front matter, prose או פסקה שאחרי inline tag. פסקאות custom-style, footnote/endnote וסוגים לא מסווגים נשארים במסלול RED הכללי ולא מקבלים gap גוף שרירותי.
-- `dp-planner.js` משתמש באותה פונקציה הן בהצבה והן בהערכת קיבולת: `ensureRoomFor`, `needStack`, `simulatePageFit`, פיצול, reserve של שורת סמן והתחייבות heading+escort. ההמרה em→px נעשית פעם אחת לפי גודל גוף (pt×96/72).
-- ב-H3 דו-טורי, ריפוד הפס העליון 8px כבר מייצג את ה-0.5em לפני הכותרת; הוספת `blockGapPx` נוסף הייתה יוצרת gap כפול. לכן `pushH3BandRecords` ובדיקת הקיבולת משתמשות בריפוד המדוד בלבד. זנב הפס (4px+4px) מכסה את gap הגוף הרגיל שאחרי H3; אם הכותרת העוקבת דורשת gap גדול יותר (למשל H5 ב-0.85em), מתווסף רק ההפרש שאינו מכוסה.
-- בדיקת פונקציות ממוקדת עם body font 12pt החזירה: body 8px, front 8px, prose 8px, after-inline-tag 4px, H5 14px, H6 9px, H3 single-column 8px; אחרי H3 tail=8px: body gap נוסף 0px, H5 נוסף 6px, H6 נוסף 1px. הערכים הם עיגול px של ה-em הנומינלי, לא מדידת PDF.
+- המקור הישן מגדיר `torahpar`/`torahshortpar` לפי `config.paragraphGapEm` (ברירת מחדל 0.48em), `torahfrontpar` כ-0.52em ו-`torahprosepar` כ-0.5em. `torahsubhead` מוסיף 0.85em לפניו ו-0.25em אחריו. `torahinlinetag` מוסיף 0.55em לפניו ו-vspace שלילי אחרי; הפסקה הבאה מפעילה `addvspace(paragraphGapEm)`. `torahhalacha` מוסיף 0.5em לפני ו-0.35em אחרי.
+- לפני התיקון המתאם לא העביר את `paragraphGapEm`; RED השתמש ב-`grid-block-gap-pct=2`, כ-0.272em בשורת 1.36em, והחיל את אותו gap גנרי על סוגי בלוקים שונים.
+- נוספו מפתחות פנימיים בפרופיל TorahTypeset בלבד, ללא פקדי UI: gap גוף/front/prose/subhead/inline-tag/H3 ו-H3-follow. המתאם מעביר את `config.paragraphGapEm` הקיים ואת קבועי המאקרו הישנים. כאשר `torah-spacing-profile` כבוי, מנוע RED העצמאי ממשיך להשתמש בערכי ברירת המחדל שלו.
+- `pipeline.js` מתייג פסקאות body/front/prose/inline-tag-following. פסקאות custom-style, footnote/endnote ובלוקים שלא סווגו במפורש נשארים במסלול RED הכללי.
+- `dp-planner.js` משתמש באותה פונקציית gap בהצבה ובהערכת קיבולת: `ensureRoomFor`, `pushLines`, `simulatePageFit`, פיצול, reserve להערות וליווי כותרות. המרת em→px מתבצעת לפי גודל גוף pt×96/72.
+- **inline tag:** `addvspace` ב-LaTeX אינו מצטבר עם ה-vspace הקודם; כאשר ה-skip החדש גדול הוא מחליף אותו. לכן אחרי vspace שלילי, ה-`addvspace(paragraphGapEm)` של הפסקה הבאה נותן את מלוא `config.paragraphGapEm` (0.48em כברירת מחדל), ולא 0.28/0.33em. מפתח follow ממופה כעת לערך config המלא.
+- **H3:** בפרופיל TorahTypeset, top pad של פס H3 מחושב כ-0.5em ו-tail כ-0.35em לפי גודל הגוף. `bandTotal`, סף הקיבולת, רשומת הזנב ו-`titleTopPadPx` צורכים אותם helpers. פסקת הגוף שאחריו מוסיפה רק את ההפרש הדרוש עד 0.48em; H5 שאחריו מוסיפה רק את היתרה עד 0.85em. כשהפרופיל כבוי חוזה RED העצמאי נשאר 8px+4px+4px.
+- בדיקות mapper ממוקדות: 12pt → H3 top8/tail6/body gap8; 14pt → top9/tail7/body gap9. אחרי H3, הרווח הכולל עד פסקת גוף הוא 8px/9px; עד H5 הוא 14px/16px. אלה חישובי mapper מעוגלים, לא מדידות PDF.
 
-**סטטוס אימות:** בדיקת מיפוי פונקציות ותחביר עברה. לא הורץ עדיין build/PDF, ולכן אין מדדי לפני/אחרי ולא הוכח חזותית שהריווחים תואמים בכל עמוד.
+**סטטוס אימות:** מיפוי ותחביר עברו. PDF חדש לא נבנה; אין עדיין מדדי before/after או הוכחה חזותית של הרווחים בכל סוגי העמודים.
 ### T-01 — תוכן העניינים בנוי בשני מסלולי הטבעה שונים
 **חומרה:** גבוהה מבחינת תוצאת הספר; סיבת התקלה החזותית טרם הוכחה.
 
@@ -60,7 +61,9 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 - `red-engine/layout/structural-stamps.js`, `stampShaarLayout()` מחשבת top מתוך baseline ו-ascent של הגופן; baseline מדוד הוא סמכותי ואינו מוזז על ידי collision clamp.
 - לכן אין כרגע ראיה שמצדיקה offset שרירותי נוסף. יש לבדוק את תמיכת שתי ההקרנות ב-`shaarLayout`, את מסגרות `titlePageStyle` ואת ההתאמה ל-atlas לאחר build.
 
-**הכרעה:** אין שינוי גיאומטרי בשלב 1.
+**תיקון גופן:** אטלס עמוד 1 מראה קידומת מחבר ב-FontbitLivorna רגיל ושם מחבר ב-FontbitLivorna-Bold. נוספו `prefixFont: TorahBody` לקידומת; `authorFont: TorahBold` נשאר לשם המחבר (commit `5693cfc3d06353fd5f6eae1b6e185626de3cdefb`). לא שונו baseline או frame.
+
+**הכרעה:** אין שינוי גיאומטרי; תיקון הגופן ממוקד ונדרש אימות PDF.
 
 ### R-01 — הכותרות העליונות
 **חומרה:** גבוהה מבחינת עקביות כל עמודי הגוף; הקוד מכיל baseline מדוד, תוצאתו טרם אומתה מחדש.
@@ -130,11 +133,11 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 
 ## שלב 4 — מיפוי אנכי לפי תפקיד בלוק
 
-הוטמע מיפוי תפקידים ייעודי לפרופיל TorahTypeset ב-`settings-registry.js`, `red-renderer.js`, `pipeline.js` ו-`dp-planner.js`. ה-mapper מגדיר רווח גוף מה-config הקיים (0.48em), front (0.52em), prose (0.5em), H5 (0.85em), inline tag (0.55em) והמשך לאחר tag (0.28em bar/bold; 0.33em pill, לאחר הפחתת ה-vspace השלילי של המקור). H3 דו-טורי משתמש בריפוד העליון המדוד 8px במקום להוסיף gap כללי פעם נוספת. מנוע RED העצמאי נשאר עם ברירת המחדל `grid-block-gap-pct` כאשר הפרופיל כבוי.
+הוטמע פרופיל אנכי ייעודי ל-TorahTypeset ב-settings-registry, red-renderer, pipeline ו-dp-planner. המיפוי הסופי: גוף=config.paragraphGapEm (0.48em default), front=0.52em, prose=0.50em, subhead pre=0.85em, inline tag pre=0.55em, inline-tag-follow=paragraphGapEm מלא, H3 pre=0.50em ו-H3 post=0.35em.
 
-אותה מדיניות gap משמשת בהצבה ובקיבולת: per-column `ensureRoomFor`, מחסנית בלוק, `simulatePageFit`, reserve של שורת הערה, escort של כותרת ופיצול. בזנב H3 מתווסף רק ההפרש שמעבר ל-8px שכבר קיימים בגיאומטריית הפס.
+H3 band משתמש באותו top/tail בחישוב הגובה, הקיבולת, רשומת הזנב וה-projection. אחרי H3 מתווסף רק ההפרש עד gap הבלוק הבא. חוזה RED העצמאי נשאר 8px+4px+4px כאשר פרופיל TorahTypeset כבוי.
 
-**בדיקות שבוצעו לפני הדחיפה:** תחביר חמשת קובצי ה-JS ששונו עבר; בדיקת mapper ממוקדת החזירה את ערכי ה-px הצפויים עבור 12pt ואת השלמת ה-gap בזנב H3. אין בכך תחליף ל-build ול-PDF.
+בדיקות mapper ב-12pt/14pt ותחביר עברו. PDF/PNG לא נבנו ולכן אין מדדי after או אימות חזותי.
 
 ## שלב 5 — תיקון גופן קידומת המחבר בשער הראשי
 
@@ -154,3 +157,12 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 
 מקור LaTeX שנקרא: `ltspace.dtx`, `\\@xaddvskip` והגדרת `\\addvspace`; ראה גם <https://latex-project.org/help/documentation/source2e.pdf>.
 בדיקת תחביר ובדיקות mapper ל-12pt/14pt יבוצעו לאחר הדחיפה.
+## מצב עדכני לאחר commit e772db7
+
+- רווחים אופקיים: תיקון source-empty glue ואבחון fallback נמצאים בענף; אין מדידת PDF חדשה.
+- רווחים אנכיים: מיפוי per-role ותיקון inline-tag/H3 נדחפו; תחביר ו-mapper smoke עברו; PDF חסר.
+- TOC: קטיעת כותרות הוסרה וה-regex תוקן; נבדקו שימור מילים ועוגני classic rows מול האטלס; תוצאה מלאה עדיין דורשת PDF.
+- שער: קידומת המחבר הועברה לגופן רגיל לפי אטלס; נדרש render חדש.
+- Header: geometry ו-PageModel המשותף נבדקו בקוד; אין שינוי offset ללא ראיה; נדרש render חדש.
+
+**חסם build:** סביבת הריצה בשיחה אינה מכילה checkout מקומי או Node; ניסיון git ל-GitHub נכשל ב-DNS. ה-PDF השמור בריפו קודם ל-commits אלה ואינו אימות.

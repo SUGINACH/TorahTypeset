@@ -1,130 +1,96 @@
 # דו"ח מימוש — תיקון טיפוגרפי ממוקד TorahTypeset 2.0.0RED
 
-תאריך: 15 בדצמבר 2026  
-ענף: `2.0.0RED` בלבד  
-HEAD בעת כתיבת הדוח: `f216e0d3f3ac8e261550592a1780f1a538accd51`
+תאריך עדכון: 15 בדצמבר 2026  
+ענף כתיבה: `2.0.0RED` בלבד  
+HEAD עדכני: `e772db7a4e8c38d02dca2bf528d81996589a8886`
 
-## 1. סיכום מנהלים
+## 1. סיכום
 
-בוצעו ונשלחו שלושה תיקוני קוד ממוקדים ותיקון המשך אחד, יחד עם יישור הערות הקוד ותיעוד סיבתי. התיקונים מטפלים ב:
+בוצעו תיקוני קוד ממוקדים בחמישה מוקדים: source glue אופקי, אבחון gap mapping, עטיפת כותרות TOC ללא אובדן, רווחים אנכיים לפי תפקיד בלוק וגופן קידומת המחבר בשער. הערות header/geometry מיושנות תוקנו.
 
-1. יצירת רווח נראה בגבול פריטים רציף שאין בו מפריד מקור.
-2. היעדר אבחון ייעודי כאשר מיפוי הקצאות glue למילות PageModel אינו תואם.
-3. קטיעה של שמות כותרות ארוכים בתוכן העניינים אחרי שתי שורות.
-4. שגיאת escaping ב-regex של עטיפת הכותרת, שהתגלתה בבדיקת העשן ותוקנה מיד לאחר הדחיפה הראשונית.
+**המצב אינו PASS סופי.** אין PDF חדש לאחר התיקונים, אין מדדי before/after חדשים, ואין ביקורת חזותית של התוצרים. ה-PDF השמור בריפו קודם ל-commits אלה ולכן אינו ראיה לתוצאה החדשה.
 
-**אין הכרזה על השלמת ארבעת מוקדי העבודה.** לא נבנה PDF חדש ולא בוצעה השוואה חזותית. השער הראשי והכותרות העליונות נבדקו בזרימות הקוד ובמידות; לא נמצא בסיס לתיקון גיאומטרי שרירותי, אך תוצאתם החזותית טרם אושרה. הרווח האנכי דורש עדיין מיפוי לפי סוגי בלוקים ומדידת PDF.
+## 2. Commits שנדחפו
 
-## 2. Commits שנדחפו ואומתו
+| תחום | Commit |
+|---|---|
+| מפריד אופקי ריק + אבחון fallback | `fb79c1b1ce83b63f79d07986d6e157a955800788` |
+| עטיפת TOC ללא קטיעה | `67b19aa36515c881fb95cfa4862e0caa4a745b73` |
+| תיקון regex של עטיפת TOC | `d43b6672acff8052ba92c497f4ab8c3f95006be5` |
+| הערות header/geometry | `f216e0d3f3ac8e261550592a1780f1a538accd51` |
+| דו"ח מימוש ראשוני | `3302bc256f0f4a334add8311928e1a5f57deb5ec` |
+| מיפוי רווחים אנכיים per-role | `306243102a86256b314abe406cba511cbb485609` |
+| גופן רגיל לקידומת המחבר בשער | `5693cfc3d06353fd5f6eae1b6e185626de3cdefb` |
+| סמנטיקת addvspace וזנב H3 דינמי | `e772db7a4e8c38d02dca2bf528d81996589a8886` |
 
-| שלב | Commit | קבצים עיקריים | תוצאה |
-|---|---|---|---|
-| 1 — מפריד אופקי ריק ואבחון gap fallback | `fb79c1b1ce83b63f79d07986d6e157a955800788` | `red-engine/line/line-items.js`, `red-engine/core/materialize.js`, דו"ח סיבתי | נדחף; קבצים נקראו בחזרה |
-| 2 — שימור כותרות TOC ארוכות | `67b19aa36515c881fb95cfa4862e0caa4a745b73` | `red-engine/decoration/toc-builder.js`, דו"ח סיבתי | נדחף; קבצים נקראו בחזרה |
-| 2.1 — תיקון regex בעטיפה | `d43b6672acff8052ba92c497f4ab8c3f95006be5` | `red-engine/decoration/toc-builder.js` | נדחף; נבדקה עטיפה בפועל |
-| 3 — יישור הערות header למידות הפעילות | `f216e0d3f3ac8e261550592a1780f1a538accd51` | `red-engine/layout/structural-stamps.js`, דו"ח סיבתי | נדחף; קבצים נקראו בחזרה |
+הדחיפות נעשו ב-expected SHA וב-force=false. HEAD מרוחק נבדק אחרי כל שלב; הקבצים נקראו בחזרה מ-GitHub.
 
-כל דחיפה בוצעה עם בדיקת expected head וללא force-push. לאחר כל commit נבדק ה-HEAD המרוחק, והקבצים שנגעו בהם נקראו מחדש מ-GitHub. ה-HEAD המרוחק האחרון בעת כתיבת הדוח הוא `f216e0d3f3ac8e261550592a1780f1a538accd51`.
+## 3. תיקוני קוד
 
-## 3. תיקונים שבוצעו
+### 3.1 רווח אופקי ומיפוי gaps
 
-### 3.1 רווחים אופקיים — גבול מקור ללא מפריד
+- `glueItemFor()` ב-`line-items.js` מודדת רוחב אפס כאשר טווחי המקור סמוכים ואין תו מפריד. הזדמנות השבירה נשמרת; NBSP/atomic glue לא שונו.
+- `projectLine()` ב-`materialize.js` מקבלת הקשר עמוד/טור/מקטע; fallback natural-space נשמר אך נרשם diagnostic עם tokenId, מספר מילים ו-gaps וסיבת mismatch.
+- לא שונו stretch/shrink ratios או רוחב הטורים. עדיין נדרש למדוד את מספר ה-fallbacks בפועל ב-PDF החדש.
 
-ב-`line-items.js`, הפונקציה `separatorOf()` יכולה להחזיר `sep === ''` כאשר שני טווחי מקור סמוכים. לפני התיקון, `glueItemFor()` מדדה תמיד מחרוזת רווח אחת, גם כאשר המפריד במקור ריק. המדידה החדשה משתמשת ברוחב רווח רק כאשר `sep.length > 0`; אחרת נמדד glue ברוחב אפס. הזדמנות השבירה נשמרת. `internalGlueFor()` לא שונתה, משום שהיא מייצגת הצמדה אטומית מכוונת (NBSP).
+### 3.2 תוכן העניינים
 
-ב-`materialize.js`, מסלול fallback לרווח טבעי נשמר כדי לא לשנות מסלולי מילים מורחבים/סינתטיים. נוסף לו אבחון `materialize-fallback-gap-mapping` הכולל page index/type, column, section, tokenId, line kind, word count, float word count, expected/model gap counts, band-boundary count וסיבת אי-ההתאמה. שלושת מסלולי הקרנת השורה מעבירים הקשר זה ל-`projectLine()`.
+- הוסרה מגבלת שתי השורות שגרמה להשמטת מילים ולהוספת ellipsis.
+- עטיפה נעשית בגבולות whitespace; מילה בודדת רחבה נשמרת שלמה ומדווחת.
+- שגיאת escaping ב-regex שהתגלתה בבדיקת smoke תוקנה ב-commit `d43b667…`.
+- היררכיית חלק/הלכה/סימן, גימטריה, labels, leaders ויעדי עמוד לא שונו.
+- אטלס pages3–8 הושווה ל-baseline/pitch של classic TOC; pitch של 18.05bp ו-first baselines של 135.33bp (עמוד ראשון) / 83.66bp (המשך) תואמים לקוד. אין בכך אישור לכל רשומות הספר או למסלול הכללי.
 
-לא שונו יחס המתיחה, קיבולות ה-glue או רוחב הטור.
+### 3.3 רווחים אנכיים — המיפוי הסופי
 
-### 3.2 תוכן העניינים — אין לקטוע כותרות אחרי שתי שורות
+פרופיל TorahTypeset פנימי הוגדר ב-`settings-registry.js` וממופה ב-`configToRedSettings()`, ללא פקדי UI. כאשר הפרופיל כבוי ברירות המחדל של RED נשארות ללא שינוי.
 
-ב-`toc-builder.js`, `wrapTitle()` הפסיקה לזרוק מילים אחרי שתי שורות ולהוסיף ellipsis. היא עוטפת כעת את כל המילים בגבולות whitespace. אם מילה אחת רחבה מכל רוחב הרשומה, היא נשמרת שלמה ומדווחת באבחון `title-word-wider-than-row`.
+| סוג | מקור ישן | מימוש בפרופיל |
+|---|---:|---|
+| גוף (`torahpar`/`torahshortpar`) | `paragraphGapEm`, ברירת מחדל 0.48em | מה-config |
+| front matter | 0.52em | 0.52em |
+| prose | 0.50em | 0.50em |
+| subhead לפני | 0.85em | 0.85em |
+| subhead אחרי | 0.25em | עדיין דורש מיפוי/בדיקת consumer לפני סגירה |
+| inline tag לפני | 0.55em | 0.55em |
+| אחרי inline tag | `vspace` שלילי ואחריו `addvspace(paragraphGapEm)` | `paragraphGapEm` המלא, עקב סמנטיקת `addvspace` |
+| H3 לפני | 0.50em | top pad דינמי 0.50em |
+| H3 אחרי | 0.35em | tail דינמי 0.35em |
 
-גובה הרשומה מחושב לפי מספר השורות בפועל; לא שונו גופנים, הזחות, היררכיה, leaders, סדר הרשומות או מיפוי יעדי העמוד.
+`pipeline.js` מתייג פסקאות body/front/prose/inline-tag-following. `dp-planner.js` משתמש באותה פונקציית gap בהצבה ובהערכת קיבולת/פיצול/הערות/escort. בחוזה H3, אותו top/tail נכנס ל-`bandTotal`, בדיקת קיבולת, רשומת tail ו-`titleTopPadPx`. פסקת הגוף הבאה מוסיפה רק את ההפרש עד 0.48em; H5 מוסיפה רק את ההפרש עד 0.85em. בחוזה RED העצמאי נשארת גיאומטריית 8px+4px+4px.
 
-בבדיקת העשן הראשונה התגלתה שגיאת escaping ב-regex שנכתבה בתיקון הראשוני; היא תוקנה ב-commit 2.1. אין להסתמך על commit 2 בלבד ללא commit התיקון שאחריו.
+בדיקות mapper פונקציונליות ב-12pt וב-14pt עברו:
+- 12pt: H3 top8px/tail6px; body gap8px; residual2px אחרי H3; H5 pre14px, residual8px אחרי tail.
+- 14pt: H3 top9px/tail7px; body gap9px; residual2px אחרי H3; H5 pre16px, residual9px אחרי tail.
 
-### 3.3 הערות הכותרת העליונה
+**עדיין פתוח:** `torahsubhead` מגדיר גם 0.25em אחרי; יש לבדוק את מסלול H5 ואת gap הבלוק הבא כדי לוודא שהערך הזה אינו נדרס על ידי paragraph gap.
 
-ב-`structural-stamps.js` תוקנו הערות לא מעודכנות שתיארו מדידה ב-9pt, מידות 15/11pt וקו ב-y=82.67. המתאם הפעיל של TorahTypeset מעביר 11.5pt לסלוטים הצדדיים ו-10.5pt למרכז; הקו נוצר ב-`materialize.js` ב-55.69bp וה-baseline הוא 56.17bp. התיקון האחרון הוא תיעודי בלבד ואינו משנה גיאומטריה.
+### 3.4 השער הראשי
 
-## 4. ממצאי ביקורת ללא שינוי פונקציונלי
+- אטלס עמוד1 מראה את קידומת המחבר `בעזר החונן לאדם דעת` ב-FontbitLivorna רגיל, ואת שם המחבר ב-FontbitLivorna-Bold.
+- ה-adapter מעביר כעת `prefixFont: TorahBody`; `authorFont: TorahBold` נשאר לשם המחבר.
+- חמשת ה-baselines וה-frame ornaments לא שונו. עדיין נדרש PDF כדי לוודא משקל/גודל ויזואליים.
 
-### 4.1 רווח אנכי
+### 3.5 כותרות עליונות
 
-- שורות ריקות נשמרות ב-`DocumentModel.source.skeleton` וב-`blankLines` לצורכי round-trip; הצרכן שנמצא להן הוא `model/roundtrip.js`. לא נמצא שהן הופכות לבלוקי עימוד.
-- `dp-planner.js` מציבה `blockGapPx` רק בשורת פתיחת בלוק, ורק כאשר `meta.firstOfBlock` אמת; הפער מדוכא בראש טור/עמוד.
-- ברירת המחדל `grid-block-gap-pct=2` יוצרת 20% מגובה השורה (כ-0.272em בשורה בגובה 1.36em), פחות מ-`paragraphGapEm=0.48` במקרו גוף המקור.
-- המתאם אינו ממפה עדיין את `paragraphGapEm`; זהו פער parity שדורש מיפוי נפרד לפסקאות גוף, פרוזה, כותרות, front matter ותגיות inline. הוא אינו מסביר לבדו רווח אנכי מוגזם. לא הוכח כפל gap בקוד שנקרא, ולכן לא הוחל 0.48em באופן גלובלי.
+ה-baseline 56.17bp, קו 55.69bp ועובי0.95pt, ו-slot geometry משותף ל-DOM/PDF נבדקו בקוד ובמפרט. תוקנו הערות ישנות בלבד. אין שינוי offset או geometry כי לא נמצאה ראיה לפגם. נדרשת בדיקת עמודי recto/verso בפלט חדש.
 
-### 4.2 תוכן העניינים
+## 4. בדיקות שבוצעו לאחר הדחיפה
 
-היררכיית TorahTypeset בקוד: level 1 חלק; level 3 הלכה; level 2 סימן. ה-stamp מעצב מספר גימטרי של סימן בנפרד משם הסימן, והמתאם מכבה inline levels 2/3 ולכן רשומות פשוטות נכנסות למסלול הקלאסי. לא נמצא בסיס לשנות את ההיררכיה.
+- תחביר `new Function()` עבר לכל שמונת הקבצים: `line-items.js`, `materialize.js`, `toc-builder.js`, `structural-stamps.js`, `dp-planner.js`, `core/pipeline.js`, `settings-registry.js`, `shaar-content.js`.
+- TOC wrap smoke: 15 מילים נשמרו ונעטפו ל-10 שורות בדוגמת מדידה; מילה בודדת רחבה נשמרה ודווחה; כותרת קצרה נותרה בשורה.
+- Vertical gap mapper smoke: 12pt ו-14pt, כולל H3 tail/residual, החזיר ערכים צפויים.
+- `package.json` אינו מגדיר test scripts. לא נמצאו GitHub Actions workflows קיימים.
+- לא הורצו suite, CI, layout audit או build מלא.
 
-### 4.3 שער ראשי
+## 5. PDF ונתוני השוואה — מה ידוע ומה חסר
 
-`configToShaarSpec()` מספקת את חמשת עוגני ה-baseline המדודים (241.73, 276.60, 307.03, 448.12, 474.30bp). `buildShaarBlocks()` מעביר אותם ל-`stampShaarLayout()`, שמחשב top מתוך baseline ו-ascent בפועל. לא נמצא פגם קוד סיבתי המצדיק offset נוסף. מסגרות vector/rect נתמכות ב-DOM לפי הקוד; עדיין נדרשת השוואת PDF/DOM.
+- Legacy main PDF: 251 עמודים; B5 JIS 515.91×728.50bp; body word gaps median2.82bp, p90 4.29bp, p99 5.71bp, max11.50bp, 0% מעל1em.
+- RED saved comparison (pre-fix): 1,076 עמודים; word-gap median14.17bp, p90 19.97bp, p99 25.61bp, max145.67bp; median page share מעל1em 71.43%. אלה נתונים מתוצר שמור לפני commits אלה, לא מדדי after.
+- Build command לפי README: `node build.js --from-caches`. סביבת הריצה המקומית אינה כוללת checkout או Node; ניסיון `git ls-remote` נכשל ב-DNS. GitHub connector זמין לקריאת/כתיבת טקסט, לא להרצת פקודת Node או הורדת archive בינארי.
+- `book.pdf` הקיים בריפו קודם ל-commits מ-15 בדצמבר, ולכן אינו משמש אימות.
+- אין PDF חדש, אין PNG renders, אין overlay, אין metrics after; ראה `FOCUSED_TYPOGRAPHY_PDF_REVIEW_HE.md` ו-`FOCUSED_TYPOGRAPHY_METRICS.csv`.
 
-### 4.4 כותרות עליונות
+## 6. החלטת מצב
 
-`configToGeometrySpec()` מתקינה `HEADER_BASELINE` ממדידת 56.17bp, `buildHeader()` משתמשת במקורות recto/verso ובגדלים הפעילים, `stampHeaderSlots()` שומרת baseline ו-ascent ב-PageModel, ו-`materialize.js` יוצר קו ב-55.69bp ומעוין. מקריני DOM ו-PDF משתמשים בגיאומטריית PageModel המשותפת. תצורת הקובץ שנבדקה היא B5 JIS עם שול עליון 2.6cm, התואם להנחת המדידה. לא בוצע שינוי גיאומטרי משום שלא הוכח פגם, אך אין בכך אישור חזותי.
-
-## 5. בדיקות שבוצעו לאחר הדחיפה
-
-- בדיקת תחביר באמצעות `new Function()` לארבעת הקבצים:
-  - `red-engine/line/line-items.js` — PASS
-  - `red-engine/core/materialize.js` — PASS
-  - `red-engine/decoration/toc-builder.js` — PASS
-  - `red-engine/layout/structural-stamps.js` — PASS
-- בדיקת עשן ממוקדת של `wrapTitle()`:
-  - כותרת ארוכה — 10 שורות, כל המילים נשמרו, ללא קטיעה.
-  - מילה בודדת רחבה — נשמרה בשלמותה ונרשמה ב-`overwideWords`.
-  - כותרת קצרה — נשארה בשורה אחת.
-- `package.json` אינו מגדיר test scripts.
-- לא נמצאו ריצות GitHub Actions עבור commits שבוצעו.
-
-## 6. בדיקות שלא בוצעו — חסם סביבת הרצה
-
-לא הורצו `node build.js --from-caches`, smoke מלא של המנוע, build הספר, יצוא PDF, בדיקות דטרמיניזם, חילוץ טקסט, מדידות gaps חדשות, רינדור PNG, overlay, או השוואת DOM/PDF. סביבת הריצה המקומית אינה מכילה את repository snapshot או את התלויות; ניסיון `git ls-remote` נכשל עקב `Could not resolve host: github.com`, והורדת archive לא התאפשרה. חיבור GitHub הזמין מאפשר קריאה וכתיבה ל-repository, אך אינו מספק כאן working tree מקומי להרצת Node על מלוא הפרויקט.
-
-לכן:
-- אין PDF חדש.
-- אין מדדי before/after חדשים.
-- לא נוצרו `FOCUSED_TYPOGRAPHY_PDF_REVIEW_HE.md` או `FOCUSED_TYPOGRAPHY_METRICS.csv`, כדי לא להציג בדיקות מדומות.
-
-## 7. החלטת מצב
-
-| מוקד | מצב קוד | אימות תוצאה |
-|---|---|---|
-| רווחים אופקיים | תיקון ממוקד נדחף; fallback מדווח | syntax בלבד; PDF לא נבנה |
-| רווחים אנכיים | מיפוי per-role נדחף; H3 duplicate gap הוסר; RED standalone נשמר | mapper/syntax עברו; PDF לא נבנה |
-| תוכן העניינים | תיקון קטיעת כותרות נדחף ותוקן | בדיקת פונקציה עברה; PDF לא נבנה |
-| שער ראשי | עוגני baseline ו-stamps קיימים; לא שונה | אין אימות חזותי |
-| כותרות עליונות | מידות ובסיס פעילים תואמים למפרט; הערות קוד תוקנו | אין אימות חזותי |
-
-**החלטה כוללת: PARTIAL / BLOCKED.** תיקוני קוד ממשיים נדחפו ל-`2.0.0RED`, אך תנאי הקבלה הסופיים טרם הושגו משום שלא ניתן היה לבנות את הספר ולבצע השוואת PDF בסביבה זו. אין למזג לענפים אחרים ואין להכריז על השלמת המוצר על בסיס הדוח הזה.
-
-## שלב 4 — רווחים אנכיים לפי תפקיד
-
-נוסף פרופיל פנימי ל-TorahTypeset, ללא שינוי UI וללא שינוי ברירות המחדל של RED העצמאי. `config.paragraphGapEm` ממופה לפסקאות גוף; front/prose/subhead/inline-tag מקבלים ערכים נפרדים לפי macro המקור. `pipeline.js` מתייג פסקאות רגילות לפי role, וה-DP משתמש באותו gap בהצבה ובהערכת קיבולת/פיצול/הערות/escort. לאחר H3 tail בן 8px, gap רגיל מכוסה במלואו; H5/H6 מוסיפים רק יתרה. H3 band אינו מקבל עוד gap כללי נוסף מעל ה-top pad המדוד.
-
-בדיקת mapper ממוקדת (12pt body) עברה: body/front/prose/H3=8px, H5=14px, inline-tag=9px, after-inline-tag=4px; אחרי H3 tail: body=0px, H5=6px, H6=1px. בדיקת תחביר חמשת הקבצים עברה. לא נבנה PDF חדש ולכן התוצאה החזותית ומדדי before/after עדיין חסרים.
-
-## שלב 5 — תיקון גופן קידומת המחבר בשער הראשי
-
-**ממצא סיבתי מוכח מול אטלס השער הישן:**
-- עמוד 1 באטלס: קידומת המחבר `בעזר החונן לאדם דעת` היא בגודל 12.95bp, בגופן `FontbitLivorna` רגיל; שם המחבר `אליהו הכהן כץ` בגודל 15.94bp, בגופן `FontbitLivorna-Bold`.
-- `configToShaarSpec()` העבירה עד כה `authorFont: 'TorahBold'` גם לשדה קידומת המחבר. `buildShaarBlocks()` השתמשה ב-`fam('authorFont')` לקידומת, ולכן הקידומת נמדדה והוקרנה במשפחת Bold למרות `bold:false`. המשפחה המפורשת היא שקובעת את קובץ הגופן בפועל.
-- **תיקון:** הוסף `prefixFont: 'TorahBody'` למפרט השער, והשתמש בו לקידומת; `authorFont: 'TorahBold'` נשאר לשם המחבר. לא שונו baseline (448.12bp/474.30bp), גדלים (13pt/16pt), סדר הבלוקים, המסגרת או העיטורים.
-
-**סטטוס:** תיקון קוד ממוקד. נדרשת בניית PDF ורינדור עמוד 1 כדי לוודא את משקל הגופן בפועל; אין עדיין אישור חזותי.
-
-## תיקון המשך לשלב 4.1 — סמנטיקת `\\addvspace` והזנב של H3
-
-בדיקה של מימוש LaTeX `ltspace.dtx` מראה ש-`\\addvspace` אינו מצטבר עם ה-skip הקודם: כשה-skip החדש גדול, המימוש מסיר את ה-skip הקודם ומציב את החדש. לכן:
-- אחרי inline tag, `\\vspace{-0.2em}` (או `-0.15em` ב-pill) ואחריו `torahpar/torahshortpar` עם `\\addvspace{\\paragraphGapEm}` נותנים את רווח הפסקה המלא, לא 0.28/0.33em. המפתח `torah-inline-tag-follow-gap-em` שונה ל-`config.paragraphGapEm` (ברירת מחדל 0.48em).
-- `torahhalacha` מוסיף `\\vspace{0.35em}` לאחר הכותרת; ה-band של TorahTypeset משתמש בזנב 0.35em, ואילו פסקת הגוף הבאה מעלה את סך הרווח ל-`paragraphGapEm` באמצעות ההפרש בלבד. top pad של H3 מחושב מ-0.5em לפי גודל הגוף, במקום ערך קבוע 8px.
-- `bandTotal`, סף הקיבולת, רשומת הזנב וה-titleTopPad של H3 משתמשים באותה גיאומטריה settings-aware. כאשר הפרופיל כבוי נשאר חוזה RED 8px+4px+4px ללא שינוי.
-
-מקור LaTeX שנקרא: `ltspace.dtx`, `\\@xaddvskip` והגדרת `\\addvspace`; ראה גם <https://latex-project.org/help/documentation/source2e.pdf>.
-בדיקת תחביר ובדיקות mapper ל-12pt/14pt יבוצעו לאחר הדחיפה.
+**PARTIAL / BLOCKED.** תיקוני קוד ממשיים נדחפו. תנאי הקבלה לא הושגו: אין build חדש, PDF, מדדי after או השוואה חזותית. בנוסף, מרווח subhead-after של 0.25em דורש השלמה סיבתית. אין למזג לענפים אחרים ואין להכריז על השלמה.
