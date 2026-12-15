@@ -182,7 +182,7 @@ function buildTocModel(headings, settings) {
   for (const h of headings) {
     if (!settings[`toc-level-${h.level}-show`]) continue;
     const entry = {
-      kind: 'entry', level: h.level, text: h.text,
+      kind: 'entry', level: h.level, text: h.text, tocNumber: h.tocNumber || '',
       tokenId: h.tokenId, pageRef: h.pageRef,
       anchorId: `heading-tok-${h.tokenId}`,
       targetPage: null, label: '', rowNum: null, inline: false,
@@ -357,7 +357,9 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
     const text = r.kind === 'group'
       ? r.items.map(it => it.text).join(' | ')
       : r.text;
-    const wrapped = wrapTitle(text, Math.max(60, tplW - levelIndentPx(level) - LABEL_RESERVE_PX - DOTS_MIN_PX), size, measure);
+    const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
+    const classicIndentPx = classicSimple ? (level === 2 ? size * (96 / 72) : 0) : levelIndentPx(level);
+    const wrapped = wrapTitle(text, Math.max(60, tplW - classicIndentPx - LABEL_RESERVE_PX - DOTS_MIN_PX), size, measure);
     r.wrapped = wrapped.lines;
     r.sizePt = size;
     if (wrapped.truncated) {

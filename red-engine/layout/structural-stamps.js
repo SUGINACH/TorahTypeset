@@ -143,21 +143,30 @@ function stampTocLayout(page, settings, measure, measureFor) {
         const lineTexts = Array.isArray(row.wrapped) && row.wrapped.length ? row.wrapped : [row.text || ''];
         const rowAdvance = Number.isFinite(row.heightPx) ? row.heightPx
           : (level === 1 ? 45.69 : 24.07) + Math.max(0, lineTexts.length - 1) * linePitch;
+        const rowIndentPx = level === 2 ? sizePt * PX_PER_PT : 0;
+        const rowW = Math.max(40, w - rowIndentPx);
+        const simanFamily = level === 2 ? (familyOfLevel(1, null) || family) : family;
         for (let li = 0; li < lineTexts.length; li++) {
           const titleWords = makeWords(lineTexts[li], sizePt, family).words;
-          let words = titleWords.slice();
+          const simanWords = level === 2 && li === 0 && String(row.tocNumber || '').trim()
+            ? makeWords(`${row.tocNumber}.`, sizePt, simanFamily).words
+            : [];
+          let words = [...simanWords, ...titleWords];
           const spaceW = rm.measureTextWidth(' ', sizePt, 0);
           if (level !== 1 && li === lineTexts.length - 1 && String(row.label || '').trim()) {
             const labelWords = makeWords(String(row.label), sizePt, family).words;
             const dotW = Math.max(0.5, rm.measureTextWidth('.', sizePt, 0));
-            const fixedW = widthOf(titleWords) + widthOf(labelWords) + (titleWords.length + labelWords.length) * spaceW;
-            const dotCount = Math.max(0, Math.min(180, Math.floor((w - fixedW) / dotW)));
+            const fixedWords = [...simanWords, ...titleWords, ...labelWords];
+            const fixedW = widthOf(fixedWords) + fixedWords.length * spaceW;
+            const dotCount = Math.max(0, Math.min(180, Math.floor((rowW - fixedW) / dotW)));
             const dots = '.'.repeat(dotCount);
             words = dots
-              ? [...titleWords, { text: dots, w: rm.measureTextWidth(dots, sizePt, 0), ...(family ? { fontKey: familyFontKeyOf(family) } : {}) }, ...labelWords]
-              : [...titleWords, ...labelWords];
+              ? [...simanWords, ...titleWords,
+                  { text: dots, w: rm.measureTextWidth(dots, sizePt, 0), ...(family ? { fontKey: familyFontKeyOf(family) } : {}) },
+                  ...labelWords]
+              : [...simanWords, ...titleWords, ...labelWords];
           }
-          layout.push({ x, y: baselinePx - baselineOffsetOf(rm, sizePt, lineH), w, h: lineH,
+          layout.push({ x, y: baselinePx - baselineOffsetOf(rm, sizePt, lineH), w: rowW, h: lineH,
             words, spaceW, align: level === 1 ? 'center' : 'right',
             kind: 'toc-row', sizePt, fontKey: family ? familyFontKeyOf(family) : null,
             targetPage: row.targetPage != null ? row.targetPage : null });

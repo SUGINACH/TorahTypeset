@@ -1290,20 +1290,97 @@ function _typesetCore(rawText, settingsIn, env = {}) {
       }
     }
     const headingsAll = [];
-    for (const b of blocks) {
-      if (b.kind !== 'heading') continue;
-      const pageRef = firstPageByToken.has(b.tokenId) ? firstPageByToken.get(b.tokenId) : null;
-      if (!pageRef) continue;
-      headingsAll.push({
-        level: b.level,
-        text: b.lines.map(l => l.words.join(' ')).join(' ').trim(),
-        tokenId: b.tokenId, pageRef,
-      });
+    const sourceToc = Array.isArray(env && env.torahTocStructure) ? env.torahTocStructure : null;
+    const partBlocks = blocks.filter(b => b.kind === 'heading' && b.level === 1);
+    const halachaBlocks = blocks.filter(b => b.kind === 'heading' && b.level === 3);
+    const simanBlocks = blocks.filter(b => b.kind === 'heading' && b.level === 2);
+    const totalHalachot = sourceToc
+      ? sourceToc.reduce((sum, part) => sum + (part.halachot || []).length, 0)
+      : 0;
+    const totalSimanim = sourceToc
+      ? sourceToc.reduce((sum, part) => sum + (part.halachot || [])
+        .reduce((n, halacha) => n + (halacha.simanim || []).length, 0), 0)
+      : 0;
+    const sourceTocMatches = !!sourceToc
+      && sourceToc.length === partBlocks.length
+      && Math.max(0, totalHalachot - (totalHalachot > 0 ? 1 : 0)) === halachaBlocks.length
+      && totalSimanim === simanBlocks.length;
+
+    if (sourceTocMatches) {
+      let halachaBlockIndex = 0;
+      let simanBlockIndex = 0;
+      let tocOrder = 0;
+      for (let pi = 0; pi < sourceToc.length; pi++) {
+        const part = sourceToc[pi];
+        const partBlock = partBlocks[pi];
+        const firstHalacha = (part.halachot || [])[0];
+        const firstHalachaSimanBlock = firstHalacha && firstHalacha.simanim && firstHalacha.simanim.length
+          ? simanBlocks[simanBlockIndex]
+          : null;
+        const partPage = firstPageByToken.get(partBlock.tokenId)
+          || (firstHalachaSimanBlock && firstPageByToken.get(firstHalachaSimanBlock.tokenId));
+        if (partPage) {
+          headingsAll.push({
+            level: 1, text: part.title || '',
+            tokenId: partBlock.tokenId, pageRef: partPage, tocOrder: tocOrder++
+          });
+        }
+
+        for (let hi = 0; hi < (part.halachot || []).length; hi++) {
+          const halacha = part.halachot[hi];
+          const embeddedInFirstPartGate = pi === 0 && hi === 0;
+          const explicitHalachaBlock = embeddedInFirstPartGate ? null : halachaBlocks[halachaBlockIndex++];
+          const firstSiman = (halacha.simanim || [])[0];
+          const firstSimanBlock = firstSiman ? simanBlocks[simanBlockIndex] : null;
+          const halachaPage = (explicitHalachaBlock && firstPageByToken.get(explicitHalachaBlock.tokenId))
+            || (firstSimanBlock && firstPageByToken.get(firstSimanBlock.tokenId));
+          const halachaToken = explicitHalachaBlock
+            ? explicitHalachaBlock.tokenId
+            : (firstSimanBlock ? firstSimanBlock.tokenId : partBlock.tokenId);
+          if (halachaPage) {
+            headingsAll.push({
+              level: 3, text: halacha.title || '',
+              tokenId: halachaToken, pageRef: halachaPage, tocOrder: tocOrder++
+            });
+          }
+
+          for (const siman of (halacha.simanim || [])) {
+            const simanBlock = simanBlocks[simanBlockIndex++];
+            if (!simanBlock) continue;
+            const pageRef = firstPageByToken.get(simanBlock.tokenId);
+            if (!pageRef) continue;
+            const fallbackText = simanBlock.lines.map(l => l.words.join(' ')).join(' ').trim();
+            headingsAll.push({
+              level: 2,
+              text: siman.tocTitle || fallbackText,
+              tocNumber: siman.simanLabel || '',
+              simanNum: siman.simanNum,
+              tokenId: simanBlock.tokenId,
+              pageRef,
+              tocOrder: tocOrder++
+            });
+          }
+        }
+      }
+    } else {
+      // Standalone RED callers do not provide TorahTypeset source metadata.
+      for (const b of blocks) {
+        if (b.kind !== 'heading') continue;
+        const pageRef = firstPageByToken.has(b.tokenId) ? firstPageByToken.get(b.tokenId) : null;
+        if (!pageRef) continue;
+        headingsAll.push({
+          level: b.level,
+          text: b.lines.map(l => l.words.join(' ')).join(' ').trim(),
+          tokenId: b.tokenId, pageRef,
+        });
+      }
     }
     // **F-06 (D-113 — זהות Node = דפדפן):** השוואה ערכית במקום localeCompare,
     // שתלוי בסביבה (ICU/שפת הדפדפן). מזהי הטוקנים ASCII ("t123") — הסדר זהה.
     const cmpStr = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
-    headingsAll.sort((a, b) => (a.pageRef.index - b.pageRef.index) || cmpStr(String(a.tokenId), String(b.tokenId)));
+    headingsAll.sort((a, b) => (a.pageRef.index - b.pageRef.index)
+      || ((a.tocOrder != null ? a.tocOrder : Infinity) - (b.tocOrder != null ? b.tocOrder : Infinity))
+      || cmpStr(String(a.tokenId), String(b.tokenId)));
 
     const measureToc = (t, sz) => api.measureTextWidth(t, sz);
     const lineHToc = (sz) => api.lineHeightPx(sz);

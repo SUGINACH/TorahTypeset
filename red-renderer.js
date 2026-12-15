@@ -1147,12 +1147,30 @@ async function renderBook(context, opts = {}) {
   Object.assign(settings, h2InflowGaps(settings, measureApi));
 
   const log = opts.log || (() => {});
+  // Build the TOC from the semantic source hierarchy, not the full H2 question heading.
+  const torahTocStructure = (context.structured || []).map(part => ({
+    title: sanitizeForRed(part.pName),
+    halachot: (part.halList || []).map(halacha => ({
+      title: sanitizeForRed(halacha.hName),
+      simanim: (halacha.simanList || []).map(siman => ({
+        simanNum: Number(siman.simanNum) || 0,
+        simanLabel: hebrewNumeral(Number(siman.simanNum) || 0),
+        tocTitle: sanitizeForRed(
+          (siman.meta && siman.meta.tocTitle)
+          || (siman.doc && siman.doc.extractedTitle)
+          || (siman.doc && siman.doc.questionPlain)
+          || ''
+        )
+      }))
+    }))
+  }));
+  const typesetEnv = { torahTocStructure };
 
   // מעבר ראשון — עימוד ללא מספרי עמודים במפתח
   log('מעבר 1: עימוד ראשוני (מיקום סימנים ועמודים)...');
   const src1 = buildRedSource(context, {});
   const t0 = Date.now();
-  const result1 = pipeline.typeset(src1, settings, {});
+  const result1 = pipeline.typeset(src1, settings, typesetEnv);
   log(`  הושלם: ${result1.pageModel.pages.length} עמודים (${((Date.now() - t0) / 1000).toFixed(1)} שניות)`);
 
   const simanPages = collectSimanFolios(result1.pageModel);
@@ -1165,7 +1183,7 @@ async function renderBook(context, opts = {}) {
     result = result1;
   } else {
     const t1 = Date.now();
-    result = pipeline.typeset(src2, settings, {});
+    result = pipeline.typeset(src2, settings, typesetEnv);
     log(`  הושלם: ${result.pageModel.pages.length} עמודים (${((Date.now() - t1) / 1000).toFixed(1)} שניות)`);
   }
 
