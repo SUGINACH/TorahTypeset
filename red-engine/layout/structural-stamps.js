@@ -145,7 +145,10 @@ function stampTocLayout(page, settings, measure, measureFor) {
           : (level === 1 ? 45.69 : 24.07) + Math.max(0, lineTexts.length - 1) * linePitch;
         const rowIndentPx = level === 2 ? sizePt * PX_PER_PT : 0;
         const rowW = Math.max(40, w - rowIndentPx);
-        const simanFamily = level === 2 ? (familyOfLevel(1, null) || family) : family;
+        // \tocsiman formats only the gematria prefix with \textbf; the siman
+        // title itself remains in the regular body family (familyOfLevel(2)).
+        const boldBodyFamily = familyOfLevel(3, null) || family;
+        const simanFamily = level === 2 ? boldBodyFamily : family;
         for (let li = 0; li < lineTexts.length; li++) {
           const titleWords = makeWords(lineTexts[li], sizePt, family).words;
           const simanWords = level === 2 && li === 0 && String(row.tocNumber || '').trim()

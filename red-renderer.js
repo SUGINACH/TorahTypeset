@@ -530,7 +530,8 @@ function configToRedSettings(config, fonts, geoSpec) {
     'toc-general-level-0-font': fonts.headBoldFont,
     'toc-general-level-1-font': fonts.headBoldFont,
     'toc-general-level-2-font': fonts.bodyFont,
-    'toc-general-level-3-font': fonts.headBoldFont,
+    // Legacy \tochalacha uses \textbf on the body family, not \torahheadingfont.
+    'toc-general-level-3-font': fonts.boldFont,
 
     // שערים — הראשי מהמפרט; אחורי כבוי (כמו המקור: אין שער אחורי)
     'shaar-back-enabled': false,
