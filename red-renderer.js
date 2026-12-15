@@ -1088,7 +1088,7 @@ function decorateTorah(pageModel, config, geoSpec, fontBytes) {
       rule('middle-right',271.98,306.00,379.94,0.448,gray);
       addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(243.23),Y(381.155),X(1.83),Y(1.83)),
         [64/255,64/255,64/255],'torah-title-orn','middle-diamond-left'));
-      addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(255.12),Y(382.15),X(3.24),Y(3.24)),
+      addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(251.88),Y(382.15),X(3.24),Y(3.24)),
         [0,0,0],'torah-title-orn','middle-diamond-center'));
       addDeco(titlePage,polyDeco(pageHPx,diamondPts(X(263.34),Y(381.155),X(1.83),Y(1.83)),
         [64/255,64/255,64/255],'torah-title-orn','middle-diamond-right'));

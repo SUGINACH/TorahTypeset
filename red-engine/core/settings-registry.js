@@ -182,6 +182,9 @@ const registry = [
   // וירושת verso-same-as-recto אינה חלה עליהם (הפיצול נשמר גם בעמודי verso).
   K('split-book-title', 'bool', false, P.HEADERS, 'chk-split-title', ['decoration/headers-builder'], 'fx:split-title', { note: 'SRS §12.2: חציו הראשון של שם הספר ב-Recto, שניו ב-Verso; דורס מקורות שם-ספר סותרים' }),
   K('header-separator-line', 'enum', 'gray', P.HEADERS, 'sel-header-sep', ['decoration/headers-builder'], 'fx:header-sep', { enum: ['none', 'gray', 'black'] }),
+  K('torah-classic-running-head', 'bool', false, P.HEADERS, null,
+    ['core/materialize', 'output/pagemodel-dom-renderer', 'output/pdf-writer'],
+    'fx:torah-classic-running-head', { internal: true, note: 'TorahTypeset adapter: render the measured legacy inline rule and diamond from PageModel geometry.' }),
   // **S9 (REQ-HDR-02):** כותרת ייעודית לעמודים הפותחים בכותרת H2/H3 — סלוטי מקור נפרדים
   // (יישור/רוחב/גופן/גודל יורשים מהצד הפיזי של העמוד — D-61).
   K('header-opening-dedicated', 'bool', false, P.HEADERS, 'chk-hdr-opening', ['decoration/headers-builder'], 'fx:hdr-opening', { note: 'REQ-HDR-02: עמוד הנפתח בכותרת H2/H3 מקבל את שלושת סלוטי הפתיחה שלהלן' }),

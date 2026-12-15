@@ -396,7 +396,9 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // הקצאת glue — פעם אחת כאן (§4.1-11): הרינדרר צורך allocationPx ואינו מותח מחדש.
   // מתיחה חלה רק כשמדיניות היישור stretch ואין זו השורה האחרונה (או שהמדיניות
   // מותחת גם אחרונה — body-last-line-align=stretch).
-  const stretchThisLine = policy.body === 'stretch' && (!isLastLine || policy.lastLine === 'stretch');
+  const stretchThisLine = sequence.blockKind === 'paragraph'
+    && policy.body === 'stretch'
+    && (!isLastLine || policy.lastLine === 'stretch');
   const glue = [];
   let natural = 0;
   for (const it of seg) {

@@ -363,8 +363,13 @@ function buildTocPages(model, pageType, title, settings, measure, lineHeight, io
     if (wrapped.truncated) {
       overflowFindings.push({ why: 'title-truncated', text: String(text).slice(0, 40), level });
     }
-    const h = (wrapped.lines.length + items.length) * lineHeight(size) + ROW_GAP_PX;
-    r.lineHeightPx = lineHeight(size);
+    const classicSimple = r.kind === 'entry' && !items.length && level >= 1 && level <= 3;
+    const classicPitch = 24.07;
+    const h = classicSimple
+      ? (level === 1 ? 45.69 : classicPitch)
+        + Math.max(0, wrapped.lines.length - 1) * classicPitch
+      : (wrapped.lines.length + items.length) * lineHeight(size) + ROW_GAP_PX;
+    r.lineHeightPx = classicSimple ? classicPitch : lineHeight(size);
     r.heightPx = h;
     return { h, lines: wrapped.lines.length + items.length, size, family: null, streamLines: items.length };
   };
