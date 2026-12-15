@@ -538,7 +538,9 @@ function configToRedSettings(config, fonts, geoSpec) {
     'toc-title-size-pt': 18,
     'toc-general-level-0-size-pt': 11.5,
     'toc-general-level-1-size-pt': 13.5,
-    'toc-general-level-2-size-pt': 11.5,
+    // Archived book.tex: \\tocsiman has no local fontsize and inherits
+    // the active 12pt body font; only its gematria prefix is bold.
+    'toc-general-level-2-size-pt': 12,
     'toc-general-level-3-size-pt': 11.5,
     'toc-general-level-0-font': fonts.headBoldFont,
     'toc-general-level-1-font': fonts.headBoldFont,
