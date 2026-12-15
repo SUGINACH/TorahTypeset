@@ -765,7 +765,10 @@ function hebrewNumeral(num) {
     for (const [val, ch] of tens) { if (n >= val) { chars.push(ch); n -= val; break; } }
     for (const [val, ch] of ones) { if (n >= val) { chars.push(ch); n -= val; break; } }
   }
-  return chars.join('');
+  const raw = chars.join('');
+  // Exact spelling corrections from legacy build.js::toHebrew.
+  const fixes = { 'רע': 'ער', 'רעה': 'ערה', 'רצח': 'רחצ', 'שמד': 'שדמ' };
+  return fixes[raw] || raw;
 }
 
 // ---------- 7) עיטורי המשך על ה-PageModel (תיבת שאלה, מסגרות, עיטורי סיום) ----------
@@ -1156,12 +1159,9 @@ async function renderBook(context, opts = {}) {
       simanim: (halacha.simanList || []).map(siman => ({
         simanNum: Number(siman.simanNum) || 0,
         simanLabel: hebrewNumeral(Number(siman.simanNum) || 0),
-        tocTitle: sanitizeForRed(
-          (siman.meta && siman.meta.tocTitle)
-          || (siman.doc && siman.doc.extractedTitle)
-          || (siman.doc && siman.doc.questionPlain)
-          || ''
-        )
+        // Legacy build.js emits \tocsiman from s.meta.tocTitle only.
+        // Do not substitute the full question or a filename-derived title.
+        tocTitle: sanitizeForRed((siman.meta && siman.meta.tocTitle) || '')
       }))
     }))
   }));
