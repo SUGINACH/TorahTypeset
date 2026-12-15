@@ -528,7 +528,12 @@ function compactLineModelsForPipeline(lines) {
       lm.flow = out;
     }
     if (Array.isArray(lm.glue)) {
-      lm.glue = lm.glue.length ? [{ naturalPx: lm.glue[0].naturalPx }] : EMPTY_COMPACT_ARR;
+      // שמירת כל רשומות ה-glue עם ההקצאה לכל רווח — materialize צורך gapWidths מ-allocationPx.
+      lm.glue = lm.glue.length
+        ? lm.glue.map((g) => (g.internal
+          ? { naturalPx: g.naturalPx, allocationPx: g.allocationPx, internal: true }
+          : { naturalPx: g.naturalPx, allocationPx: g.allocationPx }))
+        : EMPTY_COMPACT_ARR;
     }
     if (lm.shaped) {
       lm.shaped = { words: lm.shaped.words };
