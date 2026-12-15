@@ -38,9 +38,11 @@ const LINE_MODEL_VERSION = 'line-model-v2(floats+justify-policy+gap-chars+physic
  * center — בלי מתיחה). המנוע מקבל את המדיניות **במפורש מהגדרות המסמך** —
  * אין הנחת ragged; ההקצאה נעשית פעם אחת כאן וה-renderer צורך ואינו מותח.
  */
-/** RC-A2 remains the line-breaking policy for structural blocks. TorahTypeset
- * body paragraphs use KP so all interior lines can be justified and line breaks
- * are balanced using the source's emergency-stretch budget. */
+/** RC-A2 remains the line-breaking policy for structural blocks. Torah body
+ * paragraphs use KP so every interior line can be justified; when a complete
+ * path is unavailable, KP broadens the candidate search but still scores each
+ * line by the physical glue expansion that will be rendered.
+ */
 function breakPolicyOf(settings, blockKind) {
   const s = settings || {};
   const isTextParagraph = blockKind === 'paragraph' || blockKind === 'note';
@@ -431,9 +433,8 @@ function assembleLine(items, cut, maxWidthPx, wrap, opts, policy, sequence, line
   // הקצאת glue — פעם אחת כאן (§4.1-11): הרינדרר צורך allocationPx ואינו מותח מחדש.
   // מתיחה חלה רק כשמדיניות היישור stretch ואין זו השורה האחרונה (או שהמדיניות
   // מותחת גם אחרונה — body-last-line-align=stretch).
-  // Ordinary body paragraphs and footnote/endnote bodies are both paragraph
-  // text in the legacy TeX output. RED stores note bodies as blockKind='note',
-  // so keep their inter-word justification while excluding structural blocks.
+  // Body paragraphs and footnote/endnote bodies are paragraph text in this
+  // engine. Note bodies use blockKind='note'; structural blocks are excluded.
   const isTextParagraph = sequence.blockKind === 'paragraph' || sequence.blockKind === 'note';
   const shrinkThisLine = isTextParagraph && policy.body === 'stretch';
   const stretchThisLine = shrinkThisLine && (!isLastLine || policy.lastLine === 'stretch');
