@@ -29,7 +29,7 @@ red-post-fix,inline_tag_follow_gap,,px,NOT_RUN,נדרש PDF חדש
 red-post-fix,h3_pre_gap,,px,NOT_RUN,נדרש PDF חדש
 red-post-fix,h3_post_gap,,px,NOT_RUN,נדרש PDF חדש
 red-post-fix,subhead_pre_gap,,px,NOT_RUN,נדרש PDF חדש
-red-post-fix,subhead_post_gap,,px,NOT_RUN,נדרש PDF חדש
+red-post-fix,subhead_post_gap,,px,NOT_RUN,ה-gap הסופי תלוי ב-addvspace של הבלוק הבא; נדרש PDF חדש לאימות
 red-post-fix,toc_page_count,,pages,NOT_RUN,נדרשת בנייה ורינדור TOC
 red-post-fix,cover_frame_alignment,,qualitative,NOT_RUN,נדרשת השוואת PNG לעמוד 1 באטלס
 red-post-fix,author_prefix_font,,qualitative,NOT_RUN,נדרש אימות FontbitLivorna רגיל בפלט

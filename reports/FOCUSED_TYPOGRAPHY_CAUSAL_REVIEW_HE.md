@@ -166,3 +166,6 @@ H3 band משתמש באותו top/tail בחישוב הגובה, הקיבולת, 
 - Header: geometry ו-PageModel המשותף נבדקו בקוד; אין שינוי offset ללא ראיה; נדרש render חדש.
 
 **חסם build:** סביבת הריצה בשיחה אינה מכילה checkout מקומי או Node; ניסיון git ל-GitHub נכשל ב-DNS. ה-PDF השמור בריפו קודם ל-commits אלה ואינו אימות.
+## הבהרה סיבתית — vspace אחרי subhead
+
+במקור `torahsubhead` (centered_bold הפעיל) מסיים ב-`vspace(0.25em)`, אך הפסקה הבאה נוצרת על ידי `formatAnswerParagraph()` כ-`torahpar` או `torahshortpar`, וכל אחת מתחילה ב-`addvspace(paragraphGapEm)`. `addvspace` מחליף את ה-skip הקודם כאשר החדש גדול ממנו. לכן gap הגוף הסופי הוא 0.48em; אם הבלוק הבא הוא subhead, ה-0.85em pre-gap שלו מחליף את ה-0.25em. ה-DP משתמש ב-gap של הבלוק הבא ולכן אינו דורש מפתח subhead-follow נפרד. לא נוספה גיאומטריה כפולה. מצב זה תואם ל-`subheadStyle=centered_bold` בקובץ config הפעיל.

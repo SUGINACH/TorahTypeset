@@ -51,7 +51,7 @@ HEAD עדכני: `e772db7a4e8c38d02dca2bf528d81996589a8886`
 | front matter | 0.52em | 0.52em |
 | prose | 0.50em | 0.50em |
 | subhead לפני | 0.85em | 0.85em |
-| subhead אחרי | 0.25em | עדיין דורש מיפוי/בדיקת consumer לפני סגירה |
+| subhead אחרי | 0.25em `vspace` | אינו gap סופי עצמאי: ה-`addvspace` של הבלוק הבא מחליף אותו לפי סוג הבלוק הבא |
 | inline tag לפני | 0.55em | 0.55em |
 | אחרי inline tag | `vspace` שלילי ואחריו `addvspace(paragraphGapEm)` | `paragraphGapEm` המלא, עקב סמנטיקת `addvspace` |
 | H3 לפני | 0.50em | top pad דינמי 0.50em |
@@ -63,7 +63,7 @@ HEAD עדכני: `e772db7a4e8c38d02dca2bf528d81996589a8886`
 - 12pt: H3 top8px/tail6px; body gap8px; residual2px אחרי H3; H5 pre14px, residual8px אחרי tail.
 - 14pt: H3 top9px/tail7px; body gap9px; residual2px אחרי H3; H5 pre16px, residual9px אחרי tail.
 
-**עדיין פתוח:** `torahsubhead` מגדיר גם 0.25em אחרי; יש לבדוק את מסלול H5 ואת gap הבלוק הבא כדי לוודא שהערך הזה אינו נדרס על ידי paragraph gap.
+**הכרעת מיפוי:** ה-0.25em של `torahsubhead` הוא `vspace` מיידי, אך `formatAnswerParagraph()` מפיק לאחריו פסקת גוף דרך `torahpar`/`torahshortpar`, שכל אחת פותחת ב-`addvspace(paragraphGapEm)`. לפי סמנטיקת `addvspace`, ה-gap החדש הגדול מחליף את הקודם; לכן gap גוף אפקטיבי הוא 0.48em. אם הבלוק הבא הוא subhead נוסף, ה-0.85em pre-gap שלו מחליף את ה-0.25em. ב-`config.json` הפעיל `subheadStyle=centered_bold`; אין צורך במפתח follow נפרד ל-subhead בפרופיל הנוכחי. וריאציות `underlined` (0.30em) ו-`side_accent` (0.28em) גם הן skips קודמים בלבד, וה-gap הבא נקבע לפי הבלוק הבא. מיפוי per-role הנוכחי משיג זאת בלי להוסיף gap כפול.
 
 ### 3.4 השער הראשי
 
