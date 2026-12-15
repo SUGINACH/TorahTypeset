@@ -1,7 +1,0 @@
-name                                 type              encoding         emb sub uni object ID
------------------------------------- ----------------- ---------------- --- --- --- ---------
-JQNTEN+MSAM10                        Type 1            Builtin          yes yes yes      8  0
-SXEIXV+Livorna                       CID TrueType      Identity-H       yes yes yes      9  0
-YYJVSI+FontbitLivorna-Bold           CID TrueType      Identity-H       yes yes yes     10  0
-QYQPSC+MSAM7                         Type 1            Builtin          yes yes yes     49  0
-NPWBVN+Livorna-Bold                  CID TrueType      Identity-H       yes yes yes    548  0

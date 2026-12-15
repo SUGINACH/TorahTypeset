@@ -697,7 +697,9 @@ function writePdf(opts) {
     // TorahTypeset 2.0.0RED: עיטורי רקע (zOrder שלילי — כגון תיבת שאלה מוצללת)
     // מצוירים לפני הטקסט, כך שאינם מכסים אותו.
     for (const d of (pg.decorations || [])) {
-      if (d && d.zOrder != null && d.zOrder < 0 && Array.isArray(d.pdfOps)) ops.push(...d.pdfOps);
+      // TorahTypeset 2.0.0RED: כל עיטור עטוף ב-q/Q — ה-rg של מילוי הרקע (#F0F0F0 של תיבת
+      // השאלה) לא דולף לטקסט שאחריו ("סימן N" בראש עמוד הופיע אפור).
+      if (d && d.zOrder != null && d.zOrder < 0 && Array.isArray(d.pdfOps)) ops.push('q', ...d.pdfOps, 'Q');
     }
     if (pg.spanning) emitLines(pg.spanning.lines);
     emitLines(pg.lines);
@@ -859,7 +861,7 @@ function writePdf(opts) {
       for (const d of pg.decorations) {
         if (d && d.raster) continue; // רוסטר כבר צויר למעלה — אין כפילות דיו
         if (d && d.zOrder != null && d.zOrder < 0) continue; // רקע — כבר צויר לפני הטקסט
-        if (Array.isArray(d.pdfOps)) ops.push(...d.pdfOps);
+        if (Array.isArray(d.pdfOps)) ops.push('q', ...d.pdfOps, 'Q');
       }
     }
     // סימני חיתוך (**S6.0 R5-M6** — בחוץ ל-TrimBox, כמו המסמך; בעבר צוירו

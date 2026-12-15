@@ -308,6 +308,114 @@ function alignColumnBottoms(pages, settings, eventLog, opts = {}) {
   return { aligned, skipped };
 }
 
+
+/**
+ * **TorahTypeset 2.0.0RED — איזון בלוקים דו-טוריים בכל קטעי העמוד (גם לפני פס):**
+ * עד כאן איזון הגובה (מתיחה/כיווץ אנכי) חל רק על פלח-הזנב — אחרי הפס האחרון.
+ * בלוק דו-טורי שמסתיים באמצע העמוד (ואחריו כותרת/פס חוצה-טורים) נשאר עם הפרש
+ * של שורה (מספר שורות אי-זוגי) או יותר. כאן כל פלח (לפני הפס הראשון, בין פסים,
+ * ופלח-הזנב) מקבל אותו גובה בשני הטורים — מקדם aqStretch אבסולוטי בגבולות ה-AQ.
+ * שום שורה אינה זזה והפסים קבועים, ולכן layoutHash אינו משתנה.
+ * **תקציב קיבולת:** לשני הטורים אותו גובה-פלח, ולכן סכום גבהי הפלחים חייב להיכנס
+ * בקיבולת הטור (פחות הפסים והפלחים שלא טופלו). יעד כל פלח מתחיל בגובה הטור
+ * הגבוה; אם הסכום חורג — מכווצים את הפלחים עם הגמישות הגדולה ביותר (עד ‏lo).
+ * אם היעד אינו בר-השגה בגבולות — מתיחה/כיווץ עד הגבול והשארית מדווחת (clamped).
+ * @returns {{aligned:number, clamped:number, segments:number, skippedPages:number}}
+ */
+function alignSegmentBottoms(pages, settings, eventLog, opts = {}) {
+  const maxDelta = settings['imbalance-max-delta-px'];
+  const [lo, hi] = stageBounds(settings, 'word-spacing');
+  const skip = opts.skipPages || null;
+  let aligned = 0, clamped = 0, segments = 0, skippedPages = 0;
+  const handled = new Set(); // עמודים שכל פלחיהם טופלו כאן — alignColumnBottoms מדלג עליהם (הוא מאזן לפי סכום הטור ויפגום באיזון הפלחים)
+  const segmentsOf = (col) => {
+    const segs = [[]];
+    const heads = []; // heads[i] = רשומת הפס הראשונה אחרי פלח i (נושאת את הפער המפצה של התכנון)
+    let inBand = false;
+    for (const ln of col) {
+      if (isFixedBandLine(ln)) { if (!inBand) { heads.push(ln); segs.push([]); inBand = true; } }
+      else { inBand = false; segs[segs.length - 1].push(ln); }
+    }
+    segs.heads = heads;
+    return segs;
+  };
+  const hh = (seg) => seg.reduce((a, ln) => a + (ln.heightPx || 0) * (ln.aqStretch || 1) + (ln.gapBeforePx || 0), 0);
+  for (const page of pages) {
+    if (skip && skip.has(page)) continue;
+    const cols = page.columns || [];
+    if (cols.length !== 2) continue;
+    if (!cols.some(c => c.some(isFixedBandLine))) continue;
+    const sA = segmentsOf(cols[0]), sB = segmentsOf(cols[1]);
+    if (sA.length !== sB.length) continue; // פסים לא מקבילים — אין התערבות
+    const colH = [hh(cols[0]), hh(cols[1])];
+    // **U-8:** תקציב ההערות משותף לשני הטורים (המרזב פרוש על כל הרוחב) — אותה קיבולת לשניהם, כמו ב-alignColumnBottoms.
+    const capAll = colCapacityOf(page);
+    const cap = [capAll, capAll];
+    if (colH[0] > cap[0] + 0.5 || colH[1] > cap[1] + 0.5) { skippedPages++; continue; } // גלישה קיימת — לא מחמירים
+    // פלחים לטיפול: שני הצדדים לא-ריקים והפרש מעל הסף
+    const work = [];
+    for (let i = 0; i < sA.length; i++) {
+      const a = sA[i], b = sB[i];
+      if (!a.length || !b.length) continue;
+      segments++;
+      const ha = hh(a), hb = hh(b);
+      if (Math.abs(ha - hb) <= maxDelta) continue;
+      const gA = columnStretchParts(a).gaps, gB = columnStretchParts(b).gaps;
+      const rawA = rawLinesOf(a), rawB = rawLinesOf(b);
+      if (!(rawA > 0.5) || !(rawB > 0.5)) continue;
+      const minT = Math.max(gA + rawA * lo, gB + rawB * lo);
+      const maxT = Math.min(gA + rawA * hi, gB + rawB * hi);
+      work.push({ i, a, b, headA: sA.heads[i], headB: sB.heads[i], ha, hb, gA, gB, rawA, rawB, minT, maxT, T: null });
+    }
+    if (!work.length) { handled.add(page); continue; }
+    // יעד התחלתי: גובה הטור הגבוה, בתוך הטווח האפשרי (אם הטווח ריק — הנקודה הקרובה לשניהם)
+    for (const w of work) {
+      const natural = Math.max(w.ha, w.hb);
+      w.T = w.minT <= w.maxT ? Math.min(w.maxT, Math.max(w.minT, natural))
+                            : (w.minT + w.maxT) / 2;
+      w.feasible = w.minT <= w.maxT + 1e-9;
+    }
+    // תקציב: קיבולת הטור פחות כל מה שלא נוגעים בו (פסים, פלחים מאוזנים, פלחים ריקים בצד אחד)
+    const workSet = new Set(work.flatMap(w => [w.a, w.b]));
+    const baseOf = (ci) => colH[ci] - work.reduce((s, w) => s + hh(ci === 0 ? w.a : w.b), 0);
+    const budget = Math.min(cap[0] - baseOf(0), cap[1] - baseOf(1));
+    let sumT = work.reduce((s, w) => s + w.T, 0);
+    if (sumT > budget + 0.5) {
+      let over = sumT - budget;
+      const order = [...work].sort((x, y) => (y.T - y.minT) - (x.T - x.minT));
+      for (const w of order) {
+        if (over <= 0.01) break;
+        const lowest = w.feasible ? w.minT : w.T;
+        const take = Math.min(over, Math.max(0, w.T - lowest));
+        w.T -= take; over -= take;
+      }
+      sumT = work.reduce((s, w) => s + w.T, 0);
+      if (sumT > budget + 0.5) { skippedPages++; continue; } // אין דרך להיכנס בקיבולת — ללא שינוי
+    }
+    handled.add(page);
+    for (const w of work) {
+      const fA = (w.T - w.gA) / w.rawA, fB = (w.T - w.gB) / w.rawB;
+      const cA = Math.min(hi, Math.max(lo, fA)), cB = Math.min(hi, Math.max(lo, fB));
+      for (const ln of w.a) ln.aqStretch = cA;
+      for (const ln of w.b) ln.aqStretch = cB;
+      // התכנון הוסיף פער מפצה לפני הפס בטור הקצר (כדי ששני הפסים יישבו באותו y).
+      // אחרי השוואת גובה הפלחים — הפער המפצה מיותר ויוצר היסט בפלח שאחרי הפס.
+      if (w.headA && w.headB) {
+        const g = Math.min(w.headA.gapBeforePx || 0, w.headB.gapBeforePx || 0);
+        w.headA.gapBeforePx = g; w.headB.gapBeforePx = g;
+      }
+      const residual = Math.abs((w.gA + w.rawA * cA) - (w.gB + w.rawB * cB));
+      aligned++;
+      if (residual > maxDelta + 0.5) clamped++;
+      eventLog.emit('balance', 'segment-align', {
+        page: page.index, segment: w.i, factorCol0: Number(cA.toFixed(4)), factorCol1: Number(cB.toFixed(4)),
+        deltaBefore: Number(Math.abs(w.ha - w.hb).toFixed(1)), deltaAfter: Number(residual.toFixed(1))
+      }, page.index);
+    }
+  }
+  return { aligned, clamped, segments, skippedPages, handled };
+}
+
 /**
  * balance-chapter-end mode ∈ {balance, stretch, natural} (REQ-BAL-03):
  * - balance: איזון רגיל
@@ -511,4 +619,4 @@ function autoQualityPass(pages, settings, eventLog) {
 }
 
 // D-10/X-07: SPEC_BOUNDS — מקור יחיד לטווחי הפרופיל (מנוע + מילוי ממשק)
-module.exports = { balancePage, optimalSplit, pageImbalance, applyChapterEndMode, autoQualityPass, alignColumnBottoms, usedHeight, columnStretchParts, rawLinesOf, SPEC_BOUNDS };
+module.exports = { balancePage, optimalSplit, pageImbalance, applyChapterEndMode, autoQualityPass, alignColumnBottoms, alignSegmentBottoms, usedHeight, columnStretchParts, rawLinesOf, SPEC_BOUNDS };

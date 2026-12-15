@@ -1,0 +1,5 @@
+node_modules/
+book.pdf
+qa-report.json
+*.bak
+*.bak[0-9]

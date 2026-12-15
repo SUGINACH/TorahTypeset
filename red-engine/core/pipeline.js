@@ -55,7 +55,7 @@ const { finalizePagePlans } = require('../layout/plan-model');
 const { createTraceRecorder } = require('../layout/decision-trace');
 const { assignNumbers } = require('../decoration/folio');
 const { buildHeader } = require('../decoration/headers-builder');
-const { autoQualityPass, applyChapterEndMode, alignColumnBottoms } = require('../layout/balancing');
+const { autoQualityPass, applyChapterEndMode, alignColumnBottoms, alignSegmentBottoms } = require('../layout/balancing');
 const { applyHeadingModes } = require('../layout/headings-escort');
 // **S5.2 (תיקון 11):** splitPlaceholder הוסר מ-markers — קוד מת מלכודתי
 // (פיצול על ':' היה מבתק שעות כמו 12:30; ה-placeholder האמיתי משתמש ב-U+E000).
@@ -1265,7 +1265,11 @@ function _typesetCore(rawText, settingsIn, env = {}) {
     // natural מדולגים (K-4 — הוראת המשתמש המפורשת היא על הברירה הרגילה).
     const naturalEnds = settings['balance-chapter-end'] === 'natural'
       ? new Set([...endsAt].map((pi) => pages[pi])) : null;
-    const alignInfo = alignColumnBottoms(pages, settings, eventLog, { skipPages: naturalEnds });
+    // TorahTypeset 2.0.0RED: איזון בלוקים דו-טוריים שאחריהם פס חוצה-טורים (פלחי-ביניים).
+    const segInfo = alignSegmentBottoms(pages, settings, eventLog, { skipPages: naturalEnds });
+    eventLog.emit('balance', 'segment-align-pass', { aligned: segInfo.aligned, clamped: segInfo.clamped, segments: segInfo.segments, skippedPages: segInfo.skippedPages });
+    const skipForBottomAlign = new Set([...(naturalEnds || []), ...segInfo.handled]);
+    const alignInfo = alignColumnBottoms(pages, settings, eventLog, { skipPages: skipForBottomAlign });
     eventLog.emit('balance', 'bottom-align-pass', { aligned: alignInfo.aligned, skipped: alignInfo.skipped });
     if (settings['aq-enabled']) autoQualityPass(pages, settings, eventLog);
   }

@@ -624,10 +624,15 @@ function projectPage(page, settings, apiOrOpts) {
     if ([book, folio, halacha].every(s => s && s.text && Number.isFinite(s.x) && Number.isFinite(s.w))) {
       const sx = out.width / (515.91 * (96 / 72)), sy = out.height / (728.5 * (96 / 72));
       const bpX = v => v * (96 / 72) * sx, bpY = v => v * (96 / 72) * sy;
-      const gray = [89 / 255, 89 / 255, 89 / 255], black = [0, 0, 0];
-      const x0 = side === 'recto' ? folio.x + folio.w + bpX(16.51) : halacha.x + halacha.w + bpX(27.65);
-      const x1 = side === 'recto' ? halacha.x - bpX(27.64) : folio.x - bpX(16.18);
-      const yCenter = bpY(55.69), ruleH = 0.95 * (96 / 72) * sy;
+      // Calibrated against the user's reference header (measured 2026-12-16):
+      // black rule ~1pt thick on the text baseline, 9.8pt clear gap between the
+      // ink of the running heading / folio and the rule, narrow tall diamond
+      // (3.3pt x 5.9pt) whose tip sits on the baseline.
+      const black = [0, 0, 0], gray = black;
+      const RULE_GAP = 9.8;
+      const x0 = side === 'recto' ? folio.x + folio.w + bpX(RULE_GAP) : halacha.x + halacha.w + bpX(RULE_GAP);
+      const x1 = side === 'recto' ? halacha.x - bpX(RULE_GAP) : folio.x - bpX(RULE_GAP);
+      const yCenter = bpY(55.87), ruleH = 1.0 * (96 / 72) * sy;
       if (x1 > x0 + 2) {
         const y = yCenter - ruleH / 2, pt = 72 / 96;
         const yPdf = out.height * pt - (y + ruleH) * pt;
@@ -639,7 +644,7 @@ function projectPage(page, settings, apiOrOpts) {
         });
       }
       const diamondX = side === 'recto' ? (book.x + halacha.x + halacha.w) / 2 : (book.x + book.w + halacha.x) / 2;
-      const diamondY = bpY(55.41), rx = bpX(2.685), ry = bpY(2.685);
+      const diamondY = bpY(56.17 - 2.95), rx = bpX(1.65), ry = bpY(2.95);
       const pts = [[diamondX, diamondY - ry], [diamondX + rx, diamondY], [diamondX, diamondY + ry], [diamondX - rx, diamondY]];
       const pt = 72 / 96, hPt = out.height * pt;
       const path = pts.map(([x, y], i) => `${x * pt} ${hPt - y * pt} ${i === 0 ? 'm' : 'l'}`).join(' ');
