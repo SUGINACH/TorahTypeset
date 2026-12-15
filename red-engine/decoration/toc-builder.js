@@ -37,7 +37,7 @@ const {
 
 const TOC_MAX_ROWS = 20000;     // תקציב שורות כולל (general+detail)
 const TOC_MAX_PAGES = 500;      // תקציב עמודי TOC כולל
-const TOC_MAX_TITLE_LINES = Infinity; // תאימות לייצוא הישן; כותרת אינה נקטעת לפי מספר שורות
+const TOC_MAX_TITLE_LINES = Infinity; // No hard cap: every source word remains in the TOC row.
 const DOTS_MIN_PX = 24;         // שטח מינימלי לנקודות מובילות
 const LABEL_RESERVE_PX = 48;    // שמורת רוחב לתווית גיליון (נפתרת אחרי המספור)
 const ROW_GAP_PX = 4;
@@ -97,8 +97,9 @@ function levelIndentPx(level) {
   return (Math.max(1, Math.min(7, level)) - 1) * 16;
 }
 
-/** עטיפת כותרת: שורות מילים עד ‏2; מעבר ⇒ קטיעה בסימון '…'. מילה בודדת רחבה
- *  מהשורה אינה ניתנת לעטיפה — מסומנת truncated (הממצא נרשם ב‑rowHeightOf). */
+/** עטיפת כותרת ללא אובדן: כל המילים נשמרות ומועברות לשורות לפי רוחב המדידה.
+ *  מילה בודדת רחבה מהרשומה נשארת שלמה ומדווחת ב-rowHeightOf. גובה הרשומה
+ *  נגזר ממספר השורות בפועל, והעמוד הבא מקבל רשומות שלמות כשהמקום אוזל. */
 function wrapTitle(text, availPx, sizePt, measure) {
   const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];

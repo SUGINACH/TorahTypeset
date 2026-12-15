@@ -752,7 +752,8 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
   function ensureRoomFor(stackPx, fromCol = 0) {
     const cap = colCapacity(cur.template, cur);
     for (let c = fromCol; c < cur.columns.length; c++) {
-      if (cap - usedHeight(cur.columns[c], cur) >= stackPx - CM.CAPACITY_EPS) return c;
+      const needPx = typeof stackPx === 'function' ? stackPx(c) : stackPx;
+      if (cap - usedHeight(cur.columns[c], cur) >= needPx - CM.CAPACITY_EPS) return c;
     }
     return -1;
   }
@@ -1367,10 +1368,11 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
   function pushH3BandRecords(blk, bandTotal) {
     const n = blk.lines.length;
     const tailPx = H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
-    const gap = cur.columns[0].length ? blockGapPx(settings, lineH) : 0; // GAP_HEAD_POLICY: ראש טור ריק — אין פער (כמו בלוק ריק במקור)
+    // H3's measured legacy .5em pre-gap is already represented by H3_TOP_PAD_PX=8.
+    // Do not add the generic block gap a second time.
     const usedAll = cur.columns.map(c => planningUsedHeight(c));
     const base = Math.max(...usedAll); // blockBottom של המקור
-    const leadPx = gap + H3_TOP_PAD_PX; // פער הבלוק + ריפוד הפס — פעם אחת לפני השורה הראשונה
+    const leadPx = H3_TOP_PAD_PX;
     const seqs = blk.lines.map(() => seqCounter++);
     for (let i = 0; i < n; i++) {
       const ln = blk.lines[i];
@@ -1729,7 +1731,7 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     // למחסנית כותרת+ליווי הוא נקודת הפתיחה. סדר הקריאה נשמר מבנית — אין
     // הצבה לטור מוקדם יותר מנקודת הפתיחה.
     const startCol = Math.max(0, Math.min(opts.startCol != null ? opts.startCol : escortLockCol, cur.columns.length - 1));
-    const gap = meta.firstOfBlock ? blockGapPx(settings, lineH) : 0;
+    const gap = meta.firstOfBlock ? blockGapPxFor(meta, settings, lineH) : 0;
     let firstOfCall = true; // הפער שייך לשורה הראשונה של הקריאה בלבד
     let pendingFlushed = false; // 9b.3: ניקוז פריטי-שוליים ממתינים בהצבת השורה הראשונה בלבד
     const flushPendingSideFor = () => {
@@ -1748,13 +1750,13 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
       // **שלב 5 (סדר קריאה מבני):** החיפוש מתחיל בטור הזרימה הנוכחי — שום
       // שורה אינה חוזרת לטור מוקדם מהזרימה (ראה flowCol לעיל).
       for (let c = Math.max(startCol, flowCol); c < cur.columns.length && !placed; c++) {
-        // FX-6: החותמת — רק מתחת לתוכן קיים (דיכוי בראש טור/עמוד/אחרי פס).
-        // **Iteration-001:** מתחת לפס H3 אין פער-כניסה נוסף — הזנב של הפס
-        // (4+4px, בתוך heightPx של רשומת הפס) הוא ההפרדה, כמו openBlock של
-        // המקור וכמו הפס העליון (עמוד ריק ⇒ gapHere=0 ממילא).
+        // FX-6: first-block spacing is attached once, under the same admission policy.
+        // The H3 tail already covers a normal body gap; larger following headings
+        // receive only the uncovered remainder.
         const lastRec = cur.columns[c].length ? cur.columns[c][cur.columns[c].length - 1] : null;
-        const afterBandRec = Boolean(lastRec && (lastRec.h3Band || lastRec.h3BandShadow || lastRec.h3BandTail));
-        const gapHere = firstOfCall && gap > 0 && cur.columns[c].length > 0 && !afterBandRec ? gap : 0;
+        const gapHere = firstOfCall && gap > 0 && cur.columns[c].length > 0
+          ? gapContributionPx(meta, settings, lineH, lastRec)
+          : 0;
         const needPx = ln.heightPx + gapHere - CM.CAPACITY_EPS;
         if (colCapacity(cur.template, cur) - usedHeight(cur.columns[c], cur) >= needPx) {
           // **D-161 — תפר טורים בתוך העמוד:** הפסקה עוברת עכשיו מטור c−1 לטור c
@@ -2070,12 +2072,18 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     const snap = reserveNotes(blk);
     if (!snap) return;
     const isFirst = !markerLine;
-    const stack = CM.stackHeightPx([markerLine || blk.lines[0]], isFirst ? blockGapPx(settings, lineH) : 0);
+    const stackBase = CM.stackHeightPx([markerLine || blk.lines[0]], 0);
+    const stackForColumn = (ci) => {
+      if (!isFirst) return stackBase;
+      const col = cur.columns[ci];
+      const lastRec = col && col.length ? col[col.length - 1] : null;
+      return stackBase + gapContributionPx(blk, settings, lineH, lastRec);
+    };
     // **U-8:** גם התאמת שורת הסמן וגם הכלת כל טורי העמוד מעל המרזב —
     // אחרת העמוד נסגר בלי ההערה והיא עוברת עם הסמן לעמוד הבא (F-17).
     // **S75-port:** in body-first the note budget NEVER flushes the page (that is
     // the budget-first push S75 removed) — only a natural marker-line misfit does.
-    if (snap.clean && (ensureRoomFor(stack) === -1 || (!fnBodyFirst && !pageFitsNoteBudget()))) {
+    if (snap.clean && (ensureRoomFor(stackForColumn) === -1 || (!fnBodyFirst && !pageFitsNoteBudget()))) {
       uncommitNotes(cur, snap);
       // **D-174 (WIDOW-ORPHAN-01):** אם שורות הפתיחה של הפסקה (לפני הסמן) הוצבו זה עתה
       // והותירו שורה בודדת בתחתית העמוד לפני שהסמן דחק לעמוד הבא — מעבירים אותה עם הסמן.
@@ -2379,10 +2387,9 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
         resplitTailSegments(cur, colCapacity(cur.template, cur));
         const cap = colCapacity(cur.template, cur);
         const usedMax = Math.max(...cur.columns.map(c => usedHeight(c, cur)));
-        // **RC-F1a (i005):** פער הבלוק של הפס עצמו נכלל בבדיקת המקום — כמו
-        // curY של המקור (blockBottom כולל מרווח הפסקה העוקב) — אחרת הפס
-        // נכנס ב-4px שאינם קיימים ושוקע לתוך תקרית הקיבולת.
-        const bandGap = cur.columns[0].length ? blockGapPx(settings, lineH) : 0;
+        // H3's 8px top pad already realizes its legacy .5em pre-gap.
+        // Admission and placement must use the same value, without another generic gap.
+        const bandGap = 0;
         // **D-174 (WIDOW-ORPHAN-01 / EMPTY-COL-RULE-01 שלב 2):** פס H3 באמצע עמוד דו-טורי
         // חייב להותיר מתחתיו מקום ל-2 שורות לפחות בכל טור (2+2, בלי יתומות ובלי פלח ריק),
         // תוך התחשבות בבלוק העוקב האמיתי (כותרת+ליווי / פסקה בת 2–3 שורות / הערות שוליים
@@ -2404,7 +2411,10 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
                 const isSide2 = c2.asSideNote === true || (c2.kind === 'heading' && c2.level === 7);
                 if (!isSide2 && c2.lines && c2.lines.length) { nextBody = c2; break; }
               }
-              const hStack = CM.escortStackHeightPx(follower, nextBody, () => blockGapPx(settings, lineH)) - blockGapPx(settings, lineH);
+              const hStackRaw = CM.escortStackHeightPx(follower, nextBody, (b) => blockGapPxFor(b, settings, lineH));
+              const h3Tail = H3_BOTTOM_PAD_PX + H3_MARGIN_BOTTOM_PX;
+              const followerGap = blockGapPxFor(follower, settings, lineH);
+              const hStack = Math.max(0, hStackRaw - Math.min(h3Tail, followerGap));
               followMinPx = Math.max(followMinPx, hStack);
             } else if (follower.kind === 'paragraph') {
               const fl = follower.lines;
@@ -2577,30 +2587,35 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
         // ותוצאתה מנוצלת להצבה מכוונת (escortLockCol/startCol) — בדיקה שאינה
         // קשורה להצבה יוצרת כותרות יתומות שאין להן תיקון (הוכח: FX-1 בדוח 06).
         const escortN = Math.min(CM.ESCORT_MIN_LINES, following);
-        let escortStack = CM.escortStackHeightPx(blk, follower, () => blockGapPx(settings, lineH));
-        // **Iteration-001 (escort×תקציב-הערות):** פסקת הליווי נושאת לעתים הערות
-        // שיוקצו לתקציד המרזב בהצבה בפועל (FX-3 — reserveAtMarker לפני השורות).
-        // בדיקת הליווי חייבת לראות את הקיבולת שאחרי ההקצאה: בלי זה נמדד
-        // (very_long p43) כותרת-H4 מוצבת בתחתית הטור, התקציד מצטמצם, ושורת
-        // הפתיחה של הפסקה נותרת בודדת (orphan-bottom שנסיגת האיזון נתקעה
-        // עליו בתנודה). הערכה עליונה שמרנית — גובה ההערות החתום של הפסקה.
+        const escortStackRaw = CM.escortStackHeightPx(blk, follower, (b) => blockGapPxFor(b, settings, lineH));
+        const escortHeadGap = blockGapPxFor(blk, settings, lineH);
+        let escortWithoutHeadGap = Math.max(0, escortStackRaw - escortHeadGap);
         if (settings['footnotes-enabled'] && (follower.notes || []).length) {
-          escortStack += follower.notes.reduce((s, n) => s + noteHeight(n, settings, null), 0);
+          escortWithoutHeadGap += follower.notes.reduce((s, n) => s + noteHeight(n, settings, null), 0);
         }
+        const escortStackWithoutHeadGapFallback = escortWithoutHeadGap + escortHeadGap;
+        const escortStackForColumn = (ci) => {
+          const col = cur.columns[ci];
+          const lastRec = col && col.length ? col[col.length - 1] : null;
+          return escortWithoutHeadGap + gapContributionPx(blk, settings, lineH, lastRec);
+        };
+        // Footnote reservation is included above; the same column-specific gap
+        // is now used for heading escort admission and first-line placement.
         let pushed = false;
-        let room = ensureRoomFor(escortStack);
+        let room = ensureRoomFor(escortStackForColumn);
         if (room === -1) {
           flushPage(); cur = newPage(blk.level === 2 ? PAGE_TYPES.SIGN_OPEN : PAGE_TYPES.REGULAR);
-          room = ensureRoomFor(escortStack);
+          room = ensureRoomFor(escortStackForColumn);
           pushed = true;
         }
         if (room !== -1) {
+          const escortStack = escortStackForColumn(room);
           eventLog.emit('page-plan', pushed ? 'heading-escort-push' : 'heading-escort-directed', { token: blk.tokenId, page: cur.index, col: room, stackPx: Math.round(escortStack) }, cur.index);
           escortLockCol = room;      // הצבה מכוונת: הכותרת ושורות הליווי — בטור שאומת
           escortLinesNeeded = escortN;
           trace.emit(cur.index, 'escort-directed', { token: blk.tokenId, col: room, stackPx: escortStack, pushed });
         } else {
-          const rec = ledger.create('heading-escort', blk.tokenId, cur.index, { stackPx: Math.round(escortStack), capacityPx: colCapacity(cur.template, cur) }, 'protections');
+          const rec = ledger.create('heading-escort', blk.tokenId, cur.index, { stackPx: Math.round(escortStackWithoutHeadGapFallback), capacityPx: colCapacity(cur.template, cur) }, 'protections');
           ledger.transition(rec.issue_id, 'correction-blocked', 'protections', 'no column fits heading+escort even on fresh page (oversized block)');
         }
       }
@@ -2609,8 +2624,13 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     // REQ-BAL-01: candidate search עם capacityBefore/capacityAfter + הקשר הבלוק הבא
     // **FX-5 (דוח 06, שלב 5):** הקיבולת נמדדת ב-yPx אמיתיים (גבהים + פער כניסה)
     // — לא בהמרת lineH; בלוק שנכנס פיזית לא יידחק עוד לעמוד חדש (עמוד ריק פנטום).
-    const needStack = CM.stackHeightPx(blk.lines, blockGapPx(settings, lineH));
-    let chosenCol = ensureRoomFor(needStack);
+    const needBase = CM.stackHeightPx(blk.lines, 0);
+    const needForColumn = (ci) => {
+      const col = cur.columns[ci];
+      const lastRec = col && col.length ? col[col.length - 1] : null;
+      return needBase + gapContributionPx(blk, settings, lineH, lastRec);
+    };
+    let chosenCol = ensureRoomFor(needForColumn);
     if (chosenCol === -1) {
       // **RC-5d (i004) — בלוק שנכנס לעמוד כמכלול זורם, לא מוזז:** ensureRoomFor
       // בודק טור בודד; בלוק שאינו נכנס לאף טור בנפרד אך נכנס לסך השארית של כל
@@ -2678,7 +2698,7 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
             // בגלישה הוא-הוא עמוד ההמשך של הפיצול — ה-rest זורם אליו ישירות;
             // ה-flush מבוצע רק כשהחלק הראשון נשאר בעמוד המקורי של הפיצול.
             const pageAtSplitStart = cur;
-            pushLines(blk.lines.slice(0, splitAt - 1), { tokenId: blk.tokenId, part: 'first', firstOfBlock: true, docPart: blk.part });
+            pushLines(blk.lines.slice(0, splitAt - 1), { tokenId: blk.tokenId, part: 'first', firstOfBlock: true, docPart: blk.part, gapPx: blockGapPxFor(blk, settings, lineH) });
             pushLines([blk.lines[splitAt - 1]], { tokenId: blk.tokenId, part: 'first', isLast: true });
             if (cur === pageAtSplitStart) {
               flushPage(); cur = newPage(PAGE_TYPES.REGULAR);
@@ -2708,10 +2728,10 @@ function planPages(blocks, settings, eventLog, ledger = new Ledger(), env = {}) 
     const hasNotes = blk.kind === 'paragraph' && (blk.notes || []).length && settings['footnotes-enabled'];
     const mIdx = hasNotes ? Math.max(0, firstMarkerLineOf(blk)) : 0;
     if (hasNotes && mIdx > 0) {
-      pushLines(blk.lines.slice(0, mIdx), { tokenId: blk.tokenId, firstOfBlock: true, docPart: blk.part }, { startCol: escortLockCol });
+      pushLines(blk.lines.slice(0, mIdx), { tokenId: blk.tokenId, firstOfBlock: true, docPart: blk.part, gapPx: blockGapPxFor(blk, settings, lineH) }, { startCol: escortLockCol });
     }
     if (hasNotes) reserveAtMarker(blk, mIdx > 0 ? blk.lines[mIdx] : null);
-    pushLines(blk.lines.slice(mIdx), { tokenId: blk.tokenId, docPart: blk.part, ...(mIdx > 0 ? {} : { firstOfBlock: true }) }, { startCol: escortLockCol });
+    pushLines(blk.lines.slice(mIdx), { tokenId: blk.tokenId, docPart: blk.part, ...(mIdx > 0 ? {} : { firstOfBlock: true, gapPx: blockGapPxFor(blk, settings, lineH) }) }, { startCol: escortLockCol });
 
     if (blk.sideNoteText) pushAnchoredMarginItem({ text: blk.sideNoteText, anchorToken: blk.tokenId, ownToken: blk.tokenId, itemKind: 'side-note' });
   }
@@ -3080,10 +3100,42 @@ function balancePageSafe(page, settings, ledger) {
  * טור ריק או מיד אחרי פס H3). מחליף את סכום-הנוזל הרציף שגרם לפער רפאים אחרי
  * פסים ולעקיפת `findSplit` כששורה אחרונה אחת גלשה לעמוד הבא.
  */
+function blockGapPxFor(block, settings, lineH) {
+  if (!settings || settings['torah-spacing-profile'] !== true) return blockGapPx(settings, lineH);
+  if (block && typeof block.gapPx === 'number' && Number.isFinite(block.gapPx)) return Math.max(0, block.gapPx);
+  let em = null;
+  if (block && block.kind === 'paragraph') {
+    if (block.gapRole === 'body-paragraph') em = settings['torah-body-paragraph-gap-em'];
+    else if (block.gapRole === 'front-paragraph') em = settings['torah-front-paragraph-gap-em'];
+    else if (block.gapRole === 'prose-paragraph') em = settings['torah-prose-paragraph-gap-em'];
+    else if (block.gapRole === 'inline-tag-following-paragraph') em = settings['torah-inline-tag-follow-gap-em'];
+  } else if (block && block.kind === 'heading') {
+    if (block.level === 3) em = settings['torah-h3-gap-em'];
+    else if (block.level === 5) em = settings['torah-subhead-gap-em'];
+    else if (block.level === 6) em = settings['torah-inline-tag-gap-em'];
+  }
+  if (em == null || !Number.isFinite(Number(em))) return blockGapPx(settings, lineH);
+  const bodyPt = Number(settings['body-font-size-pt']) || 12;
+  return Math.max(0, Math.round(Number(em) * bodyPt * (96 / 72)));
+}
+
+/** Gap-head policy plus H3's embedded tail: only add the part not already
+ * represented by the 8px H3 bottom pad/margin in TorahTypeset mode. */
+function gapContributionPx(block, settings, lineH, lastRec) {
+  if (!lastRec) return 0;
+  const desired = blockGapPxFor(block, settings, lineH);
+  if (lastRec.h3Band || lastRec.h3BandShadow || lastRec.h3BandTail) {
+    if (settings && settings['torah-spacing-profile'] === true && lastRec.h3BandTail) {
+      return Math.max(0, desired - (Number(lastRec.heightPx) || 0));
+    }
+    return 0;
+  }
+  return desired;
+}
+
 function simulatePageFit(blk, cur, cap, usedHeight, lineH, settings, fromCol = 0) {
   const isBand = (ln) => Boolean(ln && (ln.h3Band || ln.h3BandShadow || ln.h3BandTail));
   const tailEmpty = (arr) => !arr || !arr.length || isBand(arr[arr.length - 1]);
-  const gap0 = blockGapPx(settings, lineH);
   const startC = Math.max(0, fromCol);
   const perCol = new Array(cur.columns.length).fill(0);
   let idx = 0;
@@ -3093,10 +3145,9 @@ function simulatePageFit(blk, cur, cap, usedHeight, lineH, settings, fromCol = 0
   for (let c = startC; c < cur.columns.length && idx < blk.lines.length; c++) {
     const col = cur.columns[c];
     let avail = Math.max(0, cap - usedHeight(col, cur));
-    const lastRec = col.length ? col[col.length - 1] : null;
-    const afterBand = Boolean(lastRec && isBand(lastRec));
     while (idx < blk.lines.length) {
-      const gapHere = (!placedFirst && gap0 > 0 && col.length > 0 && !afterBand) ? gap0 : 0;
+      const lastRec = col.length ? col[col.length - 1] : null;
+      const gapHere = !placedFirst ? gapContributionPx(blk, settings, lineH, lastRec) : 0;
       const need = (blk.lines[idx].heightPx || 0) + gapHere;
       if (avail < need - CM.CAPACITY_EPS) break;
       if (!placedFirst) { firstGap = gapHere; placedFirst = true; }

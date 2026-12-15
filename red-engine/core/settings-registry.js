@@ -40,6 +40,16 @@ const registry = [
   K('grid-margin-side-pct', 'number', 7.5, P.GRID, 'rng-margin-side', ['layout/page-templates'], 'fx:margin-side', { min: 2, max: 20 }),
   K('grid-gutter-pct', 'number', 2, P.GRID, 'rng-gutter', ['layout/column-flow'], 'fx:gutter', { min: 0.5, max: 8 }),
   K('grid-block-gap-pct', 'number', 2, P.GRID, 'rng-block-gap', ['layout/candidate-generator'], 'fx:block-gap', { min: 0, max: 8 }),
+  // TorahTypeset compatibility profile — hidden engine settings, not UI controls.
+  // Distinct legacy addvspace roles; units are em of the body font.
+  K('torah-spacing-profile', 'bool', false, P.GRID, null, ['layout/dp-planner'], null, { internal: true, note: 'Apply source-specific TorahTypeset block gaps; RED defaults remain unchanged.' }),
+  K('torah-body-paragraph-gap-em', 'number', 0.48, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy torahpar/torahshortpar paragraph gap, em.' }),
+  K('torah-front-paragraph-gap-em', 'number', 0.52, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy front-matter paragraph gap, em.' }),
+  K('torah-prose-paragraph-gap-em', 'number', 0.5, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy prose paragraph gap, em.' }),
+  K('torah-subhead-gap-em', 'number', 0.85, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy subheading pre-gap, em.' }),
+  K('torah-inline-tag-gap-em', 'number', 0.55, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy inline-tag pre-gap, em.' }),
+  K('torah-inline-tag-follow-gap-em', 'number', 0.28, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Body paragraph gap after the inline-tag negative vspace, em.' }),
+  K('torah-h3-gap-em', 'number', 0.5, P.GRID, null, ['layout/dp-planner'], null, { internal: true, min: 0, max: 2, note: 'Legacy H3 pre-gap, em; two-column bands realize it through their 8px top pad.' }),
   K('margin-top-px', 'number', 20, P.GRID, 'rng-margin-top', ['layout/page-templates'], 'fx:margin-top'),
   K('margin-bottom-px', 'number', 20, P.GRID, 'rng-margin-bottom', ['layout/page-templates'], 'fx:margin-bottom'),
   K('binding-offset-px', 'number', 0, P.GRID, 'rng-binding-offset', ['layout/page-templates'], 'fx:binding', { note: 'שולי תפירה א־סימטריים recto/verso' }),

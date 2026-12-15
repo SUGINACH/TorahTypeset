@@ -1118,10 +1118,15 @@ function _typesetCore(rawText, settingsIn, env = {}) {
       // המונה מוצג בשורה הראשונה של הבלוק (הפס של full-width מטופל ברנדרר מהמידע על הפס)
       if (csInfo.counterMark && lines.length) lines[0].csCounterMark = csInfo.counterMark;
     }
+    const gapRole = csInfo ? null
+      : (lastHeadingLevel === 0 ? 'front-paragraph'
+        : (lastHeadingLevel == null ? 'prose-paragraph'
+          : (lastHeadingLevel === 6 ? 'inline-tag-following-paragraph' : 'body-paragraph')));
     const blk = {
       kind: 'paragraph', tokenId: t.id, parts: t.parts, notes, bodyMarkers, lines,
       unmatchedClosers: t.unmatchedClosers || [], part: currentPart, dh,
       noteAssignments,
+      ...(gapRole ? { gapRole } : {}),
       customStyle: csInfo
     };
     if (blk.customStyle) {

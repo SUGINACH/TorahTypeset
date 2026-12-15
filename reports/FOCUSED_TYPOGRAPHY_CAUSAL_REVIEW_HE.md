@@ -28,16 +28,19 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 
 **תיקון שנכתב בשלב 1:** נשמר fallback הרווח הטבעי הקיים למסלולים מורחבים (למשל מילים צפות), אך נוסף רישום `materialize-fallback-gap-mapping` הכולל עמוד, סוג עמוד, טור, מקטע הקרנה, tokenId, סוג שורה, מספר מילים, מספר מילות float, מספר gaps צפוי/במודל וקטגוריית סיבה. שלושת מסלולי ההקרנה (spanning, mid-band, column) מעבירים את ההקשר ל-`projectLine()`.
 
-### V-01 — מיפוי הרווח האנכי של TorahTypeset חסר במתאם
-**חומרה:** בינונית; אי-התאמה מוכחת, אך אינה מסבירה לבדה רווח מוגזם.
+### V-01 — מיפוי רווחים אנכיים לפי תפקיד בלוק
 
-- `red-renderer.js`, `configToRedSettings()` מעבירה את `lineSpacingFactor` אל `body-line-height`, אך אינה ממפה את `config.paragraphGapEm` ואינה מגדירה `grid-block-gap-pct`.
-- `settings-registry.js` מספקת ברירת מחדל `grid-block-gap-pct=2`; `column-flow.js` מחשב `blockGapPx = round((pct/100) * lineH * 10)`. בפועל זהו gap כללי קטן יחסית לגובה השורה, ולא 0.48em.
-- במנוע הישן, `build.js` מגדיר מרווחים נפרדים לפי תפקיד: פסקאות גוף/short-paragraph סביב 0.48em; פרוזה 0.5em; front matter 0.52em; כותרות, תגיות ופתיחות משתמשות בערכים נפרדים.
-- לכן חסר מיפוי legacy אמיתי לכל סוג בלוק, אך אין ראיה שה-gap הכללי הנוכחי גדול מדי. החלת 0.48em גלובלי תהיה תיקון לא בטוח ועלולה להגדיל רווחים בכותרות/הערות/פרוזה או ליצור gap כפול.
+**חומרה:** גבוהה; אי-התאמת מיפוי מוכחת בקוד הישן/חדש ותיקון קוד ממוקד הוטמע.
 
-**הכרעה:** לא שונה עדיין. נדרש למפות את סוגי הבלוקים בפועל ואת כל צרכני `gapBeforePx` לפני שינוי.
+- המקור הישן מגדיר `torahpar`/`torahshortpar` לפי `config.paragraphGapEm` (0.48em), `torahfrontpar` 0.52em ו-`torahprosepar` 0.5em. `torahsubhead` מוסיף 0.85em לפניו ו-0.25em אחריו; `torahinlinetag` מוסיף 0.55em לפניו ו-`vspace` שלילי של 0.2em אחרי (0.15em בסגנון pill); `torahhalacha` מוסיף 0.5em לפניו ו-0.35em אחריו.
+- לפני התיקון, `configToRedSettings()` לא העבירה את `paragraphGapEm`; מנוע RED השתמש ב-`grid-block-gap-pct=2`, כלומר כ-0.272em בקו-בסיס 1.36em. אותו ערך כללי שימש גם לפני כותרות משנה ותגיות.
+- **תיקון קוד:** נוספו מפתחות פנימיים (ללא פקדי UI) בפרופיל TorahTypeset בלבד: body paragraph, front paragraph, prose paragraph, subhead, inline tag, inline-tag-following paragraph ו-H3. המתאם מעביר את `config.paragraphGapEm` הקיים ומצמיד את ערכי המקור הקבועים. כאשר `torah-spacing-profile` כבוי, RED ממשיך להשתמש בערכי ברירת המחדל שלו.
+- `pipeline.js` מתייג פסקאות רגילות לפי ההקשר: גוף, front matter, prose או פסקה שאחרי inline tag. פסקאות custom-style, footnote/endnote וסוגים לא מסווגים נשארים במסלול RED הכללי ולא מקבלים gap גוף שרירותי.
+- `dp-planner.js` משתמש באותה פונקציה הן בהצבה והן בהערכת קיבולת: `ensureRoomFor`, `needStack`, `simulatePageFit`, פיצול, reserve של שורת סמן והתחייבות heading+escort. ההמרה em→px נעשית פעם אחת לפי גודל גוף (pt×96/72).
+- ב-H3 דו-טורי, ריפוד הפס העליון 8px כבר מייצג את ה-0.5em לפני הכותרת; הוספת `blockGapPx` נוסף הייתה יוצרת gap כפול. לכן `pushH3BandRecords` ובדיקת הקיבולת משתמשות בריפוד המדוד בלבד. זנב הפס (4px+4px) מכסה את gap הגוף הרגיל שאחרי H3; אם הכותרת העוקבת דורשת gap גדול יותר (למשל H5 ב-0.85em), מתווסף רק ההפרש שאינו מכוסה.
+- בדיקת פונקציות ממוקדת עם body font 12pt החזירה: body 8px, front 8px, prose 8px, after-inline-tag 4px, H5 14px, H6 9px, H3 single-column 8px; אחרי H3 tail=8px: body gap נוסף 0px, H5 נוסף 6px, H6 נוסף 1px. הערכים הם עיגול px של ה-em הנומינלי, לא מדידת PDF.
 
+**סטטוס אימות:** בדיקת מיפוי פונקציות ותחביר עברה. לא הורץ עדיין build/PDF, ולכן אין מדדי לפני/אחרי ולא הוכח חזותית שהריווחים תואמים בכל עמוד.
 ### T-01 — תוכן העניינים בנוי בשני מסלולי הטבעה שונים
 **חומרה:** גבוהה מבחינת תוצאת הספר; סיבת התקלה החזותית טרם הוכחה.
 
@@ -124,4 +127,12 @@ HEAD שנבדק: `bad8a3e5537eb571c46613f56aa8d323ff5625c6`
 ה-config שנבדק משתמש ב-B5 JIS ובשול עליון 2.6cm, כך שהנוסחה הנוכחית ל-baseline מתיישבת עם מדידת הייחוס.
 
 **מה עדיין פתוח:** בניית PDF חדש מהמטמונים והשוואה חזותית ל-PDF הישן; אימות מלא של עמודי TOC/שער/recto-verso; ספירת אבחוני gap fallback בפועל; מיפוי legacy מפורט לכל סוגי הבלוקים האנכיים. אלה אינם מאומתים על ידי קריאת קוד או בדיקת תחביר.
+
+## שלב 4 — מיפוי אנכי לפי תפקיד בלוק
+
+הוטמע מיפוי תפקידים ייעודי לפרופיל TorahTypeset ב-`settings-registry.js`, `red-renderer.js`, `pipeline.js` ו-`dp-planner.js`. ה-mapper מגדיר רווח גוף מה-config הקיים (0.48em), front (0.52em), prose (0.5em), H5 (0.85em), inline tag (0.55em) והמשך לאחר tag (0.28em bar/bold; 0.33em pill, לאחר הפחתת ה-vspace השלילי של המקור). H3 דו-טורי משתמש בריפוד העליון המדוד 8px במקום להוסיף gap כללי פעם נוספת. מנוע RED העצמאי נשאר עם ברירת המחדל `grid-block-gap-pct` כאשר הפרופיל כבוי.
+
+אותה מדיניות gap משמשת בהצבה ובקיבולת: per-column `ensureRoomFor`, מחסנית בלוק, `simulatePageFit`, reserve של שורת הערה, escort של כותרת ופיצול. בזנב H3 מתווסף רק ההפרש שמעבר ל-8px שכבר קיימים בגיאומטריית הפס.
+
+**בדיקות שבוצעו לפני הדחיפה:** תחביר חמשת קובצי ה-JS ששונו עבר; בדיקת mapper ממוקדת החזירה את ערכי ה-px הצפויים עבור 12pt ואת השלמת ה-gap בזנב H3. אין בכך תחליף ל-build ול-PDF.
 
