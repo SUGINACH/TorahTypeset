@@ -1,0 +1,9 @@
+node_modules/
+book.pdf
+qa-report.json
+*.bak
+*.bak[0-9]
+
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

@@ -1,7 +1,0 @@
-0bc72ea79532e080d65c2650ed0facbc370d51f2ccf832d05746524817b7158a  run-main-small/content-model.json
-85d5c7cbefc75ab4426bf7a65fffba2c6b012c874955878be2968815e2af57b5  run-main-218/content-model.json
-adcc1f31c3c4dc41b7c61458564a6a55157f3380c944e9c22be6607d1629d347  run-2-small/content-model.json
-623d8b6c7f2fe137a4fdae643dc266a29b96e6e47c4722cc3b61f301108ae44c  main-recompile/book.tex
-bfc94bdf861494196db409c45aac05e7ee2da7ea53f81756bb7b7336564a47e4  run-main-218/book.tex
-d052e2e09440c24297154171a20c369f0a4ee1203cf3aa3f5bad21e6e62f7905  run-main-small/book.tex
-5bb303b53757a8d64044f2453940b9ef774a2a29f197d0705b434988767b5b0c  run-2-small/book.tex

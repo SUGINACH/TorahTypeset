@@ -1,3 +1,0 @@
-node: v24.23.0
-lualatex: This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)
-uname: Linux 5.10.134-013.15.kangaroo.al8.x86_64 x86_64

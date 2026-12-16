@@ -1,0 +1,19 @@
+{
+  "name": "torahtypeset-desktop",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "web": "node scripts/build-web.mjs",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@noble/hashes": "1.8.0",
+    "@tauri-apps/cli": "^2",
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "fast-xml-parser": "^4.5.0",
+    "path-browserify": "1.0.1"
+  }
+}
